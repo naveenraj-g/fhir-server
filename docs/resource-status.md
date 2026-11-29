@@ -16,7 +16,7 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
-| 65 | ChargeItem | `/charge-items` | 17 | 700000 | `a5d8f2b0c463` | _pending_ | **New resource** (not a rebuild). No `status` search in R4; `factor-override` (number), `quantity` and `price-override` (quantity, Money by currency). A `ChargeItem/<id>` is now existence-checked everywhere |
+| 65 | ChargeItem | `/charge-items` | 17 | 700000 | `a5d8f2b0c463` | `312dcc21` | **New resource** (not a rebuild). No `status` search in R4; `factor-override` (number), `quantity` and `price-override` (quantity, Money by currency). A `ChargeItem/<id>` is now existence-checked everywhere |
 | 64 | Account | `/accounts` | 8 | 690000 | `f4c7e1a9b352` | `5033573d` | **New resource** (not a rebuild). `patient` = the Patient subjects; `Encounter.account` now chains, includes and revincludes. An `Account/<id>` is now existence-checked everywhere |
 | 63 | ClaimResponse | `/claim-responses` | 11 | 180000 | `e3b6d0f8a241` | `bfdbe86` | **New resource** (not a rebuild). Answers a Claim (`request`, `_revinclude` declared on Claim). A `ClaimResponse/<id>` is now existence-checked everywhere |
 | 62 | Claim | `/claims` | 17 | 170000 | `d2a5c9e7f130` | `cbaddf9` | **New resource** (not a rebuild). One shared reference table for the care team, item encounters and the four UDI levels. A `Claim/<id>` is now existence-checked everywhere |
