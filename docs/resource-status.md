@@ -16,7 +16,7 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
-| 58 | AuditEvent | `/audit-events` | 18 | 340000 | `f8c1e5a3b796` | _pending_ | **New resource** (not a rebuild). **Append-only: create, read and search; no PATCH or DELETE.** `entity` Reference(Any), `patient` = Patient agents and entities |
+| 58 | AuditEvent | `/audit-events` | 18 | 340000 | `f8c1e5a3b796` | `fc7dbd2` | **New resource** (not a rebuild). **Append-only: create, read and search; no PATCH or DELETE.** `entity` Reference(Any), `patient` = Patient agents and entities |
 | 57 | List | `/lists` | 12 | 660000 | `e7b0d4f2a685` | `ab93bb7` | **New resource** (not a rebuild). Modules / tables are `list_resource` (`list` shadows the built-in); permissions are `list:*`. `item` Reference(Any), `patient` = `subject` narrowed. A `List/<id>` is now existence-checked everywhere |
 | 56 | Composition | `/compositions` | 18 | 650000 | `d6a9c3e1f574` | `9456bb6` | **New resource** (not a rebuild). `subject` / `entry` Reference(Any), `patient` = `subject` narrowed; `section` / `entry` read the top-level sections only. A `Composition/<id>` is now existence-checked everywhere |
 | 55 | Provenance | `/provenances` | 10 | 270000 | `c5f8b2d0e463` | d42787a | **New resource** (not a rebuild). `target` / `entity` Reference(Any), `patient` = `target` narrowed; versioned references are indexed under the resource; `when` reads `occurredDateTime` only. **`_revinclude=Provenance:target` on every resource**. A `Provenance/<id>` is now existence-checked everywhere |
