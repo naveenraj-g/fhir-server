@@ -234,6 +234,7 @@ routes:
     - list_resource
     - audit_event
     - coverage
+    - coverage_eligibility_request
     # - diagnostic_report
     # - document_reference
     # - encounter

@@ -33,6 +33,9 @@ from app.repository.composition.search import composition_search
 from app.repository.condition.search import condition_search
 from app.repository.consent.search import consent_search
 from app.repository.coverage.search import coverage_search
+from app.repository.coverage_eligibility_request.search import (
+    coverage_eligibility_request_search,
+)
 from app.repository.detected_issue.search import detected_issue_search
 from app.repository.device.search import device_search
 from app.repository.diagnostic_report.search import diagnostic_report_search
@@ -110,6 +113,7 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
     "list_resource": list_resource_search,
     "audit_event": audit_event_search,
     "coverage": coverage_search,
+    "coverage_eligibility_request": coverage_eligibility_request_search,
     "consent": consent_search,
     "communication": communication_search,
     "activity_definition": activity_definition_search,

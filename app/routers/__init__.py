@@ -29,6 +29,7 @@ from . import composition as composition
 from . import condition as condition
 from . import consent as consent
 from . import coverage as coverage
+from . import coverage_eligibility_request as coverage_eligibility_request
 from . import detected_issue as detected_issue
 from . import device as device
 from . import diagnostic_report as diagnostic_report
@@ -91,6 +92,7 @@ __all__ = [
     "condition",
     "consent",
     "coverage",
+    "coverage_eligibility_request",
     "detected_issue",
     "device",
     "diagnostic_report",

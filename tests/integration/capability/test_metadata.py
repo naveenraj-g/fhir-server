@@ -18,6 +18,9 @@ from app.repository.composition.search import composition_search
 from app.repository.condition.search import condition_search
 from app.repository.consent.search import consent_search
 from app.repository.coverage.search import coverage_search
+from app.repository.coverage_eligibility_request.search import (
+    coverage_eligibility_request_search,
+)
 from app.repository.detected_issue.search import detected_issue_search
 from app.repository.device.search import device_search
 from app.repository.diagnostic_report.search import diagnostic_report_search
@@ -120,6 +123,10 @@ async def test_search_params_match_registries(client):
         "composition": ("Composition", composition_search()),
         "list_resource": ("List", list_resource_search()),
         "coverage": ("Coverage", coverage_search()),
+        "coverage_eligibility_request": (
+            "CoverageEligibilityRequest",
+            coverage_eligibility_request_search(),
+        ),
         "audit_event": ("AuditEvent", audit_event_search()),
         "consent": ("Consent", consent_search()),
         "communication": ("Communication", communication_search()),

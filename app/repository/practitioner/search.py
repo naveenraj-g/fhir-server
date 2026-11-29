@@ -59,6 +59,9 @@ from app.repository._communication_revinclude import (
 from app.repository._composition_revinclude import reference_composition_revincludes
 from app.repository._condition_revinclude import asserter_condition_revincludes
 from app.repository._consent_revinclude import reference_consent_revincludes
+from app.repository._coverage_eligibility_request_revinclude import (
+    coverage_eligibility_request_revincludes,
+)
 from app.repository._detected_issue_revinclude import column_issue_revincludes
 from app.repository._diagnostic_report_revinclude import performer_report_revincludes
 from app.repository._document_reference_revinclude import (
@@ -626,6 +629,9 @@ def practitioner_search() -> SearchRegistry:
         includes=(),
         # PractitionerRole.practitioner points here.
         revincludes=(
+            *coverage_eligibility_request_revincludes(
+                ("enterer", "provider"), "Practitioner", lambda x: x.practitioner_id
+            ),
             *audit_event_revincludes(
                 ("agent", "source"), "Practitioner", lambda x: x.practitioner_id
             ),

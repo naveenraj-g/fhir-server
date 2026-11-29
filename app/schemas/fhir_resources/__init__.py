@@ -29,6 +29,10 @@ from app.schemas.fhir_resources.composition import Composition, CompositionPatch
 from app.schemas.fhir_resources.condition import Condition, ConditionPatch
 from app.schemas.fhir_resources.consent import Consent, ConsentPatch
 from app.schemas.fhir_resources.coverage import Coverage, CoveragePatch
+from app.schemas.fhir_resources.coverage_eligibility_request import (
+    CoverageEligibilityRequest,
+    CoverageEligibilityRequestPatch,
+)
 from app.schemas.fhir_resources.detected_issue import DetectedIssue, DetectedIssuePatch
 from app.schemas.fhir_resources.device import Device, DevicePatch
 from app.schemas.fhir_resources.diagnostic_report import (
@@ -157,6 +161,8 @@ __all__ = [
     "Consent",
     "ConsentPatch",
     "Coverage",
+    "CoverageEligibilityRequest",
+    "CoverageEligibilityRequestPatch",
     "CoveragePatch",
     "DetectedIssue",
     "DetectedIssuePatch",

@@ -32,6 +32,7 @@ from app.models.composition import CompositionModel
 from app.models.condition import ConditionModel
 from app.models.consent import ConsentModel
 from app.models.coverage import CoverageModel
+from app.models.coverage_eligibility_request import CoverageEligibilityRequestModel
 from app.models.detected_issue import DetectedIssueModel
 from app.models.device import DeviceModel
 from app.models.diagnostic_report import DiagnosticReportModel
@@ -163,6 +164,10 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "List": (ListModel, "list_resource_id"),
     "AuditEvent": (AuditEventModel, "audit_event_id"),
     "Coverage": (CoverageModel, "coverage_id"),
+    "CoverageEligibilityRequest": (
+        CoverageEligibilityRequestModel,
+        "coverage_eligibility_request_id",
+    ),
     "RelatedPerson": (RelatedPersonModel, "related_person_id"),
     "Task": (TaskModel, "task_id"),
     "Goal": (GoalModel, "goal_id"),
