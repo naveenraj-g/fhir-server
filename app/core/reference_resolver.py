@@ -26,6 +26,7 @@ from app.models.audit_event import AuditEventModel
 from app.models.care_plan import CarePlanModel
 from app.models.care_team import CareTeamModel
 from app.models.claim import ClaimModel
+from app.models.claim_response import ClaimResponseModel
 from app.models.clinical_impression import ClinicalImpressionModel
 from app.models.communication import CommunicationModel
 from app.models.communication_request import CommunicationRequestModel
@@ -167,6 +168,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "AuditEvent": (AuditEventModel, "audit_event_id"),
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
+    "ClaimResponse": (ClaimResponseModel, "claim_response_id"),
     "CoverageEligibilityResponse": (
         CoverageEligibilityResponseModel,
         "coverage_eligibility_response_id",

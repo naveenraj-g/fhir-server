@@ -47,6 +47,9 @@ from app.repository._appointment_revinclude import participant_revincludes
 from app.repository._audit_event_revinclude import audit_event_revincludes
 from app.repository._care_plan_revinclude import performer_care_plan_revincludes
 from app.repository._care_team_revinclude import participant_care_team_revincludes
+from app.repository._claim_response_revinclude import (
+    claim_response_revincludes,
+)
 from app.repository._claim_revinclude import claim_revincludes
 from app.repository._clinical_impression_revinclude import column_impression_revincludes
 from app.repository._communication_request_revinclude import (
@@ -633,6 +636,9 @@ def practitioner_search() -> SearchRegistry:
         includes=(),
         # PractitionerRole.practitioner points here.
         revincludes=(
+            *claim_response_revincludes(
+                ("requestor",), "Practitioner", lambda x: x.practitioner_id
+            ),
             *claim_revincludes(
                 ("care-team", "enterer", "provider", "payee"),
                 "Practitioner",

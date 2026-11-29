@@ -237,6 +237,7 @@ routes:
     - coverage_eligibility_request
     - coverage_eligibility_response
     - claim
+    - claim_response
     # - diagnostic_report
     # - document_reference
     # - encounter

@@ -21,6 +21,7 @@ from tests.integration.audit_event.support import audit_event_body
 from tests.integration.care_plan.support import care_plan_body
 from tests.integration.care_team.support import care_team_body
 from tests.integration.claim.support import claim_body
+from tests.integration.claim_response.support import claim_response_body
 from tests.integration.clinical_impression.support import impression_body
 from tests.integration.communication.support import communication_body
 from tests.integration.communication_request.support import (
@@ -214,6 +215,7 @@ CASES = {
         _fixed(eligibility_response_body),
     ),
     "Claim": (f"{API}/claims", _fixed(claim_body)),
+    "ClaimResponse": (f"{API}/claim-responses", _fixed(claim_response_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),
     "Specimen": (f"{API}/specimens", _fixed(specimen_body)),

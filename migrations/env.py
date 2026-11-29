@@ -26,6 +26,7 @@ import app.models.audit_event
 import app.models.care_plan
 import app.models.care_team
 import app.models.claim
+import app.models.claim_response
 import app.models.clinical_impression
 import app.models.communication
 import app.models.communication_request

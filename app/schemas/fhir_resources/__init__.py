@@ -17,6 +17,7 @@ from app.schemas.fhir_resources.audit_event import AuditEvent, AuditEventPatch
 from app.schemas.fhir_resources.care_plan import CarePlan, CarePlanPatch
 from app.schemas.fhir_resources.care_team import CareTeam, CareTeamPatch
 from app.schemas.fhir_resources.claim import Claim, ClaimPatch
+from app.schemas.fhir_resources.claim_response import ClaimResponse, ClaimResponsePatch
 from app.schemas.fhir_resources.clinical_impression import (
     ClinicalImpression,
     ClinicalImpressionPatch,
@@ -155,6 +156,8 @@ __all__ = [
     "CareTeamPatch",
     "Claim",
     "ClaimPatch",
+    "ClaimResponse",
+    "ClaimResponsePatch",
     "ClinicalImpression",
     "ClinicalImpressionPatch",
     "Communication",

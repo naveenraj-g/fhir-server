@@ -23,6 +23,7 @@ from . import audit_event as audit_event
 from . import care_plan as care_plan
 from . import care_team as care_team
 from . import claim as claim
+from . import claim_response as claim_response
 from . import clinical_impression as clinical_impression
 from . import communication as communication
 from . import communication_request as communication_request
@@ -88,6 +89,7 @@ __all__ = [
     "care_plan",
     "care_team",
     "claim",
+    "claim_response",
     "clinical_impression",
     "communication",
     "communication_request",

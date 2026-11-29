@@ -42,6 +42,7 @@ from app.models.claim import (
     ClaimToken,
     ClaimUse,
 )
+from app.repository._claim_response_revinclude import claim_response_revincludes
 from app.repository._search_targets import MODELED
 
 C = ClaimModel
@@ -522,7 +523,9 @@ def claim_search() -> SearchRegistry:
                 if t in _MODELED
             ),
         ),
-        # Nothing but `Provenance:target` (added to every registry) points back here.
-        revincludes=(),
+        # A claim response points back at the claim it answers.
+        revincludes=(
+            *claim_response_revincludes(("request",), "Claim", lambda x: x.claim_id),
+        ),
         default_sort=lambda: [C.claim_id.desc()],
     )

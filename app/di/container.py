@@ -10,6 +10,7 @@ from app.di.modules import (
     CarePlanContainer,
     CareTeamContainer,
     ClaimContainer,
+    ClaimResponseContainer,
     ClinicalImpressionContainer,
     CommunicationContainer,
     CommunicationRequestContainer,
@@ -341,6 +342,11 @@ class Container(containers.DeclarativeContainer):
 
     claim = providers.Container(
         ClaimContainer,
+        core=core,
+    )
+
+    claim_response = providers.Container(
+        ClaimResponseContainer,
         core=core,
     )
 

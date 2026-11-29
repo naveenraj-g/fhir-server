@@ -64,6 +64,9 @@ from app.repository._care_team_revinclude import (
     column_care_team_revincludes,
     participant_care_team_revincludes,
 )
+from app.repository._claim_response_revinclude import (
+    claim_response_revincludes,
+)
 from app.repository._claim_revinclude import claim_revincludes
 from app.repository._clinical_impression_revinclude import column_impression_revincludes
 from app.repository._communication_request_revinclude import (
@@ -989,6 +992,9 @@ def patient_search() -> SearchRegistry:
         # general-practitioner / organization are declared on Practitioner,
         # PractitionerRole and Organization.
         revincludes=(
+            *claim_response_revincludes(
+                ("patient",), "Patient", lambda x: x.patient_id
+            ),
             *claim_revincludes(("patient", "payee"), "Patient", lambda x: x.patient_id),
             *coverage_eligibility_response_revincludes(
                 ("patient",), "Patient", lambda x: x.patient_id

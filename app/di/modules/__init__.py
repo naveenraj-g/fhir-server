@@ -6,6 +6,7 @@ from .audit_event import AuditEventContainer
 from .care_plan import CarePlanContainer
 from .care_team import CareTeamContainer
 from .claim import ClaimContainer
+from .claim_response import ClaimResponseContainer
 from .clinical_impression import ClinicalImpressionContainer
 from .communication import CommunicationContainer
 from .communication_request import CommunicationRequestContainer
@@ -72,6 +73,7 @@ __all__ = [
     "CarePlanContainer",
     "CareTeamContainer",
     "ClaimContainer",
+    "ClaimResponseContainer",
     "ClinicalImpressionContainer",
     "CommunicationContainer",
     "CommunicationRequestContainer",

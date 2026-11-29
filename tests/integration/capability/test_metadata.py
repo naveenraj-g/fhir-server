@@ -12,6 +12,7 @@ from app.repository.audit_event.search import audit_event_search
 from app.repository.care_plan.search import care_plan_search
 from app.repository.care_team.search import care_team_search
 from app.repository.claim.search import claim_search
+from app.repository.claim_response.search import claim_response_search
 from app.repository.clinical_impression.search import clinical_impression_search
 from app.repository.communication.search import communication_search
 from app.repository.communication_request.search import communication_request_search
@@ -128,6 +129,7 @@ async def test_search_params_match_registries(client):
         "list_resource": ("List", list_resource_search()),
         "coverage": ("Coverage", coverage_search()),
         "claim": ("Claim", claim_search()),
+        "claim_response": ("ClaimResponse", claim_response_search()),
         "coverage_eligibility_response": (
             "CoverageEligibilityResponse",
             coverage_eligibility_response_search(),
