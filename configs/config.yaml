@@ -238,7 +238,7 @@ routes:
     # - immunization_evaluation
     # - immunization_recommendation
     - organization
-    # - location
+    - location
     # - measure
     # - measure_report
     # - medication
@@ -249,19 +249,19 @@ routes:
     # - medication_statement
     # - observation
     # - observation_definition
-    # - healthcare_service
+    - healthcare_service
     # - patient
     # - plan_definition
-    # - practitioner
-    # - practitioner_role
+    - practitioner
+    - practitioner_role
     # - procedure
     # - questionnaire
     # - questionnaire_response
     # - related_person
     # - risk_assessment
-    # - schedule
+    - schedule
     # - service_request
-    # - slot
+    - slot
     # - specimen
     # - specimen_definition
     # - task
