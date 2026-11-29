@@ -369,6 +369,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "ChargeItems",
+        "description": (
+            "FHIR R4 ChargeItem resources — single billable lines: the service or product, "
+            "patient, performers, quantity, price overrides and accounts."
+        ),
+    },
+    {
         "name": "Invoices",
         "description": (
             "FHIR R4 Invoice resources — itemized financial charges for healthcare services rendered "

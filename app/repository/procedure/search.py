@@ -46,6 +46,7 @@ from app.models.procedure import (
     ProcedureToken,
 )
 from app.repository._appointment_revinclude import reason_appointment_revincludes
+from app.repository._charge_item_revinclude import charge_item_revincludes
 from app.repository._encounter_revinclude import reference_encounter_revincludes
 from app.repository._flag_revinclude import column_flag_revincludes
 from app.repository._medication_statement_revinclude import (
@@ -810,6 +811,9 @@ def procedure_search() -> SearchRegistry:
         # Encounter.diagnosis / .reasonReference and Appointment.reasonReference point here,
         # and a Procedure that is part of, or justified by, another one points back at it.
         revincludes=(
+            *charge_item_revincludes(
+                ("service",), "Procedure", lambda x: x.procedure_id
+            ),
             *column_flag_revincludes(
                 ("subject",), "subject", "Procedure", lambda x: x.procedure_id
             ),

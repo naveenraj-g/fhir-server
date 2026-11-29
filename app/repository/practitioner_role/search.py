@@ -47,6 +47,7 @@ from app.repository._appointment_revinclude import participant_revincludes
 from app.repository._audit_event_revinclude import audit_event_revincludes
 from app.repository._care_plan_revinclude import performer_care_plan_revincludes
 from app.repository._care_team_revinclude import participant_care_team_revincludes
+from app.repository._charge_item_revinclude import charge_item_revincludes
 from app.repository._claim_response_revinclude import (
     claim_response_revincludes,
 )
@@ -771,6 +772,11 @@ def practitioner_role_search() -> SearchRegistry:
         ),
         # Schedule.actor points here (Appointment, ... will add theirs when rebuilt).
         revincludes=(
+            *charge_item_revincludes(
+                ("enterer", "performer-actor"),
+                "PractitionerRole",
+                lambda x: x.practitioner_role_id,
+            ),
             *account_revincludes(
                 ("subject",), "PractitionerRole", lambda x: x.practitioner_role_id
             ),

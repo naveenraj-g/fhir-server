@@ -42,6 +42,7 @@ from app.repository._care_plan_revinclude import (
     performer_care_plan_revincludes,
     reference_care_plan_revincludes,
 )
+from app.repository._charge_item_revinclude import charge_item_revincludes
 from app.repository._communication_request_revinclude import (
     reference_communication_request_revincludes,
 )
@@ -605,6 +606,9 @@ def care_team_search() -> SearchRegistry:
         ),
         # A care team can name another care team as a participant (CareTeam:participant).
         revincludes=(
+            *charge_item_revincludes(
+                ("performer-actor",), "CareTeam", lambda x: x.care_team_id
+            ),
             *reference_communication_request_revincludes(
                 ("recipient",), "CareTeam", lambda x: x.care_team_id
             ),

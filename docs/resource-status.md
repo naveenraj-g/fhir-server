@@ -2,7 +2,7 @@
 
 The single record of which FHIR R4 resources are built on the current architecture, what each one serves, and what is still open. **Update it in the same commit as any change to a resource** (see [Keeping this file current](#keeping-this-file-current)).
 
-_Last updated: 2026-11-30, after adding Account (a new resource) and wiring it to Encounter and every reference that can name it._
+_Last updated: 2026-11-30, after adding ChargeItem (a new resource) and wiring it to Account and every resource it can point at._
 
 ## Architecture in one line
 
@@ -10,12 +10,13 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 ---
 
-## 1. Rebuilt on the current architecture (64)
+## 1. Rebuilt on the current architecture (65)
 
 "Params" is the number of R4 search parameters served, excluding the common `_id` and `_lastUpdated` that every resource also has (read from each `SearchRegistry`).
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
+| 65 | ChargeItem | `/charge-items` | 17 | 700000 | `a5d8f2b0c463` | _pending_ | **New resource** (not a rebuild). No `status` search in R4; `factor-override` (number), `quantity` and `price-override` (quantity, Money by currency). A `ChargeItem/<id>` is now existence-checked everywhere |
 | 64 | Account | `/accounts` | 8 | 690000 | `f4c7e1a9b352` | `5033573d` | **New resource** (not a rebuild). `patient` = the Patient subjects; `Encounter.account` now chains, includes and revincludes. An `Account/<id>` is now existence-checked everywhere |
 | 63 | ClaimResponse | `/claim-responses` | 11 | 180000 | `e3b6d0f8a241` | `bfdbe86` | **New resource** (not a rebuild). Answers a Claim (`request`, `_revinclude` declared on Claim). A `ClaimResponse/<id>` is now existence-checked everywhere |
 | 62 | Claim | `/claims` | 17 | 170000 | `d2a5c9e7f130` | `cbaddf9` | **New resource** (not a rebuild). One shared reference table for the care team, item encounters and the four UDI levels. A `Claim/<id>` is now existence-checked everywhere |
@@ -116,6 +117,7 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | Item | Detail | Where |
 |---|---|---|
 | Schedule `actor` | A Patient or RelatedPerson actor is existence-checked, chained (`actor:Patient.family=`) and `_include`d (derived from `_search_targets.MODELED`); `_revinclude=Schedule:actor` is declared on Patient and RelatedPerson too (`app/repository/_schedule_revinclude.py`). Closed. | Schedule |
+| ChargeItem | No `status` search (R4 defines none); no pricing and no posting to the Account; SupplyDelivery / ImagingStudy services do not chain; fhir-gql does not serve it yet | ChargeItem |
 | Account | Rows below that say an Account is stored as sent are superseded. No balance or charge posting; fhir-gql does not serve it yet | Account |
 | Encounter references | Targets that are not rebuilt are stored as sent; a Group subject is existence-checked and chains (`subject:Group.`) but is not `_include`d | Encounter, Appointment |
 | Organization revinclude | `_revinclude=Procedure:performer`, `DiagnosticReport:performer|results-interpreter` and `Immunization:manufacturer|performer` are not declared on Organization yet (the Organization registry file has uncommitted unrelated edits) | Organization |

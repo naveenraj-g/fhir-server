@@ -40,6 +40,7 @@ from app.models.diagnostic_report import (
     DiagnosticReportStatus,
     DiagnosticReportToken,
 )
+from app.repository._charge_item_revinclude import charge_item_revincludes
 from app.repository._clinical_impression_revinclude import (
     reference_impression_revincludes,
 )
@@ -806,6 +807,9 @@ def diagnostic_report_search() -> SearchRegistry:
         ),
         # Procedure.reasonReference points here.
         revincludes=(
+            *charge_item_revincludes(
+                ("service",), "DiagnosticReport", lambda x: x.diagnostic_report_id
+            ),
             *reason_procedure_revincludes(
                 "DiagnosticReport", lambda r: r.diagnostic_report_id
             ),

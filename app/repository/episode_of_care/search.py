@@ -38,6 +38,7 @@ from app.models.episode_of_care import (
     EpisodeOfCareStatus,
     EpisodeOfCareToken,
 )
+from app.repository._charge_item_revinclude import charge_item_revincludes
 from app.repository._composition_revinclude import column_composition_revincludes
 from app.repository._document_reference_revinclude import (
     reference_document_reference_revincludes,
@@ -628,6 +629,9 @@ def episode_of_care_search() -> SearchRegistry:
         ),
         # Encounters that name one of these episodes in `episodeOfCare`.
         revincludes=(
+            *charge_item_revincludes(
+                ("context",), "EpisodeOfCare", lambda x: x.episode_of_care_id
+            ),
             *column_composition_revincludes(
                 ("encounter",),
                 "encounter",

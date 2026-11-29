@@ -53,6 +53,7 @@ from app.models.observation import (
     ObservationValue,
 )
 from app.repository._appointment_revinclude import reason_appointment_revincludes
+from app.repository._charge_item_revinclude import charge_item_revincludes
 from app.repository._clinical_impression_revinclude import (
     reference_impression_revincludes,
 )
@@ -1029,6 +1030,9 @@ def observation_search() -> SearchRegistry:
         ),
         # Observation:has-member / :derived-from — the observations that group / derive from these.
         revincludes=(
+            *charge_item_revincludes(
+                ("service",), "Observation", lambda x: x.observation_id
+            ),
             *reference_medication_statement_revincludes(
                 "part-of", "Observation", lambda x: x.observation_id
             ),

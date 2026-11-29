@@ -40,6 +40,7 @@ from app.models.medication_dispense import (
     MedicationDispenseStatus,
     MedicationDispenseToken,
 )
+from app.repository._charge_item_revinclude import charge_item_revincludes
 from app.repository._medication_statement_revinclude import (
     reference_medication_statement_revincludes,
 )
@@ -648,6 +649,9 @@ def medication_dispense_search() -> SearchRegistry:
         # Filled in by the registries of the resources a dispense points at
         # (see app.repository._medication_dispense_revinclude).
         revincludes=(
+            *charge_item_revincludes(
+                ("service",), "MedicationDispense", lambda x: x.medication_dispense_id
+            ),
             *reference_medication_statement_revincludes(
                 "part-of", "MedicationDispense", lambda x: x.medication_dispense_id
             ),

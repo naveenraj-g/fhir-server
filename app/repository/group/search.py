@@ -40,6 +40,7 @@ from app.models.group import (
 )
 from app.repository._care_plan_revinclude import column_care_plan_revincludes
 from app.repository._care_team_revinclude import column_care_team_revincludes
+from app.repository._charge_item_revinclude import charge_item_revincludes
 from app.repository._communication_request_revinclude import (
     column_communication_request_revincludes,
     reference_communication_request_revincludes,
@@ -582,6 +583,7 @@ def group_search() -> SearchRegistry:
         ),
         # A Group that has another one as a member points back at it.
         revincludes=(
+            *charge_item_revincludes(("subject",), "Group", lambda x: x.group_id),
             *column_list_revincludes(
                 ("subject",), "subject", "Group", lambda x: x.group_id
             ),

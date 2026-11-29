@@ -10,6 +10,7 @@ from app.di.modules import (
     AuditEventContainer,
     CarePlanContainer,
     CareTeamContainer,
+    ChargeItemContainer,
     ClaimContainer,
     ClaimResponseContainer,
     ClinicalImpressionContainer,
@@ -353,6 +354,11 @@ class Container(containers.DeclarativeContainer):
 
     account = providers.Container(
         AccountContainer,
+        core=core,
+    )
+
+    charge_item = providers.Container(
+        ChargeItemContainer,
         core=core,
     )
 
