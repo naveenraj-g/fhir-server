@@ -61,6 +61,7 @@ from app.repository._communication_revinclude import (
 from app.repository._composition_revinclude import reference_composition_revincludes
 from app.repository._condition_revinclude import asserter_condition_revincludes
 from app.repository._consent_revinclude import reference_consent_revincludes
+from app.repository._coverage_revinclude import coverage_revincludes
 from app.repository._document_reference_revinclude import (
     reference_document_reference_revincludes,
 )
@@ -683,6 +684,11 @@ def related_person_search() -> SearchRegistry:
         # What points at a RelatedPerson: Appointment / AppointmentResponse actors, Encounter
         # participants and Patient.link.
         revincludes=(
+            *coverage_revincludes(
+                ("subscriber", "policy-holder", "payor"),
+                "RelatedPerson",
+                lambda x: x.related_person_id,
+            ),
             *audit_event_revincludes(
                 ("agent", "source"), "RelatedPerson", lambda x: x.related_person_id
             ),

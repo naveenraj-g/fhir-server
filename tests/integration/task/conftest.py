@@ -3,6 +3,7 @@ import pytest
 from app.auth.dependencies import get_current_user
 from app.main import app
 from tests.conftest import make_test_user
+from tests.helpers.coverages import seed_coverages
 from tests.helpers.devices import seed_devices
 from tests.helpers.provenances import seed_provenances
 
@@ -52,3 +53,9 @@ async def _seeded_devices(client):
 async def _seeded_provenances(client):
     """The literal `Provenance/<id>`s this suite references are real rows."""
     await seed_provenances(client)
+
+
+@pytest.fixture(autouse=True)
+async def _seeded_coverages(client):
+    """The literal `Coverage/<id>`s this suite references are real rows."""
+    await seed_coverages(client)

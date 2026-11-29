@@ -2,7 +2,7 @@
 
 The single record of which FHIR R4 resources are built on the current architecture, what each one serves, and what is still open. **Update it in the same commit as any change to a resource** (see [Keeping this file current](#keeping-this-file-current)).
 
-_Last updated: 2026-11-29, after adding AuditEvent (a new, append-only resource) and wiring every reference that can name it._
+_Last updated: 2026-11-29, after adding Coverage (a new resource) and wiring every reference that can name it._
 
 ## Architecture in one line
 
@@ -10,12 +10,13 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 ---
 
-## 1. Rebuilt on the current architecture (58)
+## 1. Rebuilt on the current architecture (59)
 
 "Params" is the number of R4 search parameters served, excluding the common `_id` and `_lastUpdated` that every resource also has (read from each `SearchRegistry`).
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
+| 59 | Coverage | `/coverages` | 11 | 240000 | `a9d2f6b4c807` | _pending_ | **New resource** (not a rebuild). `beneficiary` / `patient` read the same element. A `Coverage/<id>` is now existence-checked everywhere |
 | 58 | AuditEvent | `/audit-events` | 18 | 340000 | `f8c1e5a3b796` | `fc7dbd2` | **New resource** (not a rebuild). **Append-only: create, read and search; no PATCH or DELETE.** `entity` Reference(Any), `patient` = Patient agents and entities |
 | 57 | List | `/lists` | 12 | 660000 | `e7b0d4f2a685` | `ab93bb7` | **New resource** (not a rebuild). Modules / tables are `list_resource` (`list` shadows the built-in); permissions are `list:*`. `item` Reference(Any), `patient` = `subject` narrowed. A `List/<id>` is now existence-checked everywhere |
 | 56 | Composition | `/compositions` | 18 | 650000 | `d6a9c3e1f574` | `9456bb6` | **New resource** (not a rebuild). `subject` / `entry` Reference(Any), `patient` = `subject` narrowed; `section` / `entry` read the top-level sections only. A `Composition/<id>` is now existence-checked everywhere |
@@ -115,6 +116,7 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | Appointment operations | `$find` / `$book` not built; to be decided after reading the Medplum scheduling docs | Appointment |
 | fhir-gql | The GraphQL half (types, translators for **both** connectors, queries and mutations) is deferred until every fhir-server resource is done | `D:\code\work\projects\fhir-gql` |
 | Common search parameters | `_tag`, `_profile`, `_security`, `_source`, `_text`, `_content`, `_list`, `_has`, `_type`, `_filter` are ignored (reported in an `outcome` entry) | `docs/search-architecture/pending-search-capabilities.md` |
+| Coverage | Rows below that say a Coverage is stored as sent are superseded. An unknown `status` code is stored (not indexed) under the native validator; fhir-gql does not serve it yet | Coverage |
 | AuditEvent | No `:entity` revinclude; the server records no AuditEvent automatically; fhir-gql does not serve it yet (its resource builder must not offer update or delete) | AuditEvent |
 | List | Rows below that say a List is stored as sent are superseded. No `:item` revinclude on other resources; the `_list` search parameter, current-resource lists and `$find` are not built; fhir-gql does not serve it yet | List |
 | Composition | No `:entry` revinclude; nested sections are not searched (R4's expressions); no `$document` operation; an unknown `confidentiality` code is stored (not indexed) under the native validator; fhir-gql does not serve it yet | Composition |

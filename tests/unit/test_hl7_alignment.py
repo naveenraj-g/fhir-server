@@ -67,6 +67,7 @@ REQUIRED_CODE_STORAGE = {
     ("Composition", "confidentiality"): ("composition", "confidentiality"),
     ("Composition", "status"): ("composition", "status"),
     ("List", "status"): ("list_resource", "status"),
+    ("Coverage", "status"): ("coverage", "status"),
     ("AuditEvent", "action"): ("audit_event", "action"),
     ("AuditEvent", "outcome"): ("audit_event", "outcome"),
     ("Device", "status"): ("device", "status"),

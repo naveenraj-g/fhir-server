@@ -31,6 +31,7 @@ import app.models.communication_request
 import app.models.composition
 import app.models.condition
 import app.models.consent
+import app.models.coverage
 import app.models.detected_issue
 import app.models.device
 import app.models.diagnostic_report

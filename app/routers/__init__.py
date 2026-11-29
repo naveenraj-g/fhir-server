@@ -28,6 +28,7 @@ from . import communication_request as communication_request
 from . import composition as composition
 from . import condition as condition
 from . import consent as consent
+from . import coverage as coverage
 from . import detected_issue as detected_issue
 from . import device as device
 from . import diagnostic_report as diagnostic_report
@@ -89,6 +90,7 @@ __all__ = [
     "composition",
     "condition",
     "consent",
+    "coverage",
     "detected_issue",
     "device",
     "diagnostic_report",

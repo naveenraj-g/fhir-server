@@ -505,7 +505,6 @@ async def test_create_unbuilt_insurance_and_existing_history(client, patient):
     body = service_request_body(
         patient,
         insurance=[
-            {"reference": "Coverage/999999"},
             {"reference": "ClaimResponse/999999"},
         ],
         relevantHistory=[{"reference": "Provenance/9"}],

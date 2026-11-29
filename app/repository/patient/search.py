@@ -85,6 +85,7 @@ from app.repository._consent_revinclude import (
     column_consent_revincludes,
     reference_consent_revincludes,
 )
+from app.repository._coverage_revinclude import coverage_revincludes
 from app.repository._detected_issue_revinclude import column_issue_revincludes
 from app.repository._device_revinclude import column_device_revincludes
 from app.repository._diagnostic_report_revinclude import subject_report_revincludes
@@ -981,6 +982,11 @@ def patient_search() -> SearchRegistry:
         # general-practitioner / organization are declared on Practitioner,
         # PractitionerRole and Organization.
         revincludes=(
+            *coverage_revincludes(
+                ("beneficiary", "patient", "subscriber", "policy-holder", "payor"),
+                "Patient",
+                lambda x: x.patient_id,
+            ),
             *audit_event_revincludes(
                 ("agent", "source", "patient"), "Patient", lambda x: x.patient_id
             ),

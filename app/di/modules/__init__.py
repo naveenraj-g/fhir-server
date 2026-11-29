@@ -11,6 +11,7 @@ from .communication_request import CommunicationRequestContainer
 from .composition import CompositionContainer
 from .condition import ConditionContainer
 from .consent import ConsentContainer
+from .coverage import CoverageContainer
 from .detected_issue import DetectedIssueContainer
 from .device import DeviceContainer
 from .diagnostic_report import DiagnosticReportContainer
@@ -73,6 +74,7 @@ __all__ = [
     "CompositionContainer",
     "ConditionContainer",
     "ConsentContainer",
+    "CoverageContainer",
     "DetectedIssueContainer",
     "DeviceContainer",
     "DiagnosticReportContainer",

@@ -15,6 +15,7 @@ from app.di.modules import (
     CompositionContainer,
     ConditionContainer,
     ConsentContainer,
+    CoverageContainer,
     DetectedIssueContainer,
     DeviceContainer,
     DiagnosticReportContainer,
@@ -317,6 +318,11 @@ class Container(containers.DeclarativeContainer):
 
     audit_event = providers.Container(
         AuditEventContainer,
+        core=core,
+    )
+
+    coverage = providers.Container(
+        CoverageContainer,
         core=core,
     )
 

@@ -233,6 +233,7 @@ routes:
     - composition
     - list_resource
     - audit_event
+    - coverage
     # - diagnostic_report
     # - document_reference
     # - encounter

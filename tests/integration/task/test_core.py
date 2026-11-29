@@ -363,15 +363,15 @@ async def test_create_input_and_output_references_are_checked(client):
 
 
 async def test_create_unmodeled_targets_are_not_checked(client):
-    """Coverage is not a resource on this server (stored as sent); a Provenance that exists is
-    accepted."""
+    """ClaimResponse is not a resource on this server (stored as sent); a Provenance that exists
+    is accepted."""
     body = task_body(
-        insurance=[{"reference": "Coverage/999999"}],
+        insurance=[{"reference": "ClaimResponse/999999"}],
         relevantHistory=[{"reference": "Provenance/9"}],
     )
     resp = await client.post(BASE + "/", json=body)
     assert resp.status_code == 201, resp.text
-    assert resp.json()["insurance"] == [{"reference": "Coverage/999999"}]
+    assert resp.json()["insurance"] == [{"reference": "ClaimResponse/999999"}]
 
 
 async def test_create_absolute_and_logical_references_not_resolved(client):
