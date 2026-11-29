@@ -291,6 +291,12 @@ def do_run_migrations(connection):
         target_metadata=target_metadata,
         process_revision_directives=process_revision_directives,
         render_item=render_item,
+        # Commit after each migration instead of once at the end. Postgres holds every
+        # table lock until commit, so upgrading across many table-rebuilding migrations in
+        # one transaction runs out of lock space ("out of shared memory",
+        # max_locks_per_transaction). A failed upgrade therefore stops at the last
+        # migration that succeeded; it does not roll back the ones before it.
+        transaction_per_migration=True,
     )
     with context.begin_transaction():
         context.run_migrations()
