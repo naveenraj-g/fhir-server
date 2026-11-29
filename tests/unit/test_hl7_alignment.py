@@ -66,6 +66,7 @@ REQUIRED_CODE_STORAGE = {
     ("DocumentReference", "status"): ("document_reference", "status"),
     ("Composition", "confidentiality"): ("composition", "confidentiality"),
     ("Composition", "status"): ("composition", "status"),
+    ("List", "status"): ("list_resource", "status"),
     ("Device", "status"): ("device", "status"),
     ("Endpoint", "status"): ("endpoint", "status"),
     ("EpisodeOfCare", "status"): ("episode_of_care", "status"),

@@ -28,10 +28,16 @@ import re
 from collections.abc import Iterator, Mapping
 from functools import lru_cache
 
+# Resource types whose module name cannot be the plain snake_case form: a package called `list`
+# would shadow Python's built-in in the namespace of every parent package.
+_MODULE_NAMES = {"List": "list_resource"}
+
 
 def snake(resource_type: str) -> str:
-    """`EpisodeOfCare` -> `episode_of_care`."""
-    return re.sub(r"(?<!^)(?=[A-Z])", "_", resource_type).lower()
+    """`EpisodeOfCare` -> `episode_of_care` (and `List` -> `list_resource`)."""
+    return _MODULE_NAMES.get(
+        resource_type, re.sub(r"(?<!^)(?=[A-Z])", "_", resource_type).lower()
+    )
 
 
 @lru_cache(maxsize=1)

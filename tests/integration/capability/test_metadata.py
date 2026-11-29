@@ -32,6 +32,7 @@ from app.repository.immunization_evaluation.search import immunization_evaluatio
 from app.repository.immunization_recommendation.search import (
     immunization_recommendation_search,
 )
+from app.repository.list_resource.search import list_resource_search
 from app.repository.location.search import location_search
 from app.repository.measure.search import measure_search
 from app.repository.measure_report.search import measure_report_search
@@ -114,6 +115,7 @@ async def test_search_params_match_registries(client):
         "substance": ("Substance", substance_search()),
         "provenance": ("Provenance", provenance_search()),
         "composition": ("Composition", composition_search()),
+        "list_resource": ("List", list_resource_search()),
         "consent": ("Consent", consent_search()),
         "communication": ("Communication", communication_search()),
         "activity_definition": (

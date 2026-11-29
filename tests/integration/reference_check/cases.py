@@ -42,6 +42,7 @@ from tests.integration.healthcare_service.support import MINIMAL as HEALTHCARE_S
 from tests.integration.immunization.support import immunization_body
 from tests.integration.immunization_evaluation.support import evaluation_body
 from tests.integration.immunization_recommendation.support import recommendation_body
+from tests.integration.list_resource.support import list_body
 from tests.integration.location.support import MINIMAL as LOCATION
 from tests.integration.measure.support import measure_body
 from tests.integration.measure_report.support import measure_report_body
@@ -151,6 +152,7 @@ CASES = {
     "Substance": (f"{API}/substances", _fixed(substance_body)),
     "Provenance": (f"{API}/provenances", _fixed(provenance_body)),
     "Composition": (f"{API}/compositions", _fixed(composition_body)),
+    "List": (f"{API}/lists", _fixed(list_body)),
     "Consent": (f"{API}/consents", _fixed(consent_body)),
     "Measure": (f"{API}/measures", _fixed(measure_body)),
     "MeasureReport": (f"{API}/measure-reports", _fixed(measure_report_body)),

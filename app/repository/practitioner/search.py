@@ -74,6 +74,7 @@ from app.repository._group_revinclude import (
     member_group_revincludes,
 )
 from app.repository._immunization_revinclude import performer_immunization_revincludes
+from app.repository._list_revinclude import column_list_revincludes
 from app.repository._measure_report_revinclude import (
     column_measure_report_revincludes,
 )
@@ -624,6 +625,9 @@ def practitioner_search() -> SearchRegistry:
         includes=(),
         # PractitionerRole.practitioner points here.
         revincludes=(
+            *column_list_revincludes(
+                ("source",), "source", "Practitioner", lambda x: x.practitioner_id
+            ),
             *reference_composition_revincludes(
                 ("author", "attester"), "Practitioner", lambda x: x.practitioner_id
             ),

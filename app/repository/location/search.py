@@ -54,6 +54,7 @@ from app.repository._diagnostic_report_revinclude import subject_report_revinclu
 from app.repository._encounter_revinclude import location_encounter_revincludes
 from app.repository._flag_revinclude import column_flag_revincludes
 from app.repository._immunization_revinclude import column_immunization_revincludes
+from app.repository._list_revinclude import column_list_revincludes
 from app.repository._measure_report_revinclude import (
     column_measure_report_revincludes,
 )
@@ -875,6 +876,9 @@ def location_search() -> SearchRegistry:
             IncludeTarget("Location", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *column_list_revincludes(
+                ("subject",), "subject", "Location", lambda x: x.location_id
+            ),
             *column_device_revincludes(
                 ("location",), "location", "Location", lambda x: x.location_id
             ),

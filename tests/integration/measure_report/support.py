@@ -75,7 +75,7 @@ def full_body(patient_id: int, organization_id: int) -> dict:
                             ]
                         },
                         "count": 120,
-                        "subjectResults": {"reference": "List/1"},
+                        "subjectResults": {"display": "Initial population"},
                     },
                     {
                         "code": {

@@ -231,6 +231,7 @@ routes:
     - substance
     - provenance
     - composition
+    - list_resource
     # - diagnostic_report
     # - document_reference
     # - encounter

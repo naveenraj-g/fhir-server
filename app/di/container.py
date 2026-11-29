@@ -30,6 +30,7 @@ from app.di.modules import (
     ImmunizationContainer,
     ImmunizationEvaluationContainer,
     ImmunizationRecommendationContainer,
+    ListContainer,
     LocationContainer,
     MeasureContainer,
     MeasureReportContainer,
@@ -305,6 +306,11 @@ class Container(containers.DeclarativeContainer):
 
     related_person = providers.Container(
         RelatedPersonContainer,
+        core=core,
+    )
+
+    list_resource = providers.Container(
+        ListContainer,
         core=core,
     )
 

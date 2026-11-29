@@ -46,6 +46,7 @@ import app.models.healthcare_service
 import app.models.immunization
 import app.models.immunization_evaluation
 import app.models.immunization_recommendation
+import app.models.list_resource
 import app.models.location
 import app.models.measure
 import app.models.measure_report

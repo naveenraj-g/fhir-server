@@ -149,8 +149,12 @@ def class_name(def_name: str) -> str:
     return def_name.replace("_", "")
 
 
+# A module called `list` would shadow Python's built-in in its parent package.
+MODULE_NAMES = {"List": "list_resource"}
+
+
 def module_name(name: str) -> str:
-    return re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower()
+    return MODULE_NAMES.get(name, re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower())
 
 
 def lit(text: str) -> str:

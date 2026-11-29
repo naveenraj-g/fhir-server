@@ -57,6 +57,7 @@ from app.repository._document_reference_revinclude import (
     reference_document_reference_revincludes,
 )
 from app.repository._flag_revinclude import column_flag_revincludes
+from app.repository._list_revinclude import column_list_revincludes
 from app.repository._medication_administration_revinclude import (
     column_medication_administration_revincludes,
 )
@@ -961,6 +962,9 @@ def encounter_search() -> SearchRegistry:
         ),
         # An Encounter that is part of another one points back at it.
         revincludes=(
+            *column_list_revincludes(
+                ("encounter",), "encounter", "Encounter", lambda x: x.encounter_id
+            ),
             *column_composition_revincludes(
                 ("encounter",), "encounter", "Encounter", lambda x: x.encounter_id
             ),

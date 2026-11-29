@@ -99,7 +99,9 @@ async def test_create_keeps_the_group_tree(client):
     report, _ = await _full(client)
     group = (await client.get(f"{BASE}/{report}")).json()["group"]
     assert group[0]["population"][0]["count"] == 120
-    assert group[0]["population"][0]["subjectResults"] == {"reference": "List/1"}
+    assert group[0]["population"][0]["subjectResults"] == {
+        "display": "Initial population"
+    }
     assert group[0]["measureScore"] == {"value": 0.15, "unit": "1"}
     stratifier = group[0]["stratifier"][0]
     assert stratifier["code"] == [{"text": "age"}, {"text": "sex"}]
@@ -252,7 +254,7 @@ async def test_unmodeled_targets_are_stored_as_sent(client):
         BASE + "/",
         json=measure_report_body(
             subject={"reference": "Device/5"},
-            group=[{"population": [{"subjectResults": {"reference": "List/999999"}}]}],
+            evaluatedResource=[{"reference": "Media/999999"}],
         ),
     )
     assert resp.status_code == 201, resp.text

@@ -59,6 +59,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "Lists",
+        "description": (
+            "FHIR R4 List resources — curated collections of resources such as problem lists, "
+            "medication lists and worklists, with the entries and their flags."
+        ),
+    },
+    {
         "name": "Observations",
         "description": (
             "FHIR R4 Observation resources — measurements and clinical findings such as vital signs, "

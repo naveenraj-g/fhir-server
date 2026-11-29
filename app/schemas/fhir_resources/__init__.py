@@ -60,6 +60,7 @@ from app.schemas.fhir_resources.immunization_recommendation import (
     ImmunizationRecommendation,
     ImmunizationRecommendationPatch,
 )
+from app.schemas.fhir_resources.list_resource import List, ListPatch
 from app.schemas.fhir_resources.location import Location, LocationPatch
 from app.schemas.fhir_resources.measure import Measure, MeasurePatch
 from app.schemas.fhir_resources.measure_report import MeasureReport, MeasureReportPatch
@@ -181,6 +182,8 @@ __all__ = [
     "ImmunizationPatch",
     "ImmunizationRecommendation",
     "ImmunizationRecommendationPatch",
+    "List",
+    "ListPatch",
     "Location",
     "LocationPatch",
     "Measure",

@@ -47,6 +47,7 @@ from app.models.immunization_evaluation import ImmunizationEvaluationModel
 from app.models.immunization_recommendation import (
     ImmunizationRecommendationModel,
 )
+from app.models.list_resource import ListModel
 from app.models.location import LocationModel
 from app.models.measure import MeasureModel
 from app.models.measure_report import MeasureReportModel
@@ -157,6 +158,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Substance": (SubstanceModel, "substance_id"),
     "Provenance": (ProvenanceModel, "provenance_id"),
     "Composition": (CompositionModel, "composition_id"),
+    "List": (ListModel, "list_resource_id"),
     "RelatedPerson": (RelatedPersonModel, "related_person_id"),
     "Task": (TaskModel, "task_id"),
     "Goal": (GoalModel, "goal_id"),

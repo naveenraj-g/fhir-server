@@ -70,6 +70,7 @@ from app.repository._group_revinclude import (
     member_group_revincludes,
 )
 from app.repository._immunization_revinclude import performer_immunization_revincludes
+from app.repository._list_revinclude import column_list_revincludes
 from app.repository._measure_report_revinclude import (
     column_measure_report_revincludes,
 )
@@ -758,6 +759,12 @@ def practitioner_role_search() -> SearchRegistry:
         ),
         # Schedule.actor points here (Appointment, ... will add theirs when rebuilt).
         revincludes=(
+            *column_list_revincludes(
+                ("source",),
+                "source",
+                "PractitionerRole",
+                lambda x: x.practitioner_role_id,
+            ),
             *reference_composition_revincludes(
                 ("author", "attester"),
                 "PractitionerRole",
