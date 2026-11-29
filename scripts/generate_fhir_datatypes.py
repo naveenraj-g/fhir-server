@@ -310,9 +310,9 @@ def _load_required_codes() -> dict[tuple[str, str], list[str]]:
     profiles = json.loads(PROFILES.read_text(encoding="utf-8"))
     code_lists = _code_lists()
     # value sets google-fhir has no enum for, resolved from the project's own constants
-    from app.models.shared.resource_types import ANY_RESOURCE_TYPES
+    from app.models.shared.resource_types import RESOURCE_TYPE_CODES
 
-    code_lists["resourcetypes"] = list(ANY_RESOURCE_TYPES)
+    code_lists["resourcetypes"] = list(RESOURCE_TYPE_CODES)
     # ... and from the enums the project already holds for those value sets (audited against HL7
     # when each resource was rebuilt: they store the true FHIR codes).
     import importlib

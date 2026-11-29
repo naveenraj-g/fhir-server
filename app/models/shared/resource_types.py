@@ -9,9 +9,19 @@ this server (`SearchParam.chain_targets`), whatever the list says.
 
 from app.models.questionnaire.enums import QuestionnaireSubjectType
 
-# HL7's closed `resource-types` code system (148 types in R4), already held as an enum for
-# Questionnaire.subjectType.
-ANY_RESOURCE_TYPES: tuple[str, ...] = tuple(t.value for t in QuestionnaireSubjectType)
+# HL7's closed `resource-types` code system (148 codes in R4), already held as an enum for
+# Questionnaire.subjectType. As a *code list* it is complete.
+RESOURCE_TYPE_CODES: tuple[str, ...] = tuple(t.value for t in QuestionnaireSubjectType)
+
+# Codes in that list that no search parameter may target: `Resource` and `DomainResource` are
+# abstract, and HL7 leaves `Parameters` out of the target list of every Reference(Any) search
+# parameter (checked by scripts/audit_hl7_live.py).
+_NOT_REFERENCE_TARGETS = frozenset({"Resource", "DomainResource", "Parameters"})
+
+# What a Reference(Any) search parameter accepts (145 types).
+ANY_RESOURCE_TYPES: tuple[str, ...] = tuple(
+    t for t in RESOURCE_TYPE_CODES if t not in _NOT_REFERENCE_TARGETS
+)
 
 
 def is_any(targets: tuple[str, ...]) -> bool:

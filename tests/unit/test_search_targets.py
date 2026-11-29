@@ -8,7 +8,11 @@ import importlib
 import pytest
 
 from app.fhir.search import SearchRegistry
-from app.models.shared.resource_types import ANY_RESOURCE_TYPES, is_any
+from app.models.shared.resource_types import (
+    ANY_RESOURCE_TYPES,
+    RESOURCE_TYPE_CODES,
+    is_any,
+)
 from app.repository._reference_check import checkable_types
 from app.repository._search_targets import MODELED, modeled_types, snake
 
@@ -93,6 +97,16 @@ def test_reference_any_allows_every_r4_type_and_follows_every_rebuilt_one():
             if i.source == rt and i.param == param.name
         }
         assert included == set(MODELED), (rt, param.name)
+
+
+def test_reference_any_excludes_what_no_search_parameter_may_target():
+    """`resource-types` also lists the abstract `Resource` / `DomainResource`, and HL7 leaves
+    `Parameters` out of every Reference(Any) search parameter; the rest of the list stays."""
+    assert set(RESOURCE_TYPE_CODES) - set(ANY_RESOURCE_TYPES) == {
+        "Resource",
+        "DomainResource",
+        "Parameters",
+    }
 
 
 def test_known_references_follow_only_types_their_spec_list_allows():
