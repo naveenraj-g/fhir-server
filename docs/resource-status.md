@@ -16,7 +16,7 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
-| 63 | ClaimResponse | `/claim-responses` | 11 | 180000 | `e3b6d0f8a241` | _pending_ | **New resource** (not a rebuild). Answers a Claim (`request`, `_revinclude` declared on Claim). A `ClaimResponse/<id>` is now existence-checked everywhere |
+| 63 | ClaimResponse | `/claim-responses` | 11 | 180000 | `e3b6d0f8a241` | `bfdbe86` | **New resource** (not a rebuild). Answers a Claim (`request`, `_revinclude` declared on Claim). A `ClaimResponse/<id>` is now existence-checked everywhere |
 | 62 | Claim | `/claims` | 17 | 170000 | `d2a5c9e7f130` | `cbaddf9` | **New resource** (not a rebuild). One shared reference table for the care team, item encounters and the four UDI levels. A `Claim/<id>` is now existence-checked everywhere |
 | 61 | CoverageEligibilityResponse | `/coverage-eligibility-responses` | 9 | 680000 | `c1f4b8d6e029` | `331347c` | **New resource** (not a rebuild). Answers a CoverageEligibilityRequest (`request`, `_revinclude` declared on it); the server computes no eligibility |
 | 60 | CoverageEligibilityRequest | `/coverage-eligibility-requests` | 7 | 670000 | `b0e3a7c5d918` | `57195fc` | **New resource** (not a rebuild). Stores the request only (no response is produced) |
