@@ -7,6 +7,7 @@ from tests.helpers.devices import seed_devices
 from tests.helpers.groups import seed_groups
 from tests.helpers.observations import seed_observations
 from tests.helpers.service_requests import seed_service_requests
+from tests.helpers.substances import seed_substances
 
 # The procedure's own scopes, plus the scopes the tests need to create the
 # resources around it (its subject, encounter, location, performers, reasons,
@@ -84,3 +85,9 @@ async def _seeded_groups(_set_permissions, client):
 async def _seeded_devices(client):
     """The literal `Device/<id>`s this suite references are real rows."""
     await seed_devices(client)
+
+
+@pytest.fixture(autouse=True)
+async def _seeded_substances(client):
+    """The literal `Substance/<id>`s this suite references are real rows."""
+    await seed_substances(client)

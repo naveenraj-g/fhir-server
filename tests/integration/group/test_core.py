@@ -256,11 +256,11 @@ async def test_create_members_must_exist(client):
         assert (await client.post(BASE + "/", json=body)).status_code == 422, missing
 
 
-async def test_create_device_and_substance_members_are_not_checked(client):
+async def test_create_device_and_substance_members_that_exist_are_accepted(client):
     body = group_body(
         member=[
             {"entity": {"reference": "Device/5"}},
-            {"entity": {"reference": "Substance/999999"}},
+            {"entity": {"reference": "Substance/5"}},
         ]
     )
     resp = await client.post(BASE + "/", json=body)

@@ -435,7 +435,7 @@ async def test_bad_chains_are_400(client, world):
     )  # not a target of monograph
     assert (
         await _status(client, **{"ingredient.name": "x"}) == 400
-    )  # Substance is not a resource here
+    )  # Substance has no such parameter
     assert await _status(client, **{"code.x": "y"}) == 400  # a token cannot be chained
 
 
@@ -514,16 +514,16 @@ async def test_include_manufacturer_and_monograph(client, world):
     }  # the Media monograph adds nothing
 
 
-async def test_include_ingredient_is_unsupported_as_substance_is_not_a_resource(
-    client, world
-):
-    """No target of `ingredient` (Substance) is a resource here, so there is nothing to include."""
-    assert (
-        await _status(
-            client, _id=str(world["a"]), _include="MedicationKnowledge:ingredient"
-        )
-        == 400
+async def test_include_substance_ingredient(client, world):
+    """`_include=MedicationKnowledge:ingredient` brings in the Substance ingredients."""
+    bundle = await _search(
+        client, _id=str(world["a"]), _include="MedicationKnowledge:ingredient"
     )
+    assert {
+        e["resource"]["id"]
+        for e in bundle["entry"]
+        if e["resource"]["resourceType"] == "Substance"
+    } == {"12345"}
 
 
 async def test_revinclude_on_the_organizations_and_documents(client, world):

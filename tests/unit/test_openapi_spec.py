@@ -98,7 +98,7 @@ def _resources(comps: dict) -> list[str]:
 
 
 def test_every_resource_is_published(spec):
-    assert len(_resources(spec["components"]["schemas"])) == 53
+    assert len(_resources(spec["components"]["schemas"])) == 54
 
 
 def test_schemas_match_hl7_element_for_element(spec):

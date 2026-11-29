@@ -326,7 +326,7 @@ async def test_bad_chains_are_400(client, world):
     )  # an untyped multi-target cannot be chained
     assert (
         await _status(client, **{"ingredient:Substance.name": "x"}) == 400
-    )  # Substance is not a resource here
+    )  # Substance has no such parameter
     assert (
         await _status(client, **{"code.x": "y"}) == 400
     )  # a token cannot be chained through

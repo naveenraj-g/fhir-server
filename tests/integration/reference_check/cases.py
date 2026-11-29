@@ -78,6 +78,7 @@ from tests.integration.specimen.support import specimen_body
 from tests.integration.specimen_definition.support import (
     specimen_definition_body,
 )
+from tests.integration.substance.support import substance_body
 from tests.integration.task.support import task_body
 
 API = "/api/fhir/v1"
@@ -145,6 +146,7 @@ CASES = {
     "Goal": (f"{API}/goals", _fixed(goal_body)),
     "Flag": (f"{API}/flags", _fixed(flag_body)),
     "Device": (f"{API}/devices", _fixed(device_body)),
+    "Substance": (f"{API}/substances", _fixed(substance_body)),
     "Consent": (f"{API}/consents", _fixed(consent_body)),
     "Measure": (f"{API}/measures", _fixed(measure_body)),
     "MeasureReport": (f"{API}/measure-reports", _fixed(measure_report_body)),

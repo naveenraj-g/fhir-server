@@ -68,6 +68,7 @@ from . import service_request as service_request
 from . import slot as slot
 from . import specimen as specimen
 from . import specimen_definition as specimen_definition
+from . import substance as substance
 from . import task as task
 
 __all__ = [
@@ -125,6 +126,7 @@ __all__ = [
     "slot",
     "specimen",
     "specimen_definition",
+    "substance",
     "task",
 ]
 

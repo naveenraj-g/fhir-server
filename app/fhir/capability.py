@@ -77,6 +77,7 @@ from app.repository.service_request.search import service_request_search
 from app.repository.slot.search import slot_search
 from app.repository.specimen.search import specimen_search
 from app.repository.specimen_definition.search import specimen_definition_search
+from app.repository.substance.search import substance_search
 from app.repository.task.search import task_search
 
 # routes.enabled name -> registry factory.
@@ -98,6 +99,7 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
     "goal": goal_search,
     "flag": flag_search,
     "device": device_search,
+    "substance": substance_search,
     "consent": consent_search,
     "communication": communication_search,
     "activity_definition": activity_definition_search,

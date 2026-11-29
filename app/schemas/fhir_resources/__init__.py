@@ -121,6 +121,7 @@ from app.schemas.fhir_resources.specimen_definition import (
     SpecimenDefinition,
     SpecimenDefinitionPatch,
 )
+from app.schemas.fhir_resources.substance import Substance, SubstancePatch
 from app.schemas.fhir_resources.task import Task, TaskPatch
 
 __all__ = [
@@ -228,6 +229,8 @@ __all__ = [
     "SpecimenDefinition",
     "SpecimenDefinitionPatch",
     "SpecimenPatch",
+    "Substance",
+    "SubstancePatch",
     "Task",
     "TaskPatch",
 ]

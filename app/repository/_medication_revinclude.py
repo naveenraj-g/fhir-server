@@ -9,6 +9,30 @@ from __future__ import annotations
 from app.fhir.search import IncludeTarget
 
 
+def ingredient_medication_revincludes(
+    resource_type: str, key
+) -> tuple[IncludeTarget, ...]:
+    """Medication:ingredient - medications with an ingredient pointing at one of the matched
+    rows of `resource_type` (a Substance)."""
+
+    async def fetch(session, ctx, rows):
+        from app.repository.medication.search import (
+            MedicationReference,
+            revinclude_medications_via_child,
+        )
+
+        return await revinclude_medications_via_child(
+            MedicationReference,
+            resource_type,
+            key,
+            MedicationReference.param == "ingredient",
+        )(session, ctx, rows)
+
+    return (
+        IncludeTarget("Medication", "ingredient", resource_type, fetch, reverse=True),
+    )
+
+
 def column_medication_revincludes(
     params: tuple[str, ...], prefix: str, resource_type: str, key
 ) -> tuple[IncludeTarget, ...]:

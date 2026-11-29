@@ -187,16 +187,14 @@ async def test_create_identifier_assigner_must_exist(client):
 
 
 async def test_container_additive_reference_is_checked_when_a_rebuilt_type(client):
-    """`additiveReference` is Reference(Substance), which is not a resource here, so it is stored
-    as sent - but any rebuilt type in it is checked like every Reference."""
+    """`additiveReference` (Reference(Substance)) and any other built type in it are checked
+    like every Reference."""
     stored = specimen_definition_body(
         typeTested=[
             {
                 "preference": "preferred",
                 "container": {
-                    "additive": [
-                        {"additiveReference": {"reference": "Substance/999999"}}
-                    ]
+                    "additive": [{"additiveReference": {"reference": "Substance/5"}}]
                 },
             }
         ]

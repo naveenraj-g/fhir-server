@@ -55,6 +55,7 @@ from app.di.modules import (
     SlotContainer,
     SpecimenContainer,
     SpecimenDefinitionContainer,
+    SubstanceContainer,
     TaskContainer,
     TerminologyContainer,
 )
@@ -302,6 +303,11 @@ class Container(containers.DeclarativeContainer):
 
     related_person = providers.Container(
         RelatedPersonContainer,
+        core=core,
+    )
+
+    substance = providers.Container(
+        SubstanceContainer,
         core=core,
     )
 

@@ -550,6 +550,12 @@ def medication_search() -> SearchRegistry:
                 "Medication",
                 _include_child(_R, "Medication", _R.param == "ingredient"),
             ),
+            IncludeTarget(
+                "Medication",
+                "ingredient",
+                "Substance",
+                _include_child(_R, "Substance", _R.param == "ingredient"),
+            ),
         ),
         # A Medication that has another one as an ingredient points back at it.
         revincludes=(

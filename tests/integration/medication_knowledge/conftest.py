@@ -3,6 +3,7 @@ import pytest
 from app.auth.dependencies import get_current_user
 from app.main import app
 from tests.conftest import make_test_user
+from tests.helpers.substances import seed_substances
 
 # The resource's own scopes, plus the scopes the tests need to create the resources it can
 # point at (its manufacturer, associated medication, monograph document, contraindication).
@@ -31,3 +32,9 @@ def _set_permissions(client):
     )
     yield
     app.dependency_overrides[get_current_user] = make_test_user()
+
+
+@pytest.fixture(autouse=True)
+async def _seeded_substances(client):
+    """The literal `Substance/<id>`s this suite references are real rows."""
+    await seed_substances(client)

@@ -70,6 +70,7 @@ REQUIRED_CODE_STORAGE = {
     ("FamilyMemberHistory", "status"): ("family_member_history", "status"),
     ("Goal", "lifecycle-status"): ("goal", "lifecycle_status"),
     ("Group", "type"): ("group", "type"),
+    ("Substance", "status"): ("substance", "status"),
     ("Task", "intent"): ("task", "intent"),
     ("Task", "priority"): ("task", "priority"),
     ("Task", "status"): ("task", "status"),

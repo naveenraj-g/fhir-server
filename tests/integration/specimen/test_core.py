@@ -274,8 +274,8 @@ async def test_create_subject_is_checked_for_a_patient_or_location_only(client):
     assert (await client.post(BASE + "/", json=group_missing)).status_code == 422
     for stored in (
         "Device/5",
-        "Substance/999999",
-    ):  # a real Device; Substance is not built
+        "Substance/5",
+    ):  # real (seeded) rows
         resp = await client.post(BASE + "/", json={"subject": {"reference": stored}})
         assert resp.status_code == 201, (stored, resp.text)
         assert resp.json()["subject"] == {"reference": stored}
@@ -300,10 +300,10 @@ async def test_create_parent_must_exist(client, patient):
     assert (await client.post(BASE + "/", json=missing)).status_code == 422
 
 
-async def test_create_additive_is_not_checked(client):
+async def test_create_additive_that_exists_is_accepted(client):
     body = {
-        "processing": [{"additive": [{"reference": "Substance/999999"}]}],
-        "container": [{"additiveReference": {"reference": "Substance/999999"}}],
+        "processing": [{"additive": [{"reference": "Substance/5"}]}],
+        "container": [{"additiveReference": {"reference": "Substance/5"}}],
     }
     assert (await client.post(BASE + "/", json=body)).status_code == 201
 

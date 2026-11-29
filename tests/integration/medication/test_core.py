@@ -191,15 +191,11 @@ async def test_create_ingredient_medication_must_exist(client):
     assert (await client.post(BASE + "/", json=missing)).status_code == 422
 
 
-async def test_create_substance_ingredient_is_not_checked(client):
-    body = medication_body(
-        ingredient=[{"itemReference": {"reference": "Substance/999999"}}]
-    )
+async def test_create_substance_ingredient_that_exists_is_accepted(client):
+    body = medication_body(ingredient=[{"itemReference": {"reference": "Substance/5"}}])
     resp = await client.post(BASE + "/", json=body)
     assert resp.status_code == 201, resp.text
-    assert resp.json()["ingredient"][0]["itemReference"] == {
-        "reference": "Substance/999999"
-    }
+    assert resp.json()["ingredient"][0]["itemReference"] == {"reference": "Substance/5"}
 
 
 async def test_create_every_identifier_assigner_must_exist(client):

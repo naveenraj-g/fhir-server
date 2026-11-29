@@ -38,6 +38,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "Substances",
+        "description": (
+            "FHIR R4 Substance resources — drug ingredients, allergens, chemicals and materials: "
+            "category, code, ingredients and package instances with quantity and expiry."
+        ),
+    },
+    {
         "name": "Observations",
         "description": (
             "FHIR R4 Observation resources — measurements and clinical findings such as vital signs, "

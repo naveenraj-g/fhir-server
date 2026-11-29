@@ -72,6 +72,7 @@ from app.models.service_request import ServiceRequestModel
 from app.models.slot import SlotModel
 from app.models.specimen import SpecimenModel
 from app.models.specimen_definition import SpecimenDefinitionModel
+from app.models.substance import SubstanceModel
 from app.models.task import TaskModel
 
 logger = get_logger(__name__)
@@ -151,6 +152,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "AllergyIntolerance": (AllergyIntoleranceModel, "allergy_intolerance_id"),
     "Flag": (FlagModel, "flag_id"),
     "Device": (DeviceModel, "device_id"),
+    "Substance": (SubstanceModel, "substance_id"),
     "RelatedPerson": (RelatedPersonModel, "related_person_id"),
     "Task": (TaskModel, "task_id"),
     "Goal": (GoalModel, "goal_id"),

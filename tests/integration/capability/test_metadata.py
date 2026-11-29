@@ -61,6 +61,7 @@ from app.repository.service_request.search import service_request_search
 from app.repository.slot.search import slot_search
 from app.repository.specimen.search import specimen_search
 from app.repository.specimen_definition.search import specimen_definition_search
+from app.repository.substance.search import substance_search
 from app.repository.task.search import task_search
 
 URL = "/api/fhir/v1/metadata"
@@ -108,6 +109,7 @@ async def test_search_params_match_registries(client):
         "goal": ("Goal", goal_search()),
         "flag": ("Flag", flag_search()),
         "device": ("Device", device_search()),
+        "substance": ("Substance", substance_search()),
         "consent": ("Consent", consent_search()),
         "communication": ("Communication", communication_search()),
         "activity_definition": (

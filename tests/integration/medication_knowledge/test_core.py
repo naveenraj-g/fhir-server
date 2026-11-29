@@ -283,17 +283,15 @@ async def test_create_regulatory_authority_must_exist(client):
     ).status_code == 422
 
 
-async def test_create_substance_ingredient_and_media_monograph_are_not_checked(client):
-    """Substance and Media are not resources on this server: stored as sent."""
+async def test_create_existing_substance_and_unbuilt_media_are_accepted(client):
+    """A Substance ingredient that exists is accepted; Media is not built: stored as sent."""
     body = medication_knowledge_body(
-        ingredient=[{"itemReference": {"reference": "Substance/999999"}}],
+        ingredient=[{"itemReference": {"reference": "Substance/5"}}],
         monograph=[{"source": {"reference": "Media/999999"}}],
     )
     resp = await client.post(BASE + "/", json=body)
     assert resp.status_code == 201, resp.text
-    assert resp.json()["ingredient"][0]["itemReference"] == {
-        "reference": "Substance/999999"
-    }
+    assert resp.json()["ingredient"][0]["itemReference"] == {"reference": "Substance/5"}
     assert resp.json()["monograph"][0]["source"] == {"reference": "Media/999999"}
 
 
