@@ -11,6 +11,7 @@ from app.di.modules import (
     CarePlanContainer,
     CareTeamContainer,
     ChargeItemContainer,
+    ChargeItemDefinitionContainer,
     ClaimContainer,
     ClaimResponseContainer,
     ClinicalImpressionContainer,
@@ -359,6 +360,11 @@ class Container(containers.DeclarativeContainer):
 
     charge_item = providers.Container(
         ChargeItemContainer,
+        core=core,
+    )
+
+    charge_item_definition = providers.Container(
+        ChargeItemDefinitionContainer,
         core=core,
     )
 

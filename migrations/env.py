@@ -27,6 +27,7 @@ import app.models.audit_event
 import app.models.care_plan
 import app.models.care_team
 import app.models.charge_item
+import app.models.charge_item_definition
 import app.models.claim
 import app.models.claim_response
 import app.models.clinical_impression

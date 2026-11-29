@@ -27,6 +27,7 @@ from app.models.audit_event import AuditEventModel
 from app.models.care_plan import CarePlanModel
 from app.models.care_team import CareTeamModel
 from app.models.charge_item import ChargeItemModel
+from app.models.charge_item_definition import ChargeItemDefinitionModel
 from app.models.claim import ClaimModel
 from app.models.claim_response import ClaimResponseModel
 from app.models.clinical_impression import ClinicalImpressionModel
@@ -171,6 +172,10 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
     "Account": (AccountModel, "account_id"),
+    "ChargeItemDefinition": (
+        ChargeItemDefinitionModel,
+        "charge_item_definition_id",
+    ),
     "ChargeItem": (ChargeItemModel, "charge_item_id"),
     "ClaimResponse": (ClaimResponseModel, "claim_response_id"),
     "CoverageEligibilityResponse": (

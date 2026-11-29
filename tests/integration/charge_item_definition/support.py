@@ -1,0 +1,112 @@
+"""Shared helpers and payloads for ChargeItemDefinition integration tests.
+
+Request bodies are genuine FHIR R4 JSON (camelCase, nested datatypes), and every response is
+FHIR R4 too."""
+
+from tests.integration.practitioner_role.support import create_organization
+
+__all__ = [
+    "API",
+    "BASE",
+    "DEFINITION_IDS",
+    "URL",
+    "concept",
+    "create_definition",
+    "create_medication",
+    "create_organization",
+    "definition_body",
+    "full_body",
+]
+
+BASE = "/api/fhir/v1/charge-item-definitions"
+API = "/api/fhir/v1"
+
+DEFINITION_IDS = "https://fhir-server.dev/fhir/identifier-system/charge-item-definition"
+URL = "https://fhir-server.dev/fhir/ChargeItemDefinition"
+V2_0203 = "http://terminology.hl7.org/CodeSystem/v2-0203"
+
+
+def concept(system: str, code: str, display: str | None = None) -> dict:
+    return {
+        "coding": [
+            {
+                "system": system,
+                "code": code,
+                **({"display": display} if display else {}),
+            }
+        ]
+    }
+
+
+def definition_body(**extra) -> dict:
+    """A valid minimal ChargeItemDefinition: R4 requires `url` and `status`."""
+    return {
+        "resourceType": "ChargeItemDefinition",
+        "url": f"{URL}/minimal",
+        "status": "active",
+        **extra,
+    }
+
+
+def full_body(ids: dict) -> dict:
+    """Every R4 element, including the ones no search parameter reads (they must round-trip).
+    `ids` maps organization / medication to public ids."""
+    organization = {"reference": f"Organization/{ids['organization']}"}
+    condition = [
+        {"description": "d", "language": "text/fhirpath", "expression": "true"}
+    ]
+    price = {
+        "type": "base",
+        "code": concept("urn:pc", "base"),
+        "factor": 1,
+        "amount": {"value": 750, "currency": "INR"},
+    }
+    return definition_body(
+        url=f"{URL}/consultation",
+        identifier=[
+            {
+                "system": DEFINITION_IDS,
+                "value": "CID-1",
+                "type": concept(V2_0203, "FILL"),
+                "assigner": organization,
+            }
+        ],
+        version="1.0",
+        title="Consultation tariff",
+        derivedFromUri=["https://fhir-server.dev/fhir/tariff/base"],
+        partOf=[f"{URL}/outpatient"],
+        replaces=[f"{URL}/consultation-2025"],
+        experimental=False,
+        date="2026-01-01",
+        publisher="Example hospital",
+        contact=[{"name": "Billing desk"}],
+        description="Base price of an outpatient consultation.",
+        useContext=[
+            {
+                "code": {"system": "urn:uc", "code": "focus"},
+                "valueCodeableConcept": concept("urn:v", "opd"),
+            }
+        ],
+        jurisdiction=[concept("urn:iso:std:iso:3166", "IN")],
+        copyright="(c)",
+        approvalDate="2025-12-01",
+        lastReviewDate="2025-12-15",
+        effectivePeriod={"start": "2026-01-01", "end": "2026-12-31"},
+        code=concept("urn:code", "CONS"),
+        instance=[{"reference": f"Medication/{ids['medication']}"}],
+        applicability=condition,
+        propertyGroup=[{"applicability": condition, "priceComponent": [price]}],
+    )
+
+
+async def create_medication(client) -> int:
+    resp = await client.post(f"{API}/medications/", json={})
+    assert resp.status_code == 201, resp.text
+    return int(resp.json()["id"])
+
+
+async def create_definition(client, body: dict) -> int:
+    """Create a definition and return its public id (int)."""
+    resp = await client.post(BASE + "/", json=body)
+    assert resp.status_code == 201, resp.text
+    return int(resp.json()["id"])

@@ -22,6 +22,7 @@ from tests.integration.audit_event.support import audit_event_body
 from tests.integration.care_plan.support import care_plan_body
 from tests.integration.care_team.support import care_team_body
 from tests.integration.charge_item.support import charge_item_body
+from tests.integration.charge_item_definition.support import definition_body
 from tests.integration.claim.support import claim_body
 from tests.integration.claim_response.support import claim_response_body
 from tests.integration.clinical_impression.support import impression_body
@@ -220,6 +221,10 @@ CASES = {
     "ClaimResponse": (f"{API}/claim-responses", _fixed(claim_response_body)),
     "Account": (f"{API}/accounts", _fixed(account_body)),
     "ChargeItem": (f"{API}/charge-items", _fixed(charge_item_body)),
+    "ChargeItemDefinition": (
+        f"{API}/charge-item-definitions",
+        _fixed(definition_body),
+    ),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),
     "Specimen": (f"{API}/specimens", _fixed(specimen_body)),

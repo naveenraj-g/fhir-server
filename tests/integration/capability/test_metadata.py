@@ -13,6 +13,9 @@ from app.repository.audit_event.search import audit_event_search
 from app.repository.care_plan.search import care_plan_search
 from app.repository.care_team.search import care_team_search
 from app.repository.charge_item.search import charge_item_search
+from app.repository.charge_item_definition.search import (
+    charge_item_definition_search,
+)
 from app.repository.claim.search import claim_search
 from app.repository.claim_response.search import claim_response_search
 from app.repository.clinical_impression.search import clinical_impression_search
@@ -132,6 +135,10 @@ async def test_search_params_match_registries(client):
         "coverage": ("Coverage", coverage_search()),
         "claim": ("Claim", claim_search()),
         "account": ("Account", account_search()),
+        "charge_item_definition": (
+            "ChargeItemDefinition",
+            charge_item_definition_search(),
+        ),
         "charge_item": ("ChargeItem", charge_item_search()),
         "claim_response": ("ClaimResponse", claim_response_search()),
         "coverage_eligibility_response": (

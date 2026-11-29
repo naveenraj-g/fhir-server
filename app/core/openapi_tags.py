@@ -376,6 +376,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "ChargeItemDefinitions",
+        "description": (
+            "FHIR R4 ChargeItemDefinition resources — pricing rules for charges: applicability "
+            "and price components."
+        ),
+    },
+    {
         "name": "Invoices",
         "description": (
             "FHIR R4 Invoice resources — itemized financial charges for healthcare services rendered "

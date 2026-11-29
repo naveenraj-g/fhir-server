@@ -240,6 +240,7 @@ routes:
     - claim_response
     - account
     - charge_item
+    - charge_item_definition
     # - diagnostic_report
     # - document_reference
     # - encounter
