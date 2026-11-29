@@ -1,17 +1,12 @@
 # Architecture
 
-This document is a narrative overview of how FHIR Server is put together. For the exhaustive, rule-by-rule reference used when adding or changing resources, see [`CLAUDE.md`](CLAUDE.md) / [`AGENTS.md`](AGENTS.md).
+A narrative overview of how FHIR Server is put together. The rules for adding or changing resources are in [`CLAUDE.md`](CLAUDE.md).
 
 ---
 
 ## Overview
 
-FHIR Server is a FHIR R4-compliant REST API built with FastAPI and PostgreSQL. Every resource endpoint can respond in two shapes, selected by the `Accept` header:
-
-- `application/fhir+json` — full FHIR R4 JSON (camelCase, spec-compliant)
-- `application/json` (or no header) — a simplified snake_case shape, easier to consume from typical application code
-
-The same underlying data serves both. The generated OpenAPI spec is also consumed by a FastMCP server that exposes each endpoint as an AI-agent tool, so the API surface doubles as a machine-readable tool contract.
+FHIR Server is a FHIR R4 REST API built with FastAPI and PostgreSQL. It serves 52 resource types, each speaking FHIR R4 JSON in and out. The generated OpenAPI spec is also consumed by a FastMCP server that exposes each endpoint as an AI-agent tool, so the API surface doubles as a machine-readable tool contract.
 
 ---
 
@@ -21,12 +16,12 @@ The same underlying data serves both. The generated OpenAPI spec is also consume
 Router → Service → Repository → ORM Model
 ```
 
-- **Router** (`app/routers/<resource>.py`) — validates the request body against a Pydantic schema, pulls `user_id`/`org_id` off the validated JWT, calls the service, and formats the response.
-- **Service** (`app/services/<resource>_service.py`) — thin orchestration layer; hosts the `_to_fhir()` / `_to_plain()` wrappers and any cross-entity logic that doesn't belong in a single repository.
-- **Repository** (`app/repository/<resource>_repository.py`) — owns all database I/O. Opens a session per operation, eager-loads every relationship, and applies shared list-filtering logic.
+- **Router** (`app/routers/<resource>/`) — reads the raw JSON body or search query string, checks the caller's permission, calls the service and returns a FHIR response.
+- **Service** (`app/services/<resource>/`) — scopes the request to the caller's organization, validates the document and applies merge-patch.
+- **Repository** (`app/repository/<resource>/`) — owns all database I/O, one session per operation.
 - **Model** (`app/models/<resource>/`) — SQLAlchemy 2.0 async declarative models.
 
-Layers are never skipped — routers don't touch the ORM directly, and repositories never contain HTTP or FHIR-shaping concerns.
+Layers are never skipped.
 
 ---
 
@@ -34,80 +29,88 @@ Layers are never skipped — routers don't touch the ORM directly, and repositor
 
 ```
 app/
-├── core/           # config, database engine, logging, redis, content negotiation
-├── auth/           # get_current_user, require_permission, resolve_<resource>
+├── auth/           # JWT verification (JWKS) and permission checks
+├── core/           # config, database, logging, redis, cache, reference registry
 ├── di/             # dependency-injector container, modules, dependencies
-├── models/         # SQLAlchemy ORM — one package per resource + shared enums
-├── fhir/mappers/   # per-resource fhir.py (camelCase) + plain.py (snake_case)
+├── models/         # SQLAlchemy models: one package per resource
+├── schemas/        # Pydantic request and response models (generated from HL7's definitions)
+├── fhir/           # search engine, validation, response mappers
 ├── repository/     # all DB I/O
-├── services/       # thin orchestration
+├── services/       # validation and orchestration
 ├── routers/        # FastAPI route definitions
-├── schemas/        # Pydantic input schemas + FHIR/plain response schemas
+├── terminology/    # terminology service
+├── middleware/     # request context, access log, rate limiting
 └── errors/         # ApplicationError hierarchy → FHIR OperationOutcome
 
-migrations/         # Alembic migration versions
+migrations/         # Alembic migrations
+scripts/            # schema generators, HL7 audit, profile seeding
 ```
 
 ---
 
-## Dual-Format Responses
+## Storage: the document plus a search index
 
-`format_response()` / `format_paginated_response()` (`app/core/content_negotiation.py`) dispatch on the `Accept` header at the very edge of the router, after the service has already produced both a FHIR dict and a plain dict from the same ORM model. This keeps the mapping logic in one place per resource (`app/fhir/mappers/<resource>/`) instead of duplicating shaping logic across routers.
+Each resource has one main table holding the whole resource in a `content` JSONB column, plus columns and child tables for **only** the values a FHIR search parameter filters on.
+
+- **Write:** the request body is validated as sent and stored in `content`; the resource's `_indexer.py` rebuilds the index from it.
+- **Read:** `content` is served as stored, with `id` and `meta` added. Index tables are never read to build a response.
+- **Add a field:** nothing to do unless a search parameter reads it.
 
 ---
 
-## Multi-Tenancy
+## Search
 
-Every table carries `user_id` and `org_id`, populated from JWT claims (`sub` and `activeOrganizationId`) at write time. Reads are scoped the same way: `resolve_<resource>()` auth dependencies 404 on any row outside the caller's tenant rather than leaking a 403. List endpoints support a `/me` variant that always filters to the caller's own `user_id`/`org_id`.
+`app/fhir/search/` is a resource-independent FHIR search engine. Each resource declares its parameters once in a `SearchRegistry` (`app/repository/<resource>/search.py`); that declaration drives parsing, SQL, sorting, `_include` / `_revinclude`, chaining, the OpenAPI parameter list and `GET /metadata`. Results are `searchset` Bundles.
 
-## Authentication
+---
 
-JWTs are validated against a JWKS endpoint (`PyJWT` + `PyJWKClient`). Each resource route depends on `require_permission("<resource>", "create|read|update|delete")`, which both authenticates the caller and checks the requested action is allowed.
+## References
+
+On every write, each relative reference (`Type/<id>`) to a resource type this server has must exist in the caller's organization, otherwise the write is rejected. Absolute URLs, logical references and types the server does not have are stored as sent.
+
+---
+
+## Validation
+
+Requests pass typed Pydantic models and then a FHIR validator, selected by `fhir_validation.backend`:
+
+- `native` — structural check against HL7's JSON schema, in process
+- `java_validator` — the HL7 Java validator in a sidecar container, with profiles (base → country → organization) and terminology checks; optionally falls back to `native` when the sidecar is unavailable
+
+---
+
+## Multi-Tenancy and Authentication
+
+Every API route needs a bearer JWT, verified against a JWKS endpoint (`PyJWT` + `PyJWKClient`). Resource routes also require a `resource:action` permission.
+
+Every row belongs to a tenant taken from the token's `activeOrganizationId`. A request for another organization's resource returns 404, so existence is not revealed. Only `Patient` and `Practitioner` can additionally be linked to an individual user, and expose a `/me` route.
+
+---
 
 ## Public vs. Internal IDs
 
-Every resource has two identifiers:
-
 | Column | Exposed via API? |
 |---|---|
-| `id` | Never — internal DB primary key |
-| `<resource>_id` | Yes — used in URLs, FHIR `Reference` strings (e.g. `"Patient/10001"`), and all API responses |
+| `id` | Never — internal database primary key |
+| `<resource>_id` | Yes — URLs, FHIR references (e.g. `"Patient/10001"`) and responses |
 
-`<resource>_id` values come from a dedicated PostgreSQL sequence per resource type, each starting at its own reserved 10,000 block (see `CLAUDE.md` for the current allocation table). This keeps IDs human-scannable (you can tell a resource type from its ID range) while never leaking internal primary keys.
-
----
-
-## FHIR Mapping
-
-Each resource has a mapper package at `app/fhir/mappers/<resource>/`:
-
-- `fhir.py` — builds the FHIR R4 camelCase representation
-- `plain.py` — builds the simplified snake_case representation
-- `__init__.py` — re-exports both
-
-Shared datatype helpers (`fhir_human_name`, `fhir_identifier`, `fhir_telecom`, `fhir_address`, etc.) live in `app/fhir/datatypes.py` and are reused across every resource mapper, so a `HumanName` or `Identifier` is only encoded once.
+Each resource type draws `<resource>_id` from its own sequence, starting at a reserved 10,000 block (see `CLAUDE.md`).
 
 ---
 
 ## Dependency Injection
 
-Each resource wires a `dependency-injector` `Factory` for its repository + service in `app/di/modules/<resource>.py`, exposed to routes via an `@inject`-decorated function in `app/di/dependencies/<resource>.py`, and registered in `app/di/container.py`. Routes never construct services or repositories directly.
+Each resource has a factory for its repository and service in `app/di/modules/<resource>.py`, an `@inject` function in `app/di/dependencies/<resource>.py`, and a registration in `app/di/container.py`.
 
 ---
 
 ## Error Handling
 
-All errors — validation, application-level, or unhandled — are converted to a FHIR `OperationOutcome` response by handlers in `app/errors/handlers.py`, so API consumers get a consistent, spec-compliant error shape regardless of what failed.
+Errors are converted to a FHIR `OperationOutcome` by the handlers in `app/errors/handlers.py`.
 
 ---
 
 ## Data Stores
 
-- **PostgreSQL 15** — primary datastore, accessed asynchronously via SQLAlchemy 2.0 + asyncpg. Schema managed with Alembic migrations.
-- **Redis 7** — server-side sessions and rate-limiting state.
-
----
-
-## Adding a New Resource
-
-The full 17-step checklist (model → migration → schemas → mapper → repository → service → DI → router) lives in `CLAUDE.md` and the `/new-fhir-resource` reference. At a high level, every resource needs: an ORM model + migration, create/patch schemas, a FHIR mapper package, a repository, a thin service, DI wiring, and a router with both `application/json` and `application/fhir+json` response schemas registered.
+- **PostgreSQL 15** — primary datastore (SQLAlchemy 2.0 + asyncpg), schema managed with Alembic.
+- **Redis 7** — caching and rate-limiting counters.

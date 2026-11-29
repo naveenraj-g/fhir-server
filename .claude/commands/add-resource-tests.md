@@ -16,7 +16,7 @@ Aim: every endpoint at least once, every search parameter and every modifier it 
 - `app/repository/<resource>/_indexer.py` — what each stored shape turns into in the index.
 - `app/routers/<resource>/core.py` — routes, `/me` if present.
 - The R4 resource page's **Search Parameters** table (`https://www.hl7.org/fhir/R4/<resource>.html#search`) and `https://www.hl7.org/fhir/R4/search.html` for what each type must match (string = case/accent-insensitive **starts-with**, `:exact`, `:contains`; token forms; reference forms; date prefixes).
-- `configs/config.yaml` — `routes.enabled` must list the resource or every request 404s; `fhir_validation.enabled` is a local switch (it can be `false`, which skips base R4 validation).
+- `tests/conftest.py` — it mounts every router (whatever `configs/config.yaml`'s `routes.enabled` lists), uses SQLite and selects the `native` validator. `fhir_validation.enabled` still comes from `configs/config.yaml` and may be `false`, which skips base R4 validation.
 
 ## Files
 
@@ -106,7 +106,7 @@ Add `"<resource>": ("<Resource>", <resource>_search())` to the `expected` map: t
 ```bash
 uv run pytest tests/integration/<resource> tests/conformance/test_<resource>_fhir.py tests/integration/capability -q
 ```
-Integration suites are slow (each test builds a fresh engine and seeds the profile tables; a resource's `test_search.py` can take ~3 minutes, the wide regression about an hour): run a resource's folder while iterating, use `run_in_background` for anything over two minutes and wait for the completion notification. `pytest tests` as a whole fails at collection (pre-existing) — always pass directories. Before committing, run the resources your change wired to (`scripts/affected_tests.py` lists them); a change to existing behavior in `app/fhir/search/` or `app/repository/_content_index.py` affects all resources, so run everything then — the full regression otherwise waits until every resource is built. Pre-existing failures that exist only because `fhir_validation.enabled` is `false` (Organization's "non-FHIR key" tests) are not caused by your change; don't "fix" them by touching the engine.
+Integration suites are slow (each test builds a fresh engine and seeds the profile tables; a resource's `test_search.py` can take ~3 minutes, the wide regression about an hour): run a resource's folder while iterating, use `run_in_background` for anything over two minutes and wait for the completion notification. `pytest tests` as a whole fails at collection (pre-existing) — always pass directories. Before committing, run the resources your change wired to (`scripts/affected_tests.py` lists them); a change to existing behavior in `app/fhir/search/` or `app/repository/_content_index.py` affects all resources, so run everything then — otherwise the full regression is run when the owner asks. Pre-existing failures that exist only because `fhir_validation.enabled` is `false` (Organization's "non-FHIR key" tests) are not caused by your change; don't "fix" them by touching the engine.
 
 ## Key invariants
 

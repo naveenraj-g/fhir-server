@@ -296,7 +296,7 @@ app/routers/patient.py
 - `.claude/commands/new-fhir-resource.md` — the 17-step checklist for adding
   a brand new resource from scratch (Patient already exists, but the
   checklist is the generalized version of everything in this doc).
-- `.claude/commands/sub-resource-endpoints.md` — the pattern behind §5.
+- `docs/legacy/sub-resource-endpoints.md` — the pattern behind §5.
 - `.claude/commands/fhir-db-model.md` — the CodeableConcept/Identifier/Reference
   flattening rules referenced in §6.
 - `docs/test/models-fhir-r4-action-items.md` — the audit history that

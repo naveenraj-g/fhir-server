@@ -28,9 +28,9 @@ pip install uv
 uv sync
 ```
 
-### 3. Start Postgres + Redis
+### 3. Start the development services
 
-The easiest path is the dev compose file, which runs **only** the datastores — you run the API yourself on the host so you get hot reload and a debugger:
+The easiest path is the dev compose file, which runs PostgreSQL, Redis and the FHIR validator, **not the API** — you run the API yourself on the host so you get hot reload and a debugger:
 
 ```bash
 docker compose -f docker-compose.dev.yml up -d
@@ -84,16 +84,14 @@ A few things worth knowing before you go source data:
 
 ## Running Tests
 
-```bash
-uv run pytest tests/ -v
-```
-
-Or via `just`:
+Pass test directories, not the whole `tests` folder (`pytest tests` fails at collection):
 
 ```bash
-just test
-just test-k <keyword>   # run tests matching a keyword
+uv run pytest tests/unit tests/conformance -q
+uv run pytest tests/integration/<resource> -q
 ```
+
+`uv run python scripts/affected_tests.py` prints the command for what your change touches. Tests use an in-memory SQLite database; integration suites are slow.
 
 Please add or update tests for any behavior change before opening a PR.
 
@@ -103,15 +101,16 @@ Please add or update tests for any behavior change before opening a PR.
 
 This codebase follows a strict layered architecture (`Router → Service → Repository → ORM Model`) and repeatable patterns for adding/changing FHIR resources, mappers, and schemas. Before making non-trivial changes, read:
 
-- [`CLAUDE.md`](CLAUDE.md) — architecture reference and full-flow checklist for field changes
+- [`CLAUDE.md`](CLAUDE.md) — architecture and rules
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — narrative overview of the same system
 
 Key rules worth internalizing up front:
 
 - Never use `response_model=` on routes — always inline `responses=` with `inline_schema()`
-- Every DB field must be reachable through both `application/json` and `application/fhir+json` response shapes
+- Resources are stored whole in `content`; only values a search parameter filters on get their own column or table
+- Resource routes speak FHIR R4 JSON only
 - `/me` routes must be declared before `/{id}` routes
-- Repositories are session-per-operation and always eager-load relationships
+- Repositories are session-per-operation and never lazy-load
 - After any schema change, check `/openapi.json` to confirm the field actually shows up — this project's OpenAPI spec doubles as an MCP tool contract, so drift silently breaks downstream AI tool callers
 
 ---

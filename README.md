@@ -1,6 +1,6 @@
 # FHIR Server
 
-A production-ready **FHIR R4**-compliant REST API built with FastAPI and PostgreSQL. Every endpoint supports dual-format responses — full FHIR R4 JSON (`application/fhir+json`) and simplified snake_case JSON (`application/json`) — selected via the `Accept` header.
+A **FHIR R4** REST API built with FastAPI and PostgreSQL, serving 52 resource types with FHIR search.
 
 Designed to serve as the backend for healthcare applications and as a tool source for AI agents via FastMCP dynamic tool generation.
 
@@ -8,15 +8,16 @@ Designed to serve as the backend for healthcare applications and as a tool sourc
 
 ## Features
 
-- **FHIR R4 compliant** — resources validated against the HL7 FHIR R4 specification
-- **Dual-format responses** — FHIR R4 camelCase bundles or plain snake_case JSON, per `Accept` header
+- **FHIR R4 JSON** in and out, validated against the HL7 R4 specification
+- **FHIR search** — modifiers, chaining, `_include` / `_revinclude`, `_sort`, searchset Bundles
 - **JWT authentication** — JWKS-validated tokens with per-resource permission scopes
-- **Multi-tenancy** — every row scoped to `user_id` + `org_id` from JWT claims
-- **Async throughout** — SQLAlchemy 2.0 async ORM with asyncpg, fully non-blocking
-- **Rate limiting** — request-level middleware backed by Redis
-- **Server-side sessions** — Redis 7 session store
-- **Health & readiness probes** — `/health` (liveness) and `/health/ready` (DB + Redis checks)
-- **OpenAPI / Swagger UI** — auto-generated, consumed by FastMCP as an AI tool contract
+- **Multi-tenancy** — every row belongs to the organization in the caller's token
+- **Reference checks** — a relative reference to a resource on this server must exist
+- **Async throughout** — SQLAlchemy 2.0 async ORM with asyncpg
+- **Rate limiting** — request-level middleware, backed by Redis or memory
+- **Terminology service** — code systems, value sets and FHIR terminology operations
+- **Health & readiness probes** — `/health` (liveness) and `/health/ready` (dependency checks)
+- **OpenAPI** — Swagger UI, ReDoc and Scalar; consumed by FastMCP as an AI tool contract
 
 ---
 
@@ -29,7 +30,7 @@ Designed to serve as the backend for healthcare applications and as a tool sourc
 | ORM | SQLAlchemy 2.0+ (async declarative) |
 | Migrations | Alembic |
 | Auth | PyJWT + PyJWKClient (JWKS) |
-| Sessions / Rate limiting | Redis 7 |
+| Caching / rate limiting | Redis 7 |
 | DI container | dependency-injector |
 | Config | pydantic-settings |
 | Package manager | uv |
@@ -39,19 +40,22 @@ Designed to serve as the backend for healthcare applications and as a tool sourc
 
 ## API Endpoints
 
-All FHIR resource endpoints are mounted under `/api/fhir/v1` and require a valid JWT.
+FHIR resource endpoints are mounted under `/api/fhir/v1` and require a valid JWT.
 
-| Resource | Prefix | Description |
-|---|---|---|
-| Patient | `/patients` | Individuals receiving care |
-| Practitioner | `/practitioners` | Healthcare providers |
-| Encounter | `/encounters` | Clinical interactions (visits, admissions) |
-| Appointment | `/appointments` | Scheduled healthcare events |
-| QuestionnaireResponse | `/questionnaire-responses` | Structured answers to questionnaires |
+| Area | Resources |
+|---|---|
+| People and organizations | Patient, Practitioner, PractitionerRole, RelatedPerson, Organization, Location, HealthcareService, Endpoint, Group, CareTeam |
+| Scheduling and visits | Schedule, Slot, Appointment, AppointmentResponse, Encounter, EpisodeOfCare |
+| Clinical | AllergyIntolerance, Condition, Procedure, Observation, DiagnosticReport, Specimen, FamilyMemberHistory, ClinicalImpression, DetectedIssue, RiskAssessment, Flag, Goal, CarePlan, ServiceRequest |
+| Medications and immunization | Medication, MedicationKnowledge, MedicationRequest, MedicationDispense, MedicationAdministration, MedicationStatement, Immunization, ImmunizationEvaluation, ImmunizationRecommendation |
+| Documents, forms and messages | DocumentReference, Questionnaire, QuestionnaireResponse, Communication, CommunicationRequest, Consent, Task |
+| Definitions and measures | ActivityDefinition, PlanDefinition, ObservationDefinition, SpecimenDefinition, Measure, MeasureReport |
 
-Each resource supports: `POST /`, `GET /`, `GET /me`, `GET /{id}`, `PATCH /{id}`, `DELETE /{id}`.
+Each resource supports `POST /`, `GET /` (search), `POST /_search`, `GET /{id}`, `PATCH /{id}` and `DELETE /{id}`. Patient and Practitioner also have `GET /me` and a user link at `/{id}/user`.
 
-Full interactive documentation is available at `/docs` when the server is running.
+**Only the resources listed in `routes.enabled` in `configs/config.yaml` are served.** `GET /api/fhir/v1/metadata` describes the search parameters.
+
+Documentation is at `/docs` when the server is running.
 
 ---
 
@@ -59,19 +63,21 @@ Full interactive documentation is available at `/docs` when the server is runnin
 
 ```
 app/
-├── core/           # Config, database engine, Redis, logging, content negotiation
-├── auth/           # JWT validation, permission guards, per-resource auth deps
-├── di/             # Dependency injection — container, modules, dependencies
-├── models/         # SQLAlchemy ORM models — one package per resource
-├── schemas/        # Pydantic input/output schemas (create, patch, FHIR, plain)
-├── fhir/mappers/   # to_fhir_*() and to_plain_*() mapper functions
-├── repository/     # All database I/O — CRUD, filters, eager loading
-├── services/       # Thin orchestration layer between routers and repositories
+├── auth/           # JWT validation and permission checks
+├── core/           # config, database, Redis, cache, logging
+├── di/             # dependency injection
+├── models/         # SQLAlchemy models, one package per resource
+├── schemas/        # Pydantic request and response models (generated)
+├── fhir/           # search engine, validation, response mappers
+├── repository/     # all database I/O
+├── services/       # validation and orchestration
 ├── routers/        # FastAPI route definitions
-├── middleware/     # Rate limiting, request context
-└── errors/         # ApplicationError hierarchy, FHIR OperationOutcome handlers
+├── terminology/    # terminology service
+├── middleware/     # request context, access log, rate limiting
+└── errors/         # error hierarchy, FHIR OperationOutcome handlers
 
-migrations/         # Alembic migration versions
+configs/            # application settings (config.yaml, cache.yaml)
+migrations/         # Alembic migrations
 ```
 
 ---
@@ -101,13 +107,13 @@ uv sync
 
 ### 3. Start Postgres + Redis
 
-If you don't already have PostgreSQL and Redis running locally, bring up just the datastores in Docker:
+If you don't already have PostgreSQL and Redis running locally, bring up the development services (PostgreSQL, Redis and the FHIR validator) in Docker:
 
 ```bash
 docker compose -f docker-compose.dev.yml up -d
 ```
 
-This exposes Postgres on `localhost:5432` and Redis on `localhost:6379`.
+By default this exposes Postgres on `localhost:5432` (`POSTGRES_PORT`), Redis on `localhost:6379` (`REDIS_PORT`) and the validator on `localhost:4567` (`FHIR_VALIDATOR_PORT`).
 
 ### 4. Configure environment
 
@@ -115,12 +121,18 @@ This exposes Postgres on `localhost:5432` and Redis on `localhost:6379`.
 cp .env.example .env
 ```
 
-Edit `.env` with your values (see [Environment Variables](#environment-variables)).
+Edit `.env` with your values (see [Environment Variables](#environment-variables)). Application settings such as enabled routes and the validator are in `configs/config.yaml`.
 
 ### 5. Run database migrations
 
 ```bash
 uv run alembic upgrade head
+```
+
+To validate against the configured country profile, seed the profiles once (needs [`just`](https://github.com/casey/just)):
+
+```bash
+just fhir-profile-seed-all
 ```
 
 ### 6. Start the development server
@@ -136,7 +148,7 @@ Interactive docs: `http://localhost:8000/docs`.
 
 ## Docker Setup
 
-The Docker Compose stack includes the API server, PostgreSQL 15, and Redis 7. The API image is pulled from the container registry — no local build required.
+The Docker Compose stack includes the API server, PostgreSQL 15, Redis 7 and the FHIR validator. `docker-compose.yml` builds the images locally; `docker-compose.prod.yml` pulls the API image from the container registry. The API container applies migrations when it starts.
 
 ### Start all services
 
@@ -193,35 +205,25 @@ uv run alembic revision --autogenerate -m "description"
 uv run alembic current
 ```
 
-> **Note:** Alembic autogenerate does not correctly handle PostgreSQL enum types. Always review and manually fix generated migration files before applying — see `CLAUDE.md` for the correction checklist.
+> **Note:** Always review a generated migration before applying it, especially PostgreSQL enum types — see `CLAUDE.md`. Several migrations are one-way (no downgrade), so back up before upgrading a database with data.
 
 ---
 
-## Response Formats
+## Responses and Search
 
-Send the `Accept` header to choose the response format.
+FHIR resource routes always answer in FHIR R4 JSON (`application/fhir+json`). A search returns a `searchset` Bundle:
 
-**FHIR R4 Bundle** (`Accept: application/fhir+json`):
 ```json
 {
   "resourceType": "Bundle",
   "type": "searchset",
   "total": 42,
-  "entry": [{ "resource": { "resourceType": "Patient", "id": "10001", ... } }]
+  "link": [{ "relation": "self", "url": "..." }],
+  "entry": [{ "resource": { "resourceType": "Patient", "id": "10001" } }]
 }
 ```
 
-**Plain JSON** (`Accept: application/json` or omitted):
-```json
-{
-  "total": 42,
-  "limit": 50,
-  "offset": 0,
-  "data": [{ "id": 10001, "family_name": "Smith", ... }]
-}
-```
-
-Pagination query parameters: `limit` (1–200, default 50), `offset` (default 0).
+Page with `_count` and `_offset`. Example: `GET /api/fhir/v1/patients?family=smith&_count=20`.
 
 ---
 
@@ -230,7 +232,7 @@ Pagination query parameters: `limit` (1–200, default 50), `offset` (default 0)
 | Endpoint | Auth | Description |
 |---|---|---|
 | `GET /health` | None | Liveness — returns `200` if the process is running |
-| `GET /health/ready` | None | Readiness — returns `200` if PostgreSQL and Redis are reachable, `503` otherwise |
+| `GET /health/ready` | None | Readiness — returns `200` if PostgreSQL and Redis (when enabled) are reachable, `503` otherwise |
 
 ---
 
@@ -259,7 +261,7 @@ cp .env.example .env
 ### 4. Start in background
 
 ```bash
-docker compose up -d
+docker compose -f docker-compose.prod.yml up -d
 ```
 
 The API will be available at `http://your-vps-ip:8000`.
@@ -286,5 +288,7 @@ uv sync
 Contributions are welcome! See [`CONTRIBUTING.md`](CONTRIBUTING.md) for how to set up a local environment, run tests, and submit a pull request. This project follows the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.md).
 
 For a deeper look at how the system is structured, see [`ARCHITECTURE.md`](ARCHITECTURE.md).
+
+The agent and contributor rules are in [`CLAUDE.md`](CLAUDE.md).
 
 To report a security vulnerability, see [`SECURITY.md`](SECURITY.md) — please don't open a public issue for security reports.

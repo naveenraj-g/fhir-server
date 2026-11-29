@@ -85,7 +85,7 @@ Copy Organization (`app/**/organization/**`), the simplest example, or Practitio
   - relationships to each index child table with `cascade="all, delete-orphan"`
   - a docstring with the **search parameter → storage** table (Organization's is the template)
 - one file per index child table (`identifier.py`, `name.py`, `telecom.py`, `address.py`, `type.py`, ...) — **no `TenantAuditMixin`**, FK column named `<resource>_pk` (never `<resource>_id`, which is the public id), `back_populates` both ways
-- `enums.py` if a column or child table needs a resource-specific enum (shared ones: `app/schemas/enums.py`, `app/models/enums.py` — `organization_reference_type` is a shared Postgres type: always `create_type=False`)
+- `enums.py` if a column or child table needs a resource-specific enum (shared ones: `app/schemas/enums.py`, `app/models/enums.py`; a shared Postgres type is always `create_type=False`). A reference's `{p}_type` is a plain string, never an enum
 - `__init__.py` exporting every class
 - `migrations/env.py` — import the new models so autogenerate sees them
 
@@ -95,14 +95,50 @@ Copy Organization (`app/**/organization/**`), the simplest example, or Practitio
 - **Converting an existing normalized resource** (none are left; this is for reference or for a future old-shape table): copy the newest rebuilt one (`l9c4e1a7b503` RelatedPerson, `k8b3d0f6a492` Encounter) and `a7d3f19c2b64` (Practitioner). Steps: add `content` (nullable) → build it per row with a **frozen** copy of the old mapper (copy the helpers into the migration; **never import `app` code**) → drop the old child tables and any enum type only they used → alter/add the index columns (a plain-string `*_type` replaces a per-field Postgres enum; drop that enum) → create the index tables → rebuild the index from `content` with a frozen indexer → set `content` NOT NULL. Non-FHIR state (`user_id`) stays a column, never in `content`.
 - **Sequence default:** if the old model took its public id from a Python-side `Sequence` with no server default, the migration must `ALTER COLUMN <resource>_id SET DEFAULT nextval('<resource>_pub_seq')` — the new model relies on `server_default`.
 - **Preserve what was sent:** relative references, absolute URLs and logical (`identifier`) references must all survive into `content` exactly; partial dates (`1990`, `1990-05`) stay partial; the index bounds are derived from them.
-- **Verify on a scratch database — never the dev DB, and never print the password from `.env`:** create a scratch DB; `alembic upgrade` to the previous head **in steps** (a full-chain upgrade in one transaction exceeds `max_locks_per_transaction`: upgrade `+10` repeatedly, then to the named revision); insert old-shape rows (supply the public id explicitly when the old schema had no server default; asyncpg needs real `datetime` objects, not strings); upgrade to the new head; inspect `content` against what the old rows meant, and the index rows; run `alembic check` and look only for drift on your tables; **drop the scratch DB**. Commands over ~2 minutes get moved to the background — use `run_in_background`.
+- **Verify on a scratch database — never the dev DB, and never print the password from `.env`:** create a scratch DB; `alembic upgrade` to the previous head (one command works: `migrations/env.py` commits after each migration, so a long chain no longer runs out of `max_locks_per_transaction`, and a failed upgrade stops at the last migration that succeeded); insert old-shape rows (supply the public id explicitly when the old schema had no server default; asyncpg needs real `datetime` objects, not strings); upgrade to the new head; inspect `content` against what the old rows meant, and the index rows; run `alembic check` and look only for drift on your tables; **drop the scratch DB**. Commands over ~2 minutes get moved to the background — use `run_in_background`.
 - Apply to the dev DB only when asked: `uv run alembic upgrade head`.
 
 ### C. Schemas — `app/schemas/<resource>/` (generated, fully typed)
 The request and response schemas replicate HL7's R4 definition **exactly**: every element, every nested backbone element, HL7's descriptions, `required` elements, `[x]` choices, and a "Search parameters: ..." hint on each element a `SearchParam` reads. They are **generated**, never hand-written (OpenAPI/MCP callers read them):
-1. Create `app/schemas/<resource>/{input,response}/` with the `__init__.py` files re-exporting `<R>CreateSchema`, `<R>PatchSchema`, `FHIR<R>Schema`, `FHIR<R>BundleEntry`, `FHIR<R>Bundle` (copy a rebuilt resource's), plus the package `__init__.py`. The `SearchRegistry` (`app/repository/<resource>/search.py`) must already exist - the generator reads it for the hints.
-2. Put the request example on `<R>CreateSchema` as `model_config = ConfigDict(json_schema_extra={"example": {...}})` (a genuine R4 body that **includes every element R4 requires** - they are 422s now).
-3. Run `uv run python scripts/generate_fhir_datatypes.py` (only if the datatypes changed) then `uv run python scripts/generate_fhir_resources.py`. It writes `app/schemas/fhir_resources/<resource>.py` (the whole resource and `<R>Patch`, the merge-patch variant with top-level elements optional) and the thin `input/core.py` / `response/core.py`, keeping the existing example. To change a model, change the generator and regenerate; hand edits are overwritten.
+1. Create `app/schemas/<resource>/{input,response}/` with the `__init__.py` files re-exporting `<R>CreateSchema`, `<R>PatchSchema`, `FHIR<R>Schema`, `FHIR<R>BundleEntry`, `FHIR<R>Bundle` (copy a rebuilt resource's), plus the package `__init__.py`.
+2. Write **temporary stubs** in the two `core.py` files. The generator imports the whole app *before* it writes anything (it reads each resource's current example, router prefix and ID sequence), so these classes must exist and must **not** import `app.schemas.fhir_resources.<resource>`, which does not exist yet. Take the example from exactly these places (the generator reads `model_config`) and keep the constant names:
+
+   ```python
+   # input/core.py (temporary)
+   from pydantic import BaseModel, ConfigDict
+
+   _CREATE_EXAMPLE = {"resourceType": "<R>", ...}   # a genuine R4 body
+   _PATCH_EXAMPLE = {...}                           # a merge patch
+
+
+   class <R>CreateSchema(BaseModel):
+       model_config = ConfigDict(json_schema_extra={"example": _CREATE_EXAMPLE})
+
+
+   class <R>PatchSchema(BaseModel):
+       model_config = ConfigDict(json_schema_extra={"example": _PATCH_EXAMPLE})
+   ```
+
+   ```python
+   # response/core.py (temporary)
+   from pydantic import BaseModel
+
+
+   class FHIR<R>Schema(BaseModel):
+       pass
+
+
+   class FHIR<R>BundleEntry(BaseModel):
+       pass
+
+
+   class FHIR<R>Bundle(BaseModel):
+       pass
+   ```
+
+   Everything the app imports for this resource must already exist: the model (with `<resource>_id_seq` in `app/models/<resource>/core.py`), the `SearchRegistry` (`app/repository/<resource>/search.py`, read for the hints), the repository, service, DI and router, and the shared registrations of step I.
+3. **Examples must work as they are** (callers send them unchanged): every element R4 requires; no relative `reference` to a record that may not exist (name it by `type` and `display`); no `example.org` URLs (use `https://fhir-server.dev/fhir/...`); nothing the configured country profile refuses; and a patch example that leaves a valid resource (null the other `[x]` choice). Response examples are derived from the create example.
+4. Run `uv run python scripts/generate_fhir_datatypes.py` (only if the datatypes changed) then `uv run python scripts/generate_fhir_resources.py`. It writes `app/schemas/fhir_resources/<resource>.py` (the whole resource and `<R>Patch`, the merge-patch variant with top-level elements optional) and replaces the stubs with the thin `input/core.py` / `response/core.py`, keeping the example. It regenerates every resource, so check `git diff` shows only what you expect. To change a model, change the generator and regenerate; hand edits are overwritten.
 - Datatypes come from `app/schemas/fhir_datatypes/` (HL7's categories: primitive / general / metadata / special). The search-result wrapper (`FHIRBundle`, searchset entries/links) is `app/schemas/common/`; the served `meta` is `fhir_datatypes.Meta`. There is **no** `Plain*` / `Paginated*` schema.
 - `extra="ignore"` - the **raw body**, not the model, is validated by the base R4 validator and stored; Pydantic is the typed contract and an early 422 (R4's required elements, required-binding codes as enums). Tenant/audit fields are never in the body.
 - Responses go through `inline_schema()` (`app/core/schema_utils.py`), which publishes definitions once under `components.schemas`; two different Pydantic classes must not share a name.
@@ -145,7 +181,8 @@ Same three lines as Organization.
 - `app/core/reference_resolver.py` — add `"<Resource>": (<Resource>Model, "<resource>_id")` to `RESOURCE_REGISTRY`. **This one line is what makes every other resource existence-check references to the new one** (the shared check reads the registry: `checkable_types()` = registered types with a content-based model). Also add a row to `tests/integration/reference_check/cases.py` (route + a minimal valid body): `test_every_checkable_type_has_a_case` fails until you do.
   - **Cross-resource wiring is part of the same change, not a follow-up.** For every already-rebuilt resource that can reference the new one (RelatedPerson touched Patient `link`, Appointment `participant.actor`, AppointmentResponse `actor`, Encounter `participant.individual`; Endpoint touched Organization/Location/HealthcareService): (1) nothing to add for chaining and `_include` of an element whose target list already names the type - `_MODELED` is derived and a Reference(Any) takes every rebuilt type; if the element's spec list or a hand-written actor/performer list in that `search.py` does not name it yet, add it there (the existence check is automatic — see above); (2) replace any "accepted, adds nothing" `IncludeTarget` with a real fetch; (3) add the reverse `_revinclude` on the new resource and, through the shared `_*_revinclude.py` helpers, on the others; (4) fix the "stored as sent" wording in comments and CLAUDE.md; (5) run the suites of every resource that can reference the new type: any test that used a made-up id for it now gets a 422 — create a real row, or seed the literal ids with a `tests/helpers/<type>s.py` seeding helper (`seed_service_requests`, `seed_groups`, ...), and add the new resource's `create`/`read` scopes to their `conftest.py` permission lists. A resource that models neither side (Schedule vs. Patient/RelatedPerson) is left alone — say so in the CLAUDE.md paragraph and list the gap.
 - `app/fhir/capability.py` — add one line to `SEARCH_REGISTRIES` so `/metadata` lists it; add it to the `expected` map in `tests/integration/capability/test_metadata.py`.
-- `configs/config.yaml` — append the name to `routes.enabled` once it is ready (an unlisted router is not mounted and every test against it 404s).
+- `configs/config.yaml` — append the name to `routes.enabled` once it is ready to expose (an unlisted router is not mounted by the running server; tests mount every router themselves, see `tests/conftest.py`).
+- **Resource counts in tests:** raise the number in `tests/unit/test_openapi_spec.py::test_every_resource_is_published`.
 - `CLAUDE.md` — sequence-allocation table (for a rebuild the block already exists); add the resource to the "Medplum-style storage" heading list and write its paragraph (what is indexed, which elements live only in `content`, multi-target/chaining/includes, what is existence-checked on write vs stored as sent, the minimums only the `java_validator` backend enforces, one-way migration, `user_id` or not); update the conformance paragraph's case count; correct other resources' paragraphs that the wiring above changed.
 - `docs/search-architecture/pending-search-capabilities.md` — scope + parameter tables.
 - **`docs/resource-status.md` — mandatory, same commit.** Move the resource from "Not yet rebuilt" to the rebuilt table (route, parameter count from the registry, sequence, migration revision, commit hash once known), fill its row in the existence-check table, edit the rows of every resource you wired to it, add any new engine capability to its table, close or add open gaps, and bump "Last updated". The file's last section lists the exact triggers.
@@ -168,7 +205,7 @@ uv run pytest tests/integration/<resource> tests/conformance/test_<resource>_fhi
 ```
 - **Regression — only what the change can affect** (CLAUDE.md, "Which tests to run"): the new resource, every sibling resource directory whose files you edited (its partners), plus `tests/unit tests/conformance tests/integration/capability`; `uv run python scripts/affected_tests.py` lists them from `git diff`. Run everything only if you changed existing shared engine behavior — otherwise the owner runs the full regression once all resources are built. `pytest tests` as a whole fails at collection (pre-existing) — always pass directories. Long runs: use `run_in_background` and wait for the completion notification instead of polling.
 - `docs/resource-status.md` is updated and its parameter count matches the registry (command at the bottom of that file).
-- `ruff` is not installed here; keep imports used and formatting consistent by reading your diff.
+- `uv run ruff check <your paths>` and `uv run ruff format <your paths>` — only the files you changed, never the whole tree.
 - Commit only your own files. Foreign uncommitted edits already in the tree (check `git diff` for files you did not touch) stay unstaged. Follow the user's commit instructions (this repo: no co-author line; push to origin main only when asked).
 - Open `/openapi.json`: the search parameters must be listed on `GET /` and `POST /_search`, the create body must show the FHIR shape, and there must be no duplicate-operation-id warnings (`warnings.simplefilter("error")` while calling `app.openapi()` finds them).
 - `GET /api/fhir/v1/metadata` lists the resource with every search parameter.
@@ -202,6 +239,7 @@ The gateway has no per-resource code: `app/gql/resource/builder.py` builds the g
 - Add the resource key to `routes.enabled` in its `configs/config.yaml`.
 - Add a valid payload to `PAYLOADS` in `scripts/live_check.py` (listed after anything it references).
 - Only if the resource needs something beyond the shared shape: `app/gql/resource/extras.py`.
+- Raise the resource count in `tests/test_resources.py` and `tests/test_fhir_types.py` for a new resource.
 - `uv run --with pytest python -m pytest tests -q`, then `scripts/live_check.py` against **both** `internal` and `medplum`; an import that compiles is not a working connector.
 
 ---
