@@ -30,6 +30,9 @@ from tests.integration.condition.support import condition_body
 from tests.integration.consent.support import consent_body
 from tests.integration.coverage.support import coverage_body
 from tests.integration.coverage_eligibility_request.support import request_body
+from tests.integration.coverage_eligibility_response.support import (
+    response_body as eligibility_response_body,
+)
 from tests.integration.detected_issue.support import issue_body
 from tests.integration.device.support import device_body
 from tests.integration.diagnostic_report.support import report_body
@@ -204,6 +207,10 @@ CASES = {
     "Schedule": (
         f"{API}/schedules",
         _fixed({"active": True, "actor": [EXTERNAL_ACTOR]}),
+    ),
+    "CoverageEligibilityResponse": (
+        f"{API}/coverage-eligibility-responses",
+        _fixed(eligibility_response_body),
     ),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),

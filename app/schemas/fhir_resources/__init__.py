@@ -33,6 +33,10 @@ from app.schemas.fhir_resources.coverage_eligibility_request import (
     CoverageEligibilityRequest,
     CoverageEligibilityRequestPatch,
 )
+from app.schemas.fhir_resources.coverage_eligibility_response import (
+    CoverageEligibilityResponse,
+    CoverageEligibilityResponsePatch,
+)
 from app.schemas.fhir_resources.detected_issue import DetectedIssue, DetectedIssuePatch
 from app.schemas.fhir_resources.device import Device, DevicePatch
 from app.schemas.fhir_resources.diagnostic_report import (
@@ -163,6 +167,8 @@ __all__ = [
     "Coverage",
     "CoverageEligibilityRequest",
     "CoverageEligibilityRequestPatch",
+    "CoverageEligibilityResponse",
+    "CoverageEligibilityResponsePatch",
     "CoveragePatch",
     "DetectedIssue",
     "DetectedIssuePatch",

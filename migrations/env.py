@@ -33,6 +33,7 @@ import app.models.condition
 import app.models.consent
 import app.models.coverage
 import app.models.coverage_eligibility_request
+import app.models.coverage_eligibility_response
 import app.models.detected_issue
 import app.models.device
 import app.models.diagnostic_report

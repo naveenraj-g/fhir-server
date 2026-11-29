@@ -355,6 +355,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "CoverageEligibilityResponses",
+        "description": (
+            "FHIR R4 CoverageEligibilityResponse resources — an insurer's answers to "
+            "eligibility requests: outcome, cover in force and benefits."
+        ),
+    },
+    {
         "name": "Invoices",
         "description": (
             "FHIR R4 Invoice resources — itemized financial charges for healthcare services rendered "

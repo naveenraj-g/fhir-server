@@ -35,6 +35,9 @@ from app.models.coverage_eligibility_request import (
     CoverageEligibilityRequestModel,
     CoverageEligibilityRequestStatus,
 )
+from app.repository._coverage_eligibility_response_revinclude import (
+    coverage_eligibility_response_revincludes,
+)
 from app.repository._search_targets import MODELED
 
 M = CoverageEligibilityRequestModel
@@ -367,7 +370,13 @@ def coverage_eligibility_request_search() -> SearchRegistry:
             for t in targets
             if t in _MODELED
         ),
-        # Nothing but `Provenance:target` (added to every registry) points back here.
-        revincludes=(),
+        # A response points back at the request it answers.
+        revincludes=(
+            *coverage_eligibility_response_revincludes(
+                ("request",),
+                "CoverageEligibilityRequest",
+                lambda x: x.coverage_eligibility_request_id,
+            ),
+        ),
         default_sort=lambda: [M.coverage_eligibility_request_id.desc()],
     )

@@ -61,6 +61,9 @@ from app.repository._consent_revinclude import reference_consent_revincludes
 from app.repository._coverage_eligibility_request_revinclude import (
     coverage_eligibility_request_revincludes,
 )
+from app.repository._coverage_eligibility_response_revinclude import (
+    coverage_eligibility_response_revincludes,
+)
 from app.repository._coverage_revinclude import coverage_revincludes
 from app.repository._device_revinclude import column_device_revincludes
 from app.repository._document_reference_revinclude import (
@@ -711,6 +714,9 @@ def organization_search() -> SearchRegistry:
             IncludeTarget("Organization", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *coverage_eligibility_response_revincludes(
+                ("requestor", "insurer"), "Organization", lambda x: x.organization_id
+            ),
             *coverage_eligibility_request_revincludes(
                 ("provider",), "Organization", lambda x: x.organization_id
             ),

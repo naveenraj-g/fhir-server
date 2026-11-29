@@ -235,6 +235,7 @@ routes:
     - audit_event
     - coverage
     - coverage_eligibility_request
+    - coverage_eligibility_response
     # - diagnostic_report
     # - document_reference
     # - encounter

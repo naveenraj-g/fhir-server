@@ -13,6 +13,7 @@ from .condition import ConditionContainer
 from .consent import ConsentContainer
 from .coverage import CoverageContainer
 from .coverage_eligibility_request import CoverageEligibilityRequestContainer
+from .coverage_eligibility_response import CoverageEligibilityResponseContainer
 from .detected_issue import DetectedIssueContainer
 from .device import DeviceContainer
 from .diagnostic_report import DiagnosticReportContainer
@@ -77,6 +78,7 @@ __all__ = [
     "ConsentContainer",
     "CoverageContainer",
     "CoverageEligibilityRequestContainer",
+    "CoverageEligibilityResponseContainer",
     "DetectedIssueContainer",
     "DeviceContainer",
     "DiagnosticReportContainer",

@@ -2,7 +2,7 @@
 
 The single record of which FHIR R4 resources are built on the current architecture, what each one serves, and what is still open. **Update it in the same commit as any change to a resource** (see [Keeping this file current](#keeping-this-file-current)).
 
-_Last updated: 2026-11-29, after adding CoverageEligibilityRequest (a new resource) and wiring every reference that can name it._
+_Last updated: 2026-11-29, after adding CoverageEligibilityResponse (a new resource) and wiring it to CoverageEligibilityRequest._
 
 ## Architecture in one line
 
@@ -10,12 +10,13 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 ---
 
-## 1. Rebuilt on the current architecture (60)
+## 1. Rebuilt on the current architecture (61)
 
 "Params" is the number of R4 search parameters served, excluding the common `_id` and `_lastUpdated` that every resource also has (read from each `SearchRegistry`).
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
+| 61 | CoverageEligibilityResponse | `/coverage-eligibility-responses` | 9 | 680000 | `c1f4b8d6e029` | _pending_ | **New resource** (not a rebuild). Answers a CoverageEligibilityRequest (`request`, `_revinclude` declared on it); the server computes no eligibility |
 | 60 | CoverageEligibilityRequest | `/coverage-eligibility-requests` | 7 | 670000 | `b0e3a7c5d918` | `57195fc` | **New resource** (not a rebuild). Stores the request only (no response is produced) |
 | 59 | Coverage | `/coverages` | 11 | 240000 | `a9d2f6b4c807` | `632ffb4` | **New resource** (not a rebuild). `beneficiary` / `patient` read the same element. A `Coverage/<id>` is now existence-checked everywhere |
 | 58 | AuditEvent | `/audit-events` | 18 | 340000 | `f8c1e5a3b796` | `fc7dbd2` | **New resource** (not a rebuild). **Append-only: create, read and search; no PATCH or DELETE.** `entity` Reference(Any), `patient` = Patient agents and entities |
@@ -117,7 +118,8 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | Appointment operations | `$find` / `$book` not built; to be decided after reading the Medplum scheduling docs | Appointment |
 | fhir-gql | The GraphQL half (types, translators for **both** connectors, queries and mutations) is deferred until every fhir-server resource is done | `D:\code\work\projects\fhir-gql` |
 | Common search parameters | `_tag`, `_profile`, `_security`, `_source`, `_text`, `_content`, `_list`, `_has`, `_type`, `_filter` are ignored (reported in an `outcome` entry) | `docs/search-architecture/pending-search-capabilities.md` |
-| CoverageEligibilityRequest | CoverageEligibilityResponse is not built, so nothing answers a request; an unknown `status` code is stored (not indexed) under the native validator; fhir-gql does not serve it yet | CoverageEligibilityRequest |
+| CoverageEligibilityResponse | The server computes no eligibility (a client records the answer); an unknown `status` code is stored (not indexed) under the native validator; fhir-gql does not serve it yet | CoverageEligibilityResponse |
+| CoverageEligibilityRequest | An unknown `status` code is stored (not indexed) under the native validator; fhir-gql does not serve it yet | CoverageEligibilityRequest |
 | Coverage | Rows below that say a Coverage is stored as sent are superseded. An unknown `status` code is stored (not indexed) under the native validator; fhir-gql does not serve it yet | Coverage |
 | AuditEvent | No `:entity` revinclude; the server records no AuditEvent automatically; fhir-gql does not serve it yet (its resource builder must not offer update or delete) | AuditEvent |
 | List | Rows below that say a List is stored as sent are superseded. No `:item` revinclude on other resources; the `_list` search parameter, current-resource lists and `$find` are not built; fhir-gql does not serve it yet | List |

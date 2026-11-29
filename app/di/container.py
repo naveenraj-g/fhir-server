@@ -17,6 +17,7 @@ from app.di.modules import (
     ConsentContainer,
     CoverageContainer,
     CoverageEligibilityRequestContainer,
+    CoverageEligibilityResponseContainer,
     DetectedIssueContainer,
     DeviceContainer,
     DiagnosticReportContainer,
@@ -329,6 +330,11 @@ class Container(containers.DeclarativeContainer):
 
     coverage_eligibility_request = providers.Container(
         CoverageEligibilityRequestContainer,
+        core=core,
+    )
+
+    coverage_eligibility_response = providers.Container(
+        CoverageEligibilityResponseContainer,
         core=core,
     )
 
