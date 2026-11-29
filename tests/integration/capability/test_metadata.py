@@ -4,6 +4,7 @@ import pytest
 
 from app.core.config import settings
 from app.fhir.capability import APPEND_ONLY_TYPES
+from app.repository.account.search import account_search
 from app.repository.activity_definition.search import activity_definition_search
 from app.repository.allergy_intolerance.search import allergy_intolerance_search
 from app.repository.appointment.search import appointment_search
@@ -129,6 +130,7 @@ async def test_search_params_match_registries(client):
         "list_resource": ("List", list_resource_search()),
         "coverage": ("Coverage", coverage_search()),
         "claim": ("Claim", claim_search()),
+        "account": ("Account", account_search()),
         "claim_response": ("ClaimResponse", claim_response_search()),
         "coverage_eligibility_response": (
             "CoverageEligibilityResponse",

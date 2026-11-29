@@ -624,9 +624,7 @@ async def test_bad_chains_are_400(client, world):
         await _status(client, **{"participant:Device.name": "x"}) == 400
     )  # Device is not a resource here
     assert await _status(client, **{"patient.nonsense": "x"}) == 400
-    assert (
-        await _status(client, **{"account.name": "x"}) == 400
-    )  # Account is not a resource here
+    assert await _status(client, **{"account.nonsense": "x"}) == 400
     assert await _status(client, **{"status.x": "y"}) == 400
 
 

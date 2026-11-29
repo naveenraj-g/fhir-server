@@ -283,8 +283,7 @@ async def test_create_reference_in_another_org_is_rejected(client, other_client)
 
 
 async def test_create_absolute_logical_and_unmodeled_references_not_resolved(client):
-    """An absolute URL, a logical (identifier-only) reference and an Account (not a resource on
-    this server) are stored as sent."""
+    """An absolute URL and a logical (identifier-only) reference are stored as sent."""
     body = episode_body(
         patient={"reference": "https://other.example.org/fhir/Patient/1"},
         managingOrganization={"identifier": {"system": "urn:org", "value": "O-9"}},
@@ -295,14 +294,14 @@ async def test_create_absolute_logical_and_unmodeled_references_not_resolved(cli
         diagnosis=[
             {"condition": {"identifier": {"system": "urn:cond", "value": "C-1"}}},
         ],
-        account=[{"reference": "Account/12"}],
+        account=[{"reference": "https://billing.example.org/fhir/Account/12"}],
     )
     resp = await client.post(BASE + "/", json=body)
     assert resp.status_code == 201, resp.text
     data = resp.json()
     assert data["patient"]["reference"] == "https://other.example.org/fhir/Patient/1"
     assert data["managingOrganization"]["identifier"]["value"] == "O-9"
-    assert data["account"][0]["reference"] == "Account/12"
+    assert data["account"][0]["reference"].endswith("/Account/12")
 
 
 # -- Read -----------------------------------------------------------------------------------

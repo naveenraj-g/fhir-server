@@ -11,6 +11,7 @@ at absolute URLs (not existence-checked); the few that need a real row (a Slot's
 
 import re
 
+from tests.integration.account.support import account_body
 from tests.integration.activity_definition.support import (
     activity_definition_body,
 )
@@ -216,6 +217,7 @@ CASES = {
     ),
     "Claim": (f"{API}/claims", _fixed(claim_body)),
     "ClaimResponse": (f"{API}/claim-responses", _fixed(claim_response_body)),
+    "Account": (f"{API}/accounts", _fixed(account_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),
     "Specimen": (f"{API}/specimens", _fixed(specimen_body)),

@@ -238,6 +238,7 @@ routes:
     - coverage_eligibility_response
     - claim
     - claim_response
+    - account
     # - diagnostic_report
     # - document_reference
     # - encounter

@@ -15,6 +15,7 @@ from fastapi import APIRouter
 # tenant_id/coding-list/location_pk-style conventions, one resource at a
 # time, rather than carrying forward drifted code. See git history for the
 # deleted implementations if a past version is ever needed for reference.
+from . import account as account
 from . import activity_definition as activity_definition
 from . import allergy_intolerance as allergy_intolerance
 from . import appointment as appointment
@@ -81,6 +82,7 @@ from . import substance as substance
 from . import task as task
 
 __all__ = [
+    "account",
     "activity_definition",
     "allergy_intolerance",
     "appointment",

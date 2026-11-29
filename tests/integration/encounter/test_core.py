@@ -281,12 +281,12 @@ async def test_create_episode_of_care_must_exist(client):
 
 
 async def test_create_unmodeled_targets_are_not_checked(client):
-    """Account ... is not a resource on this server: stored as sent. (A Group subject and an
-    EpisodeOfCare are checked: Group/430001 and EpisodeOfCare/350001 are seeded.)"""
+    """An absolute URL is stored as sent. (A Group subject and an EpisodeOfCare are checked:
+    Group/430001 and EpisodeOfCare/350001 are seeded.)"""
     body = encounter_body(
         subject={"reference": "Group/430001"},
         episodeOfCare=[{"reference": "EpisodeOfCare/350001"}],
-        account=[{"reference": "Account/5"}],
+        account=[{"reference": "https://billing.example.org/fhir/Account/5"}],
         diagnosis=[
             {"condition": {"reference": "https://other.example.org/fhir/Procedure/5"}}
         ],

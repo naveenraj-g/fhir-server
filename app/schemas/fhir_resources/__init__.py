@@ -1,5 +1,6 @@
 """Fully-typed FHIR R4 resource models (generated; see scripts/generate_fhir_resources.py)."""
 
+from app.schemas.fhir_resources.account import Account, AccountPatch
 from app.schemas.fhir_resources.activity_definition import (
     ActivityDefinition,
     ActivityDefinitionPatch,
@@ -140,6 +141,8 @@ from app.schemas.fhir_resources.substance import Substance, SubstancePatch
 from app.schemas.fhir_resources.task import Task, TaskPatch
 
 __all__ = [
+    "Account",
+    "AccountPatch",
     "ActivityDefinition",
     "ActivityDefinitionPatch",
     "AllergyIntolerance",

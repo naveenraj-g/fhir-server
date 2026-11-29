@@ -49,6 +49,7 @@ from app.models.patient import (
     PatientReference,
     PatientTelecom,
 )
+from app.repository._account_revinclude import account_revincludes
 from app.repository._allergy_intolerance_revinclude import (
     actor_allergy_revincludes,
     patient_allergy_revincludes,
@@ -992,6 +993,9 @@ def patient_search() -> SearchRegistry:
         # general-practitioner / organization are declared on Practitioner,
         # PractitionerRole and Organization.
         revincludes=(
+            *account_revincludes(
+                ("subject", "patient"), "Patient", lambda x: x.patient_id
+            ),
             *claim_response_revincludes(
                 ("patient",), "Patient", lambda x: x.patient_id
             ),

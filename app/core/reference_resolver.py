@@ -18,6 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.logging import get_logger
 from app.errors.domain import BusinessRuleViolationError
+from app.models.account import AccountModel
 from app.models.activity_definition import ActivityDefinitionModel
 from app.models.allergy_intolerance import AllergyIntoleranceModel
 from app.models.appointment import AppointmentModel
@@ -168,6 +169,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "AuditEvent": (AuditEventModel, "audit_event_id"),
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
+    "Account": (AccountModel, "account_id"),
     "ClaimResponse": (ClaimResponseModel, "claim_response_id"),
     "CoverageEligibilityResponse": (
         CoverageEligibilityResponseModel,

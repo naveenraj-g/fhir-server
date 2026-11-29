@@ -656,6 +656,7 @@ def encounter_search() -> SearchRegistry:
             "The set of accounts that may be used for billing for this Encounter",
             "Encounter.account",
             "Account/1",
+            chain_types=("Account",),
         ),
         reference(
             "appointment",
@@ -881,9 +882,14 @@ def encounter_search() -> SearchRegistry:
         ),
         # Elements with min cardinality 1 in R4 — kept by _summary=text / _elements.
         mandatory_elements=frozenset({"status", "class"}),
-        # One include per target type that is a resource here (Group, Account, ... are not rebuilt
-        # resources).
+        # One include per target type that is a resource here.
         includes=(
+            IncludeTarget(
+                "Encounter",
+                "account",
+                "Account",
+                _include_child(_R, "Account", _R.param == "account"),
+            ),
             IncludeTarget(
                 "Encounter",
                 "based-on",

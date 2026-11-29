@@ -2,6 +2,7 @@ from dependency_injector import containers, providers
 
 from app.di.core import CoreContainer
 from app.di.modules import (
+    AccountContainer,
     ActivityDefinitionContainer,
     AllergyIntoleranceContainer,
     AppointmentContainer,
@@ -347,6 +348,11 @@ class Container(containers.DeclarativeContainer):
 
     claim_response = providers.Container(
         ClaimResponseContainer,
+        core=core,
+    )
+
+    account = providers.Container(
+        AccountContainer,
         core=core,
     )
 

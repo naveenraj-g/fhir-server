@@ -47,6 +47,7 @@ from app.models.location import (
     LocationStatus,
     LocationType,
 )
+from app.repository._account_revinclude import account_revincludes
 from app.repository._appointment_response_revinclude import actor_response_revincludes
 from app.repository._appointment_revinclude import participant_revincludes
 from app.repository._claim_revinclude import claim_revincludes
@@ -880,6 +881,7 @@ def location_search() -> SearchRegistry:
             IncludeTarget("Location", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *account_revincludes(("subject",), "Location", lambda x: x.location_id),
             *claim_revincludes(("facility",), "Location", lambda x: x.location_id),
             *coverage_eligibility_request_revincludes(
                 ("facility",), "Location", lambda x: x.location_id

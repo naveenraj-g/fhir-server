@@ -2,7 +2,7 @@
 
 The single record of which FHIR R4 resources are built on the current architecture, what each one serves, and what is still open. **Update it in the same commit as any change to a resource** (see [Keeping this file current](#keeping-this-file-current)).
 
-_Last updated: 2026-11-29, after adding ClaimResponse (a new resource) and wiring it to Claim and every reference that can name it._
+_Last updated: 2026-11-30, after adding Account (a new resource) and wiring it to Encounter and every reference that can name it._
 
 ## Architecture in one line
 
@@ -10,12 +10,13 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 ---
 
-## 1. Rebuilt on the current architecture (63)
+## 1. Rebuilt on the current architecture (64)
 
 "Params" is the number of R4 search parameters served, excluding the common `_id` and `_lastUpdated` that every resource also has (read from each `SearchRegistry`).
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
+| 64 | Account | `/accounts` | 8 | 690000 | `f4c7e1a9b352` | _pending_ | **New resource** (not a rebuild). `patient` = the Patient subjects; `Encounter.account` now chains, includes and revincludes. An `Account/<id>` is now existence-checked everywhere |
 | 63 | ClaimResponse | `/claim-responses` | 11 | 180000 | `e3b6d0f8a241` | `bfdbe86` | **New resource** (not a rebuild). Answers a Claim (`request`, `_revinclude` declared on Claim). A `ClaimResponse/<id>` is now existence-checked everywhere |
 | 62 | Claim | `/claims` | 17 | 170000 | `d2a5c9e7f130` | `cbaddf9` | **New resource** (not a rebuild). One shared reference table for the care team, item encounters and the four UDI levels. A `Claim/<id>` is now existence-checked everywhere |
 | 61 | CoverageEligibilityResponse | `/coverage-eligibility-responses` | 9 | 680000 | `c1f4b8d6e029` | `331347c` | **New resource** (not a rebuild). Answers a CoverageEligibilityRequest (`request`, `_revinclude` declared on it); the server computes no eligibility |
@@ -115,7 +116,8 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | Item | Detail | Where |
 |---|---|---|
 | Schedule `actor` | A Patient or RelatedPerson actor is existence-checked, chained (`actor:Patient.family=`) and `_include`d (derived from `_search_targets.MODELED`); `_revinclude=Schedule:actor` is declared on Patient and RelatedPerson too (`app/repository/_schedule_revinclude.py`). Closed. | Schedule |
-| Encounter references | Account and other targets that are not rebuilt are stored as sent; a Group subject is existence-checked and chains (`subject:Group.`) but is not `_include`d | Encounter, Appointment |
+| Account | Rows below that say an Account is stored as sent are superseded. No balance or charge posting; fhir-gql does not serve it yet | Account |
+| Encounter references | Targets that are not rebuilt are stored as sent; a Group subject is existence-checked and chains (`subject:Group.`) but is not `_include`d | Encounter, Appointment |
 | Organization revinclude | `_revinclude=Procedure:performer`, `DiagnosticReport:performer|results-interpreter` and `Immunization:manufacturer|performer` are not declared on Organization yet (the Organization registry file has uncommitted unrelated edits) | Organization |
 | Appointment operations | `$find` / `$book` not built; to be decided after reading the Medplum scheduling docs | Appointment |
 | fhir-gql | The GraphQL half (types, translators for **both** connectors, queries and mutations) is deferred until every fhir-server resource is done | `D:\code\work\projects\fhir-gql` |

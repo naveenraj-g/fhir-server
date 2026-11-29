@@ -45,6 +45,7 @@ from app.models.organization import (
     OrganizationModel,
     OrganizationType,
 )
+from app.repository._account_revinclude import account_revincludes
 from app.repository._audit_event_revinclude import audit_event_revincludes
 from app.repository._care_plan_revinclude import performer_care_plan_revincludes
 from app.repository._care_team_revinclude import participant_care_team_revincludes
@@ -718,6 +719,9 @@ def organization_search() -> SearchRegistry:
             IncludeTarget("Organization", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *account_revincludes(
+                ("subject", "owner"), "Organization", lambda x: x.organization_id
+            ),
             *claim_response_revincludes(
                 ("requestor", "insurer"), "Organization", lambda x: x.organization_id
             ),

@@ -40,6 +40,7 @@ from app.models.practitioner_role import (
     PractitionerRoleTelecom,
     PractitionerRoleToken,
 )
+from app.repository._account_revinclude import account_revincludes
 from app.repository._allergy_intolerance_revinclude import actor_allergy_revincludes
 from app.repository._appointment_response_revinclude import actor_response_revincludes
 from app.repository._appointment_revinclude import participant_revincludes
@@ -770,6 +771,9 @@ def practitioner_role_search() -> SearchRegistry:
         ),
         # Schedule.actor points here (Appointment, ... will add theirs when rebuilt).
         revincludes=(
+            *account_revincludes(
+                ("subject",), "PractitionerRole", lambda x: x.practitioner_role_id
+            ),
             *claim_response_revincludes(
                 ("requestor",), "PractitionerRole", lambda x: x.practitioner_role_id
             ),

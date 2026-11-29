@@ -68,6 +68,7 @@ REQUIRED_CODE_STORAGE = {
     ("Composition", "status"): ("composition", "status"),
     ("List", "status"): ("list_resource", "status"),
     ("Coverage", "status"): ("coverage", "status"),
+    ("Account", "status"): ("account", "status"),
     ("Claim", "status"): ("claim", "status"),
     ("ClaimResponse", "status"): ("claim_response", "status"),
     ("ClaimResponse", "use"): ("claim_response", "use"),

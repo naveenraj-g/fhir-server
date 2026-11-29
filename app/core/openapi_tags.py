@@ -362,6 +362,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "Accounts",
+        "description": (
+            "FHIR R4 Account resources — buckets that charges are collected against: the "
+            "subjects covered, service period, coverage, owner and guarantors."
+        ),
+    },
+    {
         "name": "Invoices",
         "description": (
             "FHIR R4 Invoice resources — itemized financial charges for healthcare services rendered "

@@ -19,6 +19,7 @@ from datetime import UTC, datetime
 
 from app.core.config import settings
 from app.fhir.search import SearchParam, SearchRegistry
+from app.repository.account.search import account_search
 from app.repository.activity_definition.search import activity_definition_search
 from app.repository.allergy_intolerance.search import allergy_intolerance_search
 from app.repository.appointment.search import appointment_search
@@ -119,6 +120,7 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
     "audit_event": audit_event_search,
     "coverage": coverage_search,
     "claim": claim_search,
+    "account": account_search,
     "claim_response": claim_response_search,
     "coverage_eligibility_response": coverage_eligibility_response_search,
     "coverage_eligibility_request": coverage_eligibility_request_search,

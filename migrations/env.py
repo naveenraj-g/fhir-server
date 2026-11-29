@@ -18,6 +18,7 @@ from sqlalchemy.ext.asyncio import create_async_engine
 # still be live but are no longer modeled here. Add a new import line here
 # the same day a deleted resource (or a new one, like Practitioner) gets its
 # model files back.
+import app.models.account
 import app.models.activity_definition
 import app.models.allergy_intolerance
 import app.models.appointment
