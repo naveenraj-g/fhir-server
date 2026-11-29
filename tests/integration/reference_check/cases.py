@@ -24,6 +24,7 @@ from tests.integration.communication.support import communication_body
 from tests.integration.communication_request.support import (
     communication_request_body,
 )
+from tests.integration.composition.support import composition_body
 from tests.integration.condition.support import condition_body
 from tests.integration.consent.support import consent_body
 from tests.integration.detected_issue.support import issue_body
@@ -149,6 +150,7 @@ CASES = {
     "Device": (f"{API}/devices", _fixed(device_body)),
     "Substance": (f"{API}/substances", _fixed(substance_body)),
     "Provenance": (f"{API}/provenances", _fixed(provenance_body)),
+    "Composition": (f"{API}/compositions", _fixed(composition_body)),
     "Consent": (f"{API}/consents", _fixed(consent_body)),
     "Measure": (f"{API}/measures", _fixed(measure_body)),
     "MeasureReport": (f"{API}/measure-reports", _fixed(measure_report_body)),

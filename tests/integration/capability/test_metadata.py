@@ -12,6 +12,7 @@ from app.repository.care_team.search import care_team_search
 from app.repository.clinical_impression.search import clinical_impression_search
 from app.repository.communication.search import communication_search
 from app.repository.communication_request.search import communication_request_search
+from app.repository.composition.search import composition_search
 from app.repository.condition.search import condition_search
 from app.repository.consent.search import consent_search
 from app.repository.detected_issue.search import detected_issue_search
@@ -112,6 +113,7 @@ async def test_search_params_match_registries(client):
         "device": ("Device", device_search()),
         "substance": ("Substance", substance_search()),
         "provenance": ("Provenance", provenance_search()),
+        "composition": ("Composition", composition_search()),
         "consent": ("Consent", consent_search()),
         "communication": ("Communication", communication_search()),
         "activity_definition": (

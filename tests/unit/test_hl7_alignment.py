@@ -64,6 +64,8 @@ REQUIRED_CODE_STORAGE = {
     ("Consent", "status"): ("consent", "status"),
     ("DocumentReference", "relation"): ("document_reference_relates_to", "code"),
     ("DocumentReference", "status"): ("document_reference", "status"),
+    ("Composition", "confidentiality"): ("composition", "confidentiality"),
+    ("Composition", "status"): ("composition", "status"),
     ("Device", "status"): ("device", "status"),
     ("Endpoint", "status"): ("endpoint", "status"),
     ("EpisodeOfCare", "status"): ("episode_of_care", "status"),

@@ -28,6 +28,7 @@ from app.repository.care_team.search import care_team_search
 from app.repository.clinical_impression.search import clinical_impression_search
 from app.repository.communication.search import communication_search
 from app.repository.communication_request.search import communication_request_search
+from app.repository.composition.search import composition_search
 from app.repository.condition.search import condition_search
 from app.repository.consent.search import consent_search
 from app.repository.detected_issue.search import detected_issue_search
@@ -102,6 +103,7 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
     "device": device_search,
     "substance": substance_search,
     "provenance": provenance_search,
+    "composition": composition_search,
     "consent": consent_search,
     "communication": communication_search,
     "activity_definition": activity_definition_search,

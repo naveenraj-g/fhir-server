@@ -1,6 +1,6 @@
 # FHIR Server
 
-A **FHIR R4** REST API built with FastAPI and PostgreSQL, serving 55 resource types with FHIR search.
+A **FHIR R4** REST API built with FastAPI and PostgreSQL, serving 56 resource types with FHIR search.
 
 Designed to serve as the backend for healthcare applications and as a tool source for AI agents via FastMCP dynamic tool generation.
 
@@ -48,7 +48,7 @@ FHIR resource endpoints are mounted under `/api/fhir/v1` and require a valid JWT
 | Scheduling and visits | Schedule, Slot, Appointment, AppointmentResponse, Encounter, EpisodeOfCare |
 | Clinical | AllergyIntolerance, Condition, Procedure, Observation, DiagnosticReport, Specimen, FamilyMemberHistory, ClinicalImpression, DetectedIssue, RiskAssessment, Flag, Goal, CarePlan, ServiceRequest |
 | Medications and immunization | Medication, MedicationKnowledge, MedicationRequest, MedicationDispense, MedicationAdministration, MedicationStatement, Immunization, ImmunizationEvaluation, ImmunizationRecommendation, Substance |
-| Documents, forms and messages | DocumentReference, Questionnaire, QuestionnaireResponse, Communication, CommunicationRequest, Consent, Task, Provenance |
+| Documents, forms and messages | DocumentReference, Questionnaire, QuestionnaireResponse, Communication, CommunicationRequest, Consent, Task, Provenance, Composition |
 | Definitions and measures | ActivityDefinition, PlanDefinition, ObservationDefinition, SpecimenDefinition, Measure, MeasureReport |
 
 Each resource supports `POST /`, `GET /` (search), `POST /_search`, `GET /{id}`, `PATCH /{id}` and `DELETE /{id}`. Patient and Practitioner also have `GET /me` and a user link at `/{id}/user`.

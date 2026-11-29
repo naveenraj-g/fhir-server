@@ -11,6 +11,7 @@ from app.di.modules import (
     ClinicalImpressionContainer,
     CommunicationContainer,
     CommunicationRequestContainer,
+    CompositionContainer,
     ConditionContainer,
     ConsentContainer,
     DetectedIssueContainer,
@@ -304,6 +305,11 @@ class Container(containers.DeclarativeContainer):
 
     related_person = providers.Container(
         RelatedPersonContainer,
+        core=core,
+    )
+
+    composition = providers.Container(
+        CompositionContainer,
         core=core,
     )
 

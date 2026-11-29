@@ -24,6 +24,7 @@ from . import care_team as care_team
 from . import clinical_impression as clinical_impression
 from . import communication as communication
 from . import communication_request as communication_request
+from . import composition as composition
 from . import condition as condition
 from . import consent as consent
 from . import detected_issue as detected_issue
@@ -82,6 +83,7 @@ __all__ = [
     "clinical_impression",
     "communication",
     "communication_request",
+    "composition",
     "condition",
     "consent",
     "detected_issue",

@@ -7,6 +7,7 @@ from .care_team import CareTeamContainer
 from .clinical_impression import ClinicalImpressionContainer
 from .communication import CommunicationContainer
 from .communication_request import CommunicationRequestContainer
+from .composition import CompositionContainer
 from .condition import ConditionContainer
 from .consent import ConsentContainer
 from .detected_issue import DetectedIssueContainer
@@ -66,6 +67,7 @@ __all__ = [
     "ClinicalImpressionContainer",
     "CommunicationContainer",
     "CommunicationRequestContainer",
+    "CompositionContainer",
     "ConditionContainer",
     "ConsentContainer",
     "DetectedIssueContainer",

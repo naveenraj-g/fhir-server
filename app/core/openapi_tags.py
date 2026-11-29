@@ -52,6 +52,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "Compositions",
+        "description": (
+            "FHIR R4 Composition resources — the header and sections of a clinical document: "
+            "type, subject, authors, attesters, events and the data each section refers to."
+        ),
+    },
+    {
         "name": "Observations",
         "description": (
             "FHIR R4 Observation resources — measurements and clinical findings such as vital signs, "

@@ -54,6 +54,7 @@ from app.repository._communication_revinclude import (
     column_communication_revincludes,
     reference_communication_revincludes,
 )
+from app.repository._composition_revinclude import reference_composition_revincludes
 from app.repository._condition_revinclude import asserter_condition_revincludes
 from app.repository._consent_revinclude import reference_consent_revincludes
 from app.repository._detected_issue_revinclude import column_issue_revincludes
@@ -757,6 +758,11 @@ def practitioner_role_search() -> SearchRegistry:
         ),
         # Schedule.actor points here (Appointment, ... will add theirs when rebuilt).
         revincludes=(
+            *reference_composition_revincludes(
+                ("author", "attester"),
+                "PractitionerRole",
+                lambda x: x.practitioner_role_id,
+            ),
             *column_measure_report_revincludes(
                 ("subject",),
                 "subject",

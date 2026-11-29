@@ -50,6 +50,7 @@ from app.repository._communication_request_revinclude import (
     column_communication_request_revincludes,
 )
 from app.repository._communication_revinclude import column_communication_revincludes
+from app.repository._composition_revinclude import column_composition_revincludes
 from app.repository._condition_revinclude import encounter_condition_revincludes
 from app.repository._diagnostic_report_revinclude import encounter_report_revincludes
 from app.repository._document_reference_revinclude import (
@@ -960,6 +961,9 @@ def encounter_search() -> SearchRegistry:
         ),
         # An Encounter that is part of another one points back at it.
         revincludes=(
+            *column_composition_revincludes(
+                ("encounter",), "encounter", "Encounter", lambda x: x.encounter_id
+            ),
             *column_communication_request_revincludes(
                 ("encounter",), "encounter", "Encounter", lambda x: x.encounter_id
             ),

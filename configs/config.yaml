@@ -230,6 +230,7 @@ routes:
     - device
     - substance
     - provenance
+    - composition
     # - diagnostic_report
     # - document_reference
     # - encounter

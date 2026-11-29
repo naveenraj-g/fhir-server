@@ -27,6 +27,7 @@ from app.models.care_team import CareTeamModel
 from app.models.clinical_impression import ClinicalImpressionModel
 from app.models.communication import CommunicationModel
 from app.models.communication_request import CommunicationRequestModel
+from app.models.composition import CompositionModel
 from app.models.condition import ConditionModel
 from app.models.consent import ConsentModel
 from app.models.detected_issue import DetectedIssueModel
@@ -155,6 +156,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Device": (DeviceModel, "device_id"),
     "Substance": (SubstanceModel, "substance_id"),
     "Provenance": (ProvenanceModel, "provenance_id"),
+    "Composition": (CompositionModel, "composition_id"),
     "RelatedPerson": (RelatedPersonModel, "related_person_id"),
     "Task": (TaskModel, "task_id"),
     "Goal": (GoalModel, "goal_id"),

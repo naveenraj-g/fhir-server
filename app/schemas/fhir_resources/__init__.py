@@ -24,6 +24,7 @@ from app.schemas.fhir_resources.communication_request import (
     CommunicationRequest,
     CommunicationRequestPatch,
 )
+from app.schemas.fhir_resources.composition import Composition, CompositionPatch
 from app.schemas.fhir_resources.condition import Condition, ConditionPatch
 from app.schemas.fhir_resources.consent import Consent, ConsentPatch
 from app.schemas.fhir_resources.detected_issue import DetectedIssue, DetectedIssuePatch
@@ -144,6 +145,8 @@ __all__ = [
     "CommunicationPatch",
     "CommunicationRequest",
     "CommunicationRequestPatch",
+    "Composition",
+    "CompositionPatch",
     "Condition",
     "ConditionPatch",
     "Consent",

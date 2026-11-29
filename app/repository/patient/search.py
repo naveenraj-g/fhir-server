@@ -72,6 +72,10 @@ from app.repository._communication_revinclude import (
     column_communication_revincludes,
     reference_communication_revincludes,
 )
+from app.repository._composition_revinclude import (
+    column_composition_revincludes,
+    reference_composition_revincludes,
+)
 from app.repository._condition_revinclude import (
     asserter_condition_revincludes,
     subject_condition_revincludes,
@@ -975,6 +979,12 @@ def patient_search() -> SearchRegistry:
         # general-practitioner / organization are declared on Practitioner,
         # PractitionerRole and Organization.
         revincludes=(
+            *column_composition_revincludes(
+                ("subject", "patient"), "subject", "Patient", lambda x: x.patient_id
+            ),
+            *reference_composition_revincludes(
+                ("author", "attester"), "Patient", lambda x: x.patient_id
+            ),
             *column_device_revincludes(
                 ("patient",), "patient", "Patient", lambda x: x.patient_id
             ),

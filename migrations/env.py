@@ -27,6 +27,7 @@ import app.models.care_team
 import app.models.clinical_impression
 import app.models.communication
 import app.models.communication_request
+import app.models.composition
 import app.models.condition
 import app.models.consent
 import app.models.detected_issue

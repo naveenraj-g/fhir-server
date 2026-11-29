@@ -57,6 +57,7 @@ from app.repository._communication_revinclude import (
     column_communication_revincludes,
     reference_communication_revincludes,
 )
+from app.repository._composition_revinclude import reference_composition_revincludes
 from app.repository._condition_revinclude import asserter_condition_revincludes
 from app.repository._consent_revinclude import reference_consent_revincludes
 from app.repository._document_reference_revinclude import (
@@ -681,6 +682,9 @@ def related_person_search() -> SearchRegistry:
         # What points at a RelatedPerson: Appointment / AppointmentResponse actors, Encounter
         # participants and Patient.link.
         revincludes=(
+            *reference_composition_revincludes(
+                ("author", "attester"), "RelatedPerson", lambda x: x.related_person_id
+            ),
             *column_measure_report_revincludes(
                 ("subject",), "subject", "RelatedPerson", lambda x: x.related_person_id
             ),
