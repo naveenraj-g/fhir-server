@@ -355,10 +355,10 @@ async def test_bad_chains_are_400(client, world):
         await _status(client, **{"author.family": "x"}) == 400
     )  # an untyped multi-target cannot be chained
     assert (
-        await _status(client, **{"author:Device.model": "x"}) == 400
-    )  # Device is not searchable here
+        await _status(client, **{"author:Device.colour": "x"}) == 400
+    )  # Device has no such parameter
     assert (
-        await _status(client, **{"implicated:Device.status": "x"}) == 400
+        await _status(client, **{"implicated:DeviceRequest.status": "x"}) == 400
     )  # a valid R4 type, but not a resource built here (nothing to follow)
     assert (
         await _status(client, **{"implicated:Banana.status": "x"}) == 400

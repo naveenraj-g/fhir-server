@@ -1014,6 +1014,12 @@ def observation_search() -> SearchRegistry:
                 "Encounter",
                 _include_column("encounter", "Encounter"),
             ),
+            IncludeTarget(
+                "Observation",
+                "device",
+                "Device",
+                _include_column("device", "Device"),
+            ),
             *table_includes("based-on"),
             *table_includes("part-of"),
             *table_includes("focus"),

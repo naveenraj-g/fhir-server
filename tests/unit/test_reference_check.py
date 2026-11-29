@@ -61,7 +61,7 @@ def test_finds_references_inside_contained_resources():
         "Patient/",  # empty id
         "patient/1",  # not a resource type name
         "Goal/460001",  # a type this server does not have (here: not in TYPES)
-        "Device/5",  # likewise
+        "Substance/5",  # likewise
         "just text",
         "",
     ],
@@ -122,4 +122,4 @@ def test_checkable_types_are_the_rebuilt_content_based_resources():
     } <= types
     # the registry still lists old resources whose routes are off: not checked yet
     # not a resource this server has at all
-    assert "Device" not in types
+    assert "Substance" not in types

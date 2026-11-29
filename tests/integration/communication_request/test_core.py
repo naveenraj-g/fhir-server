@@ -344,15 +344,15 @@ async def test_create_payload_reference_note_author_and_assigner_must_exist(clie
 
 
 async def test_create_unmodeled_targets_are_not_checked(client):
-    """Device and DeviceRequest are not resources on this server: stored as sent."""
+    """Device senders, requesters and recipients that exist are accepted and stored as sent."""
     body = communication_request_body(
-        sender={"reference": "Device/999999"},
-        requester={"reference": "Device/999997"},
-        recipient=[{"reference": "Device/999998"}],
+        sender={"reference": "Device/5"},
+        requester={"reference": "Device/7"},
+        recipient=[{"reference": "Device/6"}],
     )
     resp = await client.post(BASE + "/", json=body)
     assert resp.status_code == 201, resp.text
-    assert resp.json()["sender"] == {"reference": "Device/999999"}
+    assert resp.json()["sender"] == {"reference": "Device/5"}
 
 
 async def test_create_absolute_and_logical_references_not_resolved(client):

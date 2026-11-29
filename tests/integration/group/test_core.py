@@ -259,13 +259,13 @@ async def test_create_members_must_exist(client):
 async def test_create_device_and_substance_members_are_not_checked(client):
     body = group_body(
         member=[
-            {"entity": {"reference": "Device/999999"}},
+            {"entity": {"reference": "Device/5"}},
             {"entity": {"reference": "Substance/999999"}},
         ]
     )
     resp = await client.post(BASE + "/", json=body)
     assert resp.status_code == 201, resp.text
-    assert resp.json()["member"][0]["entity"] == {"reference": "Device/999999"}
+    assert resp.json()["member"][0]["entity"] == {"reference": "Device/5"}
 
 
 async def test_create_characteristic_value_reference_is_checked_for_rebuilt_types(

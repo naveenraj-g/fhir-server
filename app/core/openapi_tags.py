@@ -31,6 +31,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "Devices",
+        "description": (
+            "FHIR R4 Device resources — medical equipment, implants and software: type, names, "
+            "identifiers, UDI, manufacturer, owner, location and the patient a device is used on."
+        ),
+    },
+    {
         "name": "Observations",
         "description": (
             "FHIR R4 Observation resources — measurements and clinical findings such as vital signs, "

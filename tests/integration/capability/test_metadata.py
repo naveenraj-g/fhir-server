@@ -15,6 +15,7 @@ from app.repository.communication_request.search import communication_request_se
 from app.repository.condition.search import condition_search
 from app.repository.consent.search import consent_search
 from app.repository.detected_issue.search import detected_issue_search
+from app.repository.device.search import device_search
 from app.repository.diagnostic_report.search import diagnostic_report_search
 from app.repository.document_reference.search import document_reference_search
 from app.repository.encounter.search import encounter_search
@@ -106,6 +107,7 @@ async def test_search_params_match_registries(client):
         ),
         "goal": ("Goal", goal_search()),
         "flag": ("Flag", flag_search()),
+        "device": ("Device", device_search()),
         "consent": ("Consent", consent_search()),
         "communication": ("Communication", communication_search()),
         "activity_definition": (

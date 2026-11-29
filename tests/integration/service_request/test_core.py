@@ -352,10 +352,10 @@ async def test_create_subject_is_checked_for_a_patient_or_location_only(client):
     assert (await client.post(BASE + "/", json=ok)).status_code == 201
     missing = {**ok, "subject": {"reference": "Location/999999"}}
     assert (await client.post(BASE + "/", json=missing)).status_code == 422
-    # a Group is checked (Group/430001 is seeded); a Device is not rebuilt: stored as sent
+    # a Group is checked (Group/430001 is seeded); a Device (seeded) is accepted
     group_missing = {**ok, "subject": {"reference": "Group/999999"}}
     assert (await client.post(BASE + "/", json=group_missing)).status_code == 422
-    for stored in ("Group/430001", "Device/999999"):
+    for stored in ("Group/430001", "Device/5"):
         body = {**ok, "subject": {"reference": stored}}
         resp = await client.post(BASE + "/", json=body)
         assert resp.status_code == 201, (stored, resp.text)
@@ -417,9 +417,9 @@ async def test_create_requester_and_performer_must_exist(client, patient):
 async def test_create_unmodeled_requesters_and_performers_not_checked(client, patient):
     body = service_request_body(
         patient,
-        requester={"reference": "Device/999999"},
+        requester={"reference": "Device/5"},
         performer=[
-            {"reference": "Device/999999"},
+            {"reference": "Device/5"},
         ],
     )
     assert (await client.post(BASE + "/", json=body)).status_code == 201
@@ -496,7 +496,7 @@ async def test_create_supporting_info_is_checked_for_rebuilt_types(client, patie
     )
     assert (await client.post(BASE + "/", json=missing)).status_code == 422
     stored = service_request_body(
-        patient, supportingInfo=[{"reference": "Device/999999"}]
+        patient, supportingInfo=[{"reference": "DeviceRequest/999999"}]
     )
     assert (await client.post(BASE + "/", json=stored)).status_code == 201
 

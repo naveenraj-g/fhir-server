@@ -428,8 +428,8 @@ async def test_bad_chains_are_400(client, world):
         await _status(client, **{"subject:Group.name": "x"}) == 400
     )  # Group is not searchable here
     assert (
-        await _status(client, **{"performer:Device.model": "x"}) == 400
-    )  # likewise Device
+        await _status(client, **{"performer:Device.colour": "x"}) == 400
+    )  # Device has no such parameter
     assert (
         await _status(client, **{"risk.x": "y"}) == 400
     )  # a token cannot be chained through

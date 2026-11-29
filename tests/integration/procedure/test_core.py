@@ -315,7 +315,7 @@ async def test_create_recorder_and_asserter_are_checked_for_all_four_types(
         assert resp.status_code == 422, (missing, resp.text)
 
 
-async def test_create_performer_actor_is_checked_except_for_a_device(client, patient):
+async def test_create_performer_actor_must_exist(client, patient):
     practitioner = await create_practitioner(client)
     role = await create_practitioner_role(client)
     organization = await create_organization(client)
@@ -326,7 +326,7 @@ async def test_create_performer_actor_is_checked_except_for_a_device(client, pat
         f"Organization/{organization}",
         f"Patient/{patient}",
         f"RelatedPerson/{related_person}",
-        "Device/999999",
+        "Device/5",
     ):
         resp = await client.post(
             BASE + "/",
@@ -335,8 +335,9 @@ async def test_create_performer_actor_is_checked_except_for_a_device(client, pat
         assert resp.status_code == 201, (
             ref,
             resp.text,
-        )  # a Device is not a resource here: stored as sent
+        )
     for missing in (
+        "Device/999999",
         "Practitioner/999999",
         "PractitionerRole/999999",
         "Organization/999999",
@@ -450,8 +451,8 @@ async def test_create_unrebuilt_targets_are_not_checked(client, patient):
     body = procedure_body(
         patient,
         report=[{"reference": "Composition/999999"}],
-        usedReference=[{"reference": "Device/999999"}],
-        partOf=[{"reference": "Device/999999"}],
+        usedReference=[{"reference": "Substance/999999"}],
+        partOf=[{"reference": "DeviceRequest/999999"}],
     )
     assert (await client.post(BASE + "/", json=body)).status_code == 201
 

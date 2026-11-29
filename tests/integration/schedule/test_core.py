@@ -177,14 +177,13 @@ async def test_create_identifier_assigner_must_exist(client):
     assert (await client.post(BASE + "/", json=body)).status_code == 422
 
 
-async def test_create_patient_and_related_person_actors_must_exist_a_device_is_not_checked(
+async def test_create_patient_related_person_and_device_actors_must_exist(
     client,
 ):
-    """A Patient / RelatedPerson actor is a resource here, so it must exist; a Device is not a
-    resource on this server, so there is nothing to resolve: stored as sent."""
+    """A Patient, RelatedPerson or Device actor is a resource here, so it must exist."""
     patient = await create_patient(client)
     related = await create_related_person(client, related_person_body(patient))
-    for ref in (f"Patient/{patient}", f"RelatedPerson/{related}", "Device/999999"):
+    for ref in (f"Patient/{patient}", f"RelatedPerson/{related}", "Device/5"):
         resp = await client.post(
             BASE + "/", json={**MINIMAL, "actor": [{"reference": ref}]}
         )

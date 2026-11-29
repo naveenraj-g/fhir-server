@@ -749,8 +749,8 @@ async def test_bad_chains_are_400(client, world):
         await _status(client, **{"subject:Group.name": "x"}) == 400
     )  # Group is not searchable here
     assert (
-        await _status(client, **{"device:Device.model": "x"}) == 400
-    )  # likewise Device
+        await _status(client, **{"device:DeviceMetric.type": "x"}) == 400
+    )  # not built
     assert (
         await _status(client, **{"based-on:DeviceRequest.status": "x"}) == 400
     )  # not built yet

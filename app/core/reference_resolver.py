@@ -30,6 +30,7 @@ from app.models.communication_request import CommunicationRequestModel
 from app.models.condition import ConditionModel
 from app.models.consent import ConsentModel
 from app.models.detected_issue import DetectedIssueModel
+from app.models.device import DeviceModel
 from app.models.diagnostic_report import DiagnosticReportModel
 from app.models.document_reference import DocumentReferenceModel
 from app.models.encounter import EncounterModel
@@ -149,6 +150,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Consent": (ConsentModel, "consent_id"),
     "AllergyIntolerance": (AllergyIntoleranceModel, "allergy_intolerance_id"),
     "Flag": (FlagModel, "flag_id"),
+    "Device": (DeviceModel, "device_id"),
     "RelatedPerson": (RelatedPersonModel, "related_person_id"),
     "Task": (TaskModel, "task_id"),
     "Goal": (GoalModel, "goal_id"),

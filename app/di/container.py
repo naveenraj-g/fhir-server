@@ -14,6 +14,7 @@ from app.di.modules import (
     ConditionContainer,
     ConsentContainer,
     DetectedIssueContainer,
+    DeviceContainer,
     DiagnosticReportContainer,
     DocumentReferenceContainer,
     EncounterContainer,
@@ -301,6 +302,11 @@ class Container(containers.DeclarativeContainer):
 
     related_person = providers.Container(
         RelatedPersonContainer,
+        core=core,
+    )
+
+    device = providers.Container(
+        DeviceContainer,
         core=core,
     )
 

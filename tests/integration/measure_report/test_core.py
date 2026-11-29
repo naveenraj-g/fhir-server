@@ -251,12 +251,12 @@ async def test_unmodeled_targets_are_stored_as_sent(client):
     resp = await client.post(
         BASE + "/",
         json=measure_report_body(
-            subject={"reference": "Device/999999"},
+            subject={"reference": "Device/5"},
             group=[{"population": [{"subjectResults": {"reference": "List/999999"}}]}],
         ),
     )
     assert resp.status_code == 201, resp.text
-    assert resp.json()["subject"] == {"reference": "Device/999999"}
+    assert resp.json()["subject"] == {"reference": "Device/5"}
 
 
 async def test_absolute_and_logical_references_not_resolved(client):

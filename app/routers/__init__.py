@@ -27,6 +27,7 @@ from . import communication_request as communication_request
 from . import condition as condition
 from . import consent as consent
 from . import detected_issue as detected_issue
+from . import device as device
 from . import diagnostic_report as diagnostic_report
 from . import document_reference as document_reference
 from . import encounter as encounter
@@ -82,6 +83,7 @@ __all__ = [
     "condition",
     "consent",
     "detected_issue",
+    "device",
     "diagnostic_report",
     "discover_routers",
     "document_reference",

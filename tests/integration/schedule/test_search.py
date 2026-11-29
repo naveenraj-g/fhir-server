@@ -11,6 +11,7 @@ and POST _search.
 
 import pytest
 
+from tests.helpers.devices import seed_devices
 from tests.integration.patient.support import create_patient
 from tests.integration.schedule.support import (
     BASE,
@@ -430,7 +431,7 @@ async def test_actor_chaining_through_a_typed_actor(client, world):
 
 
 async def test_actor_chaining_needs_a_supported_type(client, world):
-    for key in ("actor.family", "actor:Device.manufacturer", "actor:Banana.family"):
+    for key in ("actor.family", "actor:Device.colour", "actor:Banana.family"):
         resp = await client.get(BASE + "/", params={key: "x"})
         assert resp.status_code == 400, key  # untyped, or not searchable on this server
     # Patient is a rebuilt resource now, so the chain is followed.
@@ -485,7 +486,7 @@ async def test_include_star_and_dedup(client, world):
 async def test_unsupported_include_is_400(client, world):
     for value in (
         "Schedule:bogus",
-        "Schedule:actor:Device",
+        "Schedule:actor:Banana",
         "Patient:actor",
         "Schedule",
     ):
@@ -543,9 +544,10 @@ async def test_revinclude_schedules_from_a_patient_and_a_related_person(client, 
 
 
 async def test_revinclude_matches_the_actor_type_not_just_the_number(client, world):
-    """A Schedule whose *Device* actor (not a resource here, so stored as sent) has number N must
-    not be pulled in for a Location that happens to have id N."""
+    """A Schedule whose *Device* actor has number N must not be pulled in for a Location that
+    happens to have id N."""
     loc = world["loc"]
+    await seed_devices(client, (loc,))
     patient_schedule = await create_schedule(
         client, {"actor": [{"reference": f"Device/{loc}"}]}
     )

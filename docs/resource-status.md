@@ -2,7 +2,7 @@
 
 The single record of which FHIR R4 resources are built on the current architecture, what each one serves, and what is still open. **Update it in the same commit as any change to a resource** (see [Keeping this file current](#keeping-this-file-current)).
 
-_Last updated: 2026-11-29, after removing `Resource`, `DomainResource` and `Parameters` from the `Reference(Any)` search targets (live HL7 audit passes again)._
+_Last updated: 2026-11-29, after adding Device (a new resource) and wiring every reference that can name it._
 
 ## Architecture in one line
 
@@ -10,12 +10,13 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 ---
 
-## 1. Rebuilt on the current architecture (52)
+## 1. Rebuilt on the current architecture (53)
 
 "Params" is the number of R4 search parameters served, excluding the common `_id` and `_lastUpdated` that every resource also has (read from each `SearchRegistry`).
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
+| 53 | Device | `/devices` | 12 | 630000 | `a3d6f9b2c814` | _pending_ | **New resource** (not a rebuild). `device-name` is a string search over `deviceName.name`, `type.coding.display` and `type.text`; `udi-carrier` / `udi-di`; `model` reads `modelNumber`; `url` is a `uri` search; `patient`, `organization` (`owner`) and `location` are single-target column references. A `Device/<id>` is now existence-checked, chained and `_include`d everywhere an element can name it, with the matching `_revinclude`s |
 | 1 | Organization | `/organizations` | 13 | 190000 | `5b1969c2ec19` | `19a2298` | `partOf` hierarchy (`:above`/`:below`), `endpoint`, chaining |
 | 2 | Location | `/locations` | 15 | 230000 | `8c41d2e7a9b3` | `19a2298` | `near` search, `partOf` hierarchy |
 | 3 | Practitioner | `/practitioners` | 17 | 30000 | `a7d3f19c2b64` | `b7eebe8` | `user_id` link (`PUT/DELETE /{id}/user`), `/me` |
@@ -83,7 +84,7 @@ stored FHIR document and checks **every** relative `Type/<id>` reference, wherev
 | Reference | What happens |
 |---|---|
 | relative `Type/<id>` of a **rebuilt** resource (the `RESOURCE_REGISTRY` types with a content-based model) | must exist in the caller's org, otherwise **422** naming the element (`activity[1].detail.performer[0]: referenced CareTeam/999999 does not exist`) |
-| absolute URL, `#contained`, only `identifier` / `type` / `display`, or a type this server does not have (Device, DeviceRequest, ... — the registry also still lists old, not-yet-rebuilt resources whose routes are off) | stored as sent |
+| absolute URL, `#contained`, only `identifier` / `type` / `display`, or a type this server does not have (DeviceRequest, Substance, ... — the registry also still lists old, not-yet-rebuilt resources whose routes are off) | stored as sent |
 | right type for the element? (`Observation/1` in `CarePlan.subject`) | **not checked here** — the `java_validator` backend rejects it; the native JSON-schema check (and so the Java fallback) does not |
 
 Registering a rebuilt resource in `RESOURCE_REGISTRY` is all it takes for every other resource to check references to it.
@@ -109,6 +110,7 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | Appointment operations | `$find` / `$book` not built; to be decided after reading the Medplum scheduling docs | Appointment |
 | fhir-gql | The GraphQL half (types, translators for **both** connectors, queries and mutations) is deferred until every fhir-server resource is done | `D:\code\work\projects\fhir-gql` |
 | Common search parameters | `_tag`, `_profile`, `_security`, `_source`, `_text`, `_content`, `_list`, `_has`, `_type`, `_filter` are ignored (reported in an `outcome` entry) | `docs/search-architecture/pending-search-capabilities.md` |
+| Device references | `Observation.device` may name a DeviceMetric and `Device.definition` a DeviceDefinition (neither is built): stored as sent. Rows below that say a Device is stored as sent are superseded. The fhir-gql gateway does not serve Device yet | Device |
 | ClinicalImpression references | No `:supporting-info` / `:finding-ref` revinclude | ClinicalImpression, Condition |
 | DetectedIssue references | No `:implicated` revinclude (a DetectedIssue cannot be found from the resources it implicates) | DetectedIssue |
 | Observation as a target | Done for every element that names an Observation as an R4 target (existence check, chaining, `_include`, and the `_revinclude` on Observation). `RiskAssessment.basis` (Reference(Any)) has no search parameter in R4, so it is existence-checked only; no `:supporting-info` / `:implicated` / `:information` revinclude | Condition, RiskAssessment |

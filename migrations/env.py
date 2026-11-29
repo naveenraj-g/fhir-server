@@ -30,6 +30,7 @@ import app.models.communication_request
 import app.models.condition
 import app.models.consent
 import app.models.detected_issue
+import app.models.device
 import app.models.diagnostic_report
 import app.models.document_reference
 import app.models.encounter

@@ -536,12 +536,13 @@ async def test_include_narrowed_params(client, world):
     assert _of_type(bundle, "Practitioner", "include") == set()
 
 
-async def test_include_nothing_for_actors_that_are_not_resources(client, world):
+async def test_include_a_device_actor_and_nothing_for_a_bare_one(client, world):
     bundle = await _search(
         client, _id=str(world["dev"]), _include="AppointmentResponse:actor"
     )
     assert {e["resource"]["resourceType"] for e in bundle["entry"]} == {
-        "AppointmentResponse"
+        "AppointmentResponse",
+        "Device",
     }
     bare = await _search(
         client, _id=str(world["bare"]), _include="AppointmentResponse:actor"

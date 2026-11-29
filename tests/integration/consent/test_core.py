@@ -326,14 +326,15 @@ async def test_create_identifier_assigner_must_exist(client):
 
 
 async def test_create_unmodeled_targets_are_not_checked(client):
-    """A Contract source and a Device actor are not resources here: stored as sent."""
+    """A Contract source is not a resource here (stored as sent); a Device actor that exists is
+    accepted."""
     body = consent_body(
         sourceReference={"reference": "Contract/999999"},
         provision={
             "actor": [
                 {
                     "role": concept(ACTION, "x"),
-                    "reference": {"reference": "Device/999999"},
+                    "reference": {"reference": "Device/5"},
                 }
             ]
         },

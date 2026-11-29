@@ -273,9 +273,9 @@ async def test_create_subject_is_checked_for_a_patient_or_location_only(client):
     group_missing = {"subject": {"reference": "Group/999999"}}
     assert (await client.post(BASE + "/", json=group_missing)).status_code == 422
     for stored in (
-        "Device/999999",
+        "Device/5",
         "Substance/999999",
-    ):  # not rebuilt: stored as sent
+    ):  # a real Device; Substance is not built
         resp = await client.post(BASE + "/", json={"subject": {"reference": stored}})
         assert resp.status_code == 201, (stored, resp.text)
         assert resp.json()["subject"] == {"reference": stored}

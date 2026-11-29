@@ -227,6 +227,7 @@ routes:
     # - condition
     # - consent
     # - detected_issue
+    - device
     # - diagnostic_report
     # - document_reference
     # - encounter

@@ -244,17 +244,16 @@ async def test_create_identifier_assigner_must_exist(client):
 
 
 async def test_create_unmodeled_targets_are_not_checked(client):
-    """A Device author is not a resource here: stored as sent. A PlanDefinition subject is one now
-    (rebuilt), so a missing one is a 422."""
+    """A Device author that exists is accepted. A missing PlanDefinition subject is a 422."""
     stored = await client.post(
         BASE + "/",
         json=flag_body(
             {"reference": "https://other.example.org/fhir/Patient/7"},
-            author={"reference": "Device/999999"},
+            author={"reference": "Device/5"},
         ),
     )
     assert stored.status_code == 201, stored.text
-    assert stored.json()["author"] == {"reference": "Device/999999"}
+    assert stored.json()["author"] == {"reference": "Device/5"}
     resp = await client.post(
         BASE + "/",
         json=flag_body({"reference": "PlanDefinition/999999"}),

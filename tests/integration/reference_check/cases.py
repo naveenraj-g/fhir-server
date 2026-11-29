@@ -27,6 +27,7 @@ from tests.integration.communication_request.support import (
 from tests.integration.condition.support import condition_body
 from tests.integration.consent.support import consent_body
 from tests.integration.detected_issue.support import issue_body
+from tests.integration.device.support import device_body
 from tests.integration.diagnostic_report.support import report_body
 from tests.integration.document_reference.support import document_body
 from tests.integration.encounter.support import encounter_body
@@ -143,6 +144,7 @@ CASES = {
     ),
     "Goal": (f"{API}/goals", _fixed(goal_body)),
     "Flag": (f"{API}/flags", _fixed(flag_body)),
+    "Device": (f"{API}/devices", _fixed(device_body)),
     "Consent": (f"{API}/consents", _fixed(consent_body)),
     "Measure": (f"{API}/measures", _fixed(measure_body)),
     "MeasureReport": (f"{API}/measure-reports", _fixed(measure_report_body)),

@@ -422,8 +422,8 @@ async def test_create_requester_performer_recorder_reporter_must_exist(client, p
 async def test_create_unmodeled_requesters_and_performers_not_checked(client, patient):
     body = medication_request_body(
         patient,
-        requester={"reference": "Device/999999"},
-        performer={"reference": "Device/999998"},
+        requester={"reference": "Device/5"},
+        performer={"reference": "Device/6"},
     )
     assert (await client.post(BASE + "/", json=body)).status_code == 201
 
@@ -513,7 +513,7 @@ async def test_create_supporting_information_is_checked_for_rebuilt_types(
     )
     assert (await client.post(BASE + "/", json=missing)).status_code == 422
     stored = medication_request_body(
-        patient, supportingInformation=[{"reference": "Device/999999"}]
+        patient, supportingInformation=[{"reference": "DeviceRequest/999999"}]
     )
     assert (await client.post(BASE + "/", json=stored)).status_code == 201
 

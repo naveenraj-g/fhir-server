@@ -10,6 +10,7 @@ from .communication_request import CommunicationRequestContainer
 from .condition import ConditionContainer
 from .consent import ConsentContainer
 from .detected_issue import DetectedIssueContainer
+from .device import DeviceContainer
 from .diagnostic_report import DiagnosticReportContainer
 from .document_reference import DocumentReferenceContainer
 from .encounter import EncounterContainer
@@ -66,6 +67,7 @@ __all__ = [
     "ConditionContainer",
     "ConsentContainer",
     "DetectedIssueContainer",
+    "DeviceContainer",
     "DiagnosticReportContainer",
     "DocumentReferenceContainer",
     "EncounterContainer",

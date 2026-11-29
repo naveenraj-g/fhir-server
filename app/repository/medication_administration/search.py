@@ -639,6 +639,7 @@ def medication_administration_search() -> SearchRegistry:
             *column_includes("medication", "medication", MEDICATION_TYPES),
             *column_includes("request", "request", REQUEST_TYPES),
             *table_includes("performer"),
+            *table_includes("device"),
         ),
         # Filled in by the registries of the resources an administration points at
         # (see app.repository._medication_administration_revinclude).

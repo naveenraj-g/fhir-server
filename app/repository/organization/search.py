@@ -56,6 +56,7 @@ from app.repository._communication_revinclude import (
     reference_communication_revincludes,
 )
 from app.repository._consent_revinclude import reference_consent_revincludes
+from app.repository._device_revinclude import column_device_revincludes
 from app.repository._document_reference_revinclude import (
     column_document_reference_revincludes,
     reference_document_reference_revincludes,
@@ -704,6 +705,9 @@ def organization_search() -> SearchRegistry:
             IncludeTarget("Organization", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *column_device_revincludes(
+                ("organization",), "owner", "Organization", lambda x: x.organization_id
+            ),
             *column_measure_report_revincludes(
                 ("reporter",), "reporter", "Organization", lambda x: x.organization_id
             ),

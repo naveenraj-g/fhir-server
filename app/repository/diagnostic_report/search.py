@@ -762,6 +762,12 @@ def diagnostic_report_search() -> SearchRegistry:
             ),
             IncludeTarget(
                 "DiagnosticReport",
+                "subject",
+                "Device",
+                _include_column("subject", "Device"),
+            ),
+            IncludeTarget(
+                "DiagnosticReport",
                 "encounter",
                 "Encounter",
                 _include_column("encounter", "Encounter"),

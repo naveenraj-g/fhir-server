@@ -295,13 +295,13 @@ async def test_create_encounter_and_condition_must_exist(client, patient):
         assert resp.status_code == 422, (element, resp.text)
 
 
-async def test_create_performer_is_checked_except_a_device(client, patient):
+async def test_create_performer_must_exist(client, patient):
     practitioner = await create_practitioner(client)
     role = await create_practitioner_role(client)
     for ref in (
         f"Practitioner/{practitioner}",
         f"PractitionerRole/{role}",
-        "Device/999999",
+        "Device/5",
     ):
         resp = await client.post(
             BASE + "/", json=assessment_body(patient, performer={"reference": ref})
@@ -309,8 +309,12 @@ async def test_create_performer_is_checked_except_a_device(client, patient):
         assert resp.status_code == 201, (
             ref,
             resp.text,
-        )  # a Device is not a resource here: stored as sent
-    for missing in ("Practitioner/999999", "PractitionerRole/999999"):
+        )
+    for missing in (
+        "Practitioner/999999",
+        "PractitionerRole/999999",
+        "Device/999999",
+    ):
         resp = await client.post(
             BASE + "/", json=assessment_body(patient, performer={"reference": missing})
         )
@@ -346,12 +350,12 @@ async def test_create_reference_any_elements_are_checked_for_rebuilt_types(
     client, patient
 ):
     """basedOn, parent and basis are Reference(Any): a rebuilt type must exist, a type this
-    server does not have (a Device, a DeviceRequest) is stored as sent."""
+    server does not have (a Substance, a DeviceRequest) is stored as sent."""
     stored = assessment_body(
         patient,
-        basedOn={"reference": "Device/999998"},
-        parent={"reference": "Device/999999"},
-        basis=[{"reference": "Device/999997"}],
+        basedOn={"reference": "DeviceRequest/999998"},
+        parent={"reference": "DeviceRequest/999999"},
+        basis=[{"reference": "Substance/999997"}],
     )
     assert (await client.post(BASE + "/", json=stored)).status_code == 201
     for element, ref in (

@@ -238,13 +238,13 @@ async def test_create_patient_in_another_org_is_rejected(client, other_client):
     assert (await client.post(BASE + "/", json=issue_body(theirs))).status_code == 422
 
 
-async def test_create_author_is_checked_except_a_device(client, patient):
+async def test_create_author_must_exist(client, patient):
     practitioner = await create_practitioner(client)
     role = await create_practitioner_role(client)
     for ref in (
         f"Practitioner/{practitioner}",
         f"PractitionerRole/{role}",
-        "Device/999999",
+        "Device/5",
     ):
         resp = await client.post(
             BASE + "/", json=issue_body(patient, author={"reference": ref})
@@ -252,8 +252,12 @@ async def test_create_author_is_checked_except_a_device(client, patient):
         assert resp.status_code == 201, (
             ref,
             resp.text,
-        )  # a Device is not a resource here: stored as sent
-    for missing in ("Practitioner/999999", "PractitionerRole/999999"):
+        )
+    for missing in (
+        "Practitioner/999999",
+        "PractitionerRole/999999",
+        "Device/999999",
+    ):
         resp = await client.post(
             BASE + "/", json=issue_body(patient, author={"reference": missing})
         )
