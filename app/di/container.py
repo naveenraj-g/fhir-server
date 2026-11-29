@@ -46,6 +46,7 @@ from app.di.modules import (
     PractitionerContainer,
     PractitionerRoleContainer,
     ProcedureContainer,
+    ProvenanceContainer,
     QuestionnaireContainer,
     QuestionnaireResponseContainer,
     RelatedPersonContainer,
@@ -303,6 +304,11 @@ class Container(containers.DeclarativeContainer):
 
     related_person = providers.Container(
         RelatedPersonContainer,
+        core=core,
+    )
+
+    provenance = providers.Container(
+        ProvenanceContainer,
         core=core,
     )
 

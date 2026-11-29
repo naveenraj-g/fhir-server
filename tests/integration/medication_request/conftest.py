@@ -5,6 +5,7 @@ from app.main import app
 from tests.conftest import make_test_user
 from tests.helpers.devices import seed_devices
 from tests.helpers.groups import seed_groups
+from tests.helpers.provenances import seed_provenances
 
 # The medication request's own scopes, plus the scopes the tests need to create the resources
 # around it (its subject, encounter, requester, performer, medication, reasons, issues) and the
@@ -68,3 +69,9 @@ async def _seeded_groups(_set_permissions, client):
 async def _seeded_devices(client):
     """The literal `Device/<id>`s this suite references are real rows."""
     await seed_devices(client)
+
+
+@pytest.fixture(autouse=True)
+async def _seeded_provenances(client):
+    """The literal `Provenance/<id>`s this suite references are real rows."""
+    await seed_provenances(client)

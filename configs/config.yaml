@@ -229,6 +229,7 @@ routes:
     # - detected_issue
     - device
     - substance
+    - provenance
     # - diagnostic_report
     # - document_reference
     # - encounter

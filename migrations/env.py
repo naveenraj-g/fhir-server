@@ -62,6 +62,7 @@ import app.models.plan_definition
 import app.models.practitioner
 import app.models.practitioner_role
 import app.models.procedure
+import app.models.provenance
 import app.models.questionnaire
 import app.models.questionnaire_response
 import app.models.related_person

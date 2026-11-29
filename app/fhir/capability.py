@@ -68,6 +68,7 @@ from app.repository.plan_definition.search import plan_definition_search
 from app.repository.practitioner.search import practitioner_search
 from app.repository.practitioner_role.search import practitioner_role_search
 from app.repository.procedure.search import procedure_search
+from app.repository.provenance.search import provenance_search
 from app.repository.questionnaire.search import questionnaire_search
 from app.repository.questionnaire_response.search import questionnaire_response_search
 from app.repository.related_person.search import related_person_search
@@ -100,6 +101,7 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
     "flag": flag_search,
     "device": device_search,
     "substance": substance_search,
+    "provenance": provenance_search,
     "consent": consent_search,
     "communication": communication_search,
     "activity_definition": activity_definition_search,
@@ -194,8 +196,8 @@ def _resource_entry(resource_type: str, registry: SearchRegistry) -> dict:
     }
     if registry.includes:
         entry["searchInclude"] = _include_strings(registry.includes)
-    if registry.revincludes:
-        entry["searchRevInclude"] = _include_strings(registry.revincludes)
+    if registry.all_revincludes:
+        entry["searchRevInclude"] = _include_strings(registry.all_revincludes)
     return entry
 
 

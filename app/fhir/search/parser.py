@@ -278,7 +278,9 @@ def _apply_result_param(
                 key,
                 f"Modifier ':{modifier}' is not supported on {base} (use :iterate).",
             )
-        supported = registry.includes if base == "_include" else registry.revincludes
+        supported = (
+            registry.includes if base == "_include" else registry.all_revincludes
+        )
         specs = _parse_includes(
             key,
             value,

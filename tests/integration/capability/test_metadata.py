@@ -52,6 +52,7 @@ from app.repository.plan_definition.search import plan_definition_search
 from app.repository.practitioner.search import practitioner_search
 from app.repository.practitioner_role.search import practitioner_role_search
 from app.repository.procedure.search import procedure_search
+from app.repository.provenance.search import provenance_search
 from app.repository.questionnaire.search import questionnaire_search
 from app.repository.questionnaire_response.search import questionnaire_response_search
 from app.repository.related_person.search import related_person_search
@@ -110,6 +111,7 @@ async def test_search_params_match_registries(client):
         "flag": ("Flag", flag_search()),
         "device": ("Device", device_search()),
         "substance": ("Substance", substance_search()),
+        "provenance": ("Provenance", provenance_search()),
         "consent": ("Consent", consent_search()),
         "communication": ("Communication", communication_search()),
         "activity_definition": (

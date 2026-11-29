@@ -68,6 +68,7 @@ from tests.integration.plan_definition.support import plan_definition_body
 from tests.integration.practitioner.support import MINIMAL as PRACTITIONER
 from tests.integration.practitioner_role.support import MINIMAL as PRACTITIONER_ROLE
 from tests.integration.procedure.support import procedure_body
+from tests.integration.provenance.support import provenance_body
 from tests.integration.questionnaire_response.support import questionnaire_response_body
 from tests.integration.related_person.support import related_person_body
 from tests.integration.risk_assessment.support import assessment_body
@@ -147,6 +148,7 @@ CASES = {
     "Flag": (f"{API}/flags", _fixed(flag_body)),
     "Device": (f"{API}/devices", _fixed(device_body)),
     "Substance": (f"{API}/substances", _fixed(substance_body)),
+    "Provenance": (f"{API}/provenances", _fixed(provenance_body)),
     "Consent": (f"{API}/consents", _fixed(consent_body)),
     "Measure": (f"{API}/measures", _fixed(measure_body)),
     "MeasureReport": (f"{API}/measure-reports", _fixed(measure_report_body)),

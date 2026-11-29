@@ -87,6 +87,8 @@ def test_reference_any_allows_every_r4_type_and_follows_every_rebuilt_one():
         ("Measure", "predecessor"),
         ("Measure", "successor"),
         ("MeasureReport", "evaluated-resource"),
+        ("Provenance", "target"),
+        ("Provenance", "entity"),
     }
     for rt, registry, param in any_params:
         assert param.targets is ANY_RESOURCE_TYPES

@@ -42,6 +42,7 @@ from .plan_definition import PlanDefinitionContainer
 from .practitioner import PractitionerContainer
 from .practitioner_role import PractitionerRoleContainer
 from .procedure import ProcedureContainer
+from .provenance import ProvenanceContainer
 from .questionnaire import QuestionnaireContainer
 from .questionnaire_response import QuestionnaireResponseContainer
 from .related_person import RelatedPersonContainer
@@ -100,6 +101,7 @@ __all__ = [
     "PractitionerContainer",
     "PractitionerRoleContainer",
     "ProcedureContainer",
+    "ProvenanceContainer",
     "QuestionnaireContainer",
     "QuestionnaireResponseContainer",
     "RelatedPersonContainer",

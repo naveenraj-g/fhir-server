@@ -45,6 +45,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "Provenances",
+        "description": (
+            "FHIR R4 Provenance resources — who did what to which resources, when, where and from "
+            "which sources. Ask for them with any search: `_revinclude=Provenance:target`."
+        ),
+    },
+    {
         "name": "Observations",
         "description": (
             "FHIR R4 Observation resources — measurements and clinical findings such as vital signs, "

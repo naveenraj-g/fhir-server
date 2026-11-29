@@ -2,7 +2,7 @@
 
 The single record of which FHIR R4 resources are built on the current architecture, what each one serves, and what is still open. **Update it in the same commit as any change to a resource** (see [Keeping this file current](#keeping-this-file-current)).
 
-_Last updated: 2026-11-29, after adding Substance (a new resource) and wiring every reference that can name it._
+_Last updated: 2026-11-29, after adding Provenance (a new resource) and `_revinclude=Provenance:target` on every resource._
 
 ## Architecture in one line
 
@@ -10,12 +10,13 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 ---
 
-## 1. Rebuilt on the current architecture (54)
+## 1. Rebuilt on the current architecture (55)
 
 "Params" is the number of R4 search parameters served, excluding the common `_id` and `_lastUpdated` that every resource also has (read from each `SearchRegistry`).
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
+| 55 | Provenance | `/provenances` | 10 | 270000 | `c5f8b2d0e463` | _pending_ | **New resource** (not a rebuild). `target` / `entity` Reference(Any), `patient` = `target` narrowed; versioned references are indexed under the resource; `when` reads `occurredDateTime` only. **`_revinclude=Provenance:target` on every resource**. A `Provenance/<id>` is now existence-checked everywhere |
 | 54 | Substance | `/substances` | 8 | 640000 | `b4e7a1c9d352` | 1a2cc5c | **New resource** (not a rebuild). `code` reads `Substance.code` and every ingredient's CodeableConcept; `expiry` (range) and `quantity` read `instance`; `container-identifier`; `substance-reference` chains into Substance. A `Substance/<id>` is now existence-checked, chained and `_include`d from Medication, MedicationKnowledge, Group, Specimen and every Reference(Any), with the matching `_revinclude`s |
 | 53 | Device | `/devices` | 12 | 630000 | `a3d6f9b2c814` | 9b2e8af | **New resource** (not a rebuild). `device-name` is a string search over `deviceName.name`, `type.coding.display` and `type.text`; `udi-carrier` / `udi-di`; `model` reads `modelNumber`; `url` is a `uri` search; `patient`, `organization` (`owner`) and `location` are single-target column references. A `Device/<id>` is now existence-checked, chained and `_include`d everywhere an element can name it, with the matching `_revinclude`s |
 | 1 | Organization | `/organizations` | 13 | 190000 | `5b1969c2ec19` | `19a2298` | `partOf` hierarchy (`:above`/`:below`), `endpoint`, chaining |
@@ -111,6 +112,7 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | Appointment operations | `$find` / `$book` not built; to be decided after reading the Medplum scheduling docs | Appointment |
 | fhir-gql | The GraphQL half (types, translators for **both** connectors, queries and mutations) is deferred until every fhir-server resource is done | `D:\code\work\projects\fhir-gql` |
 | Common search parameters | `_tag`, `_profile`, `_security`, `_source`, `_text`, `_content`, `_list`, `_has`, `_type`, `_filter` are ignored (reported in an `outcome` entry) | `docs/search-architecture/pending-search-capabilities.md` |
+| Provenance | Rows below that say a Provenance is stored as sent are superseded. No `:agent` / `:entity` / `:location` revinclude; the server records no Provenance automatically; fhir-gql does not serve it yet | Provenance |
 | Substance references | Rows below that say a Substance is stored as sent are superseded. The fhir-gql gateway does not serve Substance yet | Substance |
 | Device references | `Observation.device` may name a DeviceMetric and `Device.definition` a DeviceDefinition (neither is built): stored as sent. Rows below that say a Device is stored as sent are superseded. The fhir-gql gateway does not serve Device yet | Device |
 | ClinicalImpression references | No `:supporting-info` / `:finding-ref` revinclude | ClinicalImpression, Condition |
@@ -156,6 +158,7 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | Quantity search (`quantity_match`) | Encounter | `app/fhir/search/quantity.py` |
 | Quantity search over an Age or a Range (`quantity_range_match`) | Condition | `app/fhir/search/quantity.py` |
 | `uri` search (`uri_match`: exact, `:below`, `:above`) | Procedure | `app/fhir/search/sql.py` |
+| A reverse include every resource supports (`SearchRegistry.all_revincludes`: `_revinclude=Provenance:target`) | Provenance | `app/fhir/search/params.py`, `app/repository/_provenance_revinclude.py` |
 | `number` search over a decimal or a Range (`number_range_match`) | RiskAssessment | `app/fhir/search/quantity.py` |
 | Derived chain / include targets and `Reference(Any)` = every R4 type a search parameter may target (145: not `Resource`, `DomainResource` or `Parameters`) (`MODELED`, `ANY_RESOURCE_TYPES`; guard `tests/unit/test_search_targets.py`) | cross-resource refactor | `app/repository/_search_targets.py`, `app/models/shared/resource_types.py` |
 | `composite` search (`split_composite`; a resource-side `$` builder pairing a code row and a value row of the same element, `slot`) and the `combo-*` union parameters | Observation | `app/fhir/search/composite.py` |

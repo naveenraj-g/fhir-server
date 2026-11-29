@@ -157,7 +157,7 @@ def search_parameters(
     sortable = ", ".join(n for n, p in registry.params.items() if p.sort)
     includes = ", ".join(f"{i.source}:{i.param}" for i in registry.includes) or "none"
     revincludes = (
-        ", ".join(f"{i.source}:{i.param}" for i in registry.revincludes) or "none"
+        ", ".join(f"{i.source}:{i.param}" for i in registry.all_revincludes) or "none"
     )
     params += [
         _param(

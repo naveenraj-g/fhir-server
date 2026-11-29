@@ -63,6 +63,7 @@ from app.models.plan_definition import PlanDefinitionModel
 from app.models.practitioner import PractitionerModel
 from app.models.practitioner_role import PractitionerRoleModel
 from app.models.procedure import ProcedureModel
+from app.models.provenance import ProvenanceModel
 from app.models.questionnaire import QuestionnaireModel
 from app.models.questionnaire_response import QuestionnaireResponseModel
 from app.models.related_person import RelatedPersonModel
@@ -153,6 +154,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Flag": (FlagModel, "flag_id"),
     "Device": (DeviceModel, "device_id"),
     "Substance": (SubstanceModel, "substance_id"),
+    "Provenance": (ProvenanceModel, "provenance_id"),
     "RelatedPerson": (RelatedPersonModel, "related_person_id"),
     "Task": (TaskModel, "task_id"),
     "Goal": (GoalModel, "goal_id"),

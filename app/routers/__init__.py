@@ -59,6 +59,7 @@ from . import plan_definition as plan_definition
 from . import practitioner as practitioner
 from . import practitioner_role as practitioner_role
 from . import procedure as procedure
+from . import provenance as provenance
 from . import questionnaire as questionnaire
 from . import questionnaire_response as questionnaire_response
 from . import related_person as related_person
@@ -117,6 +118,7 @@ __all__ = [
     "practitioner",
     "practitioner_role",
     "procedure",
+    "provenance",
     "questionnaire",
     "questionnaire_response",
     "related_person",

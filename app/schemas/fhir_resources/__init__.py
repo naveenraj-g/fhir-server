@@ -100,6 +100,7 @@ from app.schemas.fhir_resources.practitioner_role import (
     PractitionerRolePatch,
 )
 from app.schemas.fhir_resources.procedure import Procedure, ProcedurePatch
+from app.schemas.fhir_resources.provenance import Provenance, ProvenancePatch
 from app.schemas.fhir_resources.questionnaire import Questionnaire, QuestionnairePatch
 from app.schemas.fhir_resources.questionnaire_response import (
     QuestionnaireResponse,
@@ -211,6 +212,8 @@ __all__ = [
     "PractitionerRolePatch",
     "Procedure",
     "ProcedurePatch",
+    "Provenance",
+    "ProvenancePatch",
     "Questionnaire",
     "QuestionnairePatch",
     "QuestionnaireResponse",

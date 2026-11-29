@@ -518,11 +518,11 @@ async def test_create_supporting_information_is_checked_for_rebuilt_types(
     assert (await client.post(BASE + "/", json=stored)).status_code == 201
 
 
-async def test_create_insurance_and_event_history_are_not_checked(client, patient):
+async def test_create_unbuilt_insurance_and_existing_event_history(client, patient):
     body = medication_request_body(
         patient,
         insurance=[{"reference": "Coverage/999999"}],
-        eventHistory=[{"reference": "Provenance/999999"}],
+        eventHistory=[{"reference": "Provenance/9"}],
     )
     assert (await client.post(BASE + "/", json=body)).status_code == 201
 

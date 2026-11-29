@@ -167,6 +167,15 @@ class SearchRegistry:
     # (http://hl7.org/fhir/StructureDefinition/location-distance).
     entry_extensions: Callable[[SearchRequest, Any], list[dict] | None] | None = None
 
+    @property
+    def all_revincludes(self) -> tuple[IncludeTarget, ...]:
+        """`revincludes` plus `Provenance:target`, which every resource supports because that
+        reference may name any resource. What parsing, the OpenAPI docs and /metadata read."""
+        # imported here: the repository layer builds on this module
+        from app.repository._provenance_revinclude import target_provenance_revinclude
+
+        return (*self.revincludes, target_provenance_revinclude(self.resource_type))
+
 
 # ── Parsed request ───────────────────────────────────────────────────────────
 
