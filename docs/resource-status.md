@@ -16,7 +16,7 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
-| 53 | Device | `/devices` | 12 | 630000 | `a3d6f9b2c814` | _pending_ | **New resource** (not a rebuild). `device-name` is a string search over `deviceName.name`, `type.coding.display` and `type.text`; `udi-carrier` / `udi-di`; `model` reads `modelNumber`; `url` is a `uri` search; `patient`, `organization` (`owner`) and `location` are single-target column references. A `Device/<id>` is now existence-checked, chained and `_include`d everywhere an element can name it, with the matching `_revinclude`s |
+| 53 | Device | `/devices` | 12 | 630000 | `a3d6f9b2c814` | 9b2e8af | **New resource** (not a rebuild). `device-name` is a string search over `deviceName.name`, `type.coding.display` and `type.text`; `udi-carrier` / `udi-di`; `model` reads `modelNumber`; `url` is a `uri` search; `patient`, `organization` (`owner`) and `location` are single-target column references. A `Device/<id>` is now existence-checked, chained and `_include`d everywhere an element can name it, with the matching `_revinclude`s |
 | 1 | Organization | `/organizations` | 13 | 190000 | `5b1969c2ec19` | `19a2298` | `partOf` hierarchy (`:above`/`:below`), `endpoint`, chaining |
 | 2 | Location | `/locations` | 15 | 230000 | `8c41d2e7a9b3` | `19a2298` | `near` search, `partOf` hierarchy |
 | 3 | Practitioner | `/practitioners` | 17 | 30000 | `a7d3f19c2b64` | `b7eebe8` | `user_id` link (`PUT/DELETE /{id}/user`), `/me` |
