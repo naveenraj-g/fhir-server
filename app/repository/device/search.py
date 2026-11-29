@@ -42,6 +42,7 @@ from app.repository._appointment_response_revinclude import actor_response_revin
 from app.repository._appointment_revinclude import participant_revincludes
 from app.repository._audit_event_revinclude import audit_event_revincludes
 from app.repository._care_plan_revinclude import performer_care_plan_revincludes
+from app.repository._claim_revinclude import claim_revincludes
 from app.repository._communication_request_revinclude import (
     column_communication_request_revincludes,
     reference_communication_request_revincludes,
@@ -524,6 +525,11 @@ def device_search() -> SearchRegistry:
         ),
         # The resources whose reference parameters can name a Device.
         revincludes=(
+            *claim_revincludes(
+                ("item-udi", "detail-udi", "subdetail-udi", "procedure-udi"),
+                "Device",
+                lambda x: x.device_id,
+            ),
             *audit_event_revincludes(
                 ("agent", "source"), "Device", lambda x: x.device_id
             ),

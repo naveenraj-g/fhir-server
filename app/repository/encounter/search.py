@@ -45,6 +45,7 @@ from app.models.encounter import (
 )
 from app.repository._care_plan_revinclude import column_care_plan_revincludes
 from app.repository._care_team_revinclude import column_care_team_revincludes
+from app.repository._claim_revinclude import claim_revincludes
 from app.repository._clinical_impression_revinclude import column_impression_revincludes
 from app.repository._communication_request_revinclude import (
     column_communication_request_revincludes,
@@ -962,6 +963,7 @@ def encounter_search() -> SearchRegistry:
         ),
         # An Encounter that is part of another one points back at it.
         revincludes=(
+            *claim_revincludes(("encounter",), "Encounter", lambda x: x.encounter_id),
             *column_list_revincludes(
                 ("encounter",), "encounter", "Encounter", lambda x: x.encounter_id
             ),

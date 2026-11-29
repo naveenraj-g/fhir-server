@@ -48,6 +48,7 @@ from app.models.organization import (
 from app.repository._audit_event_revinclude import audit_event_revincludes
 from app.repository._care_plan_revinclude import performer_care_plan_revincludes
 from app.repository._care_team_revinclude import participant_care_team_revincludes
+from app.repository._claim_revinclude import claim_revincludes
 from app.repository._communication_request_revinclude import (
     column_communication_request_revincludes,
     reference_communication_request_revincludes,
@@ -714,6 +715,11 @@ def organization_search() -> SearchRegistry:
             IncludeTarget("Organization", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *claim_revincludes(
+                ("care-team", "provider", "insurer", "payee"),
+                "Organization",
+                lambda x: x.organization_id,
+            ),
             *coverage_eligibility_response_revincludes(
                 ("requestor", "insurer"), "Organization", lambda x: x.organization_id
             ),

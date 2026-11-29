@@ -9,6 +9,7 @@ from app.di.modules import (
     AuditEventContainer,
     CarePlanContainer,
     CareTeamContainer,
+    ClaimContainer,
     ClinicalImpressionContainer,
     CommunicationContainer,
     CommunicationRequestContainer,
@@ -335,6 +336,11 @@ class Container(containers.DeclarativeContainer):
 
     coverage_eligibility_response = providers.Container(
         CoverageEligibilityResponseContainer,
+        core=core,
+    )
+
+    claim = providers.Container(
+        ClaimContainer,
         core=core,
     )
 

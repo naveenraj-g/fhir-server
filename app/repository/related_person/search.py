@@ -50,6 +50,7 @@ from app.repository._appointment_revinclude import participant_revincludes
 from app.repository._audit_event_revinclude import audit_event_revincludes
 from app.repository._care_plan_revinclude import performer_care_plan_revincludes
 from app.repository._care_team_revinclude import participant_care_team_revincludes
+from app.repository._claim_revinclude import claim_revincludes
 from app.repository._communication_request_revinclude import (
     column_communication_request_revincludes,
     reference_communication_request_revincludes,
@@ -684,6 +685,9 @@ def related_person_search() -> SearchRegistry:
         # What points at a RelatedPerson: Appointment / AppointmentResponse actors, Encounter
         # participants and Patient.link.
         revincludes=(
+            *claim_revincludes(
+                ("payee",), "RelatedPerson", lambda x: x.related_person_id
+            ),
             *coverage_revincludes(
                 ("subscriber", "policy-holder", "payor"),
                 "RelatedPerson",
