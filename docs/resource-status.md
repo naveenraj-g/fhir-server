@@ -16,7 +16,7 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
-| 60 | CoverageEligibilityRequest | `/coverage-eligibility-requests` | 7 | 670000 | `b0e3a7c5d918` | _pending_ | **New resource** (not a rebuild). Stores the request only (no response is produced) |
+| 60 | CoverageEligibilityRequest | `/coverage-eligibility-requests` | 7 | 670000 | `b0e3a7c5d918` | `57195fc` | **New resource** (not a rebuild). Stores the request only (no response is produced) |
 | 59 | Coverage | `/coverages` | 11 | 240000 | `a9d2f6b4c807` | `632ffb4` | **New resource** (not a rebuild). `beneficiary` / `patient` read the same element. A `Coverage/<id>` is now existence-checked everywhere |
 | 58 | AuditEvent | `/audit-events` | 18 | 340000 | `f8c1e5a3b796` | `fc7dbd2` | **New resource** (not a rebuild). **Append-only: create, read and search; no PATCH or DELETE.** `entity` Reference(Any), `patient` = Patient agents and entities |
 | 57 | List | `/lists` | 12 | 660000 | `e7b0d4f2a685` | `ab93bb7` | **New resource** (not a rebuild). Modules / tables are `list_resource` (`list` shadows the built-in); permissions are `list:*`. `item` Reference(Any), `patient` = `subject` narrowed. A `List/<id>` is now existence-checked everywhere |
