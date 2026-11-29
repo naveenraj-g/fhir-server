@@ -22,6 +22,7 @@ from app.models.activity_definition import ActivityDefinitionModel
 from app.models.allergy_intolerance import AllergyIntoleranceModel
 from app.models.appointment import AppointmentModel
 from app.models.appointment_response import AppointmentResponseModel
+from app.models.audit_event import AuditEventModel
 from app.models.care_plan import CarePlanModel
 from app.models.care_team import CareTeamModel
 from app.models.clinical_impression import ClinicalImpressionModel
@@ -159,6 +160,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Provenance": (ProvenanceModel, "provenance_id"),
     "Composition": (CompositionModel, "composition_id"),
     "List": (ListModel, "list_resource_id"),
+    "AuditEvent": (AuditEventModel, "audit_event_id"),
     "RelatedPerson": (RelatedPersonModel, "related_person_id"),
     "Task": (TaskModel, "task_id"),
     "Goal": (GoalModel, "goal_id"),

@@ -6,6 +6,7 @@ from app.di.modules import (
     AllergyIntoleranceContainer,
     AppointmentContainer,
     AppointmentResponseContainer,
+    AuditEventContainer,
     CarePlanContainer,
     CareTeamContainer,
     ClinicalImpressionContainer,
@@ -311,6 +312,11 @@ class Container(containers.DeclarativeContainer):
 
     list_resource = providers.Container(
         ListContainer,
+        core=core,
+    )
+
+    audit_event = providers.Container(
+        AuditEventContainer,
         core=core,
     )
 

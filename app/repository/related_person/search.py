@@ -47,6 +47,7 @@ from app.models.related_person import (
 from app.repository._allergy_intolerance_revinclude import actor_allergy_revincludes
 from app.repository._appointment_response_revinclude import actor_response_revincludes
 from app.repository._appointment_revinclude import participant_revincludes
+from app.repository._audit_event_revinclude import audit_event_revincludes
 from app.repository._care_plan_revinclude import performer_care_plan_revincludes
 from app.repository._care_team_revinclude import participant_care_team_revincludes
 from app.repository._communication_request_revinclude import (
@@ -682,6 +683,9 @@ def related_person_search() -> SearchRegistry:
         # What points at a RelatedPerson: Appointment / AppointmentResponse actors, Encounter
         # participants and Patient.link.
         revincludes=(
+            *audit_event_revincludes(
+                ("agent", "source"), "RelatedPerson", lambda x: x.related_person_id
+            ),
             *reference_composition_revincludes(
                 ("author", "attester"), "RelatedPerson", lambda x: x.related_person_id
             ),

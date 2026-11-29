@@ -373,7 +373,7 @@ OPENAPI_TAGS: list[dict] = [
         "name": "AuditEvents",
         "description": (
             "FHIR R4 AuditEvent resources — records of security-relevant events such as login, "
-            "data access, and resource modifications. Supports HIPAA audit log requirements."
+            "data access, and resource modifications. Append-only: created, read and searched, never changed or deleted."
         ),
     },
     # ── Forms ─────────────────────────────────────────────────────────────────

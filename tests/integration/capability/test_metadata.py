@@ -3,10 +3,12 @@
 import pytest
 
 from app.core.config import settings
+from app.fhir.capability import APPEND_ONLY_TYPES
 from app.repository.activity_definition.search import activity_definition_search
 from app.repository.allergy_intolerance.search import allergy_intolerance_search
 from app.repository.appointment.search import appointment_search
 from app.repository.appointment_response.search import appointment_response_search
+from app.repository.audit_event.search import audit_event_search
 from app.repository.care_plan.search import care_plan_search
 from app.repository.care_team.search import care_team_search
 from app.repository.clinical_impression.search import clinical_impression_search
@@ -116,6 +118,7 @@ async def test_search_params_match_registries(client):
         "provenance": ("Provenance", provenance_search()),
         "composition": ("Composition", composition_search()),
         "list_resource": ("List", list_resource_search()),
+        "audit_event": ("AuditEvent", audit_event_search()),
         "consent": ("Consent", consent_search()),
         "communication": ("Communication", communication_search()),
         "activity_definition": (
@@ -186,9 +189,10 @@ async def test_search_params_match_registries(client):
     for rtype, registry in enabled.values():
         entry = by_type[rtype]
         assert {p["name"] for p in entry["searchParam"]} == set(registry.params)
-        assert {"read", "create", "patch", "delete", "search-type"} == {
-            i["code"] for i in entry["interaction"]
-        }
+        interactions = {"read", "create", "patch", "delete", "search-type"}
+        if rtype in APPEND_ONLY_TYPES:
+            interactions -= {"patch", "delete"}
+        assert interactions == {i["code"] for i in entry["interaction"]}
 
 
 async def test_includes_and_param_types(client):

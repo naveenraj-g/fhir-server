@@ -22,6 +22,7 @@ import app.models.activity_definition
 import app.models.allergy_intolerance
 import app.models.appointment
 import app.models.appointment_response
+import app.models.audit_event
 import app.models.care_plan
 import app.models.care_team
 import app.models.clinical_impression

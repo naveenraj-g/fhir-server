@@ -13,6 +13,7 @@ from app.schemas.fhir_resources.appointment_response import (
     AppointmentResponse,
     AppointmentResponsePatch,
 )
+from app.schemas.fhir_resources.audit_event import AuditEvent, AuditEventPatch
 from app.schemas.fhir_resources.care_plan import CarePlan, CarePlanPatch
 from app.schemas.fhir_resources.care_team import CareTeam, CareTeamPatch
 from app.schemas.fhir_resources.clinical_impression import (
@@ -136,6 +137,8 @@ __all__ = [
     "AppointmentPatch",
     "AppointmentResponse",
     "AppointmentResponsePatch",
+    "AuditEvent",
+    "AuditEventPatch",
     "CarePlan",
     "CarePlanPatch",
     "CareTeam",

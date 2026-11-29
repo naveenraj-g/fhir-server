@@ -45,6 +45,7 @@ from app.models.organization import (
     OrganizationModel,
     OrganizationType,
 )
+from app.repository._audit_event_revinclude import audit_event_revincludes
 from app.repository._care_plan_revinclude import performer_care_plan_revincludes
 from app.repository._care_team_revinclude import participant_care_team_revincludes
 from app.repository._communication_request_revinclude import (
@@ -706,6 +707,9 @@ def organization_search() -> SearchRegistry:
             IncludeTarget("Organization", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *audit_event_revincludes(
+                ("agent", "source"), "Organization", lambda x: x.organization_id
+            ),
             *reference_composition_revincludes(
                 ("author", "attester"), "Organization", lambda x: x.organization_id
             ),

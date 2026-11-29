@@ -232,6 +232,7 @@ routes:
     - provenance
     - composition
     - list_resource
+    - audit_event
     # - diagnostic_report
     # - document_reference
     # - encounter

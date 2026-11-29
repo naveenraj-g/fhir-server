@@ -10,6 +10,7 @@ See app/repository/_reference_check.py for the rule, and cases.py for the per-re
 
 import pytest
 
+from app.fhir.capability import APPEND_ONLY_TYPES
 from app.repository._reference_check import checkable_types
 from tests.integration.reference_check.cases import CASES
 
@@ -48,7 +49,8 @@ async def test_a_reference_to_an_existing_resource_is_accepted_and_patch_is_chec
     client, resource_type
 ):
     """The resource's own type, which it can always create: an existing target is accepted on
-    create, and a dangling one is rejected on patch too (the stored document is left alone)."""
+    create, and a dangling one is rejected on patch too (the stored document is left alone;
+    an append-only resource has no patch)."""
     route, make = CASES[resource_type]
     url = route + "/"
     first = (await client.post(url, json=await make(client))).json()["id"]
@@ -58,6 +60,8 @@ async def test_a_reference_to_an_existing_resource_is_accepted_and_patch_is_chec
     )
     assert ok.status_code == 201, ok.text
 
+    if resource_type in APPEND_ONLY_TYPES:  # there is no patch to check
+        return
     patch = {"extension": with_reference({}, f"{resource_type}/999999")["extension"]}
     resp = await client.patch(f"{route}/{first}", json=patch)
     assert resp.status_code == 422, resp.text

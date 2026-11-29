@@ -19,6 +19,7 @@ from . import activity_definition as activity_definition
 from . import allergy_intolerance as allergy_intolerance
 from . import appointment as appointment
 from . import appointment_response as appointment_response
+from . import audit_event as audit_event
 from . import care_plan as care_plan
 from . import care_team as care_team
 from . import clinical_impression as clinical_impression
@@ -79,6 +80,7 @@ __all__ = [
     "allergy_intolerance",
     "appointment",
     "appointment_response",
+    "audit_event",
     "care_plan",
     "care_team",
     "clinical_impression",

@@ -17,6 +17,7 @@ from tests.integration.activity_definition.support import (
 from tests.integration.allergy_intolerance.support import allergy_body
 from tests.integration.appointment.support import appointment_body
 from tests.integration.appointment_response.support import response_body
+from tests.integration.audit_event.support import audit_event_body
 from tests.integration.care_plan.support import care_plan_body
 from tests.integration.care_team.support import care_team_body
 from tests.integration.clinical_impression.support import impression_body
@@ -153,6 +154,7 @@ CASES = {
     "Provenance": (f"{API}/provenances", _fixed(provenance_body)),
     "Composition": (f"{API}/compositions", _fixed(composition_body)),
     "List": (f"{API}/lists", _fixed(list_body)),
+    "AuditEvent": (f"{API}/audit-events", _fixed(audit_event_body)),
     "Consent": (f"{API}/consents", _fixed(consent_body)),
     "Measure": (f"{API}/measures", _fixed(measure_body)),
     "MeasureReport": (f"{API}/measure-reports", _fixed(measure_report_body)),

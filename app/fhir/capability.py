@@ -23,6 +23,7 @@ from app.repository.activity_definition.search import activity_definition_search
 from app.repository.allergy_intolerance.search import allergy_intolerance_search
 from app.repository.appointment.search import appointment_search
 from app.repository.appointment_response.search import appointment_response_search
+from app.repository.audit_event.search import audit_event_search
 from app.repository.care_plan.search import care_plan_search
 from app.repository.care_team.search import care_team_search
 from app.repository.clinical_impression.search import clinical_impression_search
@@ -106,6 +107,7 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
     "provenance": provenance_search,
     "composition": composition_search,
     "list_resource": list_resource_search,
+    "audit_event": audit_event_search,
     "consent": consent_search,
     "communication": communication_search,
     "activity_definition": activity_definition_search,
@@ -147,6 +149,9 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
 # Interactions the Organization/Location/Practitioner/HealthcareService/Endpoint/PractitionerRole/Schedule routers implement.
 # (No `update`/PUT, no `vread`, no history.)
 _INTERACTIONS = ("read", "create", "patch", "delete", "search-type")
+# Audit records are never changed or removed once written (R4 auditevent.html).
+APPEND_ONLY_TYPES = frozenset({"AuditEvent"})
+_APPEND_ONLY_INTERACTIONS = ("read", "create", "search-type")
 
 _RESULT_PARAMS = (
     "_count (default %d, max %d; 0 = count only), _offset, _sort (multi-key, -desc), "
@@ -189,7 +194,14 @@ def _resource_entry(resource_type: str, registry: SearchRegistry) -> dict:
     entry = {
         "type": resource_type,
         "profile": f"http://hl7.org/fhir/StructureDefinition/{resource_type}",
-        "interaction": [{"code": code} for code in _INTERACTIONS],
+        "interaction": [
+            {"code": code}
+            for code in (
+                _APPEND_ONLY_INTERACTIONS
+                if resource_type in APPEND_ONLY_TYPES
+                else _INTERACTIONS
+            )
+        ],
         "versioning": "no-version",
         "conditionalCreate": False,
         "conditionalUpdate": False,

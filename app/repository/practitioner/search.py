@@ -44,6 +44,7 @@ from app.models.practitioner import (
 from app.repository._allergy_intolerance_revinclude import actor_allergy_revincludes
 from app.repository._appointment_response_revinclude import actor_response_revincludes
 from app.repository._appointment_revinclude import participant_revincludes
+from app.repository._audit_event_revinclude import audit_event_revincludes
 from app.repository._care_plan_revinclude import performer_care_plan_revincludes
 from app.repository._care_team_revinclude import participant_care_team_revincludes
 from app.repository._clinical_impression_revinclude import column_impression_revincludes
@@ -625,6 +626,9 @@ def practitioner_search() -> SearchRegistry:
         includes=(),
         # PractitionerRole.practitioner points here.
         revincludes=(
+            *audit_event_revincludes(
+                ("agent", "source"), "Practitioner", lambda x: x.practitioner_id
+            ),
             *column_list_revincludes(
                 ("source",), "source", "Practitioner", lambda x: x.practitioner_id
             ),

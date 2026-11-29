@@ -55,6 +55,7 @@ from app.repository._allergy_intolerance_revinclude import (
 )
 from app.repository._appointment_response_revinclude import actor_response_revincludes
 from app.repository._appointment_revinclude import participant_revincludes
+from app.repository._audit_event_revinclude import audit_event_revincludes
 from app.repository._care_plan_revinclude import (
     column_care_plan_revincludes,
     performer_care_plan_revincludes,
@@ -980,6 +981,9 @@ def patient_search() -> SearchRegistry:
         # general-practitioner / organization are declared on Practitioner,
         # PractitionerRole and Organization.
         revincludes=(
+            *audit_event_revincludes(
+                ("agent", "source", "patient"), "Patient", lambda x: x.patient_id
+            ),
             *column_list_revincludes(
                 ("subject", "patient"), "subject", "Patient", lambda x: x.patient_id
             ),
