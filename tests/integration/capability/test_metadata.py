@@ -69,6 +69,7 @@ from app.repository.observation.search import observation_search
 from app.repository.observation_definition.search import observation_definition_search
 from app.repository.organization.search import organization_search
 from app.repository.patient.search import patient_search
+from app.repository.payment_notice.search import payment_notice_search
 from app.repository.plan_definition.search import plan_definition_search
 from app.repository.practitioner.search import practitioner_search
 from app.repository.practitioner_role.search import practitioner_role_search
@@ -138,6 +139,7 @@ async def test_search_params_match_registries(client):
         "coverage": ("Coverage", coverage_search()),
         "claim": ("Claim", claim_search()),
         "account": ("Account", account_search()),
+        "payment_notice": ("PaymentNotice", payment_notice_search()),
         "insurance_plan": ("InsurancePlan", insurance_plan_search()),
         "explanation_of_benefit": (
             "ExplanationOfBenefit",

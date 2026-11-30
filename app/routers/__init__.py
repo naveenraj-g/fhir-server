@@ -69,6 +69,7 @@ from . import observation as observation
 from . import observation_definition as observation_definition
 from . import organization as organization
 from . import patient as patient
+from . import payment_notice as payment_notice
 from . import plan_definition as plan_definition
 from . import practitioner as practitioner
 from . import practitioner_role as practitioner_role
@@ -142,6 +143,7 @@ __all__ = [
     "observation_definition",
     "organization",
     "patient",
+    "payment_notice",
     "plan_definition",
     "practitioner",
     "practitioner_role",

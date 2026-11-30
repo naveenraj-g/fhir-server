@@ -244,6 +244,7 @@ routes:
     - invoice
     - insurance_plan
     - explanation_of_benefit
+    - payment_notice
     # - diagnostic_report
     # - document_reference
     # - encounter

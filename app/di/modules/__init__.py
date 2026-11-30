@@ -52,6 +52,7 @@ from .observation import ObservationContainer
 from .observation_definition import ObservationDefinitionContainer
 from .organization import OrganizationContainer
 from .patient import PatientContainer
+from .payment_notice import PaymentNoticeContainer
 from .plan_definition import PlanDefinitionContainer
 from .practitioner import PractitionerContainer
 from .practitioner_role import PractitionerRoleContainer
@@ -125,6 +126,7 @@ __all__ = [
     "ObservationDefinitionContainer",
     "OrganizationContainer",
     "PatientContainer",
+    "PaymentNoticeContainer",
     "PlanDefinitionContainer",
     "PractitionerContainer",
     "PractitionerRoleContainer",

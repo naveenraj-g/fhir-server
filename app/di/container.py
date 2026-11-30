@@ -56,6 +56,7 @@ from app.di.modules import (
     ObservationDefinitionContainer,
     OrganizationContainer,
     PatientContainer,
+    PaymentNoticeContainer,
     PlanDefinitionContainer,
     PractitionerContainer,
     PractitionerRoleContainer,
@@ -383,6 +384,11 @@ class Container(containers.DeclarativeContainer):
 
     insurance_plan = providers.Container(
         InsurancePlanContainer,
+        core=core,
+    )
+
+    payment_notice = providers.Container(
+        PaymentNoticeContainer,
         core=core,
     )
 

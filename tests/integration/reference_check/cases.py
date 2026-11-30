@@ -80,6 +80,7 @@ from tests.integration.observation_definition.support import (
 )
 from tests.integration.organization.support import MINIMAL as ORGANIZATION
 from tests.integration.patient.support import MINIMAL as PATIENT
+from tests.integration.payment_notice.support import notice_body
 from tests.integration.plan_definition.support import plan_definition_body
 from tests.integration.practitioner.support import MINIMAL as PRACTITIONER
 from tests.integration.practitioner_role.support import MINIMAL as PRACTITIONER_ROLE
@@ -234,6 +235,7 @@ CASES = {
         _fixed(eob_body),
     ),
     "InsurancePlan": (f"{API}/insurance-plans", _fixed(plan_body)),
+    "PaymentNotice": (f"{API}/payment-notices", _fixed(notice_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),
     "Specimen": (f"{API}/specimens", _fixed(specimen_body)),

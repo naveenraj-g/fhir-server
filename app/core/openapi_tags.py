@@ -390,6 +390,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "PaymentNotices",
+        "description": (
+            "FHIR R4 PaymentNotice resources — the status of a payment: what it pays for, the "
+            "payee, the recipient and the amount."
+        ),
+    },
+    {
         "name": "InsurancePlans",
         "description": (
             "FHIR R4 InsurancePlan resources — health insurance products: owners, networks, "

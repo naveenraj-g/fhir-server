@@ -38,6 +38,7 @@ from app.models.claim_response import (
     ClaimResponseStatus,
     ClaimResponseUse,
 )
+from app.repository._payment_notice_revinclude import payment_notice_revincludes
 from app.repository._search_targets import MODELED
 
 M = ClaimResponseModel
@@ -431,7 +432,11 @@ def claim_response_search() -> SearchRegistry:
             for t in targets
             if t in _MODELED
         ),
-        # Nothing but `Provenance:target` (added to every registry) points back here.
-        revincludes=(),
+        # A payment notice points back at the response it pays for.
+        revincludes=(
+            *payment_notice_revincludes(
+                ("response",), "ClaimResponse", lambda x: x.claim_response_id
+            ),
+        ),
         default_sort=lambda: [M.claim_response_id.desc()],
     )
