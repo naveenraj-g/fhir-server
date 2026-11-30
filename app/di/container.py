@@ -40,6 +40,7 @@ from app.di.modules import (
     ImmunizationContainer,
     ImmunizationEvaluationContainer,
     ImmunizationRecommendationContainer,
+    InsurancePlanContainer,
     InvoiceContainer,
     ListContainer,
     LocationContainer,
@@ -377,6 +378,11 @@ class Container(containers.DeclarativeContainer):
 
     explanation_of_benefit = providers.Container(
         ExplanationOfBenefitContainer,
+        core=core,
+    )
+
+    insurance_plan = providers.Container(
+        InsurancePlanContainer,
         core=core,
     )
 

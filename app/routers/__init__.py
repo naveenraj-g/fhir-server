@@ -53,6 +53,7 @@ from . import healthcare_service as healthcare_service
 from . import immunization as immunization
 from . import immunization_evaluation as immunization_evaluation
 from . import immunization_recommendation as immunization_recommendation
+from . import insurance_plan as insurance_plan
 from . import invoice as invoice
 from . import list_resource as list_resource
 from . import location as location
@@ -125,6 +126,7 @@ __all__ = [
     "immunization",
     "immunization_evaluation",
     "immunization_recommendation",
+    "insurance_plan",
     "invoice",
     "list_resource",
     "location",

@@ -390,6 +390,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "InsurancePlans",
+        "description": (
+            "FHIR R4 InsurancePlan resources — health insurance products: owners, networks, "
+            "coverages, benefits and plan costs."
+        ),
+    },
+    {
         "name": "Invoices",
         "description": (
             "FHIR R4 Invoice resources — bills: who is billed, the issuer and account, the line "

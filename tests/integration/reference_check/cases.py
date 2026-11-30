@@ -54,6 +54,7 @@ from tests.integration.healthcare_service.support import MINIMAL as HEALTHCARE_S
 from tests.integration.immunization.support import immunization_body
 from tests.integration.immunization_evaluation.support import evaluation_body
 from tests.integration.immunization_recommendation.support import recommendation_body
+from tests.integration.insurance_plan.support import plan_body
 from tests.integration.invoice.support import invoice_body
 from tests.integration.list_resource.support import list_body
 from tests.integration.location.support import MINIMAL as LOCATION
@@ -232,6 +233,7 @@ CASES = {
         f"{API}/explanation-of-benefits",
         _fixed(eob_body),
     ),
+    "InsurancePlan": (f"{API}/insurance-plans", _fixed(plan_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),
     "Specimen": (f"{API}/specimens", _fixed(specimen_body)),

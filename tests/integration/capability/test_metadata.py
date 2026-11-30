@@ -49,6 +49,7 @@ from app.repository.immunization_evaluation.search import immunization_evaluatio
 from app.repository.immunization_recommendation.search import (
     immunization_recommendation_search,
 )
+from app.repository.insurance_plan.search import insurance_plan_search
 from app.repository.invoice.search import invoice_search
 from app.repository.list_resource.search import list_resource_search
 from app.repository.location.search import location_search
@@ -137,6 +138,7 @@ async def test_search_params_match_registries(client):
         "coverage": ("Coverage", coverage_search()),
         "claim": ("Claim", claim_search()),
         "account": ("Account", account_search()),
+        "insurance_plan": ("InsurancePlan", insurance_plan_search()),
         "explanation_of_benefit": (
             "ExplanationOfBenefit",
             explanation_of_benefit_search(),

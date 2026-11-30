@@ -88,6 +88,7 @@ from app.repository._goal_revinclude import column_goal_revincludes
 from app.repository._group_revinclude import (
     managing_entity_group_revincludes,
 )
+from app.repository._insurance_plan_revinclude import insurance_plan_revincludes
 from app.repository._invoice_revinclude import invoice_revincludes
 from app.repository._measure_report_revinclude import (
     column_measure_report_revincludes,
@@ -724,6 +725,11 @@ def organization_search() -> SearchRegistry:
             IncludeTarget("Organization", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *insurance_plan_revincludes(
+                ("owned-by", "administered-by"),
+                "Organization",
+                lambda x: x.organization_id,
+            ),
             *explanation_of_benefit_revincludes(
                 ("care-team", "provider", "payee"),
                 "Organization",

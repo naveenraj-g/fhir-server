@@ -57,6 +57,7 @@ from app.models.immunization_evaluation import ImmunizationEvaluationModel
 from app.models.immunization_recommendation import (
     ImmunizationRecommendationModel,
 )
+from app.models.insurance_plan import InsurancePlanModel
 from app.models.invoice import InvoiceModel
 from app.models.list_resource import ListModel
 from app.models.location import LocationModel
@@ -174,6 +175,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
     "Account": (AccountModel, "account_id"),
+    "InsurancePlan": (InsurancePlanModel, "insurance_plan_id"),
     "ExplanationOfBenefit": (ExplanationOfBenefitModel, "explanation_of_benefit_id"),
     "Invoice": (InvoiceModel, "invoice_id"),
     "ChargeItemDefinition": (
