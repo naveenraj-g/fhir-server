@@ -16,7 +16,7 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
-| 71 | PaymentReconciliation | `/payment-reconciliations` | 8 | 740000 | `a1d4b8f6c039` | _pending_ | **New resource** (not a rebuild). A `PaymentReconciliation/<id>` is now existence-checked everywhere, `PaymentNotice.payment` included |
+| 71 | PaymentReconciliation | `/payment-reconciliations` | 8 | 740000 | `a1d4b8f6c039` | `127fa6ff` | **New resource** (not a rebuild). A `PaymentReconciliation/<id>` is now existence-checked everywhere, `PaymentNotice.payment` included |
 | 70 | PaymentNotice | `/payment-notices` | 7 | 730000 | `f0c3a7e5b928` | `76a30d53` | **New resource** (not a rebuild). `request` and `response` are Reference(Any). A `PaymentNotice/<id>` is now existence-checked everywhere |
 | 69 | InsurancePlan | `/insurance-plans` | 14 | 360000 | `e9b2d6f4a817` | `84a3f637` | **New resource** (not a rebuild). Organization's name / alias / phonetic and address search over `contact.address`. An `InsurancePlan/<id>` is now existence-checked everywhere |
 | 68 | ExplanationOfBenefit | `/explanation-of-benefits` | 17 | 720000 | `d8a1c5e3f796` | `369cddb7` | **New resource** (not a rebuild). Claim's index plus `claim`, `coverage` and `disposition`; revincludes declared on Claim and Coverage. An `ExplanationOfBenefit/<id>` is now existence-checked everywhere |
