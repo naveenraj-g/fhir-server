@@ -16,7 +16,7 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
-| 67 | Invoice | `/invoices` | 13 | 210000 | `c7f0b4d2e685` | _pending_ | **New resource** (not a rebuild). `totalnet` / `totalgross` (quantity, Money by currency). An `Invoice/<id>` is now existence-checked everywhere |
+| 67 | Invoice | `/invoices` | 13 | 210000 | `c7f0b4d2e685` | `4c03a957` | **New resource** (not a rebuild). `totalnet` / `totalgross` (quantity, Money by currency). An `Invoice/<id>` is now existence-checked everywhere |
 | 66 | ChargeItemDefinition | `/charge-item-definitions` | 15 | 710000 | `b6e9a3c1d574` | `5368969e` | **New resource** (not a rebuild). ActivityDefinition's canonical-resource index; no reference search parameter |
 | 65 | ChargeItem | `/charge-items` | 17 | 700000 | `a5d8f2b0c463` | `312dcc21` | **New resource** (not a rebuild). No `status` search in R4; `factor-override` (number), `quantity` and `price-override` (quantity, Money by currency). A `ChargeItem/<id>` is now existence-checked everywhere |
 | 64 | Account | `/accounts` | 8 | 690000 | `f4c7e1a9b352` | `5033573d` | **New resource** (not a rebuild). `patient` = the Patient subjects; `Encounter.account` now chains, includes and revincludes. An `Account/<id>` is now existence-checked everywhere |
