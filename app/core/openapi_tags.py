@@ -390,6 +390,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "PaymentReconciliations",
+        "description": (
+            "FHIR R4 PaymentReconciliation resources — bulk payments: issuer, requestor, "
+            "amount and the lines they settle."
+        ),
+    },
+    {
         "name": "PaymentNotices",
         "description": (
             "FHIR R4 PaymentNotice resources — the status of a payment: what it pays for, the "

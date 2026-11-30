@@ -44,6 +44,9 @@ from app.models.task import (
     TaskToken,
 )
 from app.repository._care_plan_revinclude import activity_care_plan_revincludes
+from app.repository._payment_reconciliation_revinclude import (
+    payment_reconciliation_revincludes,
+)
 from app.repository._search_targets import MODELED
 
 P = TaskModel
@@ -716,8 +719,12 @@ def task_search() -> SearchRegistry:
         # Elements with min cardinality 1 in R4 - kept by _summary=text / _elements.
         mandatory_elements=frozenset({"status", "intent"}),
         includes=includes,
-        # A Task can be part of another Task, and a CarePlan can name a Task as an activity.
+        # A Task can be part of another Task, a CarePlan can name a Task as an activity and a
+        # PaymentReconciliation can answer one.
         revincludes=(
+            *payment_reconciliation_revincludes(
+                ("request",), "Task", lambda x: x.task_id
+            ),
             *activity_care_plan_revincludes("Task", lambda t: t.task_id),
             IncludeTarget(
                 "Task",

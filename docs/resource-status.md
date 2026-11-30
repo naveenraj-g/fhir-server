@@ -2,7 +2,7 @@
 
 The single record of which FHIR R4 resources are built on the current architecture, what each one serves, and what is still open. **Update it in the same commit as any change to a resource** (see [Keeping this file current](#keeping-this-file-current)).
 
-_Last updated: 2026-11-30, after adding PaymentNotice (a new resource)._
+_Last updated: 2026-11-30, after adding PaymentReconciliation (a new resource)._
 
 ## Architecture in one line
 
@@ -10,12 +10,13 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 ---
 
-## 1. Rebuilt on the current architecture (70)
+## 1. Rebuilt on the current architecture (71)
 
 "Params" is the number of R4 search parameters served, excluding the common `_id` and `_lastUpdated` that every resource also has (read from each `SearchRegistry`).
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
+| 71 | PaymentReconciliation | `/payment-reconciliations` | 8 | 740000 | `a1d4b8f6c039` | _pending_ | **New resource** (not a rebuild). A `PaymentReconciliation/<id>` is now existence-checked everywhere, `PaymentNotice.payment` included |
 | 70 | PaymentNotice | `/payment-notices` | 7 | 730000 | `f0c3a7e5b928` | `76a30d53` | **New resource** (not a rebuild). `request` and `response` are Reference(Any). A `PaymentNotice/<id>` is now existence-checked everywhere |
 | 69 | InsurancePlan | `/insurance-plans` | 14 | 360000 | `e9b2d6f4a817` | `84a3f637` | **New resource** (not a rebuild). Organization's name / alias / phonetic and address search over `contact.address`. An `InsurancePlan/<id>` is now existence-checked everywhere |
 | 68 | ExplanationOfBenefit | `/explanation-of-benefits` | 17 | 720000 | `d8a1c5e3f796` | `369cddb7` | **New resource** (not a rebuild). Claim's index plus `claim`, `coverage` and `disposition`; revincludes declared on Claim and Coverage. An `ExplanationOfBenefit/<id>` is now existence-checked everywhere |
@@ -122,6 +123,7 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | Item | Detail | Where |
 |---|---|---|
 | Schedule `actor` | A Patient or RelatedPerson actor is existence-checked, chained (`actor:Patient.family=`) and `_include`d (derived from `_search_targets.MODELED`); `_revinclude=Schedule:actor` is declared on Patient and RelatedPerson too (`app/repository/_schedule_revinclude.py`). Closed. | Schedule |
+| PaymentReconciliation | `detail`, `period`, the payment date, amount and identifier and the notes are not searchable (R4 defines no parameter); fhir-gql does not serve it yet | PaymentReconciliation |
 | PaymentNotice | `payment`, `paymentDate`, `payee`, `recipient` and `amount` are not searchable (R4 defines no parameter); `_revinclude` of `request` / `response` is on Claim / ClaimResponse only; fhir-gql does not serve it yet | PaymentNotice |
 | InsurancePlan | `plan.identifier` / `plan.type`, coverage and costs are not searchable (R4 defines no parameter); fhir-gql does not serve it yet | InsurancePlan |
 | ExplanationOfBenefit | No adjudication, total checks or payment; no `use` / `insurer` / `outcome` search (R4 defines none); fhir-gql does not serve it yet | ExplanationOfBenefit |

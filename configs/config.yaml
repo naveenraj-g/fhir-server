@@ -245,6 +245,7 @@ routes:
     - insurance_plan
     - explanation_of_benefit
     - payment_notice
+    - payment_reconciliation
     # - diagnostic_report
     # - document_reference
     # - encounter

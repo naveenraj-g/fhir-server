@@ -105,6 +105,9 @@ from app.repository._medication_statement_revinclude import (
 )
 from app.repository._observation_revinclude import reference_observation_revincludes
 from app.repository._payment_notice_revinclude import payment_notice_revincludes
+from app.repository._payment_reconciliation_revinclude import (
+    payment_reconciliation_revincludes,
+)
 from app.repository._procedure_revinclude import performer_procedure_revincludes
 from app.repository._questionnaire_response_revinclude import (
     column_questionnaire_response_revincludes,
@@ -777,6 +780,9 @@ def practitioner_role_search() -> SearchRegistry:
         ),
         # Schedule.actor points here (Appointment, ... will add theirs when rebuilt).
         revincludes=(
+            *payment_reconciliation_revincludes(
+                ("requestor",), "PractitionerRole", lambda x: x.practitioner_role_id
+            ),
             *payment_notice_revincludes(
                 ("provider",), "PractitionerRole", lambda x: x.practitioner_role_id
             ),

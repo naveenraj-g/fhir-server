@@ -74,6 +74,7 @@ from app.models.observation_definition import ObservationDefinitionModel
 from app.models.organization import OrganizationModel
 from app.models.patient import PatientModel
 from app.models.payment_notice import PaymentNoticeModel
+from app.models.payment_reconciliation import PaymentReconciliationModel
 from app.models.plan_definition import PlanDefinitionModel
 from app.models.practitioner import PractitionerModel
 from app.models.practitioner_role import PractitionerRoleModel
@@ -176,6 +177,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
     "Account": (AccountModel, "account_id"),
+    "PaymentReconciliation": (PaymentReconciliationModel, "payment_reconciliation_id"),
     "PaymentNotice": (PaymentNoticeModel, "payment_notice_id"),
     "InsurancePlan": (InsurancePlanModel, "insurance_plan_id"),
     "ExplanationOfBenefit": (ExplanationOfBenefitModel, "explanation_of_benefit_id"),

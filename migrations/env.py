@@ -73,6 +73,7 @@ import app.models.observation_definition
 import app.models.organization
 import app.models.patient
 import app.models.payment_notice
+import app.models.payment_reconciliation
 import app.models.plan_definition
 import app.models.practitioner
 import app.models.practitioner_role

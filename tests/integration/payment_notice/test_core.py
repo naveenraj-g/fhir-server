@@ -131,9 +131,11 @@ async def test_dangling_local_reference_is_rejected(client, extra):
     assert resp.status_code == 422, resp.text
 
 
-async def test_unbuilt_absolute_and_logical_references_are_stored_as_sent(client):
+async def test_absolute_and_logical_references_are_stored_as_sent(client):
     extra = {
-        "payment": {"reference": "PaymentReconciliation/1"},
+        "payment": {
+            "reference": "https://other.example.org/fhir/PaymentReconciliation/1"
+        },
         "request": {"reference": "https://other.example.org/fhir/Claim/1"},
         "response": {"identifier": {"system": "urn:r", "value": "R-1"}},
     }
