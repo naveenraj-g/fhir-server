@@ -53,6 +53,7 @@ from tests.integration.healthcare_service.support import MINIMAL as HEALTHCARE_S
 from tests.integration.immunization.support import immunization_body
 from tests.integration.immunization_evaluation.support import evaluation_body
 from tests.integration.immunization_recommendation.support import recommendation_body
+from tests.integration.invoice.support import invoice_body
 from tests.integration.list_resource.support import list_body
 from tests.integration.location.support import MINIMAL as LOCATION
 from tests.integration.measure.support import measure_body
@@ -225,6 +226,7 @@ CASES = {
         f"{API}/charge-item-definitions",
         _fixed(definition_body),
     ),
+    "Invoice": (f"{API}/invoices", _fixed(invoice_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),
     "Specimen": (f"{API}/specimens", _fixed(specimen_body)),

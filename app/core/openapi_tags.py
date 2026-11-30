@@ -385,8 +385,8 @@ OPENAPI_TAGS: list[dict] = [
     {
         "name": "Invoices",
         "description": (
-            "FHIR R4 Invoice resources — itemized financial charges for healthcare services rendered "
-            "to a patient. Links to encounters, practitioners, and line items."
+            "FHIR R4 Invoice resources — bills: who is billed, the issuer and account, the line "
+            "items with their price components and the net and gross totals."
         ),
     },
     # ── Documents & Provenance ────────────────────────────────────────────────

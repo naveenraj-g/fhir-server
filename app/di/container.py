@@ -39,6 +39,7 @@ from app.di.modules import (
     ImmunizationContainer,
     ImmunizationEvaluationContainer,
     ImmunizationRecommendationContainer,
+    InvoiceContainer,
     ListContainer,
     LocationContainer,
     MeasureContainer,
@@ -365,6 +366,11 @@ class Container(containers.DeclarativeContainer):
 
     charge_item_definition = providers.Container(
         ChargeItemDefinitionContainer,
+        core=core,
+    )
+
+    invoice = providers.Container(
+        InvoiceContainer,
         core=core,
     )
 

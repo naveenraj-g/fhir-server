@@ -63,6 +63,7 @@ from app.repository.immunization_evaluation.search import immunization_evaluatio
 from app.repository.immunization_recommendation.search import (
     immunization_recommendation_search,
 )
+from app.repository.invoice.search import invoice_search
 from app.repository.list_resource.search import list_resource_search
 from app.repository.location.search import location_search
 from app.repository.measure.search import measure_search
@@ -125,6 +126,7 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
     "coverage": coverage_search,
     "claim": claim_search,
     "account": account_search,
+    "invoice": invoice_search,
     "charge_item_definition": charge_item_definition_search,
     "charge_item": charge_item_search,
     "claim_response": claim_response_search,

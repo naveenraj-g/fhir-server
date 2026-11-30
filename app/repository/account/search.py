@@ -38,6 +38,7 @@ from app.models.account import (
 )
 from app.repository._charge_item_revinclude import charge_item_revincludes
 from app.repository._encounter_revinclude import reference_encounter_revincludes
+from app.repository._invoice_revinclude import invoice_revincludes
 from app.repository._search_targets import MODELED
 
 A = AccountModel
@@ -497,6 +498,7 @@ def account_search() -> SearchRegistry:
         ),
         # An Encounter names the accounts it is billed to.
         revincludes=(
+            *invoice_revincludes(("account",), "Account", lambda x: x.account_id),
             *charge_item_revincludes(("account",), "Account", lambda x: x.account_id),
             *reference_encounter_revincludes(
                 "Account", lambda a: a.account_id, params=("account",)

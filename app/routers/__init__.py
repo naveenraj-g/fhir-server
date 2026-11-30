@@ -52,6 +52,7 @@ from . import healthcare_service as healthcare_service
 from . import immunization as immunization
 from . import immunization_evaluation as immunization_evaluation
 from . import immunization_recommendation as immunization_recommendation
+from . import invoice as invoice
 from . import list_resource as list_resource
 from . import location as location
 from . import measure as measure
@@ -122,6 +123,7 @@ __all__ = [
     "immunization",
     "immunization_evaluation",
     "immunization_recommendation",
+    "invoice",
     "list_resource",
     "location",
     "measure",

@@ -35,6 +35,7 @@ from .healthcare_service import HealthcareServiceContainer
 from .immunization import ImmunizationContainer
 from .immunization_evaluation import ImmunizationEvaluationContainer
 from .immunization_recommendation import ImmunizationRecommendationContainer
+from .invoice import InvoiceContainer
 from .list_resource import ListContainer
 from .location import LocationContainer
 from .measure import MeasureContainer
@@ -105,6 +106,7 @@ __all__ = [
     "ImmunizationContainer",
     "ImmunizationEvaluationContainer",
     "ImmunizationRecommendationContainer",
+    "InvoiceContainer",
     "ListContainer",
     "LocationContainer",
     "MeasureContainer",

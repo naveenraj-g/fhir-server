@@ -63,6 +63,7 @@ from app.repository._document_reference_revinclude import (
 )
 from app.repository._flag_revinclude import column_flag_revincludes
 from app.repository._group_revinclude import member_group_revincludes
+from app.repository._invoice_revinclude import invoice_revincludes
 from app.repository._list_revinclude import column_list_revincludes
 from app.repository._measure_report_revinclude import column_measure_report_revincludes
 from app.repository._medication_administration_revinclude import (
@@ -527,6 +528,7 @@ def device_search() -> SearchRegistry:
         ),
         # The resources whose reference parameters can name a Device.
         revincludes=(
+            *invoice_revincludes(("participant",), "Device", lambda x: x.device_id),
             *charge_item_revincludes(
                 ("enterer", "performer-actor"), "Device", lambda x: x.device_id
             ),

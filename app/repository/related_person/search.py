@@ -71,6 +71,7 @@ from app.repository._encounter_revinclude import participant_encounter_revinclud
 from app.repository._group_revinclude import (
     managing_entity_group_revincludes,
 )
+from app.repository._invoice_revinclude import invoice_revincludes
 from app.repository._measure_report_revinclude import (
     column_measure_report_revincludes,
 )
@@ -686,6 +687,11 @@ def related_person_search() -> SearchRegistry:
         # What points at a RelatedPerson: Appointment / AppointmentResponse actors, Encounter
         # participants and Patient.link.
         revincludes=(
+            *invoice_revincludes(
+                ("recipient", "participant"),
+                "RelatedPerson",
+                lambda x: x.related_person_id,
+            ),
             *charge_item_revincludes(
                 ("enterer", "performer-actor"),
                 "RelatedPerson",

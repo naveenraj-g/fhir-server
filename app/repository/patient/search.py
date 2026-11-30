@@ -122,6 +122,7 @@ from app.repository._immunization_recommendation_revinclude import (
     patient_recommendation_revincludes,
 )
 from app.repository._immunization_revinclude import column_immunization_revincludes
+from app.repository._invoice_revinclude import invoice_revincludes
 from app.repository._list_revinclude import column_list_revincludes
 from app.repository._measure_report_revinclude import (
     column_measure_report_revincludes,
@@ -994,6 +995,11 @@ def patient_search() -> SearchRegistry:
         # general-practitioner / organization are declared on Practitioner,
         # PractitionerRole and Organization.
         revincludes=(
+            *invoice_revincludes(
+                ("patient", "subject", "recipient", "participant"),
+                "Patient",
+                lambda x: x.patient_id,
+            ),
             *charge_item_revincludes(
                 ("patient", "subject", "enterer", "performer-actor"),
                 "Patient",

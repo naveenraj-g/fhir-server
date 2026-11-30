@@ -69,6 +69,7 @@ REQUIRED_CODE_STORAGE = {
     ("List", "status"): ("list_resource", "status"),
     ("Coverage", "status"): ("coverage", "status"),
     ("Account", "status"): ("account", "status"),
+    ("Invoice", "status"): ("invoice", "status"),
     ("ChargeItemDefinition", "status"): (
         "charge_item_definition",
         "status",
