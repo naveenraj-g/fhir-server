@@ -89,6 +89,7 @@ from app.repository._group_revinclude import (
     managing_entity_group_revincludes,
     member_group_revincludes,
 )
+from app.repository._imaging_study_revinclude import imaging_study_revincludes
 from app.repository._immunization_revinclude import performer_immunization_revincludes
 from app.repository._invoice_revinclude import invoice_revincludes
 from app.repository._list_revinclude import column_list_revincludes
@@ -646,6 +647,15 @@ def practitioner_search() -> SearchRegistry:
         includes=(),
         # PractitionerRole.practitioner points here.
         revincludes=(
+            *imaging_study_revincludes(
+                (
+                    "interpreter",
+                    "performer",
+                    "referrer",
+                ),
+                "Practitioner",
+                lambda x: x.practitioner_id,
+            ),
             *payment_reconciliation_revincludes(
                 ("requestor",), "Practitioner", lambda x: x.practitioner_id
             ),

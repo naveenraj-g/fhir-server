@@ -73,6 +73,7 @@ from app.schemas.fhir_resources.healthcare_service import (
     HealthcareService,
     HealthcareServicePatch,
 )
+from app.schemas.fhir_resources.imaging_study import ImagingStudy, ImagingStudyPatch
 from app.schemas.fhir_resources.immunization import Immunization, ImmunizationPatch
 from app.schemas.fhir_resources.immunization_evaluation import (
     ImmunizationEvaluation,
@@ -225,6 +226,8 @@ __all__ = [
     "GroupPatch",
     "HealthcareService",
     "HealthcareServicePatch",
+    "ImagingStudy",
+    "ImagingStudyPatch",
     "Immunization",
     "ImmunizationEvaluation",
     "ImmunizationEvaluationPatch",

@@ -246,6 +246,7 @@ routes:
     - explanation_of_benefit
     - payment_notice
     - payment_reconciliation
+    - imaging_study
     # - diagnostic_report
     # - document_reference
     # - encounter

@@ -45,6 +45,7 @@ from app.repository._appointment_response_revinclude import (
 )
 from app.repository._care_plan_revinclude import activity_care_plan_revincludes
 from app.repository._encounter_revinclude import appointment_encounter_revincludes
+from app.repository._imaging_study_revinclude import imaging_study_revincludes
 from app.repository._search_targets import MODELED
 
 A = AppointmentModel
@@ -712,6 +713,9 @@ def appointment_search() -> SearchRegistry:
         ),
         # AppointmentResponse.appointment points here (Encounter, ... add theirs when rebuilt).
         revincludes=(
+            *imaging_study_revincludes(
+                ("basedon",), "Appointment", lambda x: x.appointment_id
+            ),
             *activity_care_plan_revincludes("Appointment", lambda x: x.appointment_id),
             *appointment_response_revincludes(lambda a: a.appointment_id),
             *appointment_encounter_revincludes(lambda a: a.appointment_id),

@@ -80,7 +80,7 @@ def full_body(
         resultsInterpreter=[{"reference": f"Practitioner/{practitioner_id}"}],
         specimen=[{"reference": "Specimen/310001"}],
         result=[{"reference": "Observation/160001"}],
-        imagingStudy=[{"reference": "ImagingStudy/5"}],
+        imagingStudy=[{"reference": "https://other.example.org/fhir/ImagingStudy/5"}],
         media=[{"comment": "Slide 1", "link": {"reference": "Media/9"}}],
         conclusion="Normal blood count.",
         conclusionCode=[

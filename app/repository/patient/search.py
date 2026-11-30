@@ -118,6 +118,7 @@ from app.repository._goal_revinclude import column_goal_revincludes
 from app.repository._group_revinclude import (
     member_group_revincludes,
 )
+from app.repository._imaging_study_revinclude import imaging_study_revincludes
 from app.repository._immunization_evaluation_revinclude import (
     column_evaluation_revincludes,
 )
@@ -998,6 +999,15 @@ def patient_search() -> SearchRegistry:
         # general-practitioner / organization are declared on Practitioner,
         # PractitionerRole and Organization.
         revincludes=(
+            *imaging_study_revincludes(
+                (
+                    "patient",
+                    "subject",
+                    "performer",
+                ),
+                "Patient",
+                lambda x: x.patient_id,
+            ),
             *explanation_of_benefit_revincludes(
                 ("patient", "payee"), "Patient", lambda x: x.patient_id
             ),

@@ -88,6 +88,7 @@ from app.repository._goal_revinclude import column_goal_revincludes
 from app.repository._group_revinclude import (
     managing_entity_group_revincludes,
 )
+from app.repository._imaging_study_revinclude import imaging_study_revincludes
 from app.repository._insurance_plan_revinclude import insurance_plan_revincludes
 from app.repository._invoice_revinclude import invoice_revincludes
 from app.repository._measure_report_revinclude import (
@@ -729,6 +730,9 @@ def organization_search() -> SearchRegistry:
             IncludeTarget("Organization", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *imaging_study_revincludes(
+                ("performer",), "Organization", lambda x: x.organization_id
+            ),
             *payment_reconciliation_revincludes(
                 (
                     "payment-issuer",

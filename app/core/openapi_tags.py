@@ -390,6 +390,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "ImagingStudies",
+        "description": (
+            "FHIR R4 ImagingStudy resources — DICOM studies: their series, instances, "
+            "subject, order and the people involved."
+        ),
+    },
+    {
         "name": "PaymentReconciliations",
         "description": (
             "FHIR R4 PaymentReconciliation resources — bulk payments: issuer, requestor, "

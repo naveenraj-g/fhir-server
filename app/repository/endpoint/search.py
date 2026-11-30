@@ -33,6 +33,7 @@ from app.models.endpoint import (
     EndpointPayloadType,
     EndpointStatus,
 )
+from app.repository._imaging_study_revinclude import imaging_study_revincludes
 from app.repository._insurance_plan_revinclude import insurance_plan_revincludes
 
 E = EndpointModel
@@ -407,6 +408,9 @@ def endpoint_search() -> SearchRegistry:
             ),
         ),
         revincludes=(
+            *imaging_study_revincludes(
+                ("endpoint",), "Endpoint", lambda x: x.endpoint_id
+            ),
             *insurance_plan_revincludes(
                 ("endpoint",), "Endpoint", lambda x: x.endpoint_id
             ),

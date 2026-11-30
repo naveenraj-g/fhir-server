@@ -2,7 +2,7 @@
 
 The single record of which FHIR R4 resources are built on the current architecture, what each one serves, and what is still open. **Update it in the same commit as any change to a resource** (see [Keeping this file current](#keeping-this-file-current)).
 
-_Last updated: 2026-11-30, after adding PaymentReconciliation (a new resource)._
+_Last updated: 2026-11-30, after adding ImagingStudy (a new resource)._
 
 ## Architecture in one line
 
@@ -10,12 +10,13 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 ---
 
-## 1. Rebuilt on the current architecture (71)
+## 1. Rebuilt on the current architecture (72)
 
 "Params" is the number of R4 search parameters served, excluding the common `_id` and `_lastUpdated` that every resource also has (read from each `SearchRegistry`).
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
+| 72 | ImagingStudy | `/imaging-studies` | 17 | 750000 | `b2e5c9a7d140` | _pending_ | **New resource** (not a rebuild). An `ImagingStudy/<id>` is now existence-checked everywhere, and ChargeItem, ClinicalImpression and Observation parameters now chain and include it |
 | 71 | PaymentReconciliation | `/payment-reconciliations` | 8 | 740000 | `a1d4b8f6c039` | `127fa6ff` | **New resource** (not a rebuild). A `PaymentReconciliation/<id>` is now existence-checked everywhere, `PaymentNotice.payment` included |
 | 70 | PaymentNotice | `/payment-notices` | 7 | 730000 | `f0c3a7e5b928` | `76a30d53` | **New resource** (not a rebuild). `request` and `response` are Reference(Any). A `PaymentNotice/<id>` is now existence-checked everywhere |
 | 69 | InsurancePlan | `/insurance-plans` | 14 | 360000 | `e9b2d6f4a817` | `84a3f637` | **New resource** (not a rebuild). Organization's name / alias / phonetic and address search over `contact.address`. An `InsurancePlan/<id>` is now existence-checked everywhere |
@@ -123,13 +124,14 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | Item | Detail | Where |
 |---|---|---|
 | Schedule `actor` | A Patient or RelatedPerson actor is existence-checked, chained (`actor:Patient.family=`) and `_include`d (derived from `_search_targets.MODELED`); `_revinclude=Schedule:actor` is declared on Patient and RelatedPerson too (`app/repository/_schedule_revinclude.py`). Closed. | Schedule |
+| ImagingStudy | Series-level parameters are not paired (each may match a different series); no DICOM images or DICOMweb; fhir-gql does not serve it yet | ImagingStudy |
 | PaymentReconciliation | `detail`, `period`, the payment date, amount and identifier and the notes are not searchable (R4 defines no parameter); fhir-gql does not serve it yet | PaymentReconciliation |
 | PaymentNotice | `payment`, `paymentDate`, `payee`, `recipient` and `amount` are not searchable (R4 defines no parameter); `_revinclude` of `request` / `response` is on Claim / ClaimResponse only; fhir-gql does not serve it yet | PaymentNotice |
 | InsurancePlan | `plan.identifier` / `plan.type`, coverage and costs are not searchable (R4 defines no parameter); fhir-gql does not serve it yet | InsurancePlan |
 | ExplanationOfBenefit | No adjudication, total checks or payment; no `use` / `insurer` / `outcome` search (R4 defines none); fhir-gql does not serve it yet | ExplanationOfBenefit |
 | Invoice | No total calculation and no posting to the Account; line items are not searchable (R4 defines none); fhir-gql does not serve it yet | Invoice |
 | ChargeItemDefinition | No applicability evaluation or pricing; canonical strings are not checked or followed; fhir-gql does not serve it yet | ChargeItemDefinition |
-| ChargeItem | No `status` search (R4 defines none); no pricing and no posting to the Account; SupplyDelivery / ImagingStudy services do not chain; fhir-gql does not serve it yet | ChargeItem |
+| ChargeItem | No `status` search (R4 defines none); no pricing and no posting to the Account; SupplyDelivery services do not chain; fhir-gql does not serve it yet | ChargeItem |
 | Account | Rows below that say an Account is stored as sent are superseded. No balance or charge posting; fhir-gql does not serve it yet | Account |
 | Encounter references | Targets that are not rebuilt are stored as sent; a Group subject is existence-checked and chains (`subject:Group.`) but is not `_include`d | Encounter, Appointment |
 | Organization revinclude | `_revinclude=Procedure:performer`, `DiagnosticReport:performer|results-interpreter` and `Immunization:manufacturer|performer` are not declared on Organization yet (the Organization registry file has uncommitted unrelated edits) | Organization |
@@ -160,8 +162,8 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | ObservationDefinition references | The four `*CodedValueSet` references (ValueSet, not rebuilt) are stored as sent; nothing can be searched but `_id` / `_lastUpdated` because R4 defines nothing else (a search parameter added by a later R4 point release would need a column / table, an indexer line and a backfill); R4's `code` minimum and rule obd-* are only enforced by the `java_validator` backend | ObservationDefinition |
 | PlanDefinition references | Same as ActivityDefinition: absolute canonical URLs (`relatedArtifact.resource`, `library`, an action's `definitionCanonical`) are searched as strings and by a relative `Type/<id>` but not resolved to a stored resource; an action's `definitionUri` is not searched (R4's `definition` is the canonical form); `ActivityDefinition?_revinclude=PlanDefinition:definition` and Questionnaire's find only relative `Type/<id>` canonicals; R4's `status` minimum and the action / goal rules (pld-*) are only enforced by the `java_validator` backend | PlanDefinition |
 | ActivityDefinition references | The canonical URLs (`relatedArtifact.resource`, `library`) are searched as strings and by a relative `Type/<id>`, but an absolute canonical URL is **not resolved** to a stored resource (no chaining or `_include` through it); `ActivityDefinition` as the `instantiates-canonical` target of other resources is likewise only matched by string / relative id; R4's `status` minimum, `kind`, rule ad-1 (a `name` that is usable as an identifier) and rule `ActivityDefinition` timing / dosage rules are only enforced by the `java_validator` backend | ActivityDefinition |
-| CommunicationRequest references | `about` and `reasonReference` are not searchable (R4 defines no parameter); a Device requester, sender or recipient and a Media / ImagingStudy reason are stored as sent; `Communication:based-on` is the only revinclude pointing back; R4's `status` minimum and each payload's `content[x]` are only enforced by the `java_validator` backend | CommunicationRequest |
-| Communication references | No `:about` / `:in-response-to` search (R4 defines none); a Device sender or recipient and a Media / ImagingStudy reason are stored as sent; R4's `status` minimum and each payload's `content[x]` are only enforced by the `java_validator` backend | Communication |
+| CommunicationRequest references | `about` and `reasonReference` are not searchable (R4 defines no parameter); a Device requester, sender or recipient and a Media reason are stored as sent; `Communication:based-on` is the only revinclude pointing back; R4's `status` minimum and each payload's `content[x]` are only enforced by the `java_validator` backend | CommunicationRequest |
+| Communication references | No `:about` / `:in-response-to` search (R4 defines none); a Device sender or recipient and a Media reason are stored as sent; R4's `status` minimum and each payload's `content[x]` are only enforced by the `java_validator` backend | Communication |
 | Consent references | Nested `provision.provision` is not indexed (R4's expressions are not recursive); no `:data` revinclude (a Reference(Any) would need a declaration on every rebuilt registry); a Contract source and a Device actor are stored as sent; R4's `status` minimum and rules ppc-1..ppc-5 (a policy or policyRule; a patient for the privacy / research / adr / treatment scopes) are only enforced by the `java_validator` backend | Consent |
 | Task references | No `:focus` / `:based-on` revinclude and `Task:subject` / `:patient` is declared on Patient only (a Reference(Any) would need a declaration on every rebuilt registry); Coverage, Provenance and Device targets are stored as sent; R4's `status` / `intent` minimums and rule inv-1 are only enforced by the `java_validator` backend | Task |
 | MedicationKnowledge references | `ingredient` (Substance) and a Media `monograph` are stored as sent and searchable but do not chain; `_include=MedicationKnowledge:ingredient` is a 400 until Substance is rebuilt (no target is a resource); `administrationGuidelines.indication` (ObservationDefinition) is stored as sent; nothing is `_revinclude`d *from* MedicationKnowledge because no R4 search parameter of another resource points at it (it is only reachable through Reference(Any)) | MedicationKnowledge |

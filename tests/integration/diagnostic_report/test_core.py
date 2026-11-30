@@ -106,7 +106,9 @@ async def test_create_keeps_elements_nothing_searches_on(client, patient):
     """`imagingStudy`, `media.comment`, `conclusion` and `presentedForm` live only in `content`."""
     report, _ = await _full(client, patient)
     data = (await client.get(f"{BASE}/{report}")).json()
-    assert data["imagingStudy"] == [{"reference": "ImagingStudy/5"}]
+    assert data["imagingStudy"] == [
+        {"reference": "https://other.example.org/fhir/ImagingStudy/5"}
+    ]
     assert data["media"] == [{"comment": "Slide 1", "link": {"reference": "Media/9"}}]
     assert data["conclusion"] == "Normal blood count."
     assert data["presentedForm"][0]["title"] == "Report"
@@ -304,12 +306,11 @@ async def test_create_identifier_assigner_must_exist(client, patient):
 
 
 async def test_create_unrebuilt_targets_are_not_checked(client, patient):
-    """basedOn, imagingStudy and media.link point at resources this server does not rebuild:
-    stored as sent."""
+    """basedOn (a NutritionOrder) and media.link point at resources this server does not
+    rebuild: stored as sent."""
     body = report_body(
         patient,
         basedOn=[{"reference": "NutritionOrder/999999"}],
-        imagingStudy=[{"reference": "ImagingStudy/999999"}],
         media=[{"link": {"reference": "Media/999999"}}],
     )
     assert (await client.post(BASE + "/", json=body)).status_code == 201

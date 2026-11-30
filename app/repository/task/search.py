@@ -44,6 +44,7 @@ from app.models.task import (
     TaskToken,
 )
 from app.repository._care_plan_revinclude import activity_care_plan_revincludes
+from app.repository._imaging_study_revinclude import imaging_study_revincludes
 from app.repository._payment_reconciliation_revinclude import (
     payment_reconciliation_revincludes,
 )
@@ -722,6 +723,7 @@ def task_search() -> SearchRegistry:
         # A Task can be part of another Task, a CarePlan can name a Task as an activity and a
         # PaymentReconciliation can answer one.
         revincludes=(
+            *imaging_study_revincludes(("basedon",), "Task", lambda x: x.task_id),
             *payment_reconciliation_revincludes(
                 ("request",), "Task", lambda x: x.task_id
             ),

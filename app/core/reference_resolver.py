@@ -52,6 +52,7 @@ from app.models.flag import FlagModel
 from app.models.goal import GoalModel
 from app.models.group import GroupModel
 from app.models.healthcare_service import HealthcareServiceModel
+from app.models.imaging_study import ImagingStudyModel
 from app.models.immunization import ImmunizationModel
 from app.models.immunization_evaluation import ImmunizationEvaluationModel
 from app.models.immunization_recommendation import (
@@ -177,6 +178,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
     "Account": (AccountModel, "account_id"),
+    "ImagingStudy": (ImagingStudyModel, "imaging_study_id"),
     "PaymentReconciliation": (PaymentReconciliationModel, "payment_reconciliation_id"),
     "PaymentNotice": (PaymentNoticeModel, "payment_notice_id"),
     "InsurancePlan": (InsurancePlanModel, "insurance_plan_id"),

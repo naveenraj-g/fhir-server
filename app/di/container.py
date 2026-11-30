@@ -37,6 +37,7 @@ from app.di.modules import (
     GoalContainer,
     GroupContainer,
     HealthcareServiceContainer,
+    ImagingStudyContainer,
     ImmunizationContainer,
     ImmunizationEvaluationContainer,
     ImmunizationRecommendationContainer,
@@ -395,6 +396,11 @@ class Container(containers.DeclarativeContainer):
 
     payment_reconciliation = providers.Container(
         PaymentReconciliationContainer,
+        core=core,
+    )
+
+    imaging_study = providers.Container(
+        ImagingStudyContainer,
         core=core,
     )
 

@@ -62,6 +62,7 @@ from app.repository._explanation_of_benefit_revinclude import (
     explanation_of_benefit_revincludes,
 )
 from app.repository._flag_revinclude import column_flag_revincludes
+from app.repository._imaging_study_revinclude import imaging_study_revincludes
 from app.repository._list_revinclude import column_list_revincludes
 from app.repository._medication_administration_revinclude import (
     column_medication_administration_revincludes,
@@ -973,6 +974,9 @@ def encounter_search() -> SearchRegistry:
         ),
         # An Encounter that is part of another one points back at it.
         revincludes=(
+            *imaging_study_revincludes(
+                ("encounter",), "Encounter", lambda x: x.encounter_id
+            ),
             *explanation_of_benefit_revincludes(
                 ("encounter",), "Encounter", lambda x: x.encounter_id
             ),

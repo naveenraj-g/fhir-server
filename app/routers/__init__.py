@@ -50,6 +50,7 @@ from . import flag as flag
 from . import goal as goal
 from . import group as group
 from . import healthcare_service as healthcare_service
+from . import imaging_study as imaging_study
 from . import immunization as immunization
 from . import immunization_evaluation as immunization_evaluation
 from . import immunization_recommendation as immunization_recommendation
@@ -125,6 +126,7 @@ __all__ = [
     "goal",
     "group",
     "healthcare_service",
+    "imaging_study",
     "immunization",
     "immunization_evaluation",
     "immunization_recommendation",

@@ -33,6 +33,7 @@ from .flag import FlagContainer
 from .goal import GoalContainer
 from .group import GroupContainer
 from .healthcare_service import HealthcareServiceContainer
+from .imaging_study import ImagingStudyContainer
 from .immunization import ImmunizationContainer
 from .immunization_evaluation import ImmunizationEvaluationContainer
 from .immunization_recommendation import ImmunizationRecommendationContainer
@@ -108,6 +109,7 @@ __all__ = [
     "GoalContainer",
     "GroupContainer",
     "HealthcareServiceContainer",
+    "ImagingStudyContainer",
     "ImmunizationContainer",
     "ImmunizationEvaluationContainer",
     "ImmunizationRecommendationContainer",

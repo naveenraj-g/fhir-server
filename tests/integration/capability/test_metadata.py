@@ -44,6 +44,7 @@ from app.repository.flag.search import flag_search
 from app.repository.goal.search import goal_search
 from app.repository.group.search import group_search
 from app.repository.healthcare_service.search import healthcare_service_search
+from app.repository.imaging_study.search import imaging_study_search
 from app.repository.immunization.search import immunization_search
 from app.repository.immunization_evaluation.search import immunization_evaluation_search
 from app.repository.immunization_recommendation.search import (
@@ -140,6 +141,7 @@ async def test_search_params_match_registries(client):
         "coverage": ("Coverage", coverage_search()),
         "claim": ("Claim", claim_search()),
         "account": ("Account", account_search()),
+        "imaging_study": ("ImagingStudy", imaging_study_search()),
         "payment_reconciliation": (
             "PaymentReconciliation",
             payment_reconciliation_search(),

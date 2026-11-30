@@ -85,6 +85,7 @@ from app.repository._group_revinclude import (
     managing_entity_group_revincludes,
     member_group_revincludes,
 )
+from app.repository._imaging_study_revinclude import imaging_study_revincludes
 from app.repository._immunization_revinclude import performer_immunization_revincludes
 from app.repository._invoice_revinclude import invoice_revincludes
 from app.repository._list_revinclude import column_list_revincludes
@@ -780,6 +781,15 @@ def practitioner_role_search() -> SearchRegistry:
         ),
         # Schedule.actor points here (Appointment, ... will add theirs when rebuilt).
         revincludes=(
+            *imaging_study_revincludes(
+                (
+                    "interpreter",
+                    "performer",
+                    "referrer",
+                ),
+                "PractitionerRole",
+                lambda x: x.practitioner_role_id,
+            ),
             *payment_reconciliation_revincludes(
                 ("requestor",), "PractitionerRole", lambda x: x.practitioner_role_id
             ),

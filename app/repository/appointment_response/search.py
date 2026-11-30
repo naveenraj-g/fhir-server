@@ -33,6 +33,7 @@ from app.models.appointment_response import (
     AppointmentResponseModel,
     AppointmentResponseParticipantStatus,
 )
+from app.repository._imaging_study_revinclude import imaging_study_revincludes
 from app.repository._search_targets import MODELED
 
 R = AppointmentResponseModel
@@ -481,6 +482,10 @@ def appointment_response_search() -> SearchRegistry:
             ),
         ),
         # Nothing that references an AppointmentResponse is on the engine.
-        revincludes=(),
+        revincludes=(
+            *imaging_study_revincludes(
+                ("basedon",), "AppointmentResponse", lambda x: x.appointment_response_id
+            ),
+        ),
         default_sort=lambda: [R.appointment_response_id.desc()],
     )
