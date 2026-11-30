@@ -43,6 +43,7 @@ from . import document_reference as document_reference
 from . import encounter as encounter
 from . import endpoint as endpoint
 from . import episode_of_care as episode_of_care
+from . import explanation_of_benefit as explanation_of_benefit
 from . import family_member_history as family_member_history
 from . import fhir_profile as fhir_profile
 from . import flag as flag
@@ -114,6 +115,7 @@ __all__ = [
     "encounter",
     "endpoint",
     "episode_of_care",
+    "explanation_of_benefit",
     "family_member_history",
     "fhir_profile",
     "flag",

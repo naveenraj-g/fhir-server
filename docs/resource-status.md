@@ -2,7 +2,7 @@
 
 The single record of which FHIR R4 resources are built on the current architecture, what each one serves, and what is still open. **Update it in the same commit as any change to a resource** (see [Keeping this file current](#keeping-this-file-current)).
 
-_Last updated: 2026-11-30, after adding Invoice (a new resource)._
+_Last updated: 2026-11-30, after adding ExplanationOfBenefit (a new resource)._
 
 ## Architecture in one line
 
@@ -10,12 +10,13 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 ---
 
-## 1. Rebuilt on the current architecture (67)
+## 1. Rebuilt on the current architecture (68)
 
 "Params" is the number of R4 search parameters served, excluding the common `_id` and `_lastUpdated` that every resource also has (read from each `SearchRegistry`).
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
+| 68 | ExplanationOfBenefit | `/explanation-of-benefits` | 17 | 720000 | `d8a1c5e3f796` | _pending_ | **New resource** (not a rebuild). Claim's index plus `claim`, `coverage` and `disposition`; revincludes declared on Claim and Coverage. An `ExplanationOfBenefit/<id>` is now existence-checked everywhere |
 | 67 | Invoice | `/invoices` | 13 | 210000 | `c7f0b4d2e685` | `4c03a957` | **New resource** (not a rebuild). `totalnet` / `totalgross` (quantity, Money by currency). An `Invoice/<id>` is now existence-checked everywhere |
 | 66 | ChargeItemDefinition | `/charge-item-definitions` | 15 | 710000 | `b6e9a3c1d574` | `5368969e` | **New resource** (not a rebuild). ActivityDefinition's canonical-resource index; no reference search parameter |
 | 65 | ChargeItem | `/charge-items` | 17 | 700000 | `a5d8f2b0c463` | `312dcc21` | **New resource** (not a rebuild). No `status` search in R4; `factor-override` (number), `quantity` and `price-override` (quantity, Money by currency). A `ChargeItem/<id>` is now existence-checked everywhere |
@@ -119,6 +120,7 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | Item | Detail | Where |
 |---|---|---|
 | Schedule `actor` | A Patient or RelatedPerson actor is existence-checked, chained (`actor:Patient.family=`) and `_include`d (derived from `_search_targets.MODELED`); `_revinclude=Schedule:actor` is declared on Patient and RelatedPerson too (`app/repository/_schedule_revinclude.py`). Closed. | Schedule |
+| ExplanationOfBenefit | No adjudication, total checks or payment; no `use` / `insurer` / `outcome` search (R4 defines none); fhir-gql does not serve it yet | ExplanationOfBenefit |
 | Invoice | No total calculation and no posting to the Account; line items are not searchable (R4 defines none); fhir-gql does not serve it yet | Invoice |
 | ChargeItemDefinition | No applicability evaluation or pricing; canonical strings are not checked or followed; fhir-gql does not serve it yet | ChargeItemDefinition |
 | ChargeItem | No `status` search (R4 defines none); no pricing and no posting to the Account; SupplyDelivery / ImagingStudy services do not chain; fhir-gql does not serve it yet | ChargeItem |

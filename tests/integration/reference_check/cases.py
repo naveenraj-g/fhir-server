@@ -45,6 +45,7 @@ from tests.integration.document_reference.support import document_body
 from tests.integration.encounter.support import encounter_body
 from tests.integration.endpoint.support import MINIMAL as ENDPOINT
 from tests.integration.episode_of_care.support import episode_body
+from tests.integration.explanation_of_benefit.support import eob_body
 from tests.integration.family_member_history.support import history_body
 from tests.integration.flag.support import flag_body
 from tests.integration.goal.support import goal_body
@@ -227,6 +228,10 @@ CASES = {
         _fixed(definition_body),
     ),
     "Invoice": (f"{API}/invoices", _fixed(invoice_body)),
+    "ExplanationOfBenefit": (
+        f"{API}/explanation-of-benefits",
+        _fixed(eob_body),
+    ),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),
     "Specimen": (f"{API}/specimens", _fixed(specimen_body)),

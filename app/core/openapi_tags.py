@@ -383,6 +383,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "ExplanationOfBenefits",
+        "description": (
+            "FHIR R4 ExplanationOfBenefit resources — claim and adjudication details: items, "
+            "benefits, totals and payment."
+        ),
+    },
+    {
         "name": "Invoices",
         "description": (
             "FHIR R4 Invoice resources — bills: who is billed, the issuer and account, the line "

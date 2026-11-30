@@ -30,6 +30,7 @@ from app.di.modules import (
     EncounterContainer,
     EndpointContainer,
     EpisodeOfCareContainer,
+    ExplanationOfBenefitContainer,
     FamilyMemberHistoryContainer,
     FhirProfileContainer,
     FlagContainer,
@@ -371,6 +372,11 @@ class Container(containers.DeclarativeContainer):
 
     invoice = providers.Container(
         InvoiceContainer,
+        core=core,
+    )
+
+    explanation_of_benefit = providers.Container(
+        ExplanationOfBenefitContainer,
         core=core,
     )
 

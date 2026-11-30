@@ -80,6 +80,9 @@ from app.repository._encounter_revinclude import service_provider_encounter_revi
 from app.repository._episode_of_care_revinclude import (
     column_episode_of_care_revincludes,
 )
+from app.repository._explanation_of_benefit_revinclude import (
+    explanation_of_benefit_revincludes,
+)
 from app.repository._flag_revinclude import column_flag_revincludes
 from app.repository._goal_revinclude import column_goal_revincludes
 from app.repository._group_revinclude import (
@@ -721,6 +724,11 @@ def organization_search() -> SearchRegistry:
             IncludeTarget("Organization", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *explanation_of_benefit_revincludes(
+                ("care-team", "provider", "payee"),
+                "Organization",
+                lambda x: x.organization_id,
+            ),
             *invoice_revincludes(
                 ("issuer", "recipient", "participant"),
                 "Organization",

@@ -26,6 +26,7 @@ from .document_reference import DocumentReferenceContainer
 from .encounter import EncounterContainer
 from .endpoint import EndpointContainer
 from .episode_of_care import EpisodeOfCareContainer
+from .explanation_of_benefit import ExplanationOfBenefitContainer
 from .family_member_history import FamilyMemberHistoryContainer
 from .fhir_profile import FhirProfileContainer
 from .flag import FlagContainer
@@ -97,6 +98,7 @@ __all__ = [
     "EncounterContainer",
     "EndpointContainer",
     "EpisodeOfCareContainer",
+    "ExplanationOfBenefitContainer",
     "FamilyMemberHistoryContainer",
     "FhirProfileContainer",
     "FlagContainer",

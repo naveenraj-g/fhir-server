@@ -109,6 +109,9 @@ from app.repository._encounter_revinclude import subject_encounter_revincludes
 from app.repository._episode_of_care_revinclude import (
     column_episode_of_care_revincludes,
 )
+from app.repository._explanation_of_benefit_revinclude import (
+    explanation_of_benefit_revincludes,
+)
 from app.repository._family_member_history_revinclude import patient_history_revincludes
 from app.repository._flag_revinclude import column_flag_revincludes
 from app.repository._goal_revinclude import column_goal_revincludes
@@ -995,6 +998,9 @@ def patient_search() -> SearchRegistry:
         # general-practitioner / organization are declared on Practitioner,
         # PractitionerRole and Organization.
         revincludes=(
+            *explanation_of_benefit_revincludes(
+                ("patient", "payee"), "Patient", lambda x: x.patient_id
+            ),
             *invoice_revincludes(
                 ("patient", "subject", "recipient", "participant"),
                 "Patient",

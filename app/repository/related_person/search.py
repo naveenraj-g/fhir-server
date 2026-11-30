@@ -68,6 +68,9 @@ from app.repository._document_reference_revinclude import (
     reference_document_reference_revincludes,
 )
 from app.repository._encounter_revinclude import participant_encounter_revincludes
+from app.repository._explanation_of_benefit_revinclude import (
+    explanation_of_benefit_revincludes,
+)
 from app.repository._group_revinclude import (
     managing_entity_group_revincludes,
 )
@@ -687,6 +690,9 @@ def related_person_search() -> SearchRegistry:
         # What points at a RelatedPerson: Appointment / AppointmentResponse actors, Encounter
         # participants and Patient.link.
         revincludes=(
+            *explanation_of_benefit_revincludes(
+                ("payee",), "RelatedPerson", lambda x: x.related_person_id
+            ),
             *invoice_revincludes(
                 ("recipient", "participant"),
                 "RelatedPerson",

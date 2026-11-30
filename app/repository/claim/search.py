@@ -43,6 +43,9 @@ from app.models.claim import (
     ClaimUse,
 )
 from app.repository._claim_response_revinclude import claim_response_revincludes
+from app.repository._explanation_of_benefit_revinclude import (
+    explanation_of_benefit_revincludes,
+)
 from app.repository._search_targets import MODELED
 
 C = ClaimModel
@@ -525,6 +528,9 @@ def claim_search() -> SearchRegistry:
         ),
         # A claim response points back at the claim it answers.
         revincludes=(
+            *explanation_of_benefit_revincludes(
+                ("claim",), "Claim", lambda x: x.claim_id
+            ),
             *claim_response_revincludes(("request",), "Claim", lambda x: x.claim_id),
         ),
         default_sort=lambda: [C.claim_id.desc()],

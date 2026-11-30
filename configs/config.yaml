@@ -242,6 +242,7 @@ routes:
     - charge_item
     - charge_item_definition
     - invoice
+    - explanation_of_benefit
     # - diagnostic_report
     # - document_reference
     # - encounter

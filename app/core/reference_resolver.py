@@ -46,6 +46,7 @@ from app.models.document_reference import DocumentReferenceModel
 from app.models.encounter import EncounterModel
 from app.models.endpoint import EndpointModel
 from app.models.episode_of_care import EpisodeOfCareModel
+from app.models.explanation_of_benefit import ExplanationOfBenefitModel
 from app.models.family_member_history import FamilyMemberHistoryModel
 from app.models.flag import FlagModel
 from app.models.goal import GoalModel
@@ -173,6 +174,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
     "Account": (AccountModel, "account_id"),
+    "ExplanationOfBenefit": (ExplanationOfBenefitModel, "explanation_of_benefit_id"),
     "Invoice": (InvoiceModel, "invoice_id"),
     "ChargeItemDefinition": (
         ChargeItemDefinitionModel,

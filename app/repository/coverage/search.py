@@ -38,6 +38,9 @@ from app.models.coverage import (
     CoverageStatus,
     CoverageToken,
 )
+from app.repository._explanation_of_benefit_revinclude import (
+    explanation_of_benefit_revincludes,
+)
 from app.repository._search_targets import MODELED
 
 C = CoverageModel
@@ -544,6 +547,10 @@ def coverage_search() -> SearchRegistry:
             ),
         ),
         # Nothing but `Provenance:target` (added to every registry) points back here.
-        revincludes=(),
+        revincludes=(
+            *explanation_of_benefit_revincludes(
+                ("coverage",), "Coverage", lambda x: x.coverage_id
+            ),
+        ),
         default_sort=lambda: [C.coverage_id.desc()],
     )

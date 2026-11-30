@@ -46,6 +46,7 @@ import app.models.document_reference
 import app.models.encounter
 import app.models.endpoint
 import app.models.episode_of_care
+import app.models.explanation_of_benefit
 import app.models.family_member_history
 import app.models.fhir_profile.fhir_profile
 import app.models.flag

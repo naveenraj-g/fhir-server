@@ -81,6 +81,9 @@ from app.repository._encounter_revinclude import participant_encounter_revinclud
 from app.repository._episode_of_care_revinclude import (
     column_episode_of_care_revincludes,
 )
+from app.repository._explanation_of_benefit_revinclude import (
+    explanation_of_benefit_revincludes,
+)
 from app.repository._flag_revinclude import column_flag_revincludes
 from app.repository._group_revinclude import (
     managing_entity_group_revincludes,
@@ -639,6 +642,11 @@ def practitioner_search() -> SearchRegistry:
         includes=(),
         # PractitionerRole.practitioner points here.
         revincludes=(
+            *explanation_of_benefit_revincludes(
+                ("care-team", "enterer", "provider", "payee"),
+                "Practitioner",
+                lambda x: x.practitioner_id,
+            ),
             *invoice_revincludes(
                 ("participant",), "Practitioner", lambda x: x.practitioner_id
             ),

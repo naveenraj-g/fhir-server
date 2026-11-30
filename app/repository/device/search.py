@@ -61,6 +61,9 @@ from app.repository._document_reference_revinclude import (
     column_document_reference_revincludes,
     reference_document_reference_revincludes,
 )
+from app.repository._explanation_of_benefit_revinclude import (
+    explanation_of_benefit_revincludes,
+)
 from app.repository._flag_revinclude import column_flag_revincludes
 from app.repository._group_revinclude import member_group_revincludes
 from app.repository._invoice_revinclude import invoice_revincludes
@@ -528,6 +531,11 @@ def device_search() -> SearchRegistry:
         ),
         # The resources whose reference parameters can name a Device.
         revincludes=(
+            *explanation_of_benefit_revincludes(
+                ("item-udi", "detail-udi", "subdetail-udi", "procedure-udi"),
+                "Device",
+                lambda x: x.device_id,
+            ),
             *invoice_revincludes(("participant",), "Device", lambda x: x.device_id),
             *charge_item_revincludes(
                 ("enterer", "performer-actor"), "Device", lambda x: x.device_id

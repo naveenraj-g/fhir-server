@@ -77,6 +77,9 @@ from app.repository._document_reference_revinclude import (
     reference_document_reference_revincludes,
 )
 from app.repository._encounter_revinclude import participant_encounter_revincludes
+from app.repository._explanation_of_benefit_revinclude import (
+    explanation_of_benefit_revincludes,
+)
 from app.repository._flag_revinclude import column_flag_revincludes
 from app.repository._group_revinclude import (
     managing_entity_group_revincludes,
@@ -773,6 +776,11 @@ def practitioner_role_search() -> SearchRegistry:
         ),
         # Schedule.actor points here (Appointment, ... will add theirs when rebuilt).
         revincludes=(
+            *explanation_of_benefit_revincludes(
+                ("care-team", "enterer", "provider", "payee"),
+                "PractitionerRole",
+                lambda x: x.practitioner_role_id,
+            ),
             *invoice_revincludes(
                 ("participant",), "PractitionerRole", lambda x: x.practitioner_role_id
             ),

@@ -53,6 +53,7 @@ from app.repository.document_reference.search import document_reference_search
 from app.repository.encounter.search import encounter_search
 from app.repository.endpoint.search import endpoint_search
 from app.repository.episode_of_care.search import episode_of_care_search
+from app.repository.explanation_of_benefit.search import explanation_of_benefit_search
 from app.repository.family_member_history.search import family_member_history_search
 from app.repository.flag.search import flag_search
 from app.repository.goal.search import goal_search
@@ -126,6 +127,7 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
     "coverage": coverage_search,
     "claim": claim_search,
     "account": account_search,
+    "explanation_of_benefit": explanation_of_benefit_search,
     "invoice": invoice_search,
     "charge_item_definition": charge_item_definition_search,
     "charge_item": charge_item_search,

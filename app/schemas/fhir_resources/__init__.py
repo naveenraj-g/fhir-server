@@ -58,6 +58,10 @@ from app.schemas.fhir_resources.document_reference import (
 from app.schemas.fhir_resources.encounter import Encounter, EncounterPatch
 from app.schemas.fhir_resources.endpoint import Endpoint, EndpointPatch
 from app.schemas.fhir_resources.episode_of_care import EpisodeOfCare, EpisodeOfCarePatch
+from app.schemas.fhir_resources.explanation_of_benefit import (
+    ExplanationOfBenefit,
+    ExplanationOfBenefitPatch,
+)
 from app.schemas.fhir_resources.family_member_history import (
     FamilyMemberHistory,
     FamilyMemberHistoryPatch,
@@ -203,6 +207,8 @@ __all__ = [
     "EndpointPatch",
     "EpisodeOfCare",
     "EpisodeOfCarePatch",
+    "ExplanationOfBenefit",
+    "ExplanationOfBenefitPatch",
     "FamilyMemberHistory",
     "FamilyMemberHistoryPatch",
     "Flag",
