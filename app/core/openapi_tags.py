@@ -390,6 +390,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "Media",
+        "description": (
+            "FHIR R4 Media resources — photos, videos and audio recordings: their subject, "
+            "operator, type and attachment."
+        ),
+    },
+    {
         "name": "ImagingStudies",
         "description": (
             "FHIR R4 ImagingStudy resources — DICOM studies: their series, instances, "

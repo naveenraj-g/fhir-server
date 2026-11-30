@@ -247,6 +247,7 @@ routes:
     - payment_notice
     - payment_reconciliation
     - imaging_study
+    - media
     # - diagnostic_report
     # - document_reference
     # - encounter

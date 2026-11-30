@@ -148,7 +148,7 @@ def full_body(
             }
         ],
         hasMember=[{"reference": f"Observation/{member_id}"}],
-        derivedFrom=[{"reference": "Media/7"}],
+        derivedFrom=[{"reference": "https://other.example.org/fhir/Media/7"}],
         component=[
             {
                 "code": loinc("8480-6", "Systolic blood pressure"),

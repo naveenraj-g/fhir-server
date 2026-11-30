@@ -48,6 +48,7 @@ from app.models.care_plan import (
 )
 from app.repository._diagnostic_report_revinclude import reference_report_revincludes
 from app.repository._imaging_study_revinclude import imaging_study_revincludes
+from app.repository._media_revinclude import media_revincludes
 from app.repository._observation_revinclude import reference_observation_revincludes
 from app.repository._procedure_revinclude import based_on_procedure_revincludes
 from app.repository._questionnaire_response_revinclude import (
@@ -924,6 +925,7 @@ def care_plan_search() -> SearchRegistry:
         # Other resources that point at a CarePlan are not rebuilt/wired yet; a CarePlan that is
         # based on / replaces / part of another one points back at it.
         revincludes=(
+            *media_revincludes(("based-on",), "CarePlan", lambda x: x.care_plan_id),
             *imaging_study_revincludes(
                 ("basedon",), "CarePlan", lambda x: x.care_plan_id
             ),

@@ -12,6 +12,7 @@ parameters, combination rules, lenient vs strict handling and POST _search.
 
 import pytest
 
+from tests.helpers.media import seed_media
 from tests.integration.diagnostic_report.support import (
     API,
     BASE,
@@ -65,6 +66,7 @@ async def world(client):
     """Two patients, a practitioner, a practitioner role, an organization, a location
     and two encounters, plus five reports with distinct, searchable values.
     Returns {key: id}."""
+    await seed_media(client)
     w = {}
     w["p1"] = await create_patient(
         client, {"active": True, "name": [{"family": "Windsor", "given": ["Anna"]}]}
@@ -118,7 +120,7 @@ async def world(client):
                 {"reference": "Observation/160001"},
                 {"reference": "Observation/160002"},
             ],
-            media=[{"link": {"reference": "Media/9"}}],
+            media=[{"link": {"reference": "Media/760000"}}],
             conclusionCode=[
                 {"coding": [{"system": SCT, "code": "17621005", "display": "Normal"}]}
             ],
@@ -432,8 +434,8 @@ async def test_based_on(client, world):
 
 
 async def test_media_result_and_specimen_have_one_target(client, world):
-    assert await _keys(client, world, media="9") == {"a"}  # a bare id works
-    assert await _keys(client, world, media="Media/9") == {"a"}
+    assert await _keys(client, world, media="760000") == {"a"}  # a bare id works
+    assert await _keys(client, world, media="Media/760000") == {"a"}
     assert await _keys(client, world, result="160001") == {"a"}
     assert await _keys(client, world, result="160001,160002") == {"a"}
     assert await _keys(client, world, result="Observation/160002") == {"a"}

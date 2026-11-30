@@ -11,6 +11,7 @@ parameters, combination rules, lenient vs strict handling and POST _search.
 
 import pytest
 
+from tests.helpers.media import seed_media
 from tests.integration.medication_knowledge.support import (
     API,
     ATC,
@@ -60,6 +61,7 @@ async def world(client):
       d  a Substance ingredient and a logical manufacturer
       e  nothing coded
     """
+    await seed_media(client)
     w = {}
     w["o1"] = await create_organization(client, name="Pharma One")
     w["o2"] = await create_organization(client, name="Pharma Two")
@@ -120,7 +122,7 @@ async def world(client):
                     "classification": [concept(ATC, "M01AE01", "Ibuprofen")],
                 }
             ],
-            "monograph": [{"source": {"reference": "Media/9"}}],
+            "monograph": [{"source": {"reference": "Media/760000"}}],
             "monitoringProgram": [{"name": "Other-Program"}],
             "cost": [
                 {
@@ -399,9 +401,9 @@ async def test_monograph_is_multi_target(client, world):
     assert await _keys(
         client, world, **{"monograph:DocumentReference": str(world["doc2"])}
     ) == {"c"}
-    assert await _keys(client, world, monograph="Media/9") == {
+    assert await _keys(client, world, monograph="Media/760000") == {
         "b"
-    }  # Media is not a resource here, but is indexed
+    }  # the seeded Media
     assert (
         await _keys(client, world, monograph=f"Media/{world['doc1']}") == set()
     )  # the type is part of the match
@@ -428,8 +430,8 @@ async def test_bad_chains_are_400(client, world):
         await _status(client, **{"monograph.status": "x"}) == 400
     )  # an untyped multi-target cannot be chained
     assert (
-        await _status(client, **{"monograph:Media.status": "x"}) == 400
-    )  # Media is not a resource here
+        await _status(client, **{"monograph:Media.nonsense": "x"}) == 400
+    )  # Media has no such parameter
     assert (
         await _status(client, **{"monograph:Patient.name": "x"}) == 400
     )  # not a target of monograph

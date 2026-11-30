@@ -60,6 +60,7 @@ from . import list_resource as list_resource
 from . import location as location
 from . import measure as measure
 from . import measure_report as measure_report
+from . import media as media
 from . import medication as medication
 from . import medication_administration as medication_administration
 from . import medication_dispense as medication_dispense
@@ -136,6 +137,7 @@ __all__ = [
     "location",
     "measure",
     "measure_report",
+    "media",
     "medication",
     "medication_administration",
     "medication_dispense",

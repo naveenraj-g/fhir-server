@@ -63,7 +63,7 @@ def full_body(
                 "type": concept(SCT, "374273001", "Drug monograph"),
                 "source": {"reference": f"DocumentReference/{document_id}"},
             },
-            {"source": {"reference": "Media/1"}},
+            {"source": {"reference": "https://other.example.org/fhir/Media/1"}},
         ],
         ingredient=[
             {

@@ -71,6 +71,7 @@ from app.repository.list_resource.search import list_resource_search
 from app.repository.location.search import location_search
 from app.repository.measure.search import measure_search
 from app.repository.measure_report.search import measure_report_search
+from app.repository.media.search import media_search
 from app.repository.medication.search import medication_search
 from app.repository.medication_administration.search import (
     medication_administration_search,
@@ -131,6 +132,7 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
     "coverage": coverage_search,
     "claim": claim_search,
     "account": account_search,
+    "media": media_search,
     "imaging_study": imaging_study_search,
     "payment_reconciliation": payment_reconciliation_search,
     "payment_notice": payment_notice_search,

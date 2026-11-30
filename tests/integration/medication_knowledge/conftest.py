@@ -12,6 +12,7 @@ MEDICATION_KNOWLEDGE_PERMS = [
     "medication_knowledge:read",
     "medication_knowledge:update",
     "medication_knowledge:delete",
+    "media:create",
     "organization:create",
     "organization:read",
     "medication:create",

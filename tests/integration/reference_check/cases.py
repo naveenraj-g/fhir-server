@@ -61,6 +61,7 @@ from tests.integration.list_resource.support import list_body
 from tests.integration.location.support import MINIMAL as LOCATION
 from tests.integration.measure.support import measure_body
 from tests.integration.measure_report.support import measure_report_body
+from tests.integration.media.support import media_body
 from tests.integration.medication.support import medication_body
 from tests.integration.medication_administration.support import (
     medication_administration_body,
@@ -243,6 +244,7 @@ CASES = {
         _fixed(reconciliation_body),
     ),
     "ImagingStudy": (f"{API}/imaging-studies", _fixed(study_body)),
+    "Media": (f"{API}/media", _fixed(media_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),
     "Specimen": (f"{API}/specimens", _fixed(specimen_body)),

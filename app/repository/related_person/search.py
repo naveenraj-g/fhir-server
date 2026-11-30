@@ -79,6 +79,7 @@ from app.repository._invoice_revinclude import invoice_revincludes
 from app.repository._measure_report_revinclude import (
     column_measure_report_revincludes,
 )
+from app.repository._media_revinclude import media_revincludes
 from app.repository._medication_administration_revinclude import (
     reference_medication_administration_revincludes,
 )
@@ -691,6 +692,9 @@ def related_person_search() -> SearchRegistry:
         # What points at a RelatedPerson: Appointment / AppointmentResponse actors, Encounter
         # participants and Patient.link.
         revincludes=(
+            *media_revincludes(
+                ("operator",), "RelatedPerson", lambda x: x.related_person_id
+            ),
             *imaging_study_revincludes(
                 ("performer",), "RelatedPerson", lambda x: x.related_person_id
             ),

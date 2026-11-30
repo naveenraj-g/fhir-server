@@ -41,6 +41,7 @@ from app.models.specimen import (
     SpecimenToken,
 )
 from app.repository._diagnostic_report_revinclude import reference_report_revincludes
+from app.repository._media_revinclude import media_revincludes
 from app.repository._observation_revinclude import column_observation_revincludes
 from app.repository._search_targets import MODELED
 from app.repository._service_request_revinclude import (
@@ -632,6 +633,7 @@ def specimen_search() -> SearchRegistry:
         # Observation.specimen and DiagnosticReport.specimen point here, and a specimen derived
         # from another one points back at it (Specimen:parent).
         revincludes=(
+            *media_revincludes(("subject",), "Specimen", lambda x: x.specimen_id),
             *specimen_service_request_revincludes(lambda s: s.specimen_id),
             *column_observation_revincludes(
                 ("specimen",), "specimen", "Specimen", lambda r: r.specimen_id

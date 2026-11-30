@@ -50,6 +50,7 @@ from app.repository._communication_revinclude import reference_communication_rev
 from app.repository._consent_revinclude import reference_consent_revincludes
 from app.repository._diagnostic_report_revinclude import performer_report_revincludes
 from app.repository._imaging_study_revinclude import imaging_study_revincludes
+from app.repository._media_revinclude import media_revincludes
 from app.repository._medication_request_revinclude import (
     column_medication_request_revincludes,
 )
@@ -607,6 +608,7 @@ def care_team_search() -> SearchRegistry:
         ),
         # A care team can name another care team as a participant (CareTeam:participant).
         revincludes=(
+            *media_revincludes(("operator",), "CareTeam", lambda x: x.care_team_id),
             *imaging_study_revincludes(
                 ("performer",), "CareTeam", lambda x: x.care_team_id
             ),

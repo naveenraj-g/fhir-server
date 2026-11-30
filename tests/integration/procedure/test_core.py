@@ -450,7 +450,7 @@ async def test_create_unrebuilt_targets_are_not_checked(client, patient):
     focalDevice.manipulated and a partOf that is not a Procedure are stored as sent."""
     body = procedure_body(
         patient,
-        report=[{"reference": "Media/999999"}],
+        report=[{"reference": "Basic/999999"}],
         usedReference=[{"reference": "DeviceRequest/999998"}],
         partOf=[{"reference": "DeviceRequest/999999"}],
     )

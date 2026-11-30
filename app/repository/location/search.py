@@ -66,6 +66,7 @@ from app.repository._list_revinclude import column_list_revincludes
 from app.repository._measure_report_revinclude import (
     column_measure_report_revincludes,
 )
+from app.repository._media_revinclude import media_revincludes
 from app.repository._medication_dispense_revinclude import (
     column_medication_dispense_revincludes,
 )
@@ -884,6 +885,7 @@ def location_search() -> SearchRegistry:
             IncludeTarget("Location", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *media_revincludes(("subject",), "Location", lambda x: x.location_id),
             *explanation_of_benefit_revincludes(
                 ("facility",), "Location", lambda x: x.location_id
             ),

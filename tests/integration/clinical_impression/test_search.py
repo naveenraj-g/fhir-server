@@ -11,6 +11,7 @@ handling and POST _search.
 
 import pytest
 
+from tests.helpers.media import seed_media
 from tests.integration.clinical_impression.support import (
     API,
     BASE,
@@ -62,6 +63,7 @@ async def world(client):
     """Two patients, a practitioner, a practitioner role, an encounter, a condition, an allergy, a
     diagnostic report, a risk assessment and a family history, plus five impressions with
     distinct, searchable values. Returns {key: id}."""
+    await seed_media(client)
     w = {}
     w["p1"] = await create_patient(
         client, {"active": True, "name": [{"family": "Windsor", "given": ["Anna"]}]}
@@ -137,7 +139,7 @@ async def world(client):
                     "code": {"text": "Follow-up"},
                     "item": [
                         {"reference": f"FamilyMemberHistory/{w['history']}"},
-                        {"reference": "Media/9"},
+                        {"reference": "Media/760000"},
                     ],
                 }
             ],
@@ -438,7 +440,7 @@ async def test_investigation_reads_every_item(client, world):
         "a",
         "c",
     }  # not a resource here: by reference
-    assert await _keys(client, world, investigation="Media/9") == {"b"}
+    assert await _keys(client, world, investigation="Media/760000") == {"b"}
     assert await _keys(
         client, world, **{"investigation:DiagnosticReport": str(world["report"])}
     ) == {"a"}
@@ -532,8 +534,8 @@ async def test_bad_chains_are_400(client, world):
         await _status(client, **{"subject:Group.name": "x"}) == 400
     )  # Group is not searchable here
     assert (
-        await _status(client, **{"investigation:Media.type": "x"}) == 400
-    )  # Media is not built yet
+        await _status(client, **{"investigation:Media.nonsense": "x"}) == 400
+    )  # Media has no such parameter
     assert (
         await _status(client, **{"status.x": "y"}) == 400
     )  # a token cannot be chained through

@@ -10,6 +10,7 @@ from tests.helpers.observations import seed_observations
 # (its subject, encounter, assessor, problems, investigations, findings and note authors) and the ones to look
 # at what points back at it.
 IMPRESSION_PERMS = [
+    "media:create",
     "group:create",
     "group:read",
     "observation:create",

@@ -43,6 +43,7 @@ from .list_resource import ListContainer
 from .location import LocationContainer
 from .measure import MeasureContainer
 from .measure_report import MeasureReportContainer
+from .media import MediaContainer
 from .medication import MedicationContainer
 from .medication_administration import MedicationAdministrationContainer
 from .medication_dispense import MedicationDispenseContainer
@@ -119,6 +120,7 @@ __all__ = [
     "LocationContainer",
     "MeasureContainer",
     "MeasureReportContainer",
+    "MediaContainer",
     "MedicationAdministrationContainer",
     "MedicationContainer",
     "MedicationDispenseContainer",

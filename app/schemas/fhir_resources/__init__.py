@@ -89,6 +89,7 @@ from app.schemas.fhir_resources.list_resource import List, ListPatch
 from app.schemas.fhir_resources.location import Location, LocationPatch
 from app.schemas.fhir_resources.measure import Measure, MeasurePatch
 from app.schemas.fhir_resources.measure_report import MeasureReport, MeasureReportPatch
+from app.schemas.fhir_resources.media import Media, MediaPatch
 from app.schemas.fhir_resources.medication import Medication, MedicationPatch
 from app.schemas.fhir_resources.medication_administration import (
     MedicationAdministration,
@@ -246,6 +247,8 @@ __all__ = [
     "MeasurePatch",
     "MeasureReport",
     "MeasureReportPatch",
+    "Media",
+    "MediaPatch",
     "Medication",
     "MedicationAdministration",
     "MedicationAdministrationPatch",

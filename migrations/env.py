@@ -63,6 +63,7 @@ import app.models.list_resource
 import app.models.location
 import app.models.measure
 import app.models.measure_report
+import app.models.media
 import app.models.medication
 import app.models.medication_administration
 import app.models.medication_dispense

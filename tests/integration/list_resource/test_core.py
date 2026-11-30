@@ -135,7 +135,7 @@ async def test_absolute_logical_and_unbuilt_references_are_stored_as_sent(client
     entry = [
         {"item": {"reference": "https://other.example.org/fhir/Observation/1"}},
         {"item": {"identifier": {"system": "urn:e", "value": "E-1"}}},
-        {"item": {"reference": "Media/999999"}},
+        {"item": {"reference": "Basic/999999"}},
     ]
     list_id = await create_list(client, list_body(entry=entry))
     assert (await client.get(f"{BASE}/{list_id}")).json()["entry"] == entry

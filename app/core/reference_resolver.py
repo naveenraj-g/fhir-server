@@ -64,6 +64,7 @@ from app.models.list_resource import ListModel
 from app.models.location import LocationModel
 from app.models.measure import MeasureModel
 from app.models.measure_report import MeasureReportModel
+from app.models.media import MediaModel
 from app.models.medication import MedicationModel
 from app.models.medication_administration import MedicationAdministrationModel
 from app.models.medication_dispense import MedicationDispenseModel
@@ -178,6 +179,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
     "Account": (AccountModel, "account_id"),
+    "Media": (MediaModel, "media_id"),
     "ImagingStudy": (ImagingStudyModel, "imaging_study_id"),
     "PaymentReconciliation": (PaymentReconciliationModel, "payment_reconciliation_id"),
     "PaymentNotice": (PaymentNoticeModel, "payment_notice_id"),

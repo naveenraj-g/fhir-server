@@ -325,13 +325,13 @@ async def test_create_investigation_items_are_checked_for_resources_here(
                     {"reference": f"RiskAssessment/{risk}"},
                     {"reference": f"FamilyMemberHistory/{history}"},
                     {"reference": "Observation/160005"},
-                    {"reference": "Media/999999"},  # not rebuilt: stored as sent
                 ],
             }
         ],
     )
     assert (await client.post(BASE + "/", json=ok)).status_code == 201
     for missing in (
+        "Media/999999",
         "DiagnosticReport/999999",
         "RiskAssessment/999999",
         "FamilyMemberHistory/999999",

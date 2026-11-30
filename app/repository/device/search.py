@@ -70,6 +70,7 @@ from app.repository._imaging_study_revinclude import imaging_study_revincludes
 from app.repository._invoice_revinclude import invoice_revincludes
 from app.repository._list_revinclude import column_list_revincludes
 from app.repository._measure_report_revinclude import column_measure_report_revincludes
+from app.repository._media_revinclude import media_revincludes
 from app.repository._medication_administration_revinclude import (
     reference_medication_administration_revincludes,
 )
@@ -532,6 +533,15 @@ def device_search() -> SearchRegistry:
         ),
         # The resources whose reference parameters can name a Device.
         revincludes=(
+            *media_revincludes(
+                (
+                    "subject",
+                    "device",
+                    "operator",
+                ),
+                "Device",
+                lambda x: x.device_id,
+            ),
             *imaging_study_revincludes(
                 (
                     "subject",

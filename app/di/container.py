@@ -47,6 +47,7 @@ from app.di.modules import (
     LocationContainer,
     MeasureContainer,
     MeasureReportContainer,
+    MediaContainer,
     MedicationAdministrationContainer,
     MedicationContainer,
     MedicationDispenseContainer,
@@ -401,6 +402,11 @@ class Container(containers.DeclarativeContainer):
 
     imaging_study = providers.Container(
         ImagingStudyContainer,
+        core=core,
+    )
+
+    media = providers.Container(
+        MediaContainer,
         core=core,
     )
 

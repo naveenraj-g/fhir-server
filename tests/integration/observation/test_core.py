@@ -399,17 +399,17 @@ async def test_create_has_member_and_derived_from_check_observations(client, pat
             {"reference": f"Observation/{member}"},
             {"reference": "MolecularSequence/999999"},
         ],
-        derivedFrom=[
-            {"reference": f"Observation/{member}"},
-            {"reference": "Media/999999"},
-        ],
+        derivedFrom=[{"reference": f"Observation/{member}"}],
     )
     assert (
         await client.post(BASE + "/", json=ok)
     ).status_code == 201  # not rebuilt: stored as sent
     for element in ("hasMember", "derivedFrom"):
         # Observation and QuestionnaireResponse are rebuilt resources: a dangling one is a 422
-        for missing in ("Observation/999999", "QuestionnaireResponse/999999"):
+        for missing in (
+            "Observation/999999",
+            "QuestionnaireResponse/999999",
+        ):
             resp = await client.post(
                 BASE + "/",
                 json=observation_body(patient, **{element: [{"reference": missing}]}),

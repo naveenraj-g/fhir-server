@@ -55,6 +55,7 @@ from app.repository._episode_of_care_revinclude import (
     reference_episode_of_care_revincludes,
 )
 from app.repository._imaging_study_revinclude import imaging_study_revincludes
+from app.repository._media_revinclude import media_revincludes
 from app.repository._observation_revinclude import reference_observation_revincludes
 from app.repository._procedure_revinclude import based_on_procedure_revincludes
 from app.repository._questionnaire_response_revinclude import (
@@ -914,6 +915,9 @@ def service_request_search() -> SearchRegistry:
         # Other resources that point at a ServiceRequest, and a ServiceRequest that is
         # based on / replaces another one pointing back at it.
         revincludes=(
+            *media_revincludes(
+                ("based-on",), "ServiceRequest", lambda x: x.service_request_id
+            ),
             *imaging_study_revincludes(
                 ("basedon",), "ServiceRequest", lambda x: x.service_request_id
             ),

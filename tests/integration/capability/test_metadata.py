@@ -56,6 +56,7 @@ from app.repository.list_resource.search import list_resource_search
 from app.repository.location.search import location_search
 from app.repository.measure.search import measure_search
 from app.repository.measure_report.search import measure_report_search
+from app.repository.media.search import media_search
 from app.repository.medication.search import medication_search
 from app.repository.medication_administration.search import (
     medication_administration_search,
@@ -141,6 +142,7 @@ async def test_search_params_match_registries(client):
         "coverage": ("Coverage", coverage_search()),
         "claim": ("Claim", claim_search()),
         "account": ("Account", account_search()),
+        "media": ("Media", media_search()),
         "imaging_study": ("ImagingStudy", imaging_study_search()),
         "payment_reconciliation": (
             "PaymentReconciliation",

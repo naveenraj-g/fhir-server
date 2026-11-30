@@ -61,6 +61,7 @@ from app.repository._list_revinclude import column_list_revincludes
 from app.repository._measure_report_revinclude import (
     column_measure_report_revincludes,
 )
+from app.repository._media_revinclude import media_revincludes
 from app.repository._medication_administration_revinclude import (
     column_medication_administration_revincludes,
 )
@@ -585,6 +586,7 @@ def group_search() -> SearchRegistry:
         ),
         # A Group that has another one as a member points back at it.
         revincludes=(
+            *media_revincludes(("subject",), "Group", lambda x: x.group_id),
             *imaging_study_revincludes(("subject",), "Group", lambda x: x.group_id),
             *invoice_revincludes(("subject",), "Group", lambda x: x.group_id),
             *charge_item_revincludes(("subject",), "Group", lambda x: x.group_id),

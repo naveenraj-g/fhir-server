@@ -131,6 +131,7 @@ from app.repository._list_revinclude import column_list_revincludes
 from app.repository._measure_report_revinclude import (
     column_measure_report_revincludes,
 )
+from app.repository._media_revinclude import media_revincludes
 from app.repository._medication_administration_revinclude import (
     column_medication_administration_revincludes,
     reference_medication_administration_revincludes,
@@ -999,6 +1000,15 @@ def patient_search() -> SearchRegistry:
         # general-practitioner / organization are declared on Practitioner,
         # PractitionerRole and Organization.
         revincludes=(
+            *media_revincludes(
+                (
+                    "patient",
+                    "subject",
+                    "operator",
+                ),
+                "Patient",
+                lambda x: x.patient_id,
+            ),
             *imaging_study_revincludes(
                 (
                     "patient",

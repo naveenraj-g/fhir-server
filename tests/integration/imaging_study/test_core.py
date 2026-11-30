@@ -157,7 +157,7 @@ async def test_dangling_local_reference_is_rejected(client, extra):
 
 async def test_unbuilt_absolute_and_logical_references_are_stored_as_sent(client):
     extra = {
-        "reasonReference": [{"reference": "Media/1"}],
+        "reasonReference": [{"reference": "Basic/1"}],
         "referrer": {"identifier": {"system": "urn:p", "value": "P-1"}},
         "endpoint": [{"reference": "https://other.example.org/fhir/Endpoint/1"}],
     }

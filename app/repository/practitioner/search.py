@@ -96,6 +96,7 @@ from app.repository._list_revinclude import column_list_revincludes
 from app.repository._measure_report_revinclude import (
     column_measure_report_revincludes,
 )
+from app.repository._media_revinclude import media_revincludes
 from app.repository._medication_administration_revinclude import (
     reference_medication_administration_revincludes,
 )
@@ -647,6 +648,14 @@ def practitioner_search() -> SearchRegistry:
         includes=(),
         # PractitionerRole.practitioner points here.
         revincludes=(
+            *media_revincludes(
+                (
+                    "subject",
+                    "operator",
+                ),
+                "Practitioner",
+                lambda x: x.practitioner_id,
+            ),
             *imaging_study_revincludes(
                 (
                     "interpreter",

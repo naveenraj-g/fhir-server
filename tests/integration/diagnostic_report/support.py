@@ -81,7 +81,12 @@ def full_body(
         specimen=[{"reference": "Specimen/310001"}],
         result=[{"reference": "Observation/160001"}],
         imagingStudy=[{"reference": "https://other.example.org/fhir/ImagingStudy/5"}],
-        media=[{"comment": "Slide 1", "link": {"reference": "Media/9"}}],
+        media=[
+            {
+                "comment": "Slide 1",
+                "link": {"reference": "https://other.example.org/fhir/Media/9"},
+            }
+        ],
         conclusion="Normal blood count.",
         conclusionCode=[
             {"coding": [{"system": SCT, "code": "17621005", "display": "Normal"}]}

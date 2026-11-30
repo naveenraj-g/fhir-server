@@ -287,12 +287,12 @@ async def test_create_existing_substance_and_unbuilt_media_are_accepted(client):
     """A Substance ingredient that exists is accepted; Media is not built: stored as sent."""
     body = medication_knowledge_body(
         ingredient=[{"itemReference": {"reference": "Substance/5"}}],
-        monograph=[{"source": {"reference": "Media/999999"}}],
+        monograph=[{"source": {"reference": "Basic/999999"}}],
     )
     resp = await client.post(BASE + "/", json=body)
     assert resp.status_code == 201, resp.text
     assert resp.json()["ingredient"][0]["itemReference"] == {"reference": "Substance/5"}
-    assert resp.json()["monograph"][0]["source"] == {"reference": "Media/999999"}
+    assert resp.json()["monograph"][0]["source"] == {"reference": "Basic/999999"}
 
 
 async def test_create_absolute_and_logical_references_not_resolved(client):

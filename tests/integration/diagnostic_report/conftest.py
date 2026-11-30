@@ -13,6 +13,7 @@ from tests.helpers.specimens import seed_specimens
 # around it (its subject, encounter, performers, and the procedures / encounters
 # that point back at it).
 REPORT_PERMS = [
+    "media:create",
     "group:create",
     "group:read",
     "care_team:create",

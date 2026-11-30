@@ -109,7 +109,12 @@ async def test_create_keeps_elements_nothing_searches_on(client, patient):
     assert data["imagingStudy"] == [
         {"reference": "https://other.example.org/fhir/ImagingStudy/5"}
     ]
-    assert data["media"] == [{"comment": "Slide 1", "link": {"reference": "Media/9"}}]
+    assert data["media"] == [
+        {
+            "comment": "Slide 1",
+            "link": {"reference": "https://other.example.org/fhir/Media/9"},
+        }
+    ]
     assert data["conclusion"] == "Normal blood count."
     assert data["presentedForm"][0]["title"] == "Report"
 
@@ -306,12 +311,11 @@ async def test_create_identifier_assigner_must_exist(client, patient):
 
 
 async def test_create_unrebuilt_targets_are_not_checked(client, patient):
-    """basedOn (a NutritionOrder) and media.link point at resources this server does not
-    rebuild: stored as sent."""
+    """A basedOn NutritionOrder is a resource this server does not rebuild: stored as
+    sent."""
     body = report_body(
         patient,
         basedOn=[{"reference": "NutritionOrder/999999"}],
-        media=[{"link": {"reference": "Media/999999"}}],
     )
     assert (await client.post(BASE + "/", json=body)).status_code == 201
 
