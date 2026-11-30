@@ -16,7 +16,7 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
-| 69 | InsurancePlan | `/insurance-plans` | 14 | 360000 | `e9b2d6f4a817` | _pending_ | **New resource** (not a rebuild). Organization's name / alias / phonetic and address search over `contact.address`. An `InsurancePlan/<id>` is now existence-checked everywhere |
+| 69 | InsurancePlan | `/insurance-plans` | 14 | 360000 | `e9b2d6f4a817` | `84a3f637` | **New resource** (not a rebuild). Organization's name / alias / phonetic and address search over `contact.address`. An `InsurancePlan/<id>` is now existence-checked everywhere |
 | 68 | ExplanationOfBenefit | `/explanation-of-benefits` | 17 | 720000 | `d8a1c5e3f796` | `369cddb7` | **New resource** (not a rebuild). Claim's index plus `claim`, `coverage` and `disposition`; revincludes declared on Claim and Coverage. An `ExplanationOfBenefit/<id>` is now existence-checked everywhere |
 | 67 | Invoice | `/invoices` | 13 | 210000 | `c7f0b4d2e685` | `4c03a957` | **New resource** (not a rebuild). `totalnet` / `totalgross` (quantity, Money by currency). An `Invoice/<id>` is now existence-checked everywhere |
 | 66 | ChargeItemDefinition | `/charge-item-definitions` | 15 | 710000 | `b6e9a3c1d574` | `5368969e` | **New resource** (not a rebuild). ActivityDefinition's canonical-resource index; no reference search parameter |
