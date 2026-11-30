@@ -16,7 +16,7 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
-| 73 | Media | `/media` | 13 | 760000 | `c3f6d0b8e251` | _pending_ | **New resource** (not a rebuild). A `Media/<id>` is now existence-checked everywhere, and DiagnosticReport, Observation, ClinicalImpression and MedicationKnowledge parameters now chain and include it |
+| 73 | Media | `/media` | 13 | 760000 | `c3f6d0b8e251` | `8a3a34b9` | **New resource** (not a rebuild). A `Media/<id>` is now existence-checked everywhere, and DiagnosticReport, Observation, ClinicalImpression and MedicationKnowledge parameters now chain and include it |
 | 72 | ImagingStudy | `/imaging-studies` | 17 | 750000 | `b2e5c9a7d140` | `210e24c1` | **New resource** (not a rebuild). An `ImagingStudy/<id>` is now existence-checked everywhere, and ChargeItem, ClinicalImpression and Observation parameters now chain and include it |
 | 71 | PaymentReconciliation | `/payment-reconciliations` | 8 | 740000 | `a1d4b8f6c039` | `127fa6ff` | **New resource** (not a rebuild). A `PaymentReconciliation/<id>` is now existence-checked everywhere, `PaymentNotice.payment` included |
 | 70 | PaymentNotice | `/payment-notices` | 7 | 730000 | `f0c3a7e5b928` | `76a30d53` | **New resource** (not a rebuild). `request` and `response` are Reference(Any). A `PaymentNotice/<id>` is now existence-checked everywhere |
