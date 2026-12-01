@@ -175,6 +175,9 @@ from app.repository._specimen_revinclude import column_specimen_revincludes
 from app.repository._supply_delivery_revinclude import supply_delivery_revincludes
 from app.repository._supply_request_revinclude import supply_request_revincludes
 from app.repository._task_revinclude import column_task_revincludes
+from app.repository._vision_prescription_revinclude import (
+    vision_prescription_revincludes,
+)
 from app.schemas.enums import AddressUse, AdministrativeGender
 
 P = PatientModel
@@ -1009,6 +1012,9 @@ def patient_search() -> SearchRegistry:
         # general-practitioner / organization are declared on Practitioner,
         # PractitionerRole and Organization.
         revincludes=(
+            *vision_prescription_revincludes(
+                ("patient",), "Patient", lambda x: x.patient_id
+            ),
             *adverse_event_revincludes(
                 (
                     "subject",

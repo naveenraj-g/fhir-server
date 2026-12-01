@@ -70,6 +70,7 @@ REQUIRED_CODE_STORAGE = {
     ("Coverage", "status"): ("coverage", "status"),
     ("Account", "status"): ("account", "status"),
     ("Invoice", "status"): ("invoice", "status"),
+    ("VisionPrescription", "status"): ("vision_prescription", "status"),
     ("AdverseEvent", "actuality"): ("adverse_event", "actuality"),
     ("SupplyDelivery", "status"): ("supply_delivery", "status"),
     ("SupplyRequest", "status"): ("supply_request", "status"),

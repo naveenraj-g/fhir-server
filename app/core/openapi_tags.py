@@ -368,6 +368,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "VisionPrescriptions",
+        "description": (
+            "FHIR R4 VisionPrescription resources — prescriptions for glasses and "
+            "contact lenses."
+        ),
+    },
+    {
         "name": "Tasks",
         "description": (
             "FHIR R4 Task resources — activities to be performed as part of a workflow. Used for "

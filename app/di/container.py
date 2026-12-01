@@ -85,6 +85,7 @@ from app.di.modules import (
     SupplyRequestContainer,
     TaskContainer,
     TerminologyContainer,
+    VisionPrescriptionContainer,
 )
 
 
@@ -455,6 +456,11 @@ class Container(containers.DeclarativeContainer):
 
     adverse_event = providers.Container(
         AdverseEventContainer,
+        core=core,
+    )
+
+    vision_prescription = providers.Container(
+        VisionPrescriptionContainer,
         core=core,
     )
 

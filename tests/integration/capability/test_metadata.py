@@ -97,6 +97,7 @@ from app.repository.substance.search import substance_search
 from app.repository.supply_delivery.search import supply_delivery_search
 from app.repository.supply_request.search import supply_request_search
 from app.repository.task.search import task_search
+from app.repository.vision_prescription.search import vision_prescription_search
 
 URL = "/api/fhir/v1/metadata"
 
@@ -150,6 +151,7 @@ async def test_search_params_match_registries(client):
         "coverage": ("Coverage", coverage_search()),
         "claim": ("Claim", claim_search()),
         "account": ("Account", account_search()),
+        "vision_prescription": ("VisionPrescription", vision_prescription_search()),
         "adverse_event": ("AdverseEvent", adverse_event_search()),
         "supply_delivery": ("SupplyDelivery", supply_delivery_search()),
         "supply_request": ("SupplyRequest", supply_request_search()),

@@ -97,6 +97,7 @@ from . import substance as substance
 from . import supply_delivery as supply_delivery
 from . import supply_request as supply_request
 from . import task as task
+from . import vision_prescription as vision_prescription
 
 __all__ = [
     "account",
@@ -182,6 +183,7 @@ __all__ = [
     "supply_delivery",
     "supply_request",
     "task",
+    "vision_prescription",
 ]
 
 

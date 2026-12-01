@@ -174,6 +174,10 @@ from app.schemas.fhir_resources.supply_delivery import (
 )
 from app.schemas.fhir_resources.supply_request import SupplyRequest, SupplyRequestPatch
 from app.schemas.fhir_resources.task import Task, TaskPatch
+from app.schemas.fhir_resources.vision_prescription import (
+    VisionPrescription,
+    VisionPrescriptionPatch,
+)
 
 __all__ = [
     "Account",
@@ -338,4 +342,6 @@ __all__ = [
     "SupplyRequestPatch",
     "Task",
     "TaskPatch",
+    "VisionPrescription",
+    "VisionPrescriptionPatch",
 ]

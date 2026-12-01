@@ -110,7 +110,7 @@ async def test_create_keeps_elements_nothing_searches_on(client):
     assert data["target"][1]["dueDuration"]["unit"] == "mo"
     assert data["note"][0]["text"] == "Agreed with the patient."
     assert data["outcomeCode"][0]["text"] == "improved"
-    assert data["addresses"][1] == {"reference": "VisionPrescription/9"}
+    assert data["addresses"][1] == {"reference": "Linkage/9"}
 
 
 @pytest.mark.parametrize(
@@ -298,11 +298,11 @@ async def test_create_note_author_and_identifier_assigner_must_exist(client):
 
 
 async def test_create_unmodeled_targets_are_not_checked(client):
-    """A VisionPrescription is not a resource on this server: stored as sent."""
-    body = goal_body(addresses=[{"reference": "VisionPrescription/999999"}])
+    """A Linkage is not a resource on this server: stored as sent."""
+    body = goal_body(addresses=[{"reference": "Linkage/999999"}])
     resp = await client.post(BASE + "/", json=body)
     assert resp.status_code == 201, resp.text
-    assert resp.json()["addresses"] == [{"reference": "VisionPrescription/999999"}]
+    assert resp.json()["addresses"] == [{"reference": "Linkage/999999"}]
 
 
 async def test_create_absolute_and_logical_subjects_not_resolved(client):

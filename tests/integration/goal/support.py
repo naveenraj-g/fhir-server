@@ -94,7 +94,7 @@ def full_body(
         expressedBy={"reference": f"Practitioner/{practitioner_id}"},
         addresses=[
             {"reference": f"Condition/{condition_id}"},
-            {"reference": "VisionPrescription/9"},
+            {"reference": "Linkage/9"},
         ],
         note=[{"text": "Agreed with the patient.", "time": "2026-01-15T10:00:00Z"}],
         outcomeCode=[{"text": "improved"}],

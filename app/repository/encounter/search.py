@@ -91,6 +91,9 @@ from app.repository._service_request_revinclude import (
     column_service_request_revincludes,
 )
 from app.repository._task_revinclude import column_task_revincludes
+from app.repository._vision_prescription_revinclude import (
+    vision_prescription_revincludes,
+)
 
 E = EncounterModel
 _I = EncounterIdentifier
@@ -978,6 +981,9 @@ def encounter_search() -> SearchRegistry:
         ),
         # An Encounter that is part of another one points back at it.
         revincludes=(
+            *vision_prescription_revincludes(
+                ("encounter",), "Encounter", lambda x: x.encounter_id
+            ),
             *request_group_revincludes(
                 ("encounter",), "Encounter", lambda x: x.encounter_id
             ),

@@ -81,6 +81,7 @@ from .supply_delivery import SupplyDeliveryContainer
 from .supply_request import SupplyRequestContainer
 from .task import TaskContainer
 from .terminology import TerminologyContainer
+from .vision_prescription import VisionPrescriptionContainer
 
 __all__ = [
     "AccountContainer",
@@ -166,4 +167,5 @@ __all__ = [
     "SupplyRequestContainer",
     "TaskContainer",
     "TerminologyContainer",
+    "VisionPrescriptionContainer",
 ]

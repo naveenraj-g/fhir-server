@@ -374,9 +374,7 @@ async def test_create_supporting_info_is_a_reference_any(client):
         client, supportingInfo=[{"reference": "CareTeam/999999"}]
     )
     # a type that is not a resource here is stored as sent
-    assert await _created_ok(
-        client, supportingInfo=[{"reference": "VisionPrescription/5"}]
-    )
+    assert await _created_ok(client, supportingInfo=[{"reference": "Linkage/5"}])
 
 
 async def test_create_goal_must_exist(client):
@@ -412,13 +410,11 @@ async def test_create_activity_reference_must_exist_for_rebuilt_types(client):
         "MedicationRequest/999999",
         "ServiceRequest/999999",
         "RequestGroup/999999",
+        "VisionPrescription/999999",
     ):
         assert not await _created_ok(
             client, activity=[{"reference": {"reference": missing}}]
         ), missing
-    # CommunicationRequest, Task, VisionPrescription ... are not resources here: stored as sent.
-    sent = "VisionPrescription/999999"
-    assert await _created_ok(client, activity=[{"reference": {"reference": sent}}])
 
 
 async def test_create_activity_detail_references_must_exist(client):

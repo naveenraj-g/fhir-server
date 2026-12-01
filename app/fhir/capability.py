@@ -112,6 +112,7 @@ from app.repository.substance.search import substance_search
 from app.repository.supply_delivery.search import supply_delivery_search
 from app.repository.supply_request.search import supply_request_search
 from app.repository.task.search import task_search
+from app.repository.vision_prescription.search import vision_prescription_search
 
 # routes.enabled name -> registry factory.
 SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
@@ -140,6 +141,7 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
     "coverage": coverage_search,
     "claim": claim_search,
     "account": account_search,
+    "vision_prescription": vision_prescription_search,
     "adverse_event": adverse_event_search,
     "supply_delivery": supply_delivery_search,
     "supply_request": supply_request_search,

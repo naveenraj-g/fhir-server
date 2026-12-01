@@ -131,6 +131,9 @@ from app.repository._specimen_revinclude import column_specimen_revincludes
 from app.repository._supply_delivery_revinclude import supply_delivery_revincludes
 from app.repository._supply_request_revinclude import supply_request_revincludes
 from app.repository._task_revinclude import column_task_revincludes
+from app.repository._vision_prescription_revinclude import (
+    vision_prescription_revincludes,
+)
 from app.schemas.enums import AddressUse, AdministrativeGender
 
 Prac = PractitionerModel
@@ -654,6 +657,9 @@ def practitioner_search() -> SearchRegistry:
         includes=(),
         # PractitionerRole.practitioner points here.
         revincludes=(
+            *vision_prescription_revincludes(
+                ("prescriber",), "Practitioner", lambda x: x.practitioner_id
+            ),
             *adverse_event_revincludes(
                 (
                     "subject",

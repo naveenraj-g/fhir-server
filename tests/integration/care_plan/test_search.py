@@ -45,6 +45,10 @@ from tests.integration.care_plan.support import (
     service_request_body,
 )
 from tests.integration.goal.support import create_goal, goal_body
+from tests.integration.vision_prescription.support import (
+    create_prescription,
+    prescription_body,
+)
 
 KEYS = ("a", "b", "c", "d", "e")
 ALL = set(KEYS)
@@ -85,8 +89,8 @@ async def world(client):
          2027, performed by a role and a healthcare service)
       c  completed option for patient 2, covering 2020; activities: a MedicationRequest reference
          and a detail performed by patient 2
-      d  entered-in-error plan with a logical subject; activities: a VisionPrescription reference (not a
-         resource here) and a detail scheduled by a string, performed by an external device
+      d  entered-in-error plan with a logical subject; activities: a VisionPrescription reference
+         and a detail scheduled by a string, performed by an external device
       e  only what R4 requires
     """
     w = {}
@@ -111,6 +115,7 @@ async def world(client):
     w["sr"] = await create_service_request(client, service_request_body(w["p1"]))
     w["appt"] = await create_appointment(client, appointment_body(w["p1"]))
     w["mr"] = await create_medication_request(client, medication_request_body(w["p1"]))
+    w["vp"] = await create_prescription(client, prescription_body())
     w["e"] = await create_care_plan(
         client, care_plan_body(status="draft", intent="proposal")
     )
@@ -207,7 +212,7 @@ async def world(client):
                 status="entered-in-error",
                 intent="plan",
                 activity=[
-                    {"reference": {"reference": "VisionPrescription/5"}},
+                    {"reference": {"reference": f"VisionPrescription/{w['vp']}"}},
                     _detail(
                         status="unknown",
                         scheduledString="next week",
@@ -507,9 +512,11 @@ async def test_activity_reference_is_multi_target(client, world):
     assert await _keys(
         client, world, **{"activity-reference": f"MedicationRequest/{world['mr']}"}
     ) == {"c"}
-    # a VisionPrescription is not a resource here, but the reference is still searchable by type and id
     assert await _keys(
-        client, world, **{"activity-reference": "VisionPrescription/5"}
+        client, world, **{"activity-reference": f"VisionPrescription/{world['vp']}"}
+    ) == {"d"}
+    assert await _keys(
+        client, world, **{"activity-reference:VisionPrescription.status": "active"}
     ) == {"d"}
     assert (
         await _keys(

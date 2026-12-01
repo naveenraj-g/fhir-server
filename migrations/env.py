@@ -100,8 +100,11 @@ import app.models.substance
 import app.models.supply_delivery
 import app.models.supply_request
 import app.models.task
-import app.models.terminology.terminology  # noqa: F401
+import app.models.terminology.terminology
+import app.models.vision_prescription  # noqa: F401
 
+# Keep the F401 suppression on the LAST app.models import above: without it `ruff check --fix`
+# deletes every one of them as unused, and Alembic no longer sees the tables.
 # Import FHIRBase so Alembic can see all table metadata
 from app.core.database import FHIRBase
 

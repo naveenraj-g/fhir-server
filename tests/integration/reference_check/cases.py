@@ -113,6 +113,9 @@ from tests.integration.supply_delivery.support import (
 )
 from tests.integration.supply_request.support import supply_body as supply_request_body
 from tests.integration.task.support import task_body
+from tests.integration.vision_prescription.support import (
+    prescription_body as vision_prescription_body,
+)
 
 API = "/api/fhir/v1"
 EXTERNAL_ACTOR = {"reference": "https://other.example.org/fhir/Patient/1"}
@@ -267,6 +270,10 @@ CASES = {
     "RequestGroup": (f"{API}/request-groups", _fixed(request_group_body)),
     "SupplyDelivery": (f"{API}/supply-deliveries", _fixed(supply_delivery_body)),
     "AdverseEvent": (f"{API}/adverse-events", _fixed(adverse_event_body)),
+    "VisionPrescription": (
+        f"{API}/vision-prescriptions",
+        _fixed(vision_prescription_body),
+    ),
     "SupplyRequest": (f"{API}/supply-requests", _fixed(supply_request_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),

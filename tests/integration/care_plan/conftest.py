@@ -48,6 +48,8 @@ CARE_PLAN_PERMS = [
     "service_request:read",
     "detected_issue:create",
     "detected_issue:read",
+    "vision_prescription:create",
+    "vision_prescription:read",
 ]
 
 

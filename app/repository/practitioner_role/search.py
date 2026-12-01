@@ -127,6 +127,9 @@ from app.repository._specimen_revinclude import column_specimen_revincludes
 from app.repository._supply_delivery_revinclude import supply_delivery_revincludes
 from app.repository._supply_request_revinclude import supply_request_revincludes
 from app.repository._task_revinclude import column_task_revincludes
+from app.repository._vision_prescription_revinclude import (
+    vision_prescription_revincludes,
+)
 
 PR = PractitionerRoleModel
 _I = PractitionerRoleIdentifier
@@ -788,6 +791,9 @@ def practitioner_role_search() -> SearchRegistry:
         ),
         # Schedule.actor points here (Appointment, ... will add theirs when rebuilt).
         revincludes=(
+            *vision_prescription_revincludes(
+                ("prescriber",), "PractitionerRole", lambda x: x.practitioner_role_id
+            ),
             *adverse_event_revincludes(
                 ("recorder",), "PractitionerRole", lambda x: x.practitioner_role_id
             ),

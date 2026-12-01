@@ -451,8 +451,8 @@ async def test_create_unrebuilt_targets_are_not_checked(client, patient):
     body = procedure_body(
         patient,
         report=[{"reference": "Basic/999999"}],
-        usedReference=[{"reference": "VisionPrescription/999998"}],
-        partOf=[{"reference": "VisionPrescription/999999"}],
+        usedReference=[{"reference": "Linkage/999998"}],
+        partOf=[{"reference": "Linkage/999999"}],
     )
     assert (await client.post(BASE + "/", json=body)).status_code == 201
 

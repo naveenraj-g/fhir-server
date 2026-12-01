@@ -171,7 +171,7 @@ async def test_dangling_local_reference_is_rejected(client, extra):
 
 async def test_unbuilt_absolute_and_logical_references_are_stored_as_sent(client):
     extra = {
-        "basedOn": [{"reference": "VisionPrescription/1"}],
+        "basedOn": [{"reference": "Linkage/1"}],
         "requester": {"identifier": {"system": "urn:p", "value": "P-1"}},
         "instantiatesCanonical": [
             "https://fhir-server.dev/fhir/ActivityDefinition/missing"

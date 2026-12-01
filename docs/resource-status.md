@@ -2,7 +2,7 @@
 
 The single record of which FHIR R4 resources are built on the current architecture, what each one serves, and what is still open. **Update it in the same commit as any change to a resource** (see [Keeping this file current](#keeping-this-file-current)).
 
-_Last updated: 2026-12-01, after adding AdverseEvent (a new resource)._
+_Last updated: 2026-12-01, after adding VisionPrescription (a new resource)._
 
 ## Architecture in one line
 
@@ -10,12 +10,13 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 ---
 
-## 1. Rebuilt on the current architecture (81)
+## 1. Rebuilt on the current architecture (82)
 
 "Params" is the number of R4 search parameters served, excluding the common `_id` and `_lastUpdated` that every resource also has (read from each `SearchRegistry`).
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
+| 82 | VisionPrescription | `/vision-prescriptions` | 6 | 840000 | `f2c5a9e7b140` | _pending_ | **New resource** (not a rebuild). A `VisionPrescription/<id>` is now existence-checked everywhere (rows below that say it is stored as sent are superseded), and CarePlan `activity-reference` now chains and includes it |
 | 81 | AdverseEvent | `/adverse-events` | 12 | 830000 | `e1b4f8d6a039` | `532f9c62` | **New resource** (not a rebuild). An `AdverseEvent/<id>` is now existence-checked everywhere |
 | 80 | SupplyDelivery | `/supply-deliveries` | 5 | 820000 | `d0a3e7c5f928` | `d3ec6cc8` | **New resource** (not a rebuild). A `SupplyDelivery/<id>` is now existence-checked everywhere (rows below that say it is stored as sent are superseded), and `ChargeItem` `service` now chains and includes it |
 | 79 | SupplyRequest | `/supply-requests` | 7 | 810000 | `c9f2d6b4e817` | `e2f68d74` | **New resource** (not a rebuild). A `SupplyRequest/<id>` is now existence-checked everywhere |
@@ -112,7 +113,7 @@ stored FHIR document and checks **every** relative `Type/<id>` reference, wherev
 | Reference | What happens |
 |---|---|
 | relative `Type/<id>` of a **rebuilt** resource (the `RESOURCE_REGISTRY` types with a content-based model) | must exist in the caller's org, otherwise **422** naming the element (`activity[1].detail.performer[0]: referenced CareTeam/999999 does not exist`) |
-| absolute URL, `#contained`, only `identifier` / `type` / `display`, or a type this server does not have (VisionPrescription, Contract, ... — the registry also still lists old, not-yet-rebuilt resources whose routes are off) | stored as sent |
+| absolute URL, `#contained`, only `identifier` / `type` / `display`, or a type this server does not have (Linkage, Contract, ... — the registry also still lists old, not-yet-rebuilt resources whose routes are off) | stored as sent |
 | right type for the element? (`Observation/1` in `CarePlan.subject`) | **not checked here** — the `java_validator` backend rejects it; the native JSON-schema check (and so the Java fallback) does not |
 
 Registering a rebuilt resource in `RESOURCE_REGISTRY` is all it takes for every other resource to check references to it.
@@ -133,6 +134,7 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | Item | Detail | Where |
 |---|---|---|
 | Schedule `actor` | A Patient or RelatedPerson actor is existence-checked, chained (`actor:Patient.family=`) and `_include`d (derived from `_search_targets.MODELED`); `_revinclude=Schedule:actor` is declared on Patient and RelatedPerson too (`app/repository/_schedule_revinclude.py`). Closed. | Schedule |
+| VisionPrescription | the lens specification and `created` are not searchable (R4 defines no parameter); the native validator does not check `status`, `created` or `dateWritten`; fhir-gql does not serve it yet | VisionPrescription |
 | AdverseEvent | `identifier`, `patient`, `encounter` and `outcome` are not searchable (R4 defines no parameter); `study` does not chain (ResearchStudy not built); fhir-gql does not serve it yet | AdverseEvent |
 | SupplyDelivery | the date, type, item and destination are not searchable (R4 defines no parameter); fhir-gql does not serve it yet | SupplyDelivery |
 | SupplyRequest | the item, quantity, priority and `deliverFrom` are not searchable and there is no `patient` parameter (R4 defines none); a missing `item[x]` needs the Java validator; fhir-gql does not serve it yet | SupplyRequest |

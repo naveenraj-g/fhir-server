@@ -101,6 +101,7 @@ from app.models.substance import SubstanceModel
 from app.models.supply_delivery import SupplyDeliveryModel
 from app.models.supply_request import SupplyRequestModel
 from app.models.task import TaskModel
+from app.models.vision_prescription import VisionPrescriptionModel
 
 logger = get_logger(__name__)
 
@@ -187,6 +188,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
     "Account": (AccountModel, "account_id"),
+    "VisionPrescription": (VisionPrescriptionModel, "vision_prescription_id"),
     "AdverseEvent": (AdverseEventModel, "adverse_event_id"),
     "SupplyDelivery": (SupplyDeliveryModel, "supply_delivery_id"),
     "SupplyRequest": (SupplyRequestModel, "supply_request_id"),
