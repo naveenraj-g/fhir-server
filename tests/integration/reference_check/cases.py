@@ -20,6 +20,7 @@ from tests.integration.allergy_intolerance.support import allergy_body
 from tests.integration.appointment.support import appointment_body
 from tests.integration.appointment_response.support import response_body
 from tests.integration.audit_event.support import audit_event_body
+from tests.integration.body_structure.support import body_structure_body
 from tests.integration.care_plan.support import care_plan_body
 from tests.integration.care_team.support import care_team_body
 from tests.integration.charge_item.support import charge_item_body
@@ -274,6 +275,7 @@ CASES = {
         f"{API}/vision-prescriptions",
         _fixed(vision_prescription_body),
     ),
+    "BodyStructure": (f"{API}/body-structures", _fixed(body_structure_body)),
     "SupplyRequest": (f"{API}/supply-requests", _fixed(supply_request_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),

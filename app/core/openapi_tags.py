@@ -375,6 +375,12 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "BodyStructures",
+        "description": (
+            "FHIR R4 BodyStructure resources — tracked anatomical sites of a patient."
+        ),
+    },
+    {
         "name": "Tasks",
         "description": (
             "FHIR R4 Task resources — activities to be performed as part of a workflow. Used for "

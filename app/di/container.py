@@ -9,6 +9,7 @@ from app.di.modules import (
     AppointmentContainer,
     AppointmentResponseContainer,
     AuditEventContainer,
+    BodyStructureContainer,
     CarePlanContainer,
     CareTeamContainer,
     ChargeItemContainer,
@@ -461,6 +462,11 @@ class Container(containers.DeclarativeContainer):
 
     vision_prescription = providers.Container(
         VisionPrescriptionContainer,
+        core=core,
+    )
+
+    body_structure = providers.Container(
+        BodyStructureContainer,
         core=core,
     )
 

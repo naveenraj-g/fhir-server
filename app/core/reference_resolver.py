@@ -25,6 +25,7 @@ from app.models.allergy_intolerance import AllergyIntoleranceModel
 from app.models.appointment import AppointmentModel
 from app.models.appointment_response import AppointmentResponseModel
 from app.models.audit_event import AuditEventModel
+from app.models.body_structure import BodyStructureModel
 from app.models.care_plan import CarePlanModel
 from app.models.care_team import CareTeamModel
 from app.models.charge_item import ChargeItemModel
@@ -188,6 +189,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
     "Account": (AccountModel, "account_id"),
+    "BodyStructure": (BodyStructureModel, "body_structure_id"),
     "VisionPrescription": (VisionPrescriptionModel, "vision_prescription_id"),
     "AdverseEvent": (AdverseEventModel, "adverse_event_id"),
     "SupplyDelivery": (SupplyDeliveryModel, "supply_delivery_id"),

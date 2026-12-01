@@ -257,6 +257,7 @@ routes:
     - supply_delivery
     - adverse_event
     - vision_prescription
+    - body_structure
     # - diagnostic_report
     # - document_reference
     # - encounter
