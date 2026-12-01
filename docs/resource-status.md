@@ -16,7 +16,7 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
-| 80 | SupplyDelivery | `/supply-deliveries` | 5 | 820000 | `d0a3e7c5f928` | _pending_ | **New resource** (not a rebuild). A `SupplyDelivery/<id>` is now existence-checked everywhere (rows below that say it is stored as sent are superseded), and `ChargeItem` `service` now chains and includes it |
+| 80 | SupplyDelivery | `/supply-deliveries` | 5 | 820000 | `d0a3e7c5f928` | `d3ec6cc8` | **New resource** (not a rebuild). A `SupplyDelivery/<id>` is now existence-checked everywhere (rows below that say it is stored as sent are superseded), and `ChargeItem` `service` now chains and includes it |
 | 79 | SupplyRequest | `/supply-requests` | 7 | 810000 | `c9f2d6b4e817` | `e2f68d74` | **New resource** (not a rebuild). A `SupplyRequest/<id>` is now existence-checked everywhere |
 | 78 | RequestGroup | `/request-groups` | 14 | 800000 | `b8e1c5a3d706` | `622bb924` | **New resource** (not a rebuild). A `RequestGroup/<id>` is now existence-checked everywhere (rows below that say it is stored as sent are superseded), and CarePlan `activity-reference` now chains and includes it |
 | 77 | NutritionOrder | `/nutrition-orders` | 12 | 790000 | `a7d0b4f2c695` | `88a6d64d` | **New resource** (not a rebuild). A `NutritionOrder/<id>` is now existence-checked everywhere (rows below that say it is stored as sent are superseded), and Observation, DiagnosticReport and CarePlan parameters now chain and include it |
