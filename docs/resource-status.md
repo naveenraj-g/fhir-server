@@ -16,7 +16,7 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
-| 84 | Person | `/persons` | 19 | 860000 | `b4f7c1e9d362` | _pending_ | **New resource** (not a rebuild). A `Person/<id>` is now existence-checked everywhere |
+| 84 | Person | `/persons` | 19 | 860000 | `b4f7c1e9d362` | `22c85add` | **New resource** (not a rebuild). A `Person/<id>` is now existence-checked everywhere |
 | 83 | BodyStructure | `/body-structures` | 4 | 850000 | `a3e6b0d8c251` | `789ba304` | **New resource** (not a rebuild). A `BodyStructure/<id>` is now existence-checked everywhere |
 | 82 | VisionPrescription | `/vision-prescriptions` | 6 | 840000 | `f2c5a9e7b140` | `01cc9656` | **New resource** (not a rebuild). A `VisionPrescription/<id>` is now existence-checked everywhere (rows below that say it is stored as sent are superseded), and CarePlan `activity-reference` now chains and includes it |
 | 81 | AdverseEvent | `/adverse-events` | 12 | 830000 | `e1b4f8d6a039` | `532f9c62` | **New resource** (not a rebuild). An `AdverseEvent/<id>` is now existence-checked everywhere |
