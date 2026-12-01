@@ -319,6 +319,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "DeviceUseStatements",
+        "description": (
+            "FHIR R4 DeviceUseStatement resources — reports of a patient's use of a "
+            "medical device, such as a hearing aid, pacemaker, or walking frame."
+        ),
+    },
+    {
         "name": "Tasks",
         "description": (
             "FHIR R4 Task resources — activities to be performed as part of a workflow. Used for "

@@ -48,6 +48,10 @@ from app.schemas.fhir_resources.coverage_eligibility_response import (
 from app.schemas.fhir_resources.detected_issue import DetectedIssue, DetectedIssuePatch
 from app.schemas.fhir_resources.device import Device, DevicePatch
 from app.schemas.fhir_resources.device_request import DeviceRequest, DeviceRequestPatch
+from app.schemas.fhir_resources.device_use_statement import (
+    DeviceUseStatement,
+    DeviceUseStatementPatch,
+)
 from app.schemas.fhir_resources.diagnostic_report import (
     DiagnosticReport,
     DiagnosticReportPatch,
@@ -208,6 +212,8 @@ __all__ = [
     "DevicePatch",
     "DeviceRequest",
     "DeviceRequestPatch",
+    "DeviceUseStatement",
+    "DeviceUseStatementPatch",
     "DiagnosticReport",
     "DiagnosticReportPatch",
     "DocumentReference",

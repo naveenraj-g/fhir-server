@@ -249,6 +249,7 @@ routes:
     - imaging_study
     - media
     - device_request
+    - device_use_statement
     # - diagnostic_report
     # - document_reference
     # - encounter

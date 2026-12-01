@@ -42,6 +42,7 @@ import app.models.coverage_eligibility_response
 import app.models.detected_issue
 import app.models.device
 import app.models.device_request
+import app.models.device_use_statement
 import app.models.diagnostic_report
 import app.models.document_reference
 import app.models.encounter

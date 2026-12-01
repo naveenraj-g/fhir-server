@@ -26,6 +26,7 @@ from app.di.modules import (
     DetectedIssueContainer,
     DeviceContainer,
     DeviceRequestContainer,
+    DeviceUseStatementContainer,
     DiagnosticReportContainer,
     DocumentReferenceContainer,
     EncounterContainer,
@@ -413,6 +414,11 @@ class Container(containers.DeclarativeContainer):
 
     device_request = providers.Container(
         DeviceRequestContainer,
+        core=core,
+    )
+
+    device_use_statement = providers.Container(
+        DeviceUseStatementContainer,
         core=core,
     )
 

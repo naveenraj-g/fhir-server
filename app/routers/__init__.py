@@ -39,6 +39,7 @@ from . import coverage_eligibility_response as coverage_eligibility_response
 from . import detected_issue as detected_issue
 from . import device as device
 from . import device_request as device_request
+from . import device_use_statement as device_use_statement
 from . import diagnostic_report as diagnostic_report
 from . import document_reference as document_reference
 from . import encounter as encounter
@@ -116,6 +117,7 @@ __all__ = [
     "detected_issue",
     "device",
     "device_request",
+    "device_use_statement",
     "diagnostic_report",
     "discover_routers",
     "document_reference",

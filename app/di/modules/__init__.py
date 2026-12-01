@@ -22,6 +22,7 @@ from .coverage_eligibility_response import CoverageEligibilityResponseContainer
 from .detected_issue import DetectedIssueContainer
 from .device import DeviceContainer
 from .device_request import DeviceRequestContainer
+from .device_use_statement import DeviceUseStatementContainer
 from .diagnostic_report import DiagnosticReportContainer
 from .document_reference import DocumentReferenceContainer
 from .encounter import EncounterContainer
@@ -100,6 +101,7 @@ __all__ = [
     "DetectedIssueContainer",
     "DeviceContainer",
     "DeviceRequestContainer",
+    "DeviceUseStatementContainer",
     "DiagnosticReportContainer",
     "DocumentReferenceContainer",
     "EncounterContainer",
