@@ -16,7 +16,7 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
-| 77 | NutritionOrder | `/nutrition-orders` | 12 | 790000 | `a7d0b4f2c695` | _pending_ | **New resource** (not a rebuild). A `NutritionOrder/<id>` is now existence-checked everywhere (rows below that say it is stored as sent are superseded), and Observation, DiagnosticReport and CarePlan parameters now chain and include it |
+| 77 | NutritionOrder | `/nutrition-orders` | 12 | 790000 | `a7d0b4f2c695` | `88a6d64d` | **New resource** (not a rebuild). A `NutritionOrder/<id>` is now existence-checked everywhere (rows below that say it is stored as sent are superseded), and Observation, DiagnosticReport and CarePlan parameters now chain and include it |
 | 76 | DeviceMetric | `/device-metrics` | 5 | 780000 | `f6c9a3e1b584` | `2dd65feb` | **New resource** (not a rebuild). A `DeviceMetric/<id>` is now existence-checked, and Observation and Media `device` chain and include it |
 | 75 | DeviceUseStatement | `/device-use-statements` | 4 | 770000 | `e5b8f2d0a473` | `53811db7` | **New resource** (not a rebuild). A `DeviceUseStatement/<id>` is now existence-checked everywhere |
 | 74 | DeviceRequest | `/device-requests` | 18 | 130000 | `d4a7e1c9f362` | `cc79c4d7` | **New resource** (not a rebuild). A `DeviceRequest/<id>` is now existence-checked everywhere, and Observation and CarePlan parameters now chain and include it |
