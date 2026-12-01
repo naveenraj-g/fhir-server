@@ -117,6 +117,10 @@ from app.schemas.fhir_resources.medication_statement import (
     MedicationStatement,
     MedicationStatementPatch,
 )
+from app.schemas.fhir_resources.nutrition_order import (
+    NutritionOrder,
+    NutritionOrderPatch,
+)
 from app.schemas.fhir_resources.observation import Observation, ObservationPatch
 from app.schemas.fhir_resources.observation_definition import (
     ObservationDefinition,
@@ -273,6 +277,8 @@ __all__ = [
     "MedicationRequestPatch",
     "MedicationStatement",
     "MedicationStatementPatch",
+    "NutritionOrder",
+    "NutritionOrderPatch",
     "Observation",
     "ObservationDefinition",
     "ObservationDefinitionPatch",

@@ -311,11 +311,11 @@ async def test_create_identifier_assigner_must_exist(client, patient):
 
 
 async def test_create_unrebuilt_targets_are_not_checked(client, patient):
-    """A basedOn NutritionOrder is a resource this server does not rebuild: stored as
+    """A basedOn VisionPrescription is a resource this server does not rebuild: stored as
     sent."""
     body = report_body(
         patient,
-        basedOn=[{"reference": "NutritionOrder/999999"}],
+        basedOn=[{"reference": "VisionPrescription/999999"}],
     )
     assert (await client.post(BASE + "/", json=body)).status_code == 201
 

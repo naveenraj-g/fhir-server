@@ -350,12 +350,12 @@ async def test_create_reference_any_elements_are_checked_for_rebuilt_types(
     client, patient
 ):
     """basedOn, parent and basis are Reference(Any): a rebuilt type must exist, a type this
-    server does not have (a NutritionOrder) is stored as sent."""
+    server does not have (a VisionPrescription) is stored as sent."""
     stored = assessment_body(
         patient,
-        basedOn={"reference": "NutritionOrder/999998"},
-        parent={"reference": "NutritionOrder/999999"},
-        basis=[{"reference": "NutritionOrder/999997"}],
+        basedOn={"reference": "VisionPrescription/999998"},
+        parent={"reference": "VisionPrescription/999999"},
+        basis=[{"reference": "VisionPrescription/999997"}],
     )
     assert (await client.post(BASE + "/", json=stored)).status_code == 201
     for element, ref in (

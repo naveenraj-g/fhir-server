@@ -333,6 +333,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "NutritionOrders",
+        "description": (
+            "FHIR R4 NutritionOrder resources — orders for a patient's diet, nutritional "
+            "supplements, and enteral or infant formula."
+        ),
+    },
+    {
         "name": "Tasks",
         "description": (
             "FHIR R4 Task resources — activities to be performed as part of a workflow. Used for "

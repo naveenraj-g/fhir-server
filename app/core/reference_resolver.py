@@ -74,6 +74,7 @@ from app.models.medication_dispense import MedicationDispenseModel
 from app.models.medication_knowledge import MedicationKnowledgeModel
 from app.models.medication_request import MedicationRequestModel
 from app.models.medication_statement import MedicationStatementModel
+from app.models.nutrition_order import NutritionOrderModel
 from app.models.observation import ObservationModel
 from app.models.observation_definition import ObservationDefinitionModel
 from app.models.organization import OrganizationModel
@@ -182,6 +183,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
     "Account": (AccountModel, "account_id"),
+    "NutritionOrder": (NutritionOrderModel, "nutrition_order_id"),
     "DeviceMetric": (DeviceMetricModel, "device_metric_id"),
     "DeviceUseStatement": (DeviceUseStatementModel, "device_use_statement_id"),
     "DeviceRequest": (DeviceRequestModel, "device_request_id"),

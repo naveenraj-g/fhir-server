@@ -57,6 +57,7 @@ from app.di.modules import (
     MedicationKnowledgeContainer,
     MedicationRequestContainer,
     MedicationStatementContainer,
+    NutritionOrderContainer,
     ObservationContainer,
     ObservationDefinitionContainer,
     OrganizationContainer,
@@ -425,6 +426,11 @@ class Container(containers.DeclarativeContainer):
 
     device_metric = providers.Container(
         DeviceMetricContainer,
+        core=core,
+    )
+
+    nutrition_order = providers.Container(
+        NutritionOrderContainer,
         core=core,
     )
 

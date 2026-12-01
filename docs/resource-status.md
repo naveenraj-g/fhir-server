@@ -2,7 +2,7 @@
 
 The single record of which FHIR R4 resources are built on the current architecture, what each one serves, and what is still open. **Update it in the same commit as any change to a resource** (see [Keeping this file current](#keeping-this-file-current)).
 
-_Last updated: 2026-12-01, after adding DeviceMetric (a new resource)._
+_Last updated: 2026-12-01, after adding NutritionOrder (a new resource)._
 
 ## Architecture in one line
 
@@ -10,12 +10,13 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 ---
 
-## 1. Rebuilt on the current architecture (76)
+## 1. Rebuilt on the current architecture (77)
 
 "Params" is the number of R4 search parameters served, excluding the common `_id` and `_lastUpdated` that every resource also has (read from each `SearchRegistry`).
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
+| 77 | NutritionOrder | `/nutrition-orders` | 12 | 790000 | `a7d0b4f2c695` | _pending_ | **New resource** (not a rebuild). A `NutritionOrder/<id>` is now existence-checked everywhere (rows below that say it is stored as sent are superseded), and Observation, DiagnosticReport and CarePlan parameters now chain and include it |
 | 76 | DeviceMetric | `/device-metrics` | 5 | 780000 | `f6c9a3e1b584` | `2dd65feb` | **New resource** (not a rebuild). A `DeviceMetric/<id>` is now existence-checked, and Observation and Media `device` chain and include it |
 | 75 | DeviceUseStatement | `/device-use-statements` | 4 | 770000 | `e5b8f2d0a473` | `53811db7` | **New resource** (not a rebuild). A `DeviceUseStatement/<id>` is now existence-checked everywhere |
 | 74 | DeviceRequest | `/device-requests` | 18 | 130000 | `d4a7e1c9f362` | `cc79c4d7` | **New resource** (not a rebuild). A `DeviceRequest/<id>` is now existence-checked everywhere, and Observation and CarePlan parameters now chain and include it |
@@ -107,7 +108,7 @@ stored FHIR document and checks **every** relative `Type/<id>` reference, wherev
 | Reference | What happens |
 |---|---|
 | relative `Type/<id>` of a **rebuilt** resource (the `RESOURCE_REGISTRY` types with a content-based model) | must exist in the caller's org, otherwise **422** naming the element (`activity[1].detail.performer[0]: referenced CareTeam/999999 does not exist`) |
-| absolute URL, `#contained`, only `identifier` / `type` / `display`, or a type this server does not have (NutritionOrder, Contract, ... — the registry also still lists old, not-yet-rebuilt resources whose routes are off) | stored as sent |
+| absolute URL, `#contained`, only `identifier` / `type` / `display`, or a type this server does not have (VisionPrescription, Contract, ... — the registry also still lists old, not-yet-rebuilt resources whose routes are off) | stored as sent |
 | right type for the element? (`Observation/1` in `CarePlan.subject`) | **not checked here** — the `java_validator` backend rejects it; the native JSON-schema check (and so the Java fallback) does not |
 
 Registering a rebuilt resource in `RESOURCE_REGISTRY` is all it takes for every other resource to check references to it.
@@ -128,6 +129,7 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | Item | Detail | Where |
 |---|---|---|
 | Schedule `actor` | A Patient or RelatedPerson actor is existence-checked, chained (`actor:Patient.family=`) and `_include`d (derived from `_search_targets.MODELED`); `_revinclude=Schedule:actor` is declared on Patient and RelatedPerson too (`app/repository/_schedule_revinclude.py`). Closed. | Schedule |
+| NutritionOrder | `intent`, the allergies, food preferences, schedules and quantities are not searchable (R4 defines no parameter); fhir-gql does not serve it yet | NutritionOrder |
 | DeviceMetric | `operationalStatus`, `color` and `unit` are not searchable (R4 defines no parameter); fhir-gql does not serve it yet | DeviceMetric |
 | DeviceUseStatement | `status`, `source`, `timing[x]`, `bodySite` and the reasons are not searchable (R4 defines only four parameters); fhir-gql does not serve it yet | DeviceUseStatement |
 | DeviceRequest | `priority`, `parameter`, `reasonCode` / `reasonReference` and a Timing occurrence are not searchable (R4); fhir-gql does not serve it yet | DeviceRequest |

@@ -53,6 +53,7 @@ from .medication_dispense import MedicationDispenseContainer
 from .medication_knowledge import MedicationKnowledgeContainer
 from .medication_request import MedicationRequestContainer
 from .medication_statement import MedicationStatementContainer
+from .nutrition_order import NutritionOrderContainer
 from .observation import ObservationContainer
 from .observation_definition import ObservationDefinitionContainer
 from .organization import OrganizationContainer
@@ -133,6 +134,7 @@ __all__ = [
     "MedicationKnowledgeContainer",
     "MedicationRequestContainer",
     "MedicationStatementContainer",
+    "NutritionOrderContainer",
     "ObservationContainer",
     "ObservationDefinitionContainer",
     "OrganizationContainer",

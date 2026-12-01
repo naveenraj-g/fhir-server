@@ -81,6 +81,7 @@ from tests.integration.medication_request.support import medication_request_body
 from tests.integration.medication_statement.support import (
     medication_statement_body,
 )
+from tests.integration.nutrition_order.support import order_body as nutrition_order_body
 from tests.integration.observation.support import observation_body
 from tests.integration.observation_definition.support import (
     observation_definition_body,
@@ -256,6 +257,7 @@ CASES = {
         _fixed(device_use_statement_body),
     ),
     "DeviceMetric": (f"{API}/device-metrics", _fixed(device_metric_body)),
+    "NutritionOrder": (f"{API}/nutrition-orders", _fixed(nutrition_order_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),
     "Specimen": (f"{API}/specimens", _fixed(specimen_body)),

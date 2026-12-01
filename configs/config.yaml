@@ -251,6 +251,7 @@ routes:
     - device_request
     - device_use_statement
     - device_metric
+    - nutrition_order
     # - diagnostic_report
     # - document_reference
     # - encounter

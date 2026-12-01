@@ -800,6 +800,12 @@ def diagnostic_report_search() -> SearchRegistry:
             ),
             IncludeTarget(
                 "DiagnosticReport",
+                "based-on",
+                "NutritionOrder",
+                _include_reference("based-on", "NutritionOrder"),
+            ),
+            IncludeTarget(
+                "DiagnosticReport",
                 "specimen",
                 "Specimen",
                 _include_reference("specimen", "Specimen"),

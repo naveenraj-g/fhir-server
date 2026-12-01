@@ -150,6 +150,7 @@ from app.repository._medication_request_revinclude import (
 from app.repository._medication_statement_revinclude import (
     column_medication_statement_revincludes,
 )
+from app.repository._nutrition_order_revinclude import nutrition_order_revincludes
 from app.repository._observation_revinclude import (
     column_observation_revincludes,
     reference_observation_revincludes,
@@ -1004,6 +1005,9 @@ def patient_search() -> SearchRegistry:
         # general-practitioner / organization are declared on Practitioner,
         # PractitionerRole and Organization.
         revincludes=(
+            *nutrition_order_revincludes(
+                ("patient",), "Patient", lambda x: x.patient_id
+            ),
             *device_use_statement_revincludes(
                 (
                     "patient",

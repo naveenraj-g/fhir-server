@@ -85,6 +85,7 @@ from app.repository.medication_dispense.search import (
 from app.repository.medication_knowledge.search import medication_knowledge_search
 from app.repository.medication_request.search import medication_request_search
 from app.repository.medication_statement.search import medication_statement_search
+from app.repository.nutrition_order.search import nutrition_order_search
 from app.repository.observation.search import observation_search
 from app.repository.observation_definition.search import observation_definition_search
 from app.repository.organization.search import organization_search
@@ -135,6 +136,7 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
     "coverage": coverage_search,
     "claim": claim_search,
     "account": account_search,
+    "nutrition_order": nutrition_order_search,
     "device_metric": device_metric_search,
     "device_use_statement": device_use_statement_search,
     "device_request": device_request_search,

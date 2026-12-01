@@ -1,0 +1,108 @@
+"""FHIR R4 conformance for `to_fhir_nutrition_order()`, checked against google-fhir-r4.
+
+See tests/conformance/support.py for why this exists and what it does not cover.
+
+NutritionOrder is stored content-based: the resource lives whole in NutritionOrderModel.content,
+and to_fhir_nutrition_order() only stamps `id` and `meta` onto it. So each case below is a
+`content` document as the write path would store it, run through the real read mapper.
+"""
+
+import datetime as dt
+
+import pytest
+
+from app.fhir.mappers.nutrition_order import to_fhir_nutrition_order
+from app.models.nutrition_order import NutritionOrderModel
+from tests.integration.nutrition_order.support import full_body, order_body
+
+from .support import assert_valid, fhir_json_text
+
+pb2 = pytest.importorskip(
+    "google.fhir.r4.proto.core.resources.nutrition_order_pb2",
+    reason="google-fhir-r4 is a dev-only dependency",
+)
+
+D = dt.datetime(2026, 1, 1, tzinfo=dt.UTC)
+BASE = {k: v for k, v in order_body().items() if k != "resourceType"}
+IDS = {"patient": 10001, "encounter": 20001, "practitioner": 30001}
+FULL = {k: v for k, v in full_body(IDS).items() if k != "resourceType"}
+
+
+def _order(content: dict, **overrides) -> NutritionOrderModel:
+    fields = {
+        "nutrition_order_id": 790000,
+        "tenant_id": "org-test",
+        "created_by": "u-test",
+        "created_at": D,
+        "content": content,
+    }
+    fields.update(overrides)
+    return NutritionOrderModel(**fields)
+
+
+CASES = {
+    "minimal": _order(BASE),
+    "full": _order(FULL),
+    "updated_by_and_updated_at": _order(BASE, updated_by="u-2", updated_at=D),
+    **{
+        f"status_{s}": _order({**BASE, "status": s})
+        for s in (
+            "draft",
+            "active",
+            "on-hold",
+            "revoked",
+            "completed",
+            "entered-in-error",
+            "unknown",
+        )
+    },
+    # every optional element of the full document on its own
+    **{
+        f"element_{name}": _order({**BASE, name: value})
+        for name, value in FULL.items()
+        if name not in BASE
+    },
+}
+
+
+@pytest.mark.parametrize("name", CASES)
+def test_nutrition_order_is_valid_r4(name):
+    assert_valid(pb2.NutritionOrder, to_fhir_nutrition_order(CASES[name]))
+
+
+def test_mapper_serves_content_unchanged():
+    served = to_fhir_nutrition_order(_order(BASE))
+    content = {
+        k: v for k, v in served.items() if k not in ("resourceType", "id", "meta")
+    }
+    assert content == BASE
+    assert served["resourceType"] == "NutritionOrder"
+    assert served["id"] == "790000"
+
+
+def _without(name: str) -> dict:
+    return {k: v for k, v in BASE.items() if k != name}
+
+
+@pytest.mark.parametrize(
+    ("label", "broken"),
+    [
+        ("bad status", {**BASE, "status": "done"}),
+        ("bad intent", {**BASE, "intent": "wish"}),
+        ("missing status", _without("status")),
+        ("missing intent", _without("intent")),
+        ("missing patient", _without("patient")),
+        ("missing dateTime", _without("dateTime")),
+        ("misspelled element", {**BASE, "stauts": "active"}),
+        ("patient as a string", {**BASE, "patient": "Patient/1"}),
+        ("bad date", {**BASE, "dateTime": "yesterday"}),
+    ],
+)
+def test_validator_rejects_invalid_fhir(label, broken):
+    from google.fhir.r4 import json_format
+
+    payload = {"resourceType": "NutritionOrder", "id": "790000", **broken}
+    with pytest.raises(Exception):  # noqa: B017 - the library raises several types
+        json_format.json_fhir_string_to_proto(
+            fhir_json_text(payload), pb2.NutritionOrder, validate=True
+        )

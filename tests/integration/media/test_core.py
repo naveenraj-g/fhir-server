@@ -149,7 +149,7 @@ async def test_dangling_local_reference_is_rejected(client, extra):
 
 async def test_unbuilt_absolute_and_logical_references_are_stored_as_sent(client):
     extra = {
-        "device": {"reference": "NutritionOrder/1"},
+        "device": {"reference": "VisionPrescription/1"},
         "operator": {"identifier": {"system": "urn:p", "value": "P-1"}},
         "subject": {"reference": "https://other.example.org/fhir/Patient/1"},
     }

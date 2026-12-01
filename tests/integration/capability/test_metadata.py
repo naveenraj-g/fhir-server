@@ -70,6 +70,7 @@ from app.repository.medication_dispense.search import (
 from app.repository.medication_knowledge.search import medication_knowledge_search
 from app.repository.medication_request.search import medication_request_search
 from app.repository.medication_statement.search import medication_statement_search
+from app.repository.nutrition_order.search import nutrition_order_search
 from app.repository.observation.search import observation_search
 from app.repository.observation_definition.search import observation_definition_search
 from app.repository.organization.search import organization_search
@@ -145,6 +146,7 @@ async def test_search_params_match_registries(client):
         "coverage": ("Coverage", coverage_search()),
         "claim": ("Claim", claim_search()),
         "account": ("Account", account_search()),
+        "nutrition_order": ("NutritionOrder", nutrition_order_search()),
         "device_metric": ("DeviceMetric", device_metric_search()),
         "device_use_statement": ("DeviceUseStatement", device_use_statement_search()),
         "device_request": ("DeviceRequest", device_request_search()),

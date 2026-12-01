@@ -110,6 +110,7 @@ from app.repository._medication_request_revinclude import (
 from app.repository._medication_statement_revinclude import (
     column_medication_statement_revincludes,
 )
+from app.repository._nutrition_order_revinclude import nutrition_order_revincludes
 from app.repository._observation_revinclude import reference_observation_revincludes
 from app.repository._payment_notice_revinclude import payment_notice_revincludes
 from app.repository._payment_reconciliation_revinclude import (
@@ -649,6 +650,9 @@ def practitioner_search() -> SearchRegistry:
         includes=(),
         # PractitionerRole.practitioner points here.
         revincludes=(
+            *nutrition_order_revincludes(
+                ("provider",), "Practitioner", lambda x: x.practitioner_id
+            ),
             *device_request_revincludes(
                 (
                     "requester",

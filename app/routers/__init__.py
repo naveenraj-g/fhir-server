@@ -70,6 +70,7 @@ from . import medication_dispense as medication_dispense
 from . import medication_knowledge as medication_knowledge
 from . import medication_request as medication_request
 from . import medication_statement as medication_statement
+from . import nutrition_order as nutrition_order
 from . import observation as observation
 from . import observation_definition as observation_definition
 from . import organization as organization
@@ -150,6 +151,7 @@ __all__ = [
     "medication_knowledge",
     "medication_request",
     "medication_statement",
+    "nutrition_order",
     "observation",
     "observation_definition",
     "organization",

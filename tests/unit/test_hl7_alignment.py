@@ -70,6 +70,7 @@ REQUIRED_CODE_STORAGE = {
     ("Coverage", "status"): ("coverage", "status"),
     ("Account", "status"): ("account", "status"),
     ("Invoice", "status"): ("invoice", "status"),
+    ("NutritionOrder", "status"): ("nutrition_order", "status"),
     ("DeviceMetric", "category"): ("device_metric", "category"),
     ("DeviceRequest", "status"): ("device_request", "status"),
     ("DeviceRequest", "intent"): ("device_request", "intent"),

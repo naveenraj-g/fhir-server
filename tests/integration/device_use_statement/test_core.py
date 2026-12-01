@@ -130,7 +130,7 @@ async def test_dangling_local_reference_is_rejected(client, extra):
 
 async def test_absolute_and_logical_references_are_stored_as_sent(client):
     extra = {
-        "basedOn": [{"reference": "NutritionOrder/1"}],
+        "basedOn": [{"reference": "VisionPrescription/1"}],
         "source": {"identifier": {"system": "urn:p", "value": "P-1"}},
     }
     record = await create_statement(client, statement_body(**extra))

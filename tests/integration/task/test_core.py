@@ -276,7 +276,9 @@ async def test_create_focus_and_based_on_are_reference_any(client):
         await _created(client, basedOn=[{"reference": "ServiceRequest/999999"}]) == 422
     )
     # a type this server does not have is stored as sent
-    assert await _created(client, focus={"reference": "NutritionOrder/999999"}) == 201
+    assert (
+        await _created(client, focus={"reference": "VisionPrescription/999999"}) == 201
+    )
 
 
 async def test_create_part_of_must_exist(client):
