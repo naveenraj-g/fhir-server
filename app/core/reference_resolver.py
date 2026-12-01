@@ -20,6 +20,7 @@ from app.core.logging import get_logger
 from app.errors.domain import BusinessRuleViolationError
 from app.models.account import AccountModel
 from app.models.activity_definition import ActivityDefinitionModel
+from app.models.adverse_event import AdverseEventModel
 from app.models.allergy_intolerance import AllergyIntoleranceModel
 from app.models.appointment import AppointmentModel
 from app.models.appointment_response import AppointmentResponseModel
@@ -186,6 +187,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
     "Account": (AccountModel, "account_id"),
+    "AdverseEvent": (AdverseEventModel, "adverse_event_id"),
     "SupplyDelivery": (SupplyDeliveryModel, "supply_delivery_id"),
     "SupplyRequest": (SupplyRequestModel, "supply_request_id"),
     "RequestGroup": (RequestGroupModel, "request_group_id"),

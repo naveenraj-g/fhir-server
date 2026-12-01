@@ -20,6 +20,7 @@ from sqlalchemy.ext.asyncio import create_async_engine
 # model files back.
 import app.models.account
 import app.models.activity_definition
+import app.models.adverse_event
 import app.models.allergy_intolerance
 import app.models.appointment
 import app.models.appointment_response

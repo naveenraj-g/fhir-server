@@ -21,6 +21,7 @@ from app.core.config import settings
 from app.fhir.search import SearchParam, SearchRegistry
 from app.repository.account.search import account_search
 from app.repository.activity_definition.search import activity_definition_search
+from app.repository.adverse_event.search import adverse_event_search
 from app.repository.allergy_intolerance.search import allergy_intolerance_search
 from app.repository.appointment.search import appointment_search
 from app.repository.appointment_response.search import appointment_response_search
@@ -139,6 +140,7 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
     "coverage": coverage_search,
     "claim": claim_search,
     "account": account_search,
+    "adverse_event": adverse_event_search,
     "supply_delivery": supply_delivery_search,
     "supply_request": supply_request_search,
     "request_group": request_group_search,

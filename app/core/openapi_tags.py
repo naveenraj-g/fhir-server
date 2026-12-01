@@ -361,6 +361,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "AdverseEvents",
+        "description": (
+            "FHIR R4 AdverseEvent resources — actual or potential events that caused "
+            "or could have caused harm to a person."
+        ),
+    },
+    {
         "name": "Tasks",
         "description": (
             "FHIR R4 Task resources — activities to be performed as part of a workflow. Used for "

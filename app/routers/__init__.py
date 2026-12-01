@@ -17,6 +17,7 @@ from fastapi import APIRouter
 # deleted implementations if a past version is ever needed for reference.
 from . import account as account
 from . import activity_definition as activity_definition
+from . import adverse_event as adverse_event
 from . import allergy_intolerance as allergy_intolerance
 from . import appointment as appointment
 from . import appointment_response as appointment_response
@@ -100,6 +101,7 @@ from . import task as task
 __all__ = [
     "account",
     "activity_definition",
+    "adverse_event",
     "allergy_intolerance",
     "appointment",
     "appointment_response",

@@ -42,6 +42,7 @@ from app.models.practitioner import (
     PractitionerTelecom,
 )
 from app.repository._account_revinclude import account_revincludes
+from app.repository._adverse_event_revinclude import adverse_event_revincludes
 from app.repository._allergy_intolerance_revinclude import actor_allergy_revincludes
 from app.repository._appointment_response_revinclude import actor_response_revincludes
 from app.repository._appointment_revinclude import participant_revincludes
@@ -653,6 +654,14 @@ def practitioner_search() -> SearchRegistry:
         includes=(),
         # PractitionerRole.practitioner points here.
         revincludes=(
+            *adverse_event_revincludes(
+                (
+                    "subject",
+                    "recorder",
+                ),
+                "Practitioner",
+                lambda x: x.practitioner_id,
+            ),
             *supply_delivery_revincludes(
                 (
                     "receiver",

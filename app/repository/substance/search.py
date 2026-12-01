@@ -37,6 +37,7 @@ from app.models.substance import (
     SubstanceStatus,
     SubstanceToken,
 )
+from app.repository._adverse_event_revinclude import adverse_event_revincludes
 from app.repository._group_revinclude import member_group_revincludes
 from app.repository._medication_knowledge_revinclude import (
     reference_medication_knowledge_revincludes,
@@ -480,6 +481,9 @@ def substance_search() -> SearchRegistry:
         ),
         # The resources whose reference parameters can name a Substance.
         revincludes=(
+            *adverse_event_revincludes(
+                ("substance",), "Substance", lambda x: x.substance_id
+            ),
             *reference_substance_revincludes("Substance", key),
             *ingredient_medication_revincludes("Substance", key),
             *reference_medication_knowledge_revincludes("ingredient", "Substance", key),

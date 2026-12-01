@@ -2,7 +2,7 @@
 
 The single record of which FHIR R4 resources are built on the current architecture, what each one serves, and what is still open. **Update it in the same commit as any change to a resource** (see [Keeping this file current](#keeping-this-file-current)).
 
-_Last updated: 2026-12-01, after adding SupplyDelivery (a new resource)._
+_Last updated: 2026-12-01, after adding AdverseEvent (a new resource)._
 
 ## Architecture in one line
 
@@ -10,12 +10,13 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 ---
 
-## 1. Rebuilt on the current architecture (80)
+## 1. Rebuilt on the current architecture (81)
 
 "Params" is the number of R4 search parameters served, excluding the common `_id` and `_lastUpdated` that every resource also has (read from each `SearchRegistry`).
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
+| 81 | AdverseEvent | `/adverse-events` | 12 | 830000 | `e1b4f8d6a039` | _pending_ | **New resource** (not a rebuild). An `AdverseEvent/<id>` is now existence-checked everywhere |
 | 80 | SupplyDelivery | `/supply-deliveries` | 5 | 820000 | `d0a3e7c5f928` | `d3ec6cc8` | **New resource** (not a rebuild). A `SupplyDelivery/<id>` is now existence-checked everywhere (rows below that say it is stored as sent are superseded), and `ChargeItem` `service` now chains and includes it |
 | 79 | SupplyRequest | `/supply-requests` | 7 | 810000 | `c9f2d6b4e817` | `e2f68d74` | **New resource** (not a rebuild). A `SupplyRequest/<id>` is now existence-checked everywhere |
 | 78 | RequestGroup | `/request-groups` | 14 | 800000 | `b8e1c5a3d706` | `622bb924` | **New resource** (not a rebuild). A `RequestGroup/<id>` is now existence-checked everywhere (rows below that say it is stored as sent are superseded), and CarePlan `activity-reference` now chains and includes it |
@@ -132,6 +133,7 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | Item | Detail | Where |
 |---|---|---|
 | Schedule `actor` | A Patient or RelatedPerson actor is existence-checked, chained (`actor:Patient.family=`) and `_include`d (derived from `_search_targets.MODELED`); `_revinclude=Schedule:actor` is declared on Patient and RelatedPerson too (`app/repository/_schedule_revinclude.py`). Closed. | Schedule |
+| AdverseEvent | `identifier`, `patient`, `encounter` and `outcome` are not searchable (R4 defines no parameter); `study` does not chain (ResearchStudy not built); fhir-gql does not serve it yet | AdverseEvent |
 | SupplyDelivery | the date, type, item and destination are not searchable (R4 defines no parameter); fhir-gql does not serve it yet | SupplyDelivery |
 | SupplyRequest | the item, quantity, priority and `deliverFrom` are not searchable and there is no `patient` parameter (R4 defines none); a missing `item[x]` needs the Java validator; fhir-gql does not serve it yet | SupplyRequest |
 | RequestGroup | `participant` reads top-level actions only; `basedOn`, `replaces`, reasons and the action tree are not searchable (R4 defines no parameter); fhir-gql does not serve it yet | RequestGroup |

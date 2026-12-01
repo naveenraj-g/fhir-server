@@ -6,6 +6,7 @@ from app.core.config import settings
 from app.fhir.capability import APPEND_ONLY_TYPES
 from app.repository.account.search import account_search
 from app.repository.activity_definition.search import activity_definition_search
+from app.repository.adverse_event.search import adverse_event_search
 from app.repository.allergy_intolerance.search import allergy_intolerance_search
 from app.repository.appointment.search import appointment_search
 from app.repository.appointment_response.search import appointment_response_search
@@ -149,6 +150,7 @@ async def test_search_params_match_registries(client):
         "coverage": ("Coverage", coverage_search()),
         "claim": ("Claim", claim_search()),
         "account": ("Account", account_search()),
+        "adverse_event": ("AdverseEvent", adverse_event_search()),
         "supply_delivery": ("SupplyDelivery", supply_delivery_search()),
         "supply_request": ("SupplyRequest", supply_request_search()),
         "request_group": ("RequestGroup", request_group_search()),

@@ -38,6 +38,7 @@ from app.models.group import (
     GroupToken,
     GroupType,
 )
+from app.repository._adverse_event_revinclude import adverse_event_revincludes
 from app.repository._care_plan_revinclude import column_care_plan_revincludes
 from app.repository._care_team_revinclude import column_care_team_revincludes
 from app.repository._charge_item_revinclude import charge_item_revincludes
@@ -591,6 +592,7 @@ def group_search() -> SearchRegistry:
         ),
         # A Group that has another one as a member points back at it.
         revincludes=(
+            *adverse_event_revincludes(("subject",), "Group", lambda x: x.group_id),
             *request_group_revincludes(("subject",), "Group", lambda x: x.group_id),
             *device_use_statement_revincludes(
                 ("subject",), "Group", lambda x: x.group_id

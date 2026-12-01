@@ -255,6 +255,7 @@ routes:
     - request_group
     - supply_request
     - supply_delivery
+    - adverse_event
     # - diagnostic_report
     # - document_reference
     # - encounter

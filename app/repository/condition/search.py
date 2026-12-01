@@ -42,6 +42,7 @@ from app.models.condition import (
     ConditionToken,
 )
 from app.models.shared.resource_types import ANY_RESOURCE_TYPES
+from app.repository._adverse_event_revinclude import adverse_event_revincludes
 from app.repository._appointment_revinclude import reason_appointment_revincludes
 from app.repository._care_plan_revinclude import reference_care_plan_revincludes
 from app.repository._clinical_impression_revinclude import (
@@ -704,6 +705,9 @@ def condition_search() -> SearchRegistry:
         ),
         # Encounter.diagnosis / .reasonReference and Appointment.reasonReference point here.
         revincludes=(
+            *adverse_event_revincludes(
+                ("resultingcondition",), "Condition", lambda x: x.condition_id
+            ),
             *reference_episode_of_care_revincludes(
                 "condition", "Condition", lambda x: x.condition_id
             ),

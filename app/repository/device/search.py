@@ -39,6 +39,7 @@ from app.models.device import (
     DeviceUdi,
 )
 from app.repository._account_revinclude import account_revincludes
+from app.repository._adverse_event_revinclude import adverse_event_revincludes
 from app.repository._appointment_response_revinclude import actor_response_revincludes
 from app.repository._appointment_revinclude import participant_revincludes
 from app.repository._audit_event_revinclude import audit_event_revincludes
@@ -540,6 +541,7 @@ def device_search() -> SearchRegistry:
         ),
         # The resources whose reference parameters can name a Device.
         revincludes=(
+            *adverse_event_revincludes(("substance",), "Device", lambda x: x.device_id),
             *supply_request_revincludes(
                 ("requester",), "Device", lambda x: x.device_id
             ),

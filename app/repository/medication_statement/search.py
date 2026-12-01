@@ -40,6 +40,7 @@ from app.models.medication_statement import (
     MedicationStatementStatus,
     MedicationStatementToken,
 )
+from app.repository._adverse_event_revinclude import adverse_event_revincludes
 from app.repository._search_targets import MODELED
 
 M = MedicationStatementModel
@@ -616,7 +617,14 @@ def medication_statement_search() -> SearchRegistry:
         # Filled in by the registries of the resources a statement points at
         # (see app.repository._medication_statement_revinclude), and by MedicationStatement
         # itself for `part-of`.
-        revincludes=(*table_revincludes_self(),),
+        revincludes=(
+            *adverse_event_revincludes(
+                ("substance",),
+                "MedicationStatement",
+                lambda x: x.medication_statement_id,
+            ),
+            *table_revincludes_self(),
+        ),
         default_sort=lambda: [M.medication_statement_id.desc()],
     )
 

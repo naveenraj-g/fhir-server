@@ -4,6 +4,7 @@ from app.di.core import CoreContainer
 from app.di.modules import (
     AccountContainer,
     ActivityDefinitionContainer,
+    AdverseEventContainer,
     AllergyIntoleranceContainer,
     AppointmentContainer,
     AppointmentResponseContainer,
@@ -449,6 +450,11 @@ class Container(containers.DeclarativeContainer):
 
     supply_delivery = providers.Container(
         SupplyDeliveryContainer,
+        core=core,
+    )
+
+    adverse_event = providers.Container(
+        AdverseEventContainer,
         core=core,
     )
 

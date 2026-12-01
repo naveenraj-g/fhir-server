@@ -47,6 +47,7 @@ from app.models.immunization import (
     ImmunizationStatus,
     ImmunizationToken,
 )
+from app.repository._adverse_event_revinclude import adverse_event_revincludes
 from app.repository._charge_item_revinclude import charge_item_revincludes
 from app.repository._immunization_evaluation_revinclude import (
     column_evaluation_revincludes,
@@ -695,6 +696,9 @@ def immunization_search() -> SearchRegistry:
             ),
         ),
         revincludes=(
+            *adverse_event_revincludes(
+                ("substance",), "Immunization", lambda x: x.immunization_id
+            ),
             *charge_item_revincludes(
                 ("service",), "Immunization", lambda x: x.immunization_id
             ),

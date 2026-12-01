@@ -5,6 +5,7 @@ from app.schemas.fhir_resources.activity_definition import (
     ActivityDefinition,
     ActivityDefinitionPatch,
 )
+from app.schemas.fhir_resources.adverse_event import AdverseEvent, AdverseEventPatch
 from app.schemas.fhir_resources.allergy_intolerance import (
     AllergyIntolerance,
     AllergyIntolerancePatch,
@@ -179,6 +180,8 @@ __all__ = [
     "AccountPatch",
     "ActivityDefinition",
     "ActivityDefinitionPatch",
+    "AdverseEvent",
+    "AdverseEventPatch",
     "AllergyIntolerance",
     "AllergyIntolerancePatch",
     "Appointment",

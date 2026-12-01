@@ -40,6 +40,7 @@ from app.models.medication_administration import (
     MedicationAdministrationStatus,
     MedicationAdministrationToken,
 )
+from app.repository._adverse_event_revinclude import adverse_event_revincludes
 from app.repository._charge_item_revinclude import charge_item_revincludes
 from app.repository._medication_statement_revinclude import (
     reference_medication_statement_revincludes,
@@ -645,6 +646,11 @@ def medication_administration_search() -> SearchRegistry:
         # Filled in by the registries of the resources an administration points at
         # (see app.repository._medication_administration_revinclude).
         revincludes=(
+            *adverse_event_revincludes(
+                ("substance",),
+                "MedicationAdministration",
+                lambda x: x.medication_administration_id,
+            ),
             *charge_item_revincludes(
                 ("service",),
                 "MedicationAdministration",

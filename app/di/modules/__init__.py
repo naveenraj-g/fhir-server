@@ -1,5 +1,6 @@
 from .account import AccountContainer
 from .activity_definition import ActivityDefinitionContainer
+from .adverse_event import AdverseEventContainer
 from .allergy_intolerance import AllergyIntoleranceContainer
 from .appointment import AppointmentContainer
 from .appointment_response import AppointmentResponseContainer
@@ -84,6 +85,7 @@ from .terminology import TerminologyContainer
 __all__ = [
     "AccountContainer",
     "ActivityDefinitionContainer",
+    "AdverseEventContainer",
     "AllergyIntoleranceContainer",
     "AppointmentContainer",
     "AppointmentResponseContainer",

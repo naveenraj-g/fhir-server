@@ -6,7 +6,7 @@ A narrative overview of how FHIR Server is put together. The rules for adding or
 
 ## Overview
 
-FHIR Server is a FHIR R4 REST API built with FastAPI and PostgreSQL. It serves 80 resource types, each speaking FHIR R4 JSON in and out. The generated OpenAPI spec is also consumed by a FastMCP server that exposes each endpoint as an AI-agent tool, so the API surface doubles as a machine-readable tool contract.
+FHIR Server is a FHIR R4 REST API built with FastAPI and PostgreSQL. It serves 81 resource types, each speaking FHIR R4 JSON in and out. The generated OpenAPI spec is also consumed by a FastMCP server that exposes each endpoint as an AI-agent tool, so the API surface doubles as a machine-readable tool contract.
 
 ---
 

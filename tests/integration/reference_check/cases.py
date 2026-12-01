@@ -15,6 +15,7 @@ from tests.integration.account.support import account_body
 from tests.integration.activity_definition.support import (
     activity_definition_body,
 )
+from tests.integration.adverse_event.support import event_body as adverse_event_body
 from tests.integration.allergy_intolerance.support import allergy_body
 from tests.integration.appointment.support import appointment_body
 from tests.integration.appointment_response.support import response_body
@@ -265,6 +266,7 @@ CASES = {
     "NutritionOrder": (f"{API}/nutrition-orders", _fixed(nutrition_order_body)),
     "RequestGroup": (f"{API}/request-groups", _fixed(request_group_body)),
     "SupplyDelivery": (f"{API}/supply-deliveries", _fixed(supply_delivery_body)),
+    "AdverseEvent": (f"{API}/adverse-events", _fixed(adverse_event_body)),
     "SupplyRequest": (f"{API}/supply-requests", _fixed(supply_request_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),
