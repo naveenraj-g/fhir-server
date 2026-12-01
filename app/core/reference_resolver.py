@@ -83,6 +83,7 @@ from app.models.organization import OrganizationModel
 from app.models.patient import PatientModel
 from app.models.payment_notice import PaymentNoticeModel
 from app.models.payment_reconciliation import PaymentReconciliationModel
+from app.models.person import PersonModel
 from app.models.plan_definition import PlanDefinitionModel
 from app.models.practitioner import PractitionerModel
 from app.models.practitioner_role import PractitionerRoleModel
@@ -189,6 +190,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
     "Account": (AccountModel, "account_id"),
+    "Person": (PersonModel, "person_id"),
     "BodyStructure": (BodyStructureModel, "body_structure_id"),
     "VisionPrescription": (VisionPrescriptionModel, "vision_prescription_id"),
     "AdverseEvent": (AdverseEventModel, "adverse_event_id"),

@@ -79,6 +79,7 @@ from . import organization as organization
 from . import patient as patient
 from . import payment_notice as payment_notice
 from . import payment_reconciliation as payment_reconciliation
+from . import person as person
 from . import plan_definition as plan_definition
 from . import practitioner as practitioner
 from . import practitioner_role as practitioner_role
@@ -166,6 +167,7 @@ __all__ = [
     "patient",
     "payment_notice",
     "payment_reconciliation",
+    "person",
     "plan_definition",
     "practitioner",
     "practitioner_role",

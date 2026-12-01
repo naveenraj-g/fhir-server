@@ -92,6 +92,7 @@ from tests.integration.organization.support import MINIMAL as ORGANIZATION
 from tests.integration.patient.support import MINIMAL as PATIENT
 from tests.integration.payment_notice.support import notice_body
 from tests.integration.payment_reconciliation.support import reconciliation_body
+from tests.integration.person.support import person_body
 from tests.integration.plan_definition.support import plan_definition_body
 from tests.integration.practitioner.support import MINIMAL as PRACTITIONER
 from tests.integration.practitioner_role.support import MINIMAL as PRACTITIONER_ROLE
@@ -276,6 +277,7 @@ CASES = {
         _fixed(vision_prescription_body),
     ),
     "BodyStructure": (f"{API}/body-structures", _fixed(body_structure_body)),
+    "Person": (f"{API}/persons", _fixed(person_body)),
     "SupplyRequest": (f"{API}/supply-requests", _fixed(supply_request_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),

@@ -258,6 +258,7 @@ routes:
     - adverse_event
     - vision_prescription
     - body_structure
+    - person
     # - diagnostic_report
     # - document_reference
     # - encounter

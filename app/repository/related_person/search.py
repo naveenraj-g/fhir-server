@@ -95,6 +95,7 @@ from app.repository._medication_statement_revinclude import (
     column_medication_statement_revincludes,
 )
 from app.repository._observation_revinclude import reference_observation_revincludes
+from app.repository._person_revinclude import person_revincludes
 from app.repository._procedure_revinclude import performer_procedure_revincludes
 from app.repository._questionnaire_response_revinclude import (
     column_questionnaire_response_revincludes,
@@ -696,6 +697,14 @@ def related_person_search() -> SearchRegistry:
         # What points at a RelatedPerson: Appointment / AppointmentResponse actors, Encounter
         # participants and Patient.link.
         revincludes=(
+            *person_revincludes(
+                (
+                    "link",
+                    "relatedperson",
+                ),
+                "RelatedPerson",
+                lambda x: x.related_person_id,
+            ),
             *adverse_event_revincludes(
                 (
                     "subject",

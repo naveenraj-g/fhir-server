@@ -135,6 +135,7 @@ from app.schemas.fhir_resources.payment_reconciliation import (
     PaymentReconciliation,
     PaymentReconciliationPatch,
 )
+from app.schemas.fhir_resources.person import Person, PersonPatch
 from app.schemas.fhir_resources.plan_definition import (
     PlanDefinition,
     PlanDefinitionPatch,
@@ -307,6 +308,8 @@ __all__ = [
     "PaymentNoticePatch",
     "PaymentReconciliation",
     "PaymentReconciliationPatch",
+    "Person",
+    "PersonPatch",
     "PlanDefinition",
     "PlanDefinitionPatch",
     "Practitioner",

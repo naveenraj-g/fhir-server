@@ -62,6 +62,7 @@ from .organization import OrganizationContainer
 from .patient import PatientContainer
 from .payment_notice import PaymentNoticeContainer
 from .payment_reconciliation import PaymentReconciliationContainer
+from .person import PersonContainer
 from .plan_definition import PlanDefinitionContainer
 from .practitioner import PractitionerContainer
 from .practitioner_role import PractitionerRoleContainer
@@ -149,6 +150,7 @@ __all__ = [
     "PatientContainer",
     "PaymentNoticeContainer",
     "PaymentReconciliationContainer",
+    "PersonContainer",
     "PlanDefinitionContainer",
     "PractitionerContainer",
     "PractitionerRoleContainer",

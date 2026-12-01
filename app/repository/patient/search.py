@@ -157,6 +157,7 @@ from app.repository._observation_revinclude import (
     column_observation_revincludes,
     reference_observation_revincludes,
 )
+from app.repository._person_revinclude import person_revincludes
 from app.repository._procedure_revinclude import (
     performer_procedure_revincludes,
     subject_procedure_revincludes,
@@ -1013,6 +1014,14 @@ def patient_search() -> SearchRegistry:
         # general-practitioner / organization are declared on Practitioner,
         # PractitionerRole and Organization.
         revincludes=(
+            *person_revincludes(
+                (
+                    "link",
+                    "patient",
+                ),
+                "Patient",
+                lambda x: x.patient_id,
+            ),
             *body_structure_revincludes(
                 ("patient",), "Patient", lambda x: x.patient_id
             ),

@@ -381,6 +381,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "Persons",
+        "description": (
+            "FHIR R4 Person resources — an individual, linked to their records "
+            "in each healthcare role."
+        ),
+    },
+    {
         "name": "Tasks",
         "description": (
             "FHIR R4 Task resources — activities to be performed as part of a workflow. Used for "

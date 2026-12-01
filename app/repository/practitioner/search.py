@@ -117,6 +117,7 @@ from app.repository._payment_notice_revinclude import payment_notice_revincludes
 from app.repository._payment_reconciliation_revinclude import (
     payment_reconciliation_revincludes,
 )
+from app.repository._person_revinclude import person_revincludes
 from app.repository._procedure_revinclude import performer_procedure_revincludes
 from app.repository._questionnaire_response_revinclude import (
     column_questionnaire_response_revincludes,
@@ -657,6 +658,14 @@ def practitioner_search() -> SearchRegistry:
         includes=(),
         # PractitionerRole.practitioner points here.
         revincludes=(
+            *person_revincludes(
+                (
+                    "link",
+                    "practitioner",
+                ),
+                "Practitioner",
+                lambda x: x.practitioner_id,
+            ),
             *vision_prescription_revincludes(
                 ("prescriber",), "Practitioner", lambda x: x.practitioner_id
             ),

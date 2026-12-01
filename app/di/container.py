@@ -66,6 +66,7 @@ from app.di.modules import (
     PatientContainer,
     PaymentNoticeContainer,
     PaymentReconciliationContainer,
+    PersonContainer,
     PlanDefinitionContainer,
     PractitionerContainer,
     PractitionerRoleContainer,
@@ -467,6 +468,11 @@ class Container(containers.DeclarativeContainer):
 
     body_structure = providers.Container(
         BodyStructureContainer,
+        core=core,
+    )
+
+    person = providers.Container(
+        PersonContainer,
         core=core,
     )
 

@@ -144,6 +144,8 @@ REQUIRED_CODE_STORAGE = {
     ("Questionnaire", "status"): ("questionnaire", "status"),
     ("Questionnaire", "subject-type"): ("questionnaire", "subject_type"),
     ("QuestionnaireResponse", "status"): ("questionnaire_response", "status"),
+    ("Person", "address-use"): ("person_address", "use"),
+    ("Person", "gender"): ("person", "gender"),
     ("RelatedPerson", "address-use"): ("related_person_address", "use"),
     ("RelatedPerson", "gender"): ("related_person", "gender"),
     ("ServiceRequest", "intent"): ("service_request", "intent"),
