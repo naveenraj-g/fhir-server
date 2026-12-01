@@ -411,19 +411,14 @@ async def test_create_activity_reference_must_exist_for_rebuilt_types(client):
         "Appointment/999999",
         "MedicationRequest/999999",
         "ServiceRequest/999999",
+        "RequestGroup/999999",
     ):
         assert not await _created_ok(
             client, activity=[{"reference": {"reference": missing}}]
         ), missing
     # CommunicationRequest, Task, VisionPrescription ... are not resources here: stored as sent.
-    for sent in (
-        "VisionPrescription/999999",
-        "VisionPrescription/999999",
-        "RequestGroup/999999",
-    ):
-        assert await _created_ok(
-            client, activity=[{"reference": {"reference": sent}}]
-        ), sent
+    sent = "VisionPrescription/999999"
+    assert await _created_ok(client, activity=[{"reference": {"reference": sent}}])
 
 
 async def test_create_activity_detail_references_must_exist(client):

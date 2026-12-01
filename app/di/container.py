@@ -72,6 +72,7 @@ from app.di.modules import (
     QuestionnaireContainer,
     QuestionnaireResponseContainer,
     RelatedPersonContainer,
+    RequestGroupContainer,
     RiskAssessmentContainer,
     ScheduleContainer,
     ServiceRequestContainer,
@@ -431,6 +432,11 @@ class Container(containers.DeclarativeContainer):
 
     nutrition_order = providers.Container(
         NutritionOrderContainer,
+        core=core,
+    )
+
+    request_group = providers.Container(
+        RequestGroupContainer,
         core=core,
     )
 

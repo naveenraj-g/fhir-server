@@ -85,6 +85,7 @@ from app.repository.provenance.search import provenance_search
 from app.repository.questionnaire.search import questionnaire_search
 from app.repository.questionnaire_response.search import questionnaire_response_search
 from app.repository.related_person.search import related_person_search
+from app.repository.request_group.search import request_group_search
 from app.repository.risk_assessment.search import risk_assessment_search
 from app.repository.schedule.search import schedule_search
 from app.repository.service_request.search import service_request_search
@@ -146,6 +147,7 @@ async def test_search_params_match_registries(client):
         "coverage": ("Coverage", coverage_search()),
         "claim": ("Claim", claim_search()),
         "account": ("Account", account_search()),
+        "request_group": ("RequestGroup", request_group_search()),
         "nutrition_order": ("NutritionOrder", nutrition_order_search()),
         "device_metric": ("DeviceMetric", device_metric_search()),
         "device_use_statement": ("DeviceUseStatement", device_use_statement_search()),

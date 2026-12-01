@@ -162,6 +162,7 @@ from app.repository._procedure_revinclude import (
 from app.repository._questionnaire_response_revinclude import (
     column_questionnaire_response_revincludes,
 )
+from app.repository._request_group_revinclude import request_group_revincludes
 from app.repository._risk_assessment_revinclude import column_risk_revincludes
 from app.repository._schedule_revinclude import actor_schedule_revincludes
 from app.repository._search_targets import MODELED
@@ -1005,6 +1006,15 @@ def patient_search() -> SearchRegistry:
         # general-practitioner / organization are declared on Practitioner,
         # PractitionerRole and Organization.
         revincludes=(
+            *request_group_revincludes(
+                (
+                    "patient",
+                    "subject",
+                    "participant",
+                ),
+                "Patient",
+                lambda x: x.patient_id,
+            ),
             *nutrition_order_revincludes(
                 ("patient",), "Patient", lambda x: x.patient_id
             ),

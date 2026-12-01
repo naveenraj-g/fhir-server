@@ -161,7 +161,12 @@ def main() -> int:
                 continue
             if p.type != sp["type"]:
                 problems.append(f"{rt}.{code}: type {p.type}, R4 says {sp['type']}")
-            if sp["type"] == "reference" and "Resource" not in (sp.get("target") or []):
+            # a parameter with no target list (a canonical of any resource) restricts nothing
+            if (
+                sp["type"] == "reference"
+                and sp.get("target")
+                and "Resource" not in sp["target"]
+            ):
                 r4, mine = set(sp.get("target") or []), set(p.targets or ())
                 if mine - r4:
                     problems.append(

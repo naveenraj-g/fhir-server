@@ -90,6 +90,7 @@ from app.repository._procedure_revinclude import performer_procedure_revincludes
 from app.repository._questionnaire_response_revinclude import (
     column_questionnaire_response_revincludes,
 )
+from app.repository._request_group_revinclude import request_group_revincludes
 from app.repository._risk_assessment_revinclude import column_risk_revincludes
 from app.repository._schedule_revinclude import actor_schedule_revincludes
 from app.repository._search_targets import MODELED
@@ -538,6 +539,14 @@ def device_search() -> SearchRegistry:
         ),
         # The resources whose reference parameters can name a Device.
         revincludes=(
+            *request_group_revincludes(
+                (
+                    "author",
+                    "participant",
+                ),
+                "Device",
+                lambda x: x.device_id,
+            ),
             *device_metric_revincludes(
                 ("source", "parent"), "Device", lambda x: x.device_id
             ),

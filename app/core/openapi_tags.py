@@ -340,6 +340,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "RequestGroups",
+        "description": (
+            "FHIR R4 RequestGroup resources — groups of related requests, such as the "
+            "actions of an order set or a decision-support recommendation."
+        ),
+    },
+    {
         "name": "Tasks",
         "description": (
             "FHIR R4 Task resources — activities to be performed as part of a workflow. Used for "

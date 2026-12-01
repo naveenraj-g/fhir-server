@@ -68,6 +68,7 @@ from .provenance import ProvenanceContainer
 from .questionnaire import QuestionnaireContainer
 from .questionnaire_response import QuestionnaireResponseContainer
 from .related_person import RelatedPersonContainer
+from .request_group import RequestGroupContainer
 from .risk_assessment import RiskAssessmentContainer
 from .schedule import ScheduleContainer
 from .service_request import ServiceRequestContainer
@@ -149,6 +150,7 @@ __all__ = [
     "QuestionnaireContainer",
     "QuestionnaireResponseContainer",
     "RelatedPersonContainer",
+    "RequestGroupContainer",
     "RiskAssessmentContainer",
     "ScheduleContainer",
     "ServiceRequestContainer",

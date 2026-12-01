@@ -150,6 +150,7 @@ from app.schemas.fhir_resources.questionnaire_response import (
     QuestionnaireResponsePatch,
 )
 from app.schemas.fhir_resources.related_person import RelatedPerson, RelatedPersonPatch
+from app.schemas.fhir_resources.request_group import RequestGroup, RequestGroupPatch
 from app.schemas.fhir_resources.risk_assessment import (
     RiskAssessment,
     RiskAssessmentPatch,
@@ -307,6 +308,8 @@ __all__ = [
     "QuestionnaireResponsePatch",
     "RelatedPerson",
     "RelatedPersonPatch",
+    "RequestGroup",
+    "RequestGroupPatch",
     "RiskAssessment",
     "RiskAssessmentPatch",
     "Schedule",

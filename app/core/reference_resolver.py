@@ -89,6 +89,7 @@ from app.models.provenance import ProvenanceModel
 from app.models.questionnaire import QuestionnaireModel
 from app.models.questionnaire_response import QuestionnaireResponseModel
 from app.models.related_person import RelatedPersonModel
+from app.models.request_group import RequestGroupModel
 from app.models.risk_assessment import RiskAssessmentModel
 from app.models.schedule import ScheduleModel
 from app.models.service_request import ServiceRequestModel
@@ -183,6 +184,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
     "Account": (AccountModel, "account_id"),
+    "RequestGroup": (RequestGroupModel, "request_group_id"),
     "NutritionOrder": (NutritionOrderModel, "nutrition_order_id"),
     "DeviceMetric": (DeviceMetricModel, "device_metric_id"),
     "DeviceUseStatement": (DeviceUseStatementModel, "device_use_statement_id"),

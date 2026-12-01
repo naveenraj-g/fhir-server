@@ -97,6 +97,7 @@ from tests.integration.procedure.support import procedure_body
 from tests.integration.provenance.support import provenance_body
 from tests.integration.questionnaire_response.support import questionnaire_response_body
 from tests.integration.related_person.support import related_person_body
+from tests.integration.request_group.support import group_body as request_group_body
 from tests.integration.risk_assessment.support import assessment_body
 from tests.integration.schedule.support import create_schedule
 from tests.integration.service_request.support import service_request_body
@@ -258,6 +259,7 @@ CASES = {
     ),
     "DeviceMetric": (f"{API}/device-metrics", _fixed(device_metric_body)),
     "NutritionOrder": (f"{API}/nutrition-orders", _fixed(nutrition_order_body)),
+    "RequestGroup": (f"{API}/request-groups", _fixed(request_group_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),
     "Specimen": (f"{API}/specimens", _fixed(specimen_body)),

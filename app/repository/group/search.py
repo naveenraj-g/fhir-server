@@ -75,6 +75,7 @@ from app.repository._medication_dispense_revinclude import (
 from app.repository._medication_statement_revinclude import (
     column_medication_statement_revincludes,
 )
+from app.repository._request_group_revinclude import request_group_revincludes
 from app.repository._search_targets import MODELED
 
 P = GroupModel
@@ -590,6 +591,7 @@ def group_search() -> SearchRegistry:
         ),
         # A Group that has another one as a member points back at it.
         revincludes=(
+            *request_group_revincludes(("subject",), "Group", lambda x: x.group_id),
             *device_use_statement_revincludes(
                 ("subject",), "Group", lambda x: x.group_id
             ),
