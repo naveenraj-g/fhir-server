@@ -40,6 +40,7 @@ from tests.integration.coverage_eligibility_response.support import (
 )
 from tests.integration.detected_issue.support import issue_body
 from tests.integration.device.support import device_body
+from tests.integration.device_metric.support import metric_body as device_metric_body
 from tests.integration.device_request.support import request_body as device_request_body
 from tests.integration.device_use_statement.support import (
     statement_body as device_use_statement_body,
@@ -254,6 +255,7 @@ CASES = {
         f"{API}/device-use-statements",
         _fixed(device_use_statement_body),
     ),
+    "DeviceMetric": (f"{API}/device-metrics", _fixed(device_metric_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),
     "Specimen": (f"{API}/specimens", _fixed(specimen_body)),

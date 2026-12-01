@@ -448,7 +448,7 @@ async def test_create_based_on_focus_and_device_are_not_checked(client, patient)
         patient,
         basedOn=[{"reference": "NutritionOrder/999999"}],
         focus=[{"reference": "NutritionOrder/999999"}],
-        device={"reference": "DeviceMetric/999999"},
+        device={"reference": "NutritionOrder/999999"},
     )
     assert (await client.post(BASE + "/", json=body)).status_code == 201
 

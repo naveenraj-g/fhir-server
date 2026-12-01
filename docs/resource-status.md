@@ -2,7 +2,7 @@
 
 The single record of which FHIR R4 resources are built on the current architecture, what each one serves, and what is still open. **Update it in the same commit as any change to a resource** (see [Keeping this file current](#keeping-this-file-current)).
 
-_Last updated: 2026-12-01, after adding DeviceUseStatement (a new resource)._
+_Last updated: 2026-12-01, after adding DeviceMetric (a new resource)._
 
 ## Architecture in one line
 
@@ -10,12 +10,13 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 ---
 
-## 1. Rebuilt on the current architecture (75)
+## 1. Rebuilt on the current architecture (76)
 
 "Params" is the number of R4 search parameters served, excluding the common `_id` and `_lastUpdated` that every resource also has (read from each `SearchRegistry`).
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
+| 76 | DeviceMetric | `/device-metrics` | 5 | 780000 | `f6c9a3e1b584` | _pending_ | **New resource** (not a rebuild). A `DeviceMetric/<id>` is now existence-checked, and Observation and Media `device` chain and include it |
 | 75 | DeviceUseStatement | `/device-use-statements` | 4 | 770000 | `e5b8f2d0a473` | `53811db7` | **New resource** (not a rebuild). A `DeviceUseStatement/<id>` is now existence-checked everywhere |
 | 74 | DeviceRequest | `/device-requests` | 18 | 130000 | `d4a7e1c9f362` | `cc79c4d7` | **New resource** (not a rebuild). A `DeviceRequest/<id>` is now existence-checked everywhere, and Observation and CarePlan parameters now chain and include it |
 | 73 | Media | `/media` | 13 | 760000 | `c3f6d0b8e251` | `8a3a34b9` | **New resource** (not a rebuild). A `Media/<id>` is now existence-checked everywhere, and DiagnosticReport, Observation, ClinicalImpression and MedicationKnowledge parameters now chain and include it |
@@ -127,6 +128,7 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | Item | Detail | Where |
 |---|---|---|
 | Schedule `actor` | A Patient or RelatedPerson actor is existence-checked, chained (`actor:Patient.family=`) and `_include`d (derived from `_search_targets.MODELED`); `_revinclude=Schedule:actor` is declared on Patient and RelatedPerson too (`app/repository/_schedule_revinclude.py`). Closed. | Schedule |
+| DeviceMetric | `operationalStatus`, `color` and `unit` are not searchable (R4 defines no parameter); fhir-gql does not serve it yet | DeviceMetric |
 | DeviceUseStatement | `status`, `source`, `timing[x]`, `bodySite` and the reasons are not searchable (R4 defines only four parameters); fhir-gql does not serve it yet | DeviceUseStatement |
 | DeviceRequest | `priority`, `parameter`, `reasonCode` / `reasonReference` and a Timing occurrence are not searchable (R4); fhir-gql does not serve it yet | DeviceRequest |
 | Media | No file storage or binary download (inline `data` is stored in Postgres); `partOf`, `reasonCode` and the dimensions are not searchable (R4 defines no parameter); fhir-gql does not serve it yet | Media |
@@ -154,7 +156,7 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | Composition | No `:entry` revinclude; nested sections are not searched (R4's expressions); no `$document` operation; an unknown `confidentiality` code is stored (not indexed) under the native validator; fhir-gql does not serve it yet | Composition |
 | Provenance | Rows below that say a Provenance is stored as sent are superseded. No `:agent` / `:entity` / `:location` revinclude; the server records no Provenance automatically; fhir-gql does not serve it yet | Provenance |
 | Substance references | Rows below that say a Substance is stored as sent are superseded. The fhir-gql gateway does not serve Substance yet | Substance |
-| Device references | `Observation.device` may name a DeviceMetric and `Device.definition` a DeviceDefinition (neither is built): stored as sent. Rows below that say a Device is stored as sent are superseded. The fhir-gql gateway does not serve Device yet | Device |
+| Device references | `Device.definition` may name a DeviceDefinition (not built): stored as sent. A DeviceMetric in `Observation.device` is checked, since DeviceMetric is built. Rows below that say a Device is stored as sent are superseded. The fhir-gql gateway does not serve Device yet | Device |
 | ClinicalImpression references | No `:supporting-info` / `:finding-ref` revinclude | ClinicalImpression, Condition |
 | DetectedIssue references | No `:implicated` revinclude (a DetectedIssue cannot be found from the resources it implicates) | DetectedIssue |
 | Observation as a target | Done for every element that names an Observation as an R4 target (existence check, chaining, `_include`, and the `_revinclude` on Observation). `RiskAssessment.basis` (Reference(Any)) has no search parameter in R4, so it is existence-checked only; no `:supporting-info` / `:implicated` / `:information` revinclude | Condition, RiskAssessment |

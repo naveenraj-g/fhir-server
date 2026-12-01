@@ -250,6 +250,7 @@ routes:
     - media
     - device_request
     - device_use_statement
+    - device_metric
     # - diagnostic_report
     # - document_reference
     # - encounter

@@ -33,6 +33,7 @@ from app.repository.coverage_eligibility_response.search import (
 )
 from app.repository.detected_issue.search import detected_issue_search
 from app.repository.device.search import device_search
+from app.repository.device_metric.search import device_metric_search
 from app.repository.device_request.search import device_request_search
 from app.repository.device_use_statement.search import device_use_statement_search
 from app.repository.diagnostic_report.search import diagnostic_report_search
@@ -144,6 +145,7 @@ async def test_search_params_match_registries(client):
         "coverage": ("Coverage", coverage_search()),
         "claim": ("Claim", claim_search()),
         "account": ("Account", account_search()),
+        "device_metric": ("DeviceMetric", device_metric_search()),
         "device_use_statement": ("DeviceUseStatement", device_use_statement_search()),
         "device_request": ("DeviceRequest", device_request_search()),
         "media": ("Media", media_search()),

@@ -47,6 +47,7 @@ from app.schemas.fhir_resources.coverage_eligibility_response import (
 )
 from app.schemas.fhir_resources.detected_issue import DetectedIssue, DetectedIssuePatch
 from app.schemas.fhir_resources.device import Device, DevicePatch
+from app.schemas.fhir_resources.device_metric import DeviceMetric, DeviceMetricPatch
 from app.schemas.fhir_resources.device_request import DeviceRequest, DeviceRequestPatch
 from app.schemas.fhir_resources.device_use_statement import (
     DeviceUseStatement,
@@ -209,6 +210,8 @@ __all__ = [
     "DetectedIssue",
     "DetectedIssuePatch",
     "Device",
+    "DeviceMetric",
+    "DeviceMetricPatch",
     "DevicePatch",
     "DeviceRequest",
     "DeviceRequestPatch",

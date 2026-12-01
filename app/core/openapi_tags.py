@@ -326,6 +326,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "DeviceMetrics",
+        "description": (
+            "FHIR R4 DeviceMetric resources — the measurement, setting and calculation "
+            "capabilities of a medical device, with their units and calibrations."
+        ),
+    },
+    {
         "name": "Tasks",
         "description": (
             "FHIR R4 Task resources — activities to be performed as part of a workflow. Used for "
