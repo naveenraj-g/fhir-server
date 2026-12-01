@@ -171,6 +171,7 @@ from app.repository._service_request_revinclude import (
     performer_service_request_revincludes,
 )
 from app.repository._specimen_revinclude import column_specimen_revincludes
+from app.repository._supply_request_revinclude import supply_request_revincludes
 from app.repository._task_revinclude import column_task_revincludes
 from app.schemas.enums import AddressUse, AdministrativeGender
 
@@ -1006,6 +1007,14 @@ def patient_search() -> SearchRegistry:
         # general-practitioner / organization are declared on Practitioner,
         # PractitionerRole and Organization.
         revincludes=(
+            *supply_request_revincludes(
+                (
+                    "requester",
+                    "subject",
+                ),
+                "Patient",
+                lambda x: x.patient_id,
+            ),
             *request_group_revincludes(
                 (
                     "patient",

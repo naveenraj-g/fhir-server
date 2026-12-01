@@ -55,6 +55,7 @@ from app.repository._device_request_revinclude import device_request_revincludes
 from app.repository._service_request_revinclude import (
     performer_service_request_revincludes,
 )
+from app.repository._supply_request_revinclude import supply_request_revincludes
 from app.repository._task_revinclude import column_task_revincludes
 
 HS = HealthcareServiceModel
@@ -593,6 +594,9 @@ def healthcare_service_search() -> SearchRegistry:
         # PractitionerRole.healthcareService points here (Schedule, ... will add
         # theirs when they are rebuilt).
         revincludes=(
+            *supply_request_revincludes(
+                ("supplier",), "HealthcareService", lambda x: x.healthcare_service_id
+            ),
             *device_request_revincludes(
                 ("performer",), "HealthcareService", lambda x: x.healthcare_service_id
             ),

@@ -253,6 +253,7 @@ routes:
     - device_metric
     - nutrition_order
     - request_group
+    - supply_request
     # - diagnostic_report
     # - document_reference
     # - encounter

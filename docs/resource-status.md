@@ -2,7 +2,7 @@
 
 The single record of which FHIR R4 resources are built on the current architecture, what each one serves, and what is still open. **Update it in the same commit as any change to a resource** (see [Keeping this file current](#keeping-this-file-current)).
 
-_Last updated: 2026-12-01, after adding RequestGroup (a new resource)._
+_Last updated: 2026-12-01, after adding SupplyRequest (a new resource)._
 
 ## Architecture in one line
 
@@ -10,12 +10,13 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 ---
 
-## 1. Rebuilt on the current architecture (78)
+## 1. Rebuilt on the current architecture (79)
 
 "Params" is the number of R4 search parameters served, excluding the common `_id` and `_lastUpdated` that every resource also has (read from each `SearchRegistry`).
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
+| 79 | SupplyRequest | `/supply-requests` | 7 | 810000 | `c9f2d6b4e817` | _pending_ | **New resource** (not a rebuild). A `SupplyRequest/<id>` is now existence-checked everywhere |
 | 78 | RequestGroup | `/request-groups` | 14 | 800000 | `b8e1c5a3d706` | `622bb924` | **New resource** (not a rebuild). A `RequestGroup/<id>` is now existence-checked everywhere (rows below that say it is stored as sent are superseded), and CarePlan `activity-reference` now chains and includes it |
 | 77 | NutritionOrder | `/nutrition-orders` | 12 | 790000 | `a7d0b4f2c695` | `88a6d64d` | **New resource** (not a rebuild). A `NutritionOrder/<id>` is now existence-checked everywhere (rows below that say it is stored as sent are superseded), and Observation, DiagnosticReport and CarePlan parameters now chain and include it |
 | 76 | DeviceMetric | `/device-metrics` | 5 | 780000 | `f6c9a3e1b584` | `2dd65feb` | **New resource** (not a rebuild). A `DeviceMetric/<id>` is now existence-checked, and Observation and Media `device` chain and include it |
@@ -130,6 +131,7 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | Item | Detail | Where |
 |---|---|---|
 | Schedule `actor` | A Patient or RelatedPerson actor is existence-checked, chained (`actor:Patient.family=`) and `_include`d (derived from `_search_targets.MODELED`); `_revinclude=Schedule:actor` is declared on Patient and RelatedPerson too (`app/repository/_schedule_revinclude.py`). Closed. | Schedule |
+| SupplyRequest | the item, quantity, priority and `deliverFrom` are not searchable and there is no `patient` parameter (R4 defines none); a missing `item[x]` needs the Java validator; fhir-gql does not serve it yet | SupplyRequest |
 | RequestGroup | `participant` reads top-level actions only; `basedOn`, `replaces`, reasons and the action tree are not searchable (R4 defines no parameter); fhir-gql does not serve it yet | RequestGroup |
 | NutritionOrder | `intent`, the allergies, food preferences, schedules and quantities are not searchable (R4 defines no parameter); fhir-gql does not serve it yet | NutritionOrder |
 | DeviceMetric | `operationalStatus`, `color` and `unit` are not searchable (R4 defines no parameter); fhir-gql does not serve it yet | DeviceMetric |

@@ -97,6 +97,7 @@ from app.models.slot import SlotModel
 from app.models.specimen import SpecimenModel
 from app.models.specimen_definition import SpecimenDefinitionModel
 from app.models.substance import SubstanceModel
+from app.models.supply_request import SupplyRequestModel
 from app.models.task import TaskModel
 
 logger = get_logger(__name__)
@@ -184,6 +185,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
     "Account": (AccountModel, "account_id"),
+    "SupplyRequest": (SupplyRequestModel, "supply_request_id"),
     "RequestGroup": (RequestGroupModel, "request_group_id"),
     "NutritionOrder": (NutritionOrderModel, "nutrition_order_id"),
     "DeviceMetric": (DeviceMetricModel, "device_metric_id"),

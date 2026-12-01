@@ -104,6 +104,7 @@ from app.repository._service_request_revinclude import (
     column_service_request_revincludes,
     performer_service_request_revincludes,
 )
+from app.repository._supply_request_revinclude import supply_request_revincludes
 from app.repository._task_revinclude import column_task_revincludes
 from app.schemas.enums import AddressUse, AdministrativeGender
 
@@ -694,6 +695,9 @@ def related_person_search() -> SearchRegistry:
         # What points at a RelatedPerson: Appointment / AppointmentResponse actors, Encounter
         # participants and Patient.link.
         revincludes=(
+            *supply_request_revincludes(
+                ("requester",), "RelatedPerson", lambda x: x.related_person_id
+            ),
             *request_group_revincludes(
                 ("participant",), "RelatedPerson", lambda x: x.related_person_id
             ),

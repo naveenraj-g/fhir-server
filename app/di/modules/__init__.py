@@ -76,6 +76,7 @@ from .slot import SlotContainer
 from .specimen import SpecimenContainer
 from .specimen_definition import SpecimenDefinitionContainer
 from .substance import SubstanceContainer
+from .supply_request import SupplyRequestContainer
 from .task import TaskContainer
 from .terminology import TerminologyContainer
 
@@ -158,6 +159,7 @@ __all__ = [
     "SpecimenContainer",
     "SpecimenDefinitionContainer",
     "SubstanceContainer",
+    "SupplyRequestContainer",
     "TaskContainer",
     "TerminologyContainer",
 ]

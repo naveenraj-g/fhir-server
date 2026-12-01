@@ -76,6 +76,7 @@ from app.repository._service_request_revinclude import (
     column_service_request_revincludes,
 )
 from app.repository._specimen_revinclude import column_specimen_revincludes
+from app.repository._supply_request_revinclude import supply_request_revincludes
 from app.schemas.enums import AddressUse
 
 Loc = LocationModel
@@ -886,6 +887,9 @@ def location_search() -> SearchRegistry:
             IncludeTarget("Location", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *supply_request_revincludes(
+                ("subject",), "Location", lambda x: x.location_id
+            ),
             *device_request_revincludes(
                 ("subject",), "Location", lambda x: x.location_id
             ),

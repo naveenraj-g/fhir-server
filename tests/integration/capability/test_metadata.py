@@ -93,6 +93,7 @@ from app.repository.slot.search import slot_search
 from app.repository.specimen.search import specimen_search
 from app.repository.specimen_definition.search import specimen_definition_search
 from app.repository.substance.search import substance_search
+from app.repository.supply_request.search import supply_request_search
 from app.repository.task.search import task_search
 
 URL = "/api/fhir/v1/metadata"
@@ -147,6 +148,7 @@ async def test_search_params_match_registries(client):
         "coverage": ("Coverage", coverage_search()),
         "claim": ("Claim", claim_search()),
         "account": ("Account", account_search()),
+        "supply_request": ("SupplyRequest", supply_request_search()),
         "request_group": ("RequestGroup", request_group_search()),
         "nutrition_order": ("NutritionOrder", nutrition_order_search()),
         "device_metric": ("DeviceMetric", device_metric_search()),

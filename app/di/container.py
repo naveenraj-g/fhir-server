@@ -80,6 +80,7 @@ from app.di.modules import (
     SpecimenContainer,
     SpecimenDefinitionContainer,
     SubstanceContainer,
+    SupplyRequestContainer,
     TaskContainer,
     TerminologyContainer,
 )
@@ -437,6 +438,11 @@ class Container(containers.DeclarativeContainer):
 
     request_group = providers.Container(
         RequestGroupContainer,
+        core=core,
+    )
+
+    supply_request = providers.Container(
+        SupplyRequestContainer,
         core=core,
     )
 

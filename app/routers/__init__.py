@@ -93,6 +93,7 @@ from . import slot as slot
 from . import specimen as specimen
 from . import specimen_definition as specimen_definition
 from . import substance as substance
+from . import supply_request as supply_request
 from . import task as task
 
 __all__ = [
@@ -175,6 +176,7 @@ __all__ = [
     "specimen",
     "specimen_definition",
     "substance",
+    "supply_request",
     "task",
 ]
 

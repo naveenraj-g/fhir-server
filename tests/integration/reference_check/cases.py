@@ -107,6 +107,7 @@ from tests.integration.specimen_definition.support import (
     specimen_definition_body,
 )
 from tests.integration.substance.support import substance_body
+from tests.integration.supply_request.support import supply_body as supply_request_body
 from tests.integration.task.support import task_body
 
 API = "/api/fhir/v1"
@@ -260,6 +261,7 @@ CASES = {
     "DeviceMetric": (f"{API}/device-metrics", _fixed(device_metric_body)),
     "NutritionOrder": (f"{API}/nutrition-orders", _fixed(nutrition_order_body)),
     "RequestGroup": (f"{API}/request-groups", _fixed(request_group_body)),
+    "SupplyRequest": (f"{API}/supply-requests", _fixed(supply_request_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),
     "Specimen": (f"{API}/specimens", _fixed(specimen_body)),

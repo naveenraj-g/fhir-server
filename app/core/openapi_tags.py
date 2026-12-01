@@ -347,6 +347,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "SupplyRequests",
+        "description": (
+            "FHIR R4 SupplyRequest resources — requests for a medication, substance "
+            "or device to be supplied."
+        ),
+    },
+    {
         "name": "Tasks",
         "description": (
             "FHIR R4 Task resources — activities to be performed as part of a workflow. Used for "
