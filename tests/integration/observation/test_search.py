@@ -752,7 +752,7 @@ async def test_bad_chains_are_400(client, world):
         await _status(client, **{"device:DeviceMetric.type": "x"}) == 400
     )  # not built
     assert (
-        await _status(client, **{"based-on:DeviceRequest.status": "x"}) == 400
+        await _status(client, **{"based-on:NutritionOrder.status": "x"}) == 400
     )  # not built yet
     assert (
         await _status(client, **{"code.x": "y"}) == 400

@@ -56,6 +56,7 @@ from app.repository._communication_revinclude import (
 from app.repository._composition_revinclude import reference_composition_revincludes
 from app.repository._consent_revinclude import reference_consent_revincludes
 from app.repository._detected_issue_revinclude import column_issue_revincludes
+from app.repository._device_request_revinclude import device_request_revincludes
 from app.repository._diagnostic_report_revinclude import subject_report_revincludes
 from app.repository._document_reference_revinclude import (
     column_document_reference_revincludes,
@@ -533,6 +534,16 @@ def device_search() -> SearchRegistry:
         ),
         # The resources whose reference parameters can name a Device.
         revincludes=(
+            *device_request_revincludes(
+                (
+                    "subject",
+                    "device",
+                    "requester",
+                    "performer",
+                ),
+                "Device",
+                lambda x: x.device_id,
+            ),
             *media_revincludes(
                 (
                     "subject",

@@ -41,6 +41,7 @@ from app.models.coverage_eligibility_request import CoverageEligibilityRequestMo
 from app.models.coverage_eligibility_response import CoverageEligibilityResponseModel
 from app.models.detected_issue import DetectedIssueModel
 from app.models.device import DeviceModel
+from app.models.device_request import DeviceRequestModel
 from app.models.diagnostic_report import DiagnosticReportModel
 from app.models.document_reference import DocumentReferenceModel
 from app.models.encounter import EncounterModel
@@ -179,6 +180,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
     "Account": (AccountModel, "account_id"),
+    "DeviceRequest": (DeviceRequestModel, "device_request_id"),
     "Media": (MediaModel, "media_id"),
     "ImagingStudy": (ImagingStudyModel, "imaging_study_id"),
     "PaymentReconciliation": (PaymentReconciliationModel, "payment_reconciliation_id"),

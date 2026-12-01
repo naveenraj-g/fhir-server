@@ -72,6 +72,7 @@ from app.repository._coverage_eligibility_response_revinclude import (
     coverage_eligibility_response_revincludes,
 )
 from app.repository._detected_issue_revinclude import column_issue_revincludes
+from app.repository._device_request_revinclude import device_request_revincludes
 from app.repository._diagnostic_report_revinclude import performer_report_revincludes
 from app.repository._document_reference_revinclude import (
     column_document_reference_revincludes,
@@ -648,6 +649,14 @@ def practitioner_search() -> SearchRegistry:
         includes=(),
         # PractitionerRole.practitioner points here.
         revincludes=(
+            *device_request_revincludes(
+                (
+                    "requester",
+                    "performer",
+                ),
+                "Practitioner",
+                lambda x: x.practitioner_id,
+            ),
             *media_revincludes(
                 (
                     "subject",

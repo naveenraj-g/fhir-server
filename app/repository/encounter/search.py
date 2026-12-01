@@ -54,6 +54,7 @@ from app.repository._communication_request_revinclude import (
 from app.repository._communication_revinclude import column_communication_revincludes
 from app.repository._composition_revinclude import column_composition_revincludes
 from app.repository._condition_revinclude import encounter_condition_revincludes
+from app.repository._device_request_revinclude import device_request_revincludes
 from app.repository._diagnostic_report_revinclude import encounter_report_revincludes
 from app.repository._document_reference_revinclude import (
     reference_document_reference_revincludes,
@@ -975,6 +976,9 @@ def encounter_search() -> SearchRegistry:
         ),
         # An Encounter that is part of another one points back at it.
         revincludes=(
+            *device_request_revincludes(
+                ("encounter",), "Encounter", lambda x: x.encounter_id
+            ),
             *media_revincludes(("encounter",), "Encounter", lambda x: x.encounter_id),
             *imaging_study_revincludes(
                 ("encounter",), "Encounter", lambda x: x.encounter_id

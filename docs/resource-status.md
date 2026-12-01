@@ -2,7 +2,7 @@
 
 The single record of which FHIR R4 resources are built on the current architecture, what each one serves, and what is still open. **Update it in the same commit as any change to a resource** (see [Keeping this file current](#keeping-this-file-current)).
 
-_Last updated: 2026-11-30, after adding Media (a new resource)._
+_Last updated: 2026-11-30, after adding DeviceRequest (a new resource)._
 
 ## Architecture in one line
 
@@ -10,12 +10,13 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 ---
 
-## 1. Rebuilt on the current architecture (73)
+## 1. Rebuilt on the current architecture (74)
 
 "Params" is the number of R4 search parameters served, excluding the common `_id` and `_lastUpdated` that every resource also has (read from each `SearchRegistry`).
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
+| 74 | DeviceRequest | `/device-requests` | 18 | 130000 | `d4a7e1c9f362` | _pending_ | **New resource** (not a rebuild). A `DeviceRequest/<id>` is now existence-checked everywhere, and Observation and CarePlan parameters now chain and include it |
 | 73 | Media | `/media` | 13 | 760000 | `c3f6d0b8e251` | `8a3a34b9` | **New resource** (not a rebuild). A `Media/<id>` is now existence-checked everywhere, and DiagnosticReport, Observation, ClinicalImpression and MedicationKnowledge parameters now chain and include it |
 | 72 | ImagingStudy | `/imaging-studies` | 17 | 750000 | `b2e5c9a7d140` | `210e24c1` | **New resource** (not a rebuild). An `ImagingStudy/<id>` is now existence-checked everywhere, and ChargeItem, ClinicalImpression and Observation parameters now chain and include it |
 | 71 | PaymentReconciliation | `/payment-reconciliations` | 8 | 740000 | `a1d4b8f6c039` | `127fa6ff` | **New resource** (not a rebuild). A `PaymentReconciliation/<id>` is now existence-checked everywhere, `PaymentNotice.payment` included |
@@ -104,7 +105,7 @@ stored FHIR document and checks **every** relative `Type/<id>` reference, wherev
 | Reference | What happens |
 |---|---|
 | relative `Type/<id>` of a **rebuilt** resource (the `RESOURCE_REGISTRY` types with a content-based model) | must exist in the caller's org, otherwise **422** naming the element (`activity[1].detail.performer[0]: referenced CareTeam/999999 does not exist`) |
-| absolute URL, `#contained`, only `identifier` / `type` / `display`, or a type this server does not have (DeviceRequest, Contract, ... — the registry also still lists old, not-yet-rebuilt resources whose routes are off) | stored as sent |
+| absolute URL, `#contained`, only `identifier` / `type` / `display`, or a type this server does not have (NutritionOrder, Contract, ... — the registry also still lists old, not-yet-rebuilt resources whose routes are off) | stored as sent |
 | right type for the element? (`Observation/1` in `CarePlan.subject`) | **not checked here** — the `java_validator` backend rejects it; the native JSON-schema check (and so the Java fallback) does not |
 
 Registering a rebuilt resource in `RESOURCE_REGISTRY` is all it takes for every other resource to check references to it.
@@ -125,6 +126,7 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | Item | Detail | Where |
 |---|---|---|
 | Schedule `actor` | A Patient or RelatedPerson actor is existence-checked, chained (`actor:Patient.family=`) and `_include`d (derived from `_search_targets.MODELED`); `_revinclude=Schedule:actor` is declared on Patient and RelatedPerson too (`app/repository/_schedule_revinclude.py`). Closed. | Schedule |
+| DeviceRequest | `priority`, `parameter`, `reasonCode` / `reasonReference` and a Timing occurrence are not searchable (R4); fhir-gql does not serve it yet | DeviceRequest |
 | Media | No file storage or binary download (inline `data` is stored in Postgres); `partOf`, `reasonCode` and the dimensions are not searchable (R4 defines no parameter); fhir-gql does not serve it yet | Media |
 | ImagingStudy | Series-level parameters are not paired (each may match a different series); no DICOM images or DICOMweb; fhir-gql does not serve it yet | ImagingStudy |
 | PaymentReconciliation | `detail`, `period`, the payment date, amount and identifier and the notes are not searchable (R4 defines no parameter); fhir-gql does not serve it yet | PaymentReconciliation |

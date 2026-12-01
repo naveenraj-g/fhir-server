@@ -40,6 +40,7 @@ from tests.integration.coverage_eligibility_response.support import (
 )
 from tests.integration.detected_issue.support import issue_body
 from tests.integration.device.support import device_body
+from tests.integration.device_request.support import request_body as device_request_body
 from tests.integration.diagnostic_report.support import report_body
 from tests.integration.document_reference.support import document_body
 from tests.integration.encounter.support import encounter_body
@@ -245,6 +246,7 @@ CASES = {
     ),
     "ImagingStudy": (f"{API}/imaging-studies", _fixed(study_body)),
     "Media": (f"{API}/media", _fixed(media_body)),
+    "DeviceRequest": (f"{API}/device-requests", _fixed(device_request_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),
     "Specimen": (f"{API}/specimens", _fixed(specimen_body)),

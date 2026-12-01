@@ -297,7 +297,7 @@ async def test_create_based_on_replaces_and_about_must_exist(client):
     ):
         assert await _created(client, **bad) == 422, bad
     # a type this server does not have is stored as sent
-    assert await _created(client, basedOn=[{"reference": "DeviceRequest/9"}]) == 201
+    assert await _created(client, basedOn=[{"reference": "NutritionOrder/9"}]) == 201
 
 
 async def test_create_payload_reference_note_author_and_assigner_must_exist(client):

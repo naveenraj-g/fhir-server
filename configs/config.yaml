@@ -248,6 +248,7 @@ routes:
     - payment_reconciliation
     - imaging_study
     - media
+    - device_request
     # - diagnostic_report
     # - document_reference
     # - encounter

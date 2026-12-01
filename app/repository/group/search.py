@@ -50,6 +50,7 @@ from app.repository._communication_revinclude import (
     reference_communication_revincludes,
 )
 from app.repository._consent_revinclude import reference_consent_revincludes
+from app.repository._device_request_revinclude import device_request_revincludes
 from app.repository._document_reference_revinclude import (
     column_document_reference_revincludes,
 )
@@ -586,6 +587,7 @@ def group_search() -> SearchRegistry:
         ),
         # A Group that has another one as a member points back at it.
         revincludes=(
+            *device_request_revincludes(("subject",), "Group", lambda x: x.group_id),
             *media_revincludes(("subject",), "Group", lambda x: x.group_id),
             *imaging_study_revincludes(("subject",), "Group", lambda x: x.group_id),
             *invoice_revincludes(("subject",), "Group", lambda x: x.group_id),

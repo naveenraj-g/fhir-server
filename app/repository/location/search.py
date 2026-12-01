@@ -54,6 +54,7 @@ from app.repository._claim_revinclude import claim_revincludes
 from app.repository._coverage_eligibility_request_revinclude import (
     coverage_eligibility_request_revincludes,
 )
+from app.repository._device_request_revinclude import device_request_revincludes
 from app.repository._device_revinclude import column_device_revincludes
 from app.repository._diagnostic_report_revinclude import subject_report_revincludes
 from app.repository._encounter_revinclude import location_encounter_revincludes
@@ -885,6 +886,9 @@ def location_search() -> SearchRegistry:
             IncludeTarget("Location", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *device_request_revincludes(
+                ("subject",), "Location", lambda x: x.location_id
+            ),
             *media_revincludes(("subject",), "Location", lambda x: x.location_id),
             *explanation_of_benefit_revincludes(
                 ("facility",), "Location", lambda x: x.location_id

@@ -38,6 +38,7 @@ from app.models.claim_response import (
     ClaimResponseStatus,
     ClaimResponseUse,
 )
+from app.repository._device_request_revinclude import device_request_revincludes
 from app.repository._payment_notice_revinclude import payment_notice_revincludes
 from app.repository._search_targets import MODELED
 
@@ -434,6 +435,9 @@ def claim_response_search() -> SearchRegistry:
         ),
         # A payment notice points back at the response it pays for.
         revincludes=(
+            *device_request_revincludes(
+                ("insurance",), "ClaimResponse", lambda x: x.claim_response_id
+            ),
             *payment_notice_revincludes(
                 ("response",), "ClaimResponse", lambda x: x.claim_response_id
             ),

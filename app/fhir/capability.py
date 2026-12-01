@@ -48,6 +48,7 @@ from app.repository.coverage_eligibility_response.search import (
 )
 from app.repository.detected_issue.search import detected_issue_search
 from app.repository.device.search import device_search
+from app.repository.device_request.search import device_request_search
 from app.repository.diagnostic_report.search import diagnostic_report_search
 from app.repository.document_reference.search import document_reference_search
 from app.repository.encounter.search import encounter_search
@@ -132,6 +133,7 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
     "coverage": coverage_search,
     "claim": claim_search,
     "account": account_search,
+    "device_request": device_request_search,
     "media": media_search,
     "imaging_study": imaging_study_search,
     "payment_reconciliation": payment_reconciliation_search,

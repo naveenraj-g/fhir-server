@@ -99,6 +99,7 @@ from app.repository._coverage_eligibility_response_revinclude import (
 )
 from app.repository._coverage_revinclude import coverage_revincludes
 from app.repository._detected_issue_revinclude import column_issue_revincludes
+from app.repository._device_request_revinclude import device_request_revincludes
 from app.repository._device_revinclude import column_device_revincludes
 from app.repository._diagnostic_report_revinclude import subject_report_revincludes
 from app.repository._document_reference_revinclude import (
@@ -1000,6 +1001,15 @@ def patient_search() -> SearchRegistry:
         # general-practitioner / organization are declared on Practitioner,
         # PractitionerRole and Organization.
         revincludes=(
+            *device_request_revincludes(
+                (
+                    "patient",
+                    "subject",
+                    "performer",
+                ),
+                "Patient",
+                lambda x: x.patient_id,
+            ),
             *media_revincludes(
                 (
                     "patient",

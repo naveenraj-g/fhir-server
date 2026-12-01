@@ -446,8 +446,8 @@ async def test_create_part_of_is_checked_for_a_procedure_or_immunization(
 async def test_create_based_on_focus_and_device_are_not_checked(client, patient):
     body = observation_body(
         patient,
-        basedOn=[{"reference": "DeviceRequest/999999"}],
-        focus=[{"reference": "DeviceRequest/999999"}],
+        basedOn=[{"reference": "NutritionOrder/999999"}],
+        focus=[{"reference": "NutritionOrder/999999"}],
         device={"reference": "DeviceMetric/999999"},
     )
     assert (await client.post(BASE + "/", json=body)).status_code == 201

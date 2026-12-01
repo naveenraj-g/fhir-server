@@ -25,6 +25,7 @@ from app.di.modules import (
     CoverageEligibilityResponseContainer,
     DetectedIssueContainer,
     DeviceContainer,
+    DeviceRequestContainer,
     DiagnosticReportContainer,
     DocumentReferenceContainer,
     EncounterContainer,
@@ -407,6 +408,11 @@ class Container(containers.DeclarativeContainer):
 
     media = providers.Container(
         MediaContainer,
+        core=core,
+    )
+
+    device_request = providers.Container(
+        DeviceRequestContainer,
         core=core,
     )
 
