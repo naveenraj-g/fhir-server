@@ -16,7 +16,7 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
-| 75 | DeviceUseStatement | `/device-use-statements` | 4 | 770000 | `e5b8f2d0a473` | _pending_ | **New resource** (not a rebuild). A `DeviceUseStatement/<id>` is now existence-checked everywhere |
+| 75 | DeviceUseStatement | `/device-use-statements` | 4 | 770000 | `e5b8f2d0a473` | `53811db7` | **New resource** (not a rebuild). A `DeviceUseStatement/<id>` is now existence-checked everywhere |
 | 74 | DeviceRequest | `/device-requests` | 18 | 130000 | `d4a7e1c9f362` | `cc79c4d7` | **New resource** (not a rebuild). A `DeviceRequest/<id>` is now existence-checked everywhere, and Observation and CarePlan parameters now chain and include it |
 | 73 | Media | `/media` | 13 | 760000 | `c3f6d0b8e251` | `8a3a34b9` | **New resource** (not a rebuild). A `Media/<id>` is now existence-checked everywhere, and DiagnosticReport, Observation, ClinicalImpression and MedicationKnowledge parameters now chain and include it |
 | 72 | ImagingStudy | `/imaging-studies` | 17 | 750000 | `b2e5c9a7d140` | `210e24c1` | **New resource** (not a rebuild). An `ImagingStudy/<id>` is now existence-checked everywhere, and ChargeItem, ClinicalImpression and Observation parameters now chain and include it |
