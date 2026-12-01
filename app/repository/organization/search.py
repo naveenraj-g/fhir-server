@@ -120,6 +120,7 @@ from app.repository._service_request_revinclude import (
     column_service_request_revincludes,
     performer_service_request_revincludes,
 )
+from app.repository._supply_delivery_revinclude import supply_delivery_revincludes
 from app.repository._supply_request_revinclude import supply_request_revincludes
 from app.repository._task_revinclude import column_task_revincludes
 from app.schemas.enums import AddressUse
@@ -733,6 +734,9 @@ def organization_search() -> SearchRegistry:
             IncludeTarget("Organization", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *supply_delivery_revincludes(
+                ("supplier",), "Organization", lambda x: x.organization_id
+            ),
             *supply_request_revincludes(
                 (
                     "requester",

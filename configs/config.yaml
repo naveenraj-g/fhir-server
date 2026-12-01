@@ -254,6 +254,7 @@ routes:
     - nutrition_order
     - request_group
     - supply_request
+    - supply_delivery
     # - diagnostic_report
     # - document_reference
     # - encounter

@@ -108,6 +108,7 @@ from app.repository.slot.search import slot_search
 from app.repository.specimen.search import specimen_search
 from app.repository.specimen_definition.search import specimen_definition_search
 from app.repository.substance.search import substance_search
+from app.repository.supply_delivery.search import supply_delivery_search
 from app.repository.supply_request.search import supply_request_search
 from app.repository.task.search import task_search
 
@@ -138,6 +139,7 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
     "coverage": coverage_search,
     "claim": claim_search,
     "account": account_search,
+    "supply_delivery": supply_delivery_search,
     "supply_request": supply_request_search,
     "request_group": request_group_search,
     "nutrition_order": nutrition_order_search,

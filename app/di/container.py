@@ -80,6 +80,7 @@ from app.di.modules import (
     SpecimenContainer,
     SpecimenDefinitionContainer,
     SubstanceContainer,
+    SupplyDeliveryContainer,
     SupplyRequestContainer,
     TaskContainer,
     TerminologyContainer,
@@ -443,6 +444,11 @@ class Container(containers.DeclarativeContainer):
 
     supply_request = providers.Container(
         SupplyRequestContainer,
+        core=core,
+    )
+
+    supply_delivery = providers.Container(
+        SupplyDeliveryContainer,
         core=core,
     )
 

@@ -141,6 +141,7 @@ async def test_non_fhir_key_is_rejected(client, native_validation):
         {"performingOrganization": {"reference": "Organization/999999"}},
         {"account": [{"reference": "Account/999999"}]},
         {"service": [{"reference": "Observation/999999"}]},
+        {"service": [{"reference": "SupplyDelivery/999999"}]},
         {"partOf": [{"reference": "ChargeItem/999999"}]},
         {"productReference": {"reference": "Medication/999999"}},
     ],
@@ -154,7 +155,7 @@ async def test_absolute_logical_and_unbuilt_references_are_stored_as_sent(client
     extra = {
         "context": {"reference": "https://other.example.org/fhir/Encounter/1"},
         "enterer": {"identifier": {"system": "urn:p", "value": "P-1"}},
-        "service": [{"reference": "SupplyDelivery/999999"}],
+        "supportingInformation": [{"reference": "VisionPrescription/999999"}],
     }
     item = await create_charge_item(client, charge_item_body(**extra))
     data = (await client.get(f"{BASE}/{item}")).json()

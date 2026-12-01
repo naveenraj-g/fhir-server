@@ -127,6 +127,7 @@ from app.repository._service_request_revinclude import (
     performer_service_request_revincludes,
 )
 from app.repository._specimen_revinclude import column_specimen_revincludes
+from app.repository._supply_delivery_revinclude import supply_delivery_revincludes
 from app.repository._supply_request_revinclude import supply_request_revincludes
 from app.repository._task_revinclude import column_task_revincludes
 from app.schemas.enums import AddressUse, AdministrativeGender
@@ -652,6 +653,14 @@ def practitioner_search() -> SearchRegistry:
         includes=(),
         # PractitionerRole.practitioner points here.
         revincludes=(
+            *supply_delivery_revincludes(
+                (
+                    "receiver",
+                    "supplier",
+                ),
+                "Practitioner",
+                lambda x: x.practitioner_id,
+            ),
             *supply_request_revincludes(
                 ("requester",), "Practitioner", lambda x: x.practitioner_id
             ),

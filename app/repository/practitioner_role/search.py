@@ -123,6 +123,7 @@ from app.repository._service_request_revinclude import (
     performer_service_request_revincludes,
 )
 from app.repository._specimen_revinclude import column_specimen_revincludes
+from app.repository._supply_delivery_revinclude import supply_delivery_revincludes
 from app.repository._supply_request_revinclude import supply_request_revincludes
 from app.repository._task_revinclude import column_task_revincludes
 
@@ -786,6 +787,14 @@ def practitioner_role_search() -> SearchRegistry:
         ),
         # Schedule.actor points here (Appointment, ... will add theirs when rebuilt).
         revincludes=(
+            *supply_delivery_revincludes(
+                (
+                    "receiver",
+                    "supplier",
+                ),
+                "PractitionerRole",
+                lambda x: x.practitioner_role_id,
+            ),
             *supply_request_revincludes(
                 ("requester",), "PractitionerRole", lambda x: x.practitioner_role_id
             ),

@@ -167,6 +167,10 @@ from app.schemas.fhir_resources.specimen_definition import (
     SpecimenDefinitionPatch,
 )
 from app.schemas.fhir_resources.substance import Substance, SubstancePatch
+from app.schemas.fhir_resources.supply_delivery import (
+    SupplyDelivery,
+    SupplyDeliveryPatch,
+)
 from app.schemas.fhir_resources.supply_request import SupplyRequest, SupplyRequestPatch
 from app.schemas.fhir_resources.task import Task, TaskPatch
 
@@ -325,6 +329,8 @@ __all__ = [
     "SpecimenPatch",
     "Substance",
     "SubstancePatch",
+    "SupplyDelivery",
+    "SupplyDeliveryPatch",
     "SupplyRequest",
     "SupplyRequestPatch",
     "Task",
