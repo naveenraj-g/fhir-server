@@ -427,7 +427,7 @@ def _register_kind() -> None:
             "DeviceRequest",
             lambda i: i.device_request_id,
             to_fhir_device_request,
-            "device_request",
+            "device-requests",
         )
     )
 

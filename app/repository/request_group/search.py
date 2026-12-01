@@ -402,7 +402,7 @@ def _register_kind() -> None:
             "RequestGroup",
             lambda i: i.request_group_id,
             to_fhir_request_group,
-            "request_group",
+            "request-groups",
         )
     )
 

@@ -264,7 +264,7 @@ def _register_kind() -> None:
             "DeviceMetric",
             lambda i: i.device_metric_id,
             to_fhir_device_metric,
-            "device_metric",
+            "device-metrics",
         )
     )
 

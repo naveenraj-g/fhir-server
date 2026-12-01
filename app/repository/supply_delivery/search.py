@@ -328,7 +328,7 @@ def _register_kind() -> None:
             "SupplyDelivery",
             lambda i: i.supply_delivery_id,
             to_fhir_supply_delivery,
-            "supply_delivery",
+            "supply-deliveries",
         )
     )
 

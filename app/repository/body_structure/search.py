@@ -237,7 +237,7 @@ def _register_kind() -> None:
             "BodyStructure",
             lambda i: i.body_structure_id,
             to_fhir_body_structure,
-            "body_structure",
+            "body-structures",
         )
     )
 

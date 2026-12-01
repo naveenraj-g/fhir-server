@@ -246,7 +246,7 @@ def _register_kind() -> None:
             "VisionPrescription",
             lambda i: i.vision_prescription_id,
             to_fhir_vision_prescription,
-            "vision_prescription",
+            "vision-prescriptions",
         )
     )
 

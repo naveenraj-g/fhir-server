@@ -357,7 +357,7 @@ def _register_kind() -> None:
             "SupplyRequest",
             lambda i: i.supply_request_id,
             to_fhir_supply_request,
-            "supply_request",
+            "supply-requests",
         )
     )
 

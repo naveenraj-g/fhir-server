@@ -337,7 +337,7 @@ def _register_kind() -> None:
             "AdverseEvent",
             lambda i: i.adverse_event_id,
             to_fhir_adverse_event,
-            "adverse_event",
+            "adverse-events",
         )
     )
 

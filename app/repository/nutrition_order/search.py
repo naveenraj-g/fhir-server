@@ -323,7 +323,7 @@ def _register_kind() -> None:
             "NutritionOrder",
             lambda i: i.nutrition_order_id,
             to_fhir_nutrition_order,
-            "nutrition_order",
+            "nutrition-orders",
         )
     )
 

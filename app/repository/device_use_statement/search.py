@@ -215,7 +215,7 @@ def _register_kind() -> None:
             "DeviceUseStatement",
             lambda i: i.device_use_statement_id,
             to_fhir_device_use_statement,
-            "device_use_statement",
+            "device-use-statements",
         )
     )
 
