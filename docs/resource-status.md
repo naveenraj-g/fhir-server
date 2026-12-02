@@ -16,7 +16,7 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
-| 86 | Library | `/libraries` | 24 | 880000 | `d6b9e3a1f584` | _pending_ | **New resource** (not a rebuild). A `Library/<id>` is now existence-checked everywhere; the `library` canonicals of ActivityDefinition, Measure and PlanDefinition are still never checked |
+| 86 | Library | `/libraries` | 24 | 880000 | `d6b9e3a1f584` | `2c2f50e7` | **New resource** (not a rebuild). A `Library/<id>` is now existence-checked everywhere; the `library` canonicals of ActivityDefinition, Measure and PlanDefinition are still never checked |
 | 85 | OrganizationAffiliation | `/organization-affiliations` | 14 | 870000 | `c5a8d2f0e473` | `b7418fea` | **New resource** (not a rebuild). An `OrganizationAffiliation/<id>` is now existence-checked everywhere |
 | 84 | Person | `/persons` | 19 | 860000 | `b4f7c1e9d362` | `22c85add` | **New resource** (not a rebuild). A `Person/<id>` is now existence-checked everywhere |
 | 83 | BodyStructure | `/body-structures` | 4 | 850000 | `a3e6b0d8c251` | `789ba304` | **New resource** (not a rebuild). A `BodyStructure/<id>` is now existence-checked everywhere |
