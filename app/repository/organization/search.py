@@ -73,6 +73,9 @@ from app.repository._coverage_eligibility_response_revinclude import (
 from app.repository._coverage_revinclude import coverage_revincludes
 from app.repository._device_request_revinclude import device_request_revincludes
 from app.repository._device_revinclude import column_device_revincludes
+from app.repository._document_manifest_revinclude import (
+    reference_document_manifest_revincludes,
+)
 from app.repository._document_reference_revinclude import (
     column_document_reference_revincludes,
     reference_document_reference_revincludes,
@@ -740,6 +743,14 @@ def organization_search() -> SearchRegistry:
             IncludeTarget("Organization", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *reference_document_manifest_revincludes(
+                (
+                    "author",
+                    "recipient",
+                ),
+                "Organization",
+                lambda x: x.organization_id,
+            ),
             *message_header_revincludes(
                 (
                     "sender",

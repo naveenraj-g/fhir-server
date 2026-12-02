@@ -47,6 +47,7 @@ import app.models.device_metric
 import app.models.device_request
 import app.models.device_use_statement
 import app.models.diagnostic_report
+import app.models.document_manifest
 import app.models.document_reference
 import app.models.encounter
 import app.models.endpoint

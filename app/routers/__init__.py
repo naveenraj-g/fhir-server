@@ -44,6 +44,7 @@ from . import device_metric as device_metric
 from . import device_request as device_request
 from . import device_use_statement as device_use_statement
 from . import diagnostic_report as diagnostic_report
+from . import document_manifest as document_manifest
 from . import document_reference as document_reference
 from . import encounter as encounter
 from . import endpoint as endpoint
@@ -138,6 +139,7 @@ __all__ = [
     "device_use_statement",
     "diagnostic_report",
     "discover_routers",
+    "document_manifest",
     "document_reference",
     "encounter",
     "endpoint",

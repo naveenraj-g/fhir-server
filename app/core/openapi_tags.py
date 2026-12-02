@@ -428,6 +428,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "DocumentManifests",
+        "description": (
+            "FHIR R4 DocumentManifest resources - collections of documents "
+            "compiled for a purpose."
+        ),
+    },
+    {
         "name": "Tasks",
         "description": (
             "FHIR R4 Task resources — activities to be performed as part of a workflow. Used for "

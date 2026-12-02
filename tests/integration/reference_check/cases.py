@@ -48,6 +48,9 @@ from tests.integration.device_use_statement.support import (
     statement_body as device_use_statement_body,
 )
 from tests.integration.diagnostic_report.support import report_body
+from tests.integration.document_manifest.support import (
+    manifest_body as document_manifest_body,
+)
 from tests.integration.document_reference.support import document_body
 from tests.integration.encounter.support import encounter_body
 from tests.integration.endpoint.support import MINIMAL as ENDPOINT
@@ -300,6 +303,10 @@ CASES = {
     ),
     "Subscription": (f"{API}/subscriptions", _fixed(subscription_body)),
     "MessageHeader": (f"{API}/message-headers", _fixed(message_header_body)),
+    "DocumentManifest": (
+        f"{API}/document-manifests",
+        _fixed(document_manifest_body),
+    ),
     "SupplyRequest": (f"{API}/supply-requests", _fixed(supply_request_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),

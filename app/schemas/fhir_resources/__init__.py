@@ -59,6 +59,10 @@ from app.schemas.fhir_resources.diagnostic_report import (
     DiagnosticReport,
     DiagnosticReportPatch,
 )
+from app.schemas.fhir_resources.document_manifest import (
+    DocumentManifest,
+    DocumentManifestPatch,
+)
 from app.schemas.fhir_resources.document_reference import (
     DocumentReference,
     DocumentReferencePatch,
@@ -252,6 +256,8 @@ __all__ = [
     "DeviceUseStatementPatch",
     "DiagnosticReport",
     "DiagnosticReportPatch",
+    "DocumentManifest",
+    "DocumentManifestPatch",
     "DocumentReference",
     "DocumentReferencePatch",
     "Encounter",

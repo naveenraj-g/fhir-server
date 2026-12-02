@@ -63,6 +63,10 @@ from app.repository._device_use_statement_revinclude import (
     device_use_statement_revincludes,
 )
 from app.repository._diagnostic_report_revinclude import subject_report_revincludes
+from app.repository._document_manifest_revinclude import (
+    column_document_manifest_revincludes,
+    reference_document_manifest_revincludes,
+)
 from app.repository._document_reference_revinclude import (
     column_document_reference_revincludes,
     reference_document_reference_revincludes,
@@ -542,6 +546,12 @@ def device_search() -> SearchRegistry:
         ),
         # The resources whose reference parameters can name a Device.
         revincludes=(
+            *column_document_manifest_revincludes(
+                ("subject",), "subject", "Device", lambda x: x.device_id
+            ),
+            *reference_document_manifest_revincludes(
+                ("author",), "Device", lambda x: x.device_id
+            ),
             *message_header_revincludes(("target",), "Device", lambda x: x.device_id),
             *adverse_event_revincludes(("substance",), "Device", lambda x: x.device_id),
             *supply_request_revincludes(

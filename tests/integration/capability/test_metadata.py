@@ -39,6 +39,7 @@ from app.repository.device_metric.search import device_metric_search
 from app.repository.device_request.search import device_request_search
 from app.repository.device_use_statement.search import device_use_statement_search
 from app.repository.diagnostic_report.search import diagnostic_report_search
+from app.repository.document_manifest.search import document_manifest_search
 from app.repository.document_reference.search import document_reference_search
 from app.repository.encounter.search import encounter_search
 from app.repository.endpoint.search import endpoint_search
@@ -162,6 +163,7 @@ async def test_search_params_match_registries(client):
         "claim": ("Claim", claim_search()),
         "account": ("Account", account_search()),
         "message_header": ("MessageHeader", message_header_search()),
+        "document_manifest": ("DocumentManifest", document_manifest_search()),
         "subscription": ("Subscription", subscription_search()),
         "research_subject": ("ResearchSubject", research_subject_search()),
         "research_study": ("ResearchStudy", research_study_search()),

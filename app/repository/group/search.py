@@ -55,6 +55,9 @@ from app.repository._device_request_revinclude import device_request_revincludes
 from app.repository._device_use_statement_revinclude import (
     device_use_statement_revincludes,
 )
+from app.repository._document_manifest_revinclude import (
+    column_document_manifest_revincludes,
+)
 from app.repository._document_reference_revinclude import (
     column_document_reference_revincludes,
 )
@@ -592,6 +595,9 @@ def group_search() -> SearchRegistry:
         ),
         # A Group that has another one as a member points back at it.
         revincludes=(
+            *column_document_manifest_revincludes(
+                ("subject",), "subject", "Group", lambda x: x.group_id
+            ),
             *adverse_event_revincludes(("subject",), "Group", lambda x: x.group_id),
             *request_group_revincludes(("subject",), "Group", lambda x: x.group_id),
             *device_use_statement_revincludes(

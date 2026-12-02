@@ -27,6 +27,7 @@ from .device_metric import DeviceMetricContainer
 from .device_request import DeviceRequestContainer
 from .device_use_statement import DeviceUseStatementContainer
 from .diagnostic_report import DiagnosticReportContainer
+from .document_manifest import DocumentManifestContainer
 from .document_reference import DocumentReferenceContainer
 from .encounter import EncounterContainer
 from .endpoint import EndpointContainer
@@ -121,6 +122,7 @@ __all__ = [
     "DeviceRequestContainer",
     "DeviceUseStatementContainer",
     "DiagnosticReportContainer",
+    "DocumentManifestContainer",
     "DocumentReferenceContainer",
     "EncounterContainer",
     "EndpointContainer",

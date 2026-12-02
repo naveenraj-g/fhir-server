@@ -54,6 +54,7 @@ from app.repository.device_metric.search import device_metric_search
 from app.repository.device_request.search import device_request_search
 from app.repository.device_use_statement.search import device_use_statement_search
 from app.repository.diagnostic_report.search import diagnostic_report_search
+from app.repository.document_manifest.search import document_manifest_search
 from app.repository.document_reference.search import document_reference_search
 from app.repository.encounter.search import encounter_search
 from app.repository.endpoint.search import endpoint_search
@@ -151,6 +152,7 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
     "coverage": coverage_search,
     "claim": claim_search,
     "account": account_search,
+    "document_manifest": document_manifest_search,
     "message_header": message_header_search,
     "subscription": subscription_search,
     "research_subject": research_subject_search,

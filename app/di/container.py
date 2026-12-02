@@ -31,6 +31,7 @@ from app.di.modules import (
     DeviceRequestContainer,
     DeviceUseStatementContainer,
     DiagnosticReportContainer,
+    DocumentManifestContainer,
     DocumentReferenceContainer,
     EncounterContainer,
     EndpointContainer,
@@ -509,6 +510,11 @@ class Container(containers.DeclarativeContainer):
 
     message_header = providers.Container(
         MessageHeaderContainer,
+        core=core,
+    )
+
+    document_manifest = providers.Container(
+        DocumentManifestContainer,
         core=core,
     )
 

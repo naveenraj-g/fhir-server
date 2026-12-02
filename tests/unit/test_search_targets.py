@@ -93,6 +93,8 @@ def test_reference_any_allows_every_r4_type_and_follows_every_rebuilt_one():
         ("Measure", "successor"),
         ("MeasureReport", "evaluated-resource"),
         ("MessageHeader", "focus"),
+        ("DocumentManifest", "item"),
+        ("DocumentManifest", "related-ref"),
         ("Provenance", "target"),
         ("Provenance", "entity"),
         ("Composition", "subject"),

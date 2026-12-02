@@ -47,6 +47,7 @@ from app.models.device_metric import DeviceMetricModel
 from app.models.device_request import DeviceRequestModel
 from app.models.device_use_statement import DeviceUseStatementModel
 from app.models.diagnostic_report import DiagnosticReportModel
+from app.models.document_manifest import DocumentManifestModel
 from app.models.document_reference import DocumentReferenceModel
 from app.models.encounter import EncounterModel
 from app.models.endpoint import EndpointModel
@@ -196,6 +197,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
     "Account": (AccountModel, "account_id"),
+    "DocumentManifest": (DocumentManifestModel, "document_manifest_id"),
     "MessageHeader": (MessageHeaderModel, "message_header_id"),
     "Subscription": (SubscriptionModel, "subscription_id"),
     "ResearchSubject": (ResearchSubjectModel, "research_subject_id"),

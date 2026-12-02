@@ -66,6 +66,9 @@ from app.repository._condition_revinclude import asserter_condition_revincludes
 from app.repository._consent_revinclude import reference_consent_revincludes
 from app.repository._coverage_revinclude import coverage_revincludes
 from app.repository._device_request_revinclude import device_request_revincludes
+from app.repository._document_manifest_revinclude import (
+    reference_document_manifest_revincludes,
+)
 from app.repository._document_reference_revinclude import (
     reference_document_reference_revincludes,
 )
@@ -697,6 +700,14 @@ def related_person_search() -> SearchRegistry:
         # What points at a RelatedPerson: Appointment / AppointmentResponse actors, Encounter
         # participants and Patient.link.
         revincludes=(
+            *reference_document_manifest_revincludes(
+                (
+                    "author",
+                    "recipient",
+                ),
+                "RelatedPerson",
+                lambda x: x.related_person_id,
+            ),
             *person_revincludes(
                 (
                     "link",
