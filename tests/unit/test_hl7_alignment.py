@@ -56,6 +56,7 @@ REQUIRED_CODE_STORAGE = {
     ("Encounter", "status"): ("encounter", "status"),
     ("ActivityDefinition", "status"): ("activity_definition", "status"),
     ("PlanDefinition", "status"): ("plan_definition", "status"),
+    ("Library", "status"): ("library", "status"),
     ("Measure", "status"): ("measure", "status"),
     ("MeasureReport", "status"): ("measure_report", "status"),
     ("Communication", "status"): ("communication", "status"),
@@ -158,9 +159,12 @@ REQUIRED_CODE_STORAGE = {
 
 # Search parameters that read a `code` with a *required* binding whose value set is open-ended (not
 # a list HL7 can enumerate), so they cannot be enums: they stay strings.
-#   DocumentReference.contenttype -> Attachment.contentType, bound (required) to the mime-type value
-#   set, which is every BCP 13 media type.
-OPEN_REQUIRED_BINDINGS = {("DocumentReference", "contenttype")}
+#   DocumentReference.contenttype and Library.content-type -> Attachment.contentType, bound
+#   (required) to the mime-type value set, which is every BCP 13 media type.
+OPEN_REQUIRED_BINDINGS = {
+    ("DocumentReference", "contenttype"),
+    ("Library", "content-type"),
+}
 
 
 @cache

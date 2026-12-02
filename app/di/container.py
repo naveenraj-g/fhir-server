@@ -48,6 +48,7 @@ from app.di.modules import (
     ImmunizationRecommendationContainer,
     InsurancePlanContainer,
     InvoiceContainer,
+    LibraryContainer,
     ListContainer,
     LocationContainer,
     MeasureContainer,
@@ -479,6 +480,11 @@ class Container(containers.DeclarativeContainer):
 
     organization_affiliation = providers.Container(
         OrganizationAffiliationContainer,
+        core=core,
+    )
+
+    library = providers.Container(
+        LibraryContainer,
         core=core,
     )
 

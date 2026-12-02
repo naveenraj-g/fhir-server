@@ -260,6 +260,7 @@ routes:
     - body_structure
     - person
     - organization_affiliation
+    - library
     # - diagnostic_report
     # - document_reference
     # - encounter

@@ -64,6 +64,7 @@ from tests.integration.immunization_evaluation.support import evaluation_body
 from tests.integration.immunization_recommendation.support import recommendation_body
 from tests.integration.insurance_plan.support import plan_body
 from tests.integration.invoice.support import invoice_body
+from tests.integration.library.support import library_body
 from tests.integration.list_resource.support import list_body
 from tests.integration.location.support import MINIMAL as LOCATION
 from tests.integration.measure.support import measure_body
@@ -283,6 +284,7 @@ CASES = {
         f"{API}/organization-affiliations",
         _fixed(affiliation_body),
     ),
+    "Library": (f"{API}/libraries", _fixed(library_body)),
     "SupplyRequest": (f"{API}/supply-requests", _fixed(supply_request_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),

@@ -395,6 +395,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "Libraries",
+        "description": (
+            "FHIR R4 Library resources — clinical decision support logic and "
+            "data definitions."
+        ),
+    },
+    {
         "name": "Tasks",
         "description": (
             "FHIR R4 Task resources — activities to be performed as part of a workflow. Used for "
