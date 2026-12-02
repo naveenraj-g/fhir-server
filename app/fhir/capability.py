@@ -91,6 +91,9 @@ from app.repository.nutrition_order.search import nutrition_order_search
 from app.repository.observation.search import observation_search
 from app.repository.observation_definition.search import observation_definition_search
 from app.repository.organization.search import organization_search
+from app.repository.organization_affiliation.search import (
+    organization_affiliation_search,
+)
 from app.repository.patient.search import patient_search
 from app.repository.payment_notice.search import payment_notice_search
 from app.repository.payment_reconciliation.search import payment_reconciliation_search
@@ -143,6 +146,7 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
     "coverage": coverage_search,
     "claim": claim_search,
     "account": account_search,
+    "organization_affiliation": organization_affiliation_search,
     "person": person_search,
     "body_structure": body_structure_search,
     "vision_prescription": vision_prescription_search,

@@ -388,6 +388,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "OrganizationAffiliations",
+        "description": (
+            "FHIR R4 OrganizationAffiliation resources — relationships between "
+            "organizations."
+        ),
+    },
+    {
         "name": "Tasks",
         "description": (
             "FHIR R4 Task resources — activities to be performed as part of a workflow. Used for "

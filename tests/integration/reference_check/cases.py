@@ -89,6 +89,7 @@ from tests.integration.observation_definition.support import (
     observation_definition_body,
 )
 from tests.integration.organization.support import MINIMAL as ORGANIZATION
+from tests.integration.organization_affiliation.support import affiliation_body
 from tests.integration.patient.support import MINIMAL as PATIENT
 from tests.integration.payment_notice.support import notice_body
 from tests.integration.payment_reconciliation.support import reconciliation_body
@@ -278,6 +279,10 @@ CASES = {
     ),
     "BodyStructure": (f"{API}/body-structures", _fixed(body_structure_body)),
     "Person": (f"{API}/persons", _fixed(person_body)),
+    "OrganizationAffiliation": (
+        f"{API}/organization-affiliations",
+        _fixed(affiliation_body),
+    ),
     "SupplyRequest": (f"{API}/supply-requests", _fixed(supply_request_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),

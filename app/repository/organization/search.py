@@ -109,6 +109,9 @@ from app.repository._medication_revinclude import column_medication_revincludes
 from app.repository._medication_statement_revinclude import (
     column_medication_statement_revincludes,
 )
+from app.repository._organization_affiliation_revinclude import (
+    organization_affiliation_revincludes,
+)
 from app.repository._payment_notice_revinclude import payment_notice_revincludes
 from app.repository._payment_reconciliation_revinclude import (
     payment_reconciliation_revincludes,
@@ -735,6 +738,15 @@ def organization_search() -> SearchRegistry:
             IncludeTarget("Organization", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *organization_affiliation_revincludes(
+                (
+                    "primary-organization",
+                    "participating-organization",
+                    "network",
+                ),
+                "Organization",
+                lambda x: x.organization_id,
+            ),
             *person_revincludes(
                 ("organization",), "Organization", lambda x: x.organization_id
             ),

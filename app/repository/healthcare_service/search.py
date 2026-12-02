@@ -52,6 +52,9 @@ from app.repository._communication_revinclude import (
     reference_communication_revincludes,
 )
 from app.repository._device_request_revinclude import device_request_revincludes
+from app.repository._organization_affiliation_revinclude import (
+    organization_affiliation_revincludes,
+)
 from app.repository._service_request_revinclude import (
     performer_service_request_revincludes,
 )
@@ -594,6 +597,9 @@ def healthcare_service_search() -> SearchRegistry:
         # PractitionerRole.healthcareService points here (Schedule, ... will add
         # theirs when they are rebuilt).
         revincludes=(
+            *organization_affiliation_revincludes(
+                ("service",), "HealthcareService", lambda x: x.healthcare_service_id
+            ),
             *supply_request_revincludes(
                 ("supplier",), "HealthcareService", lambda x: x.healthcare_service_id
             ),

@@ -79,6 +79,7 @@ import app.models.nutrition_order
 import app.models.observation
 import app.models.observation_definition
 import app.models.organization
+import app.models.organization_affiliation
 import app.models.patient
 import app.models.payment_notice
 import app.models.payment_reconciliation

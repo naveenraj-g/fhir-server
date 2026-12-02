@@ -59,6 +59,7 @@ from .nutrition_order import NutritionOrderContainer
 from .observation import ObservationContainer
 from .observation_definition import ObservationDefinitionContainer
 from .organization import OrganizationContainer
+from .organization_affiliation import OrganizationAffiliationContainer
 from .patient import PatientContainer
 from .payment_notice import PaymentNoticeContainer
 from .payment_reconciliation import PaymentReconciliationContainer
@@ -146,6 +147,7 @@ __all__ = [
     "NutritionOrderContainer",
     "ObservationContainer",
     "ObservationDefinitionContainer",
+    "OrganizationAffiliationContainer",
     "OrganizationContainer",
     "PatientContainer",
     "PaymentNoticeContainer",

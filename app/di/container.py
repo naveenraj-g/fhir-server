@@ -62,6 +62,7 @@ from app.di.modules import (
     NutritionOrderContainer,
     ObservationContainer,
     ObservationDefinitionContainer,
+    OrganizationAffiliationContainer,
     OrganizationContainer,
     PatientContainer,
     PaymentNoticeContainer,
@@ -473,6 +474,11 @@ class Container(containers.DeclarativeContainer):
 
     person = providers.Container(
         PersonContainer,
+        core=core,
+    )
+
+    organization_affiliation = providers.Container(
+        OrganizationAffiliationContainer,
         core=core,
     )
 

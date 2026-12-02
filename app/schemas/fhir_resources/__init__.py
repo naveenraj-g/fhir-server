@@ -129,6 +129,10 @@ from app.schemas.fhir_resources.observation_definition import (
     ObservationDefinitionPatch,
 )
 from app.schemas.fhir_resources.organization import Organization, OrganizationPatch
+from app.schemas.fhir_resources.organization_affiliation import (
+    OrganizationAffiliation,
+    OrganizationAffiliationPatch,
+)
 from app.schemas.fhir_resources.patient import Patient, PatientPatch
 from app.schemas.fhir_resources.payment_notice import PaymentNotice, PaymentNoticePatch
 from app.schemas.fhir_resources.payment_reconciliation import (
@@ -301,6 +305,8 @@ __all__ = [
     "ObservationDefinitionPatch",
     "ObservationPatch",
     "Organization",
+    "OrganizationAffiliation",
+    "OrganizationAffiliationPatch",
     "OrganizationPatch",
     "Patient",
     "PatientPatch",

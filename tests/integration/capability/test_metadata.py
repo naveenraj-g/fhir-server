@@ -76,6 +76,9 @@ from app.repository.nutrition_order.search import nutrition_order_search
 from app.repository.observation.search import observation_search
 from app.repository.observation_definition.search import observation_definition_search
 from app.repository.organization.search import organization_search
+from app.repository.organization_affiliation.search import (
+    organization_affiliation_search,
+)
 from app.repository.patient.search import patient_search
 from app.repository.payment_notice.search import payment_notice_search
 from app.repository.payment_reconciliation.search import payment_reconciliation_search
@@ -153,6 +156,10 @@ async def test_search_params_match_registries(client):
         "coverage": ("Coverage", coverage_search()),
         "claim": ("Claim", claim_search()),
         "account": ("Account", account_search()),
+        "organization_affiliation": (
+            "OrganizationAffiliation",
+            organization_affiliation_search(),
+        ),
         "person": ("Person", person_search()),
         "body_structure": ("BodyStructure", body_structure_search()),
         "vision_prescription": ("VisionPrescription", vision_prescription_search()),

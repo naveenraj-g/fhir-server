@@ -80,6 +80,7 @@ from app.models.nutrition_order import NutritionOrderModel
 from app.models.observation import ObservationModel
 from app.models.observation_definition import ObservationDefinitionModel
 from app.models.organization import OrganizationModel
+from app.models.organization_affiliation import OrganizationAffiliationModel
 from app.models.patient import PatientModel
 from app.models.payment_notice import PaymentNoticeModel
 from app.models.payment_reconciliation import PaymentReconciliationModel
@@ -190,6 +191,10 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
     "Account": (AccountModel, "account_id"),
+    "OrganizationAffiliation": (
+        OrganizationAffiliationModel,
+        "organization_affiliation_id",
+    ),
     "Person": (PersonModel, "person_id"),
     "BodyStructure": (BodyStructureModel, "body_structure_id"),
     "VisionPrescription": (VisionPrescriptionModel, "vision_prescription_id"),

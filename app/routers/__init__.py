@@ -76,6 +76,7 @@ from . import nutrition_order as nutrition_order
 from . import observation as observation
 from . import observation_definition as observation_definition
 from . import organization as organization
+from . import organization_affiliation as organization_affiliation
 from . import patient as patient
 from . import payment_notice as payment_notice
 from . import payment_reconciliation as payment_reconciliation
@@ -164,6 +165,7 @@ __all__ = [
     "observation",
     "observation_definition",
     "organization",
+    "organization_affiliation",
     "patient",
     "payment_notice",
     "payment_reconciliation",

@@ -259,6 +259,7 @@ routes:
     - vision_prescription
     - body_structure
     - person
+    - organization_affiliation
     # - diagnostic_report
     # - document_reference
     # - encounter
