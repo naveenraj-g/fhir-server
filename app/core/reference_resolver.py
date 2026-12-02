@@ -38,6 +38,7 @@ from app.models.communication_request import CommunicationRequestModel
 from app.models.composition import CompositionModel
 from app.models.condition import ConditionModel
 from app.models.consent import ConsentModel
+from app.models.contract import ContractModel
 from app.models.coverage import CoverageModel
 from app.models.coverage_eligibility_request import CoverageEligibilityRequestModel
 from app.models.coverage_eligibility_response import CoverageEligibilityResponseModel
@@ -197,6 +198,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
     "Account": (AccountModel, "account_id"),
+    "Contract": (ContractModel, "contract_id"),
     "DocumentManifest": (DocumentManifestModel, "document_manifest_id"),
     "MessageHeader": (MessageHeaderModel, "message_header_id"),
     "Subscription": (SubscriptionModel, "subscription_id"),

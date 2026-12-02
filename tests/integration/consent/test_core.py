@@ -329,7 +329,7 @@ async def test_create_unmodeled_targets_are_not_checked(client):
     """A Contract source is not a resource here (stored as sent); a Device actor that exists is
     accepted."""
     body = consent_body(
-        sourceReference={"reference": "Contract/999999"},
+        sourceReference={"reference": "Linkage/999999"},
         provision={
             "actor": [
                 {
@@ -341,7 +341,7 @@ async def test_create_unmodeled_targets_are_not_checked(client):
     )
     resp = await client.post(BASE + "/", json=body)
     assert resp.status_code == 201, resp.text
-    assert resp.json()["sourceReference"] == {"reference": "Contract/999999"}
+    assert resp.json()["sourceReference"] == {"reference": "Linkage/999999"}
 
 
 async def test_create_absolute_and_logical_references_not_resolved(client):

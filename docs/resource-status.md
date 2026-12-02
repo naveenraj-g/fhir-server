@@ -2,7 +2,7 @@
 
 The single record of which FHIR R4 resources are built on the current architecture, what each one serves, and what is still open. **Update it in the same commit as any change to a resource** (see [Keeping this file current](#keeping-this-file-current)).
 
-_Last updated: 2026-12-02, after adding DocumentManifest (a new resource)._
+_Last updated: 2026-12-02, after adding Contract (a new resource)._
 
 ## Architecture in one line
 
@@ -10,12 +10,13 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 ---
 
-## 1. Rebuilt on the current architecture (91)
+## 1. Rebuilt on the current architecture (92)
 
 "Params" is the number of R4 search parameters served, excluding the common `_id` and `_lastUpdated` that every resource also has (read from each `SearchRegistry`).
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
+| 92 | Contract | `/contracts` | 10 | 940000 | `d2c5f9b7a140` | _pending_ | **New resource** (not a rebuild). A `Contract/<id>` is now existence-checked everywhere (Coverage, Consent, insurance, ...); nothing is evaluated or enforced |
 | 91 | DocumentManifest | `/document-manifests` | 13 | 930000 | `c1b4e8a6f039` | ee1289d3 | **New resource** (not a rebuild). A `DocumentManifest/<id>` is now existence-checked everywhere; no document is assembled and no recipient notified |
 | 90 | MessageHeader | `/message-headers` | 14 | 920000 | `b0a3d7f5e928` | eff71702 | **New resource** (not a rebuild). A `MessageHeader/<id>` is now existence-checked everywhere; no message is processed or sent |
 | 89 | Subscription | `/subscriptions` | 6 | 910000 | `a9f2c6e4d817` | `c6a6fb96` | **New resource** (not a rebuild). A `Subscription/<id>` is now existence-checked everywhere; nothing is notified |
@@ -143,6 +144,7 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | Item | Detail | Where |
 |---|---|---|
 | Schedule `actor` | A Patient or RelatedPerson actor is existence-checked, chained (`actor:Patient.family=`) and `_include`d (derived from `_search_targets.MODELED`); `_revinclude=Schedule:actor` is declared on Patient and RelatedPerson too (`app/repository/_schedule_revinclude.py`). Closed. | Schedule |
+| Contract | an unknown `status` code is stored and not indexed (only the `java_validator` backend rejects it); fhir-gql does not serve it yet | Contract |
 | DocumentManifest | the native validator cannot see `status` or `content` removed by a patch; the request schema rejects them on create; fhir-gql does not serve it yet | DocumentManifest |
 | MessageHeader | neither the request schema nor the native validator sees a missing `event[x]`; no `$process-message`; the Bundle `message` parameter is not built; fhir-gql does not serve it yet | MessageHeader |
 | Subscription | the native validator checks only `channel`; `channel.header` is stored as sent; no criteria evaluation, notification, `$status` or `$events`; fhir-gql does not serve it yet | Subscription |

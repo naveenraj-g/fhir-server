@@ -435,6 +435,10 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "Contracts",
+        "description": ("FHIR R4 Contract resources - legal and policy agreements."),
+    },
+    {
         "name": "Tasks",
         "description": (
             "FHIR R4 Task resources — activities to be performed as part of a workflow. Used for "

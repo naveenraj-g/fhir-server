@@ -52,6 +52,7 @@ from app.repository._adverse_event_revinclude import adverse_event_revincludes
 from app.repository._appointment_response_revinclude import actor_response_revincludes
 from app.repository._appointment_revinclude import participant_revincludes
 from app.repository._claim_revinclude import claim_revincludes
+from app.repository._contract_revinclude import reference_contract_revincludes
 from app.repository._coverage_eligibility_request_revinclude import (
     coverage_eligibility_request_revincludes,
 )
@@ -892,6 +893,9 @@ def location_search() -> SearchRegistry:
             IncludeTarget("Location", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *reference_contract_revincludes(
+                ("domain",), "Location", lambda x: x.location_id
+            ),
             *research_study_revincludes(("site",), "Location", lambda x: x.location_id),
             *organization_affiliation_revincludes(
                 ("location",), "Location", lambda x: x.location_id

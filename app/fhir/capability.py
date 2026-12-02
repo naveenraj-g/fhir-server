@@ -41,6 +41,7 @@ from app.repository.communication_request.search import communication_request_se
 from app.repository.composition.search import composition_search
 from app.repository.condition.search import condition_search
 from app.repository.consent.search import consent_search
+from app.repository.contract.search import contract_search
 from app.repository.coverage.search import coverage_search
 from app.repository.coverage_eligibility_request.search import (
     coverage_eligibility_request_search,
@@ -152,6 +153,7 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
     "coverage": coverage_search,
     "claim": claim_search,
     "account": account_search,
+    "contract": contract_search,
     "document_manifest": document_manifest_search,
     "message_header": message_header_search,
     "subscription": subscription_search,

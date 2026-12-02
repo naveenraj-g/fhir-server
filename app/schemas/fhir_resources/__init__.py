@@ -38,6 +38,7 @@ from app.schemas.fhir_resources.communication_request import (
 from app.schemas.fhir_resources.composition import Composition, CompositionPatch
 from app.schemas.fhir_resources.condition import Condition, ConditionPatch
 from app.schemas.fhir_resources.consent import Consent, ConsentPatch
+from app.schemas.fhir_resources.contract import Contract, ContractPatch
 from app.schemas.fhir_resources.coverage import Coverage, CoveragePatch
 from app.schemas.fhir_resources.coverage_eligibility_request import (
     CoverageEligibilityRequest,
@@ -238,6 +239,8 @@ __all__ = [
     "ConditionPatch",
     "Consent",
     "ConsentPatch",
+    "Contract",
+    "ContractPatch",
     "Coverage",
     "CoverageEligibilityRequest",
     "CoverageEligibilityRequestPatch",

@@ -35,6 +35,7 @@ from . import communication_request as communication_request
 from . import composition as composition
 from . import condition as condition
 from . import consent as consent
+from . import contract as contract
 from . import coverage as coverage
 from . import coverage_eligibility_request as coverage_eligibility_request
 from . import coverage_eligibility_response as coverage_eligibility_response
@@ -129,6 +130,7 @@ __all__ = [
     "composition",
     "condition",
     "consent",
+    "contract",
     "coverage",
     "coverage_eligibility_request",
     "coverage_eligibility_response",

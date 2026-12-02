@@ -64,6 +64,7 @@ from app.repository._communication_revinclude import (
 )
 from app.repository._composition_revinclude import reference_composition_revincludes
 from app.repository._consent_revinclude import reference_consent_revincludes
+from app.repository._contract_revinclude import reference_contract_revincludes
 from app.repository._coverage_eligibility_request_revinclude import (
     coverage_eligibility_request_revincludes,
 )
@@ -743,6 +744,14 @@ def organization_search() -> SearchRegistry:
             IncludeTarget("Organization", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *reference_contract_revincludes(
+                (
+                    "authority",
+                    "signer",
+                ),
+                "Organization",
+                lambda x: x.organization_id,
+            ),
             *reference_document_manifest_revincludes(
                 (
                     "author",

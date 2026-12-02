@@ -116,7 +116,7 @@ async def test_absolute_logical_and_unbuilt_references_are_stored_as_sent(client
     target = [
         {"reference": "https://other.example.org/fhir/Patient/1"},
         {"identifier": {"system": "urn:t", "value": "T-1"}},
-        {"reference": "Contract/999999"},
+        {"reference": "Linkage/999999"},
     ]
     provenance = await create_provenance(client, provenance_body(target))
     assert (await client.get(f"{BASE}/{provenance}")).json()["target"] == target

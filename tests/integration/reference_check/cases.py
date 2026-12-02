@@ -35,6 +35,7 @@ from tests.integration.communication_request.support import (
 from tests.integration.composition.support import composition_body
 from tests.integration.condition.support import condition_body
 from tests.integration.consent.support import consent_body
+from tests.integration.contract.support import contract_body
 from tests.integration.coverage.support import coverage_body
 from tests.integration.coverage_eligibility_request.support import request_body
 from tests.integration.coverage_eligibility_response.support import (
@@ -303,6 +304,7 @@ CASES = {
     ),
     "Subscription": (f"{API}/subscriptions", _fixed(subscription_body)),
     "MessageHeader": (f"{API}/message-headers", _fixed(message_header_body)),
+    "Contract": (f"{API}/contracts", _fixed(contract_body)),
     "DocumentManifest": (
         f"{API}/document-manifests",
         _fixed(document_manifest_body),

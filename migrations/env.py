@@ -38,6 +38,7 @@ import app.models.communication_request
 import app.models.composition
 import app.models.condition
 import app.models.consent
+import app.models.contract
 import app.models.coverage
 import app.models.coverage_eligibility_request
 import app.models.coverage_eligibility_response

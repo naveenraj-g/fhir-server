@@ -18,6 +18,7 @@ from .communication_request import CommunicationRequestContainer
 from .composition import CompositionContainer
 from .condition import ConditionContainer
 from .consent import ConsentContainer
+from .contract import ContractContainer
 from .coverage import CoverageContainer
 from .coverage_eligibility_request import CoverageEligibilityRequestContainer
 from .coverage_eligibility_response import CoverageEligibilityResponseContainer
@@ -113,6 +114,7 @@ __all__ = [
     "CompositionContainer",
     "ConditionContainer",
     "ConsentContainer",
+    "ContractContainer",
     "CoverageContainer",
     "CoverageEligibilityRequestContainer",
     "CoverageEligibilityResponseContainer",

@@ -26,6 +26,7 @@ from app.repository.communication_request.search import communication_request_se
 from app.repository.composition.search import composition_search
 from app.repository.condition.search import condition_search
 from app.repository.consent.search import consent_search
+from app.repository.contract.search import contract_search
 from app.repository.coverage.search import coverage_search
 from app.repository.coverage_eligibility_request.search import (
     coverage_eligibility_request_search,
@@ -164,6 +165,7 @@ async def test_search_params_match_registries(client):
         "account": ("Account", account_search()),
         "message_header": ("MessageHeader", message_header_search()),
         "document_manifest": ("DocumentManifest", document_manifest_search()),
+        "contract": ("Contract", contract_search()),
         "subscription": ("Subscription", subscription_search()),
         "research_subject": ("ResearchSubject", research_subject_search()),
         "research_study": ("ResearchStudy", research_study_search()),

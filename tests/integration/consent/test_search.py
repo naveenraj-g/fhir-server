@@ -424,9 +424,6 @@ async def test_bad_chains_are_400(client, world):
     assert (
         await _status(client, **{"actor:Device.name": "x"}) == 400
     )  # not a resource here
-    assert (
-        await _status(client, **{"source-reference:Contract.status": "x"}) == 400
-    )  # not a resource here
     assert await _status(client, **{"scope.x": "y"}) == 400  # a token cannot be chained
 
 

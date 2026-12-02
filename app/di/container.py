@@ -22,6 +22,7 @@ from app.di.modules import (
     CompositionContainer,
     ConditionContainer,
     ConsentContainer,
+    ContractContainer,
     CoverageContainer,
     CoverageEligibilityRequestContainer,
     CoverageEligibilityResponseContainer,
@@ -515,6 +516,11 @@ class Container(containers.DeclarativeContainer):
 
     document_manifest = providers.Container(
         DocumentManifestContainer,
+        core=core,
+    )
+
+    contract = providers.Container(
+        ContractContainer,
         core=core,
     )
 

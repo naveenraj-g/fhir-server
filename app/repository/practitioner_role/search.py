@@ -65,6 +65,7 @@ from app.repository._communication_revinclude import (
 from app.repository._composition_revinclude import reference_composition_revincludes
 from app.repository._condition_revinclude import asserter_condition_revincludes
 from app.repository._consent_revinclude import reference_consent_revincludes
+from app.repository._contract_revinclude import reference_contract_revincludes
 from app.repository._coverage_eligibility_request_revinclude import (
     coverage_eligibility_request_revincludes,
 )
@@ -796,6 +797,9 @@ def practitioner_role_search() -> SearchRegistry:
         ),
         # Schedule.actor points here (Appointment, ... will add theirs when rebuilt).
         revincludes=(
+            *reference_contract_revincludes(
+                ("signer",), "PractitionerRole", lambda x: x.practitioner_role_id
+            ),
             *reference_document_manifest_revincludes(
                 (
                     "author",

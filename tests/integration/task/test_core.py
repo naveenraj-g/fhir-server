@@ -366,12 +366,12 @@ async def test_create_unmodeled_targets_are_not_checked(client):
     """Contract is not a resource on this server (stored as sent); a Provenance that exists is
     accepted."""
     body = task_body(
-        insurance=[{"reference": "Contract/999999"}],
+        insurance=[{"reference": "Linkage/999999"}],
         relevantHistory=[{"reference": "Provenance/9"}],
     )
     resp = await client.post(BASE + "/", json=body)
     assert resp.status_code == 201, resp.text
-    assert resp.json()["insurance"] == [{"reference": "Contract/999999"}]
+    assert resp.json()["insurance"] == [{"reference": "Linkage/999999"}]
 
 
 async def test_create_absolute_and_logical_references_not_resolved(client):
