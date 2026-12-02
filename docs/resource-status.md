@@ -16,7 +16,7 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
-| 93 | Linkage | `/linkages` | 3 | 950000 | `e3d6a0c8b251` | _pending_ | **New resource** (not a rebuild). A `Linkage/<id>` is now existence-checked everywhere; nothing is merged or followed. The tests' "unbuilt type" is now `CatalogEntry` |
+| 93 | Linkage | `/linkages` | 3 | 950000 | `e3d6a0c8b251` | `fea9811a` | **New resource** (not a rebuild). A `Linkage/<id>` is now existence-checked everywhere; nothing is merged or followed. The tests' "unbuilt type" is now `CatalogEntry` |
 | 92 | Contract | `/contracts` | 10 | 940000 | `d2c5f9b7a140` | 28e4d309 | **New resource** (not a rebuild). A `Contract/<id>` is now existence-checked everywhere (Coverage, Consent, insurance, ...); nothing is evaluated or enforced |
 | 91 | DocumentManifest | `/document-manifests` | 13 | 930000 | `c1b4e8a6f039` | ee1289d3 | **New resource** (not a rebuild). A `DocumentManifest/<id>` is now existence-checked everywhere; no document is assembled and no recipient notified |
 | 90 | MessageHeader | `/message-headers` | 14 | 920000 | `b0a3d7f5e928` | eff71702 | **New resource** (not a rebuild). A `MessageHeader/<id>` is now existence-checked everywhere; no message is processed or sent |
