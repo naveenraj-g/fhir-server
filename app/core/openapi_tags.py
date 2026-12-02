@@ -414,6 +414,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "Subscriptions",
+        "description": (
+            "FHIR R4 Subscription resources — requests to be notified of "
+            "resource changes."
+        ),
+    },
+    {
         "name": "Tasks",
         "description": (
             "FHIR R4 Task resources — activities to be performed as part of a workflow. Used for "

@@ -103,6 +103,7 @@ from app.models.service_request import ServiceRequestModel
 from app.models.slot import SlotModel
 from app.models.specimen import SpecimenModel
 from app.models.specimen_definition import SpecimenDefinitionModel
+from app.models.subscription import SubscriptionModel
 from app.models.substance import SubstanceModel
 from app.models.supply_delivery import SupplyDeliveryModel
 from app.models.supply_request import SupplyRequestModel
@@ -194,6 +195,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
     "Account": (AccountModel, "account_id"),
+    "Subscription": (SubscriptionModel, "subscription_id"),
     "ResearchSubject": (ResearchSubjectModel, "research_subject_id"),
     "ResearchStudy": (ResearchStudyModel, "research_study_id"),
     "Library": (LibraryModel, "library_id"),

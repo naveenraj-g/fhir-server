@@ -59,6 +59,8 @@ REQUIRED_CODE_STORAGE = {
     ("Library", "status"): ("library", "status"),
     ("ResearchStudy", "status"): ("research_study", "status"),
     ("ResearchSubject", "status"): ("research_subject", "status"),
+    ("Subscription", "status"): ("subscription", "status"),
+    ("Subscription", "type"): ("subscription", "channel_type"),
     ("Measure", "status"): ("measure", "status"),
     ("MeasureReport", "status"): ("measure_report", "status"),
     ("Communication", "status"): ("communication", "status"),
@@ -166,6 +168,7 @@ REQUIRED_CODE_STORAGE = {
 OPEN_REQUIRED_BINDINGS = {
     ("DocumentReference", "contenttype"),
     ("Library", "content-type"),
+    ("Subscription", "payload"),
 }
 
 

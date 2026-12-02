@@ -102,6 +102,7 @@ import app.models.service_request
 import app.models.slot
 import app.models.specimen
 import app.models.specimen_definition
+import app.models.subscription
 import app.models.substance
 import app.models.supply_delivery
 import app.models.supply_request

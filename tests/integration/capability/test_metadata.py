@@ -101,6 +101,7 @@ from app.repository.service_request.search import service_request_search
 from app.repository.slot.search import slot_search
 from app.repository.specimen.search import specimen_search
 from app.repository.specimen_definition.search import specimen_definition_search
+from app.repository.subscription.search import subscription_search
 from app.repository.substance.search import substance_search
 from app.repository.supply_delivery.search import supply_delivery_search
 from app.repository.supply_request.search import supply_request_search
@@ -159,6 +160,7 @@ async def test_search_params_match_registries(client):
         "coverage": ("Coverage", coverage_search()),
         "claim": ("Claim", claim_search()),
         "account": ("Account", account_search()),
+        "subscription": ("Subscription", subscription_search()),
         "research_subject": ("ResearchSubject", research_subject_search()),
         "research_study": ("ResearchStudy", research_study_search()),
         "library": ("Library", library_search()),

@@ -179,6 +179,7 @@ from app.schemas.fhir_resources.specimen_definition import (
     SpecimenDefinition,
     SpecimenDefinitionPatch,
 )
+from app.schemas.fhir_resources.subscription import Subscription, SubscriptionPatch
 from app.schemas.fhir_resources.substance import Substance, SubstancePatch
 from app.schemas.fhir_resources.supply_delivery import (
     SupplyDelivery,
@@ -358,6 +359,8 @@ __all__ = [
     "SpecimenDefinition",
     "SpecimenDefinitionPatch",
     "SpecimenPatch",
+    "Subscription",
+    "SubscriptionPatch",
     "Substance",
     "SubstancePatch",
     "SupplyDelivery",

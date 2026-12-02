@@ -86,6 +86,7 @@ from app.di.modules import (
     SlotContainer,
     SpecimenContainer,
     SpecimenDefinitionContainer,
+    SubscriptionContainer,
     SubstanceContainer,
     SupplyDeliveryContainer,
     SupplyRequestContainer,
@@ -497,6 +498,11 @@ class Container(containers.DeclarativeContainer):
 
     research_subject = providers.Container(
         ResearchSubjectContainer,
+        core=core,
+    )
+
+    subscription = providers.Container(
+        SubscriptionContainer,
         core=core,
     )
 

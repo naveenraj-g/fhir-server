@@ -82,6 +82,7 @@ from .service_request import ServiceRequestContainer
 from .slot import SlotContainer
 from .specimen import SpecimenContainer
 from .specimen_definition import SpecimenDefinitionContainer
+from .subscription import SubscriptionContainer
 from .substance import SubstanceContainer
 from .supply_delivery import SupplyDeliveryContainer
 from .supply_request import SupplyRequestContainer
@@ -174,6 +175,7 @@ __all__ = [
     "SlotContainer",
     "SpecimenContainer",
     "SpecimenDefinitionContainer",
+    "SubscriptionContainer",
     "SubstanceContainer",
     "SupplyDeliveryContainer",
     "SupplyRequestContainer",

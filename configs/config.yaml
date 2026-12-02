@@ -263,6 +263,7 @@ routes:
     - library
     - research_study
     - research_subject
+    - subscription
     # - diagnostic_report
     # - document_reference
     # - encounter

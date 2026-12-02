@@ -99,6 +99,7 @@ from . import service_request as service_request
 from . import slot as slot
 from . import specimen as specimen
 from . import specimen_definition as specimen_definition
+from . import subscription as subscription
 from . import substance as substance
 from . import supply_delivery as supply_delivery
 from . import supply_request as supply_request
@@ -191,6 +192,7 @@ __all__ = [
     "slot",
     "specimen",
     "specimen_definition",
+    "subscription",
     "substance",
     "supply_delivery",
     "supply_request",

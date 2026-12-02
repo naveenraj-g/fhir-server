@@ -117,6 +117,7 @@ from tests.integration.specimen.support import specimen_body
 from tests.integration.specimen_definition.support import (
     specimen_definition_body,
 )
+from tests.integration.subscription.support import subscription_body
 from tests.integration.substance.support import substance_body
 from tests.integration.supply_delivery.support import (
     delivery_body as supply_delivery_body,
@@ -296,6 +297,7 @@ CASES = {
         f"{API}/research-subjects",
         _fixed(research_subject_body),
     ),
+    "Subscription": (f"{API}/subscriptions", _fixed(subscription_body)),
     "SupplyRequest": (f"{API}/supply-requests", _fixed(supply_request_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),
