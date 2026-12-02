@@ -109,6 +109,7 @@ from app.repository._medication_revinclude import column_medication_revincludes
 from app.repository._medication_statement_revinclude import (
     column_medication_statement_revincludes,
 )
+from app.repository._message_header_revinclude import message_header_revincludes
 from app.repository._organization_affiliation_revinclude import (
     organization_affiliation_revincludes,
 )
@@ -739,6 +740,15 @@ def organization_search() -> SearchRegistry:
             IncludeTarget("Organization", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *message_header_revincludes(
+                (
+                    "sender",
+                    "responsible",
+                    "receiver",
+                ),
+                "Organization",
+                lambda x: x.organization_id,
+            ),
             *research_study_revincludes(
                 ("sponsor",), "Organization", lambda x: x.organization_id
             ),

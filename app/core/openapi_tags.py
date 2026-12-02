@@ -421,6 +421,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "MessageHeaders",
+        "description": (
+            "FHIR R4 MessageHeader resources — the headers of messages "
+            "exchanged between systems."
+        ),
+    },
+    {
         "name": "Tasks",
         "description": (
             "FHIR R4 Task resources — activities to be performed as part of a workflow. Used for "

@@ -120,6 +120,7 @@ from app.schemas.fhir_resources.medication_statement import (
     MedicationStatement,
     MedicationStatementPatch,
 )
+from app.schemas.fhir_resources.message_header import MessageHeader, MessageHeaderPatch
 from app.schemas.fhir_resources.nutrition_order import (
     NutritionOrder,
     NutritionOrderPatch,
@@ -307,6 +308,8 @@ __all__ = [
     "MedicationRequestPatch",
     "MedicationStatement",
     "MedicationStatementPatch",
+    "MessageHeader",
+    "MessageHeaderPatch",
     "NutritionOrder",
     "NutritionOrderPatch",
     "Observation",

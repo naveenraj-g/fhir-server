@@ -76,6 +76,7 @@ import app.models.medication_dispense
 import app.models.medication_knowledge
 import app.models.medication_request
 import app.models.medication_statement
+import app.models.message_header
 import app.models.nutrition_order
 import app.models.observation
 import app.models.observation_definition

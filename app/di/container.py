@@ -60,6 +60,7 @@ from app.di.modules import (
     MedicationKnowledgeContainer,
     MedicationRequestContainer,
     MedicationStatementContainer,
+    MessageHeaderContainer,
     NutritionOrderContainer,
     ObservationContainer,
     ObservationDefinitionContainer,
@@ -503,6 +504,11 @@ class Container(containers.DeclarativeContainer):
 
     subscription = providers.Container(
         SubscriptionContainer,
+        core=core,
+    )
+
+    message_header = providers.Container(
+        MessageHeaderContainer,
         core=core,
     )
 

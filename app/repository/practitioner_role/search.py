@@ -107,6 +107,7 @@ from app.repository._medication_request_revinclude import (
 from app.repository._medication_statement_revinclude import (
     column_medication_statement_revincludes,
 )
+from app.repository._message_header_revinclude import message_header_revincludes
 from app.repository._nutrition_order_revinclude import nutrition_order_revincludes
 from app.repository._observation_revinclude import reference_observation_revincludes
 from app.repository._payment_notice_revinclude import payment_notice_revincludes
@@ -792,6 +793,17 @@ def practitioner_role_search() -> SearchRegistry:
         ),
         # Schedule.actor points here (Appointment, ... will add theirs when rebuilt).
         revincludes=(
+            *message_header_revincludes(
+                (
+                    "author",
+                    "enterer",
+                    "sender",
+                    "responsible",
+                    "receiver",
+                ),
+                "PractitionerRole",
+                lambda x: x.practitioner_role_id,
+            ),
             *research_study_revincludes(
                 ("principalinvestigator",),
                 "PractitionerRole",

@@ -264,6 +264,7 @@ routes:
     - research_study
     - research_subject
     - subscription
+    - message_header
     # - diagnostic_report
     # - document_reference
     # - encounter

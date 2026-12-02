@@ -59,6 +59,7 @@ REQUIRED_CODE_STORAGE = {
     ("Library", "status"): ("library", "status"),
     ("ResearchStudy", "status"): ("research_study", "status"),
     ("ResearchSubject", "status"): ("research_subject", "status"),
+    ("MessageHeader", "code"): ("message_header", "response_code"),
     ("Subscription", "status"): ("subscription", "status"),
     ("Subscription", "type"): ("subscription", "channel_type"),
     ("Measure", "status"): ("measure", "status"),

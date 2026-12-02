@@ -84,6 +84,7 @@ from tests.integration.medication_request.support import medication_request_body
 from tests.integration.medication_statement.support import (
     medication_statement_body,
 )
+from tests.integration.message_header.support import header_body as message_header_body
 from tests.integration.nutrition_order.support import order_body as nutrition_order_body
 from tests.integration.observation.support import observation_body
 from tests.integration.observation_definition.support import (
@@ -298,6 +299,7 @@ CASES = {
         _fixed(research_subject_body),
     ),
     "Subscription": (f"{API}/subscriptions", _fixed(subscription_body)),
+    "MessageHeader": (f"{API}/message-headers", _fixed(message_header_body)),
     "SupplyRequest": (f"{API}/supply-requests", _fixed(supply_request_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),

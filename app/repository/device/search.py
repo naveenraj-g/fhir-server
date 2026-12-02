@@ -86,6 +86,7 @@ from app.repository._medication_dispense_revinclude import (
 from app.repository._medication_request_revinclude import (
     column_medication_request_revincludes,
 )
+from app.repository._message_header_revinclude import message_header_revincludes
 from app.repository._observation_revinclude import column_observation_revincludes
 from app.repository._procedure_revinclude import performer_procedure_revincludes
 from app.repository._questionnaire_response_revinclude import (
@@ -541,6 +542,7 @@ def device_search() -> SearchRegistry:
         ),
         # The resources whose reference parameters can name a Device.
         revincludes=(
+            *message_header_revincludes(("target",), "Device", lambda x: x.device_id),
             *adverse_event_revincludes(("substance",), "Device", lambda x: x.device_id),
             *supply_request_revincludes(
                 ("requester",), "Device", lambda x: x.device_id
