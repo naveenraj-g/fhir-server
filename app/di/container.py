@@ -79,6 +79,7 @@ from app.di.modules import (
     RelatedPersonContainer,
     RequestGroupContainer,
     ResearchStudyContainer,
+    ResearchSubjectContainer,
     RiskAssessmentContainer,
     ScheduleContainer,
     ServiceRequestContainer,
@@ -491,6 +492,11 @@ class Container(containers.DeclarativeContainer):
 
     research_study = providers.Container(
         ResearchStudyContainer,
+        core=core,
+    )
+
+    research_subject = providers.Container(
+        ResearchSubjectContainer,
         core=core,
     )
 

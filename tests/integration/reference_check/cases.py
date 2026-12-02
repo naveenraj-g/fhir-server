@@ -106,6 +106,9 @@ from tests.integration.request_group.support import group_body as request_group_
 from tests.integration.research_study.support import (
     study_body as research_study_body,
 )
+from tests.integration.research_subject.support import (
+    subject_body as research_subject_body,
+)
 from tests.integration.risk_assessment.support import assessment_body
 from tests.integration.schedule.support import create_schedule
 from tests.integration.service_request.support import service_request_body
@@ -289,6 +292,10 @@ CASES = {
     ),
     "Library": (f"{API}/libraries", _fixed(library_body)),
     "ResearchStudy": (f"{API}/research-studies", _fixed(research_study_body)),
+    "ResearchSubject": (
+        f"{API}/research-subjects",
+        _fixed(research_subject_body),
+    ),
     "SupplyRequest": (f"{API}/supply-requests", _fixed(supply_request_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),

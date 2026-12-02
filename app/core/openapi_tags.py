@@ -408,6 +408,12 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "ResearchSubjects",
+        "description": (
+            "FHIR R4 ResearchSubject resources — participants in research studies."
+        ),
+    },
+    {
         "name": "Tasks",
         "description": (
             "FHIR R4 Task resources — activities to be performed as part of a workflow. Used for "

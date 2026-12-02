@@ -38,6 +38,7 @@ from app.models.research_study import (
     ResearchStudyToken,
 )
 from app.repository._adverse_event_revinclude import adverse_event_revincludes
+from app.repository._research_subject_revinclude import research_subject_revincludes
 from app.repository._search_targets import MODELED
 
 S = ResearchStudyModel
@@ -568,6 +569,9 @@ def research_study_search() -> SearchRegistry:
             ),
         ),
         revincludes=(
+            *research_subject_revincludes(
+                ("study",), "ResearchStudy", lambda x: x.research_study_id
+            ),
             # a study can be part of a larger one
             IncludeTarget(
                 "ResearchStudy",

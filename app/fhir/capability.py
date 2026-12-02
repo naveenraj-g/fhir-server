@@ -109,6 +109,7 @@ from app.repository.questionnaire_response.search import questionnaire_response_
 from app.repository.related_person.search import related_person_search
 from app.repository.request_group.search import request_group_search
 from app.repository.research_study.search import research_study_search
+from app.repository.research_subject.search import research_subject_search
 from app.repository.risk_assessment.search import risk_assessment_search
 from app.repository.schedule.search import schedule_search
 from app.repository.service_request.search import service_request_search
@@ -148,6 +149,7 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
     "coverage": coverage_search,
     "claim": claim_search,
     "account": account_search,
+    "research_subject": research_subject_search,
     "research_study": research_study_search,
     "library": library_search,
     "organization_affiliation": organization_affiliation_search,

@@ -96,6 +96,7 @@ from app.models.questionnaire_response import QuestionnaireResponseModel
 from app.models.related_person import RelatedPersonModel
 from app.models.request_group import RequestGroupModel
 from app.models.research_study import ResearchStudyModel
+from app.models.research_subject import ResearchSubjectModel
 from app.models.risk_assessment import RiskAssessmentModel
 from app.models.schedule import ScheduleModel
 from app.models.service_request import ServiceRequestModel
@@ -193,6 +194,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
     "Account": (AccountModel, "account_id"),
+    "ResearchSubject": (ResearchSubjectModel, "research_subject_id"),
     "ResearchStudy": (ResearchStudyModel, "research_study_id"),
     "Library": (LibraryModel, "library_id"),
     "OrganizationAffiliation": (

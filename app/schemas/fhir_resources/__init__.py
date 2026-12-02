@@ -160,6 +160,10 @@ from app.schemas.fhir_resources.questionnaire_response import (
 from app.schemas.fhir_resources.related_person import RelatedPerson, RelatedPersonPatch
 from app.schemas.fhir_resources.request_group import RequestGroup, RequestGroupPatch
 from app.schemas.fhir_resources.research_study import ResearchStudy, ResearchStudyPatch
+from app.schemas.fhir_resources.research_subject import (
+    ResearchSubject,
+    ResearchSubjectPatch,
+)
 from app.schemas.fhir_resources.risk_assessment import (
     RiskAssessment,
     RiskAssessmentPatch,
@@ -340,6 +344,8 @@ __all__ = [
     "RequestGroupPatch",
     "ResearchStudy",
     "ResearchStudyPatch",
+    "ResearchSubject",
+    "ResearchSubjectPatch",
     "RiskAssessment",
     "RiskAssessmentPatch",
     "Schedule",
