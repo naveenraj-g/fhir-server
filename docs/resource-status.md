@@ -16,7 +16,7 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
-| 89 | Subscription | `/subscriptions` | 6 | 910000 | `a9f2c6e4d817` | _pending_ | **New resource** (not a rebuild). A `Subscription/<id>` is now existence-checked everywhere; nothing is notified |
+| 89 | Subscription | `/subscriptions` | 6 | 910000 | `a9f2c6e4d817` | `c6a6fb96` | **New resource** (not a rebuild). A `Subscription/<id>` is now existence-checked everywhere; nothing is notified |
 | 88 | ResearchSubject | `/research-subjects` | 6 | 900000 | `f8d1a5c3b706` | `829399a8` | **New resource** (not a rebuild). A `ResearchSubject/<id>` is now existence-checked everywhere |
 | 87 | ResearchStudy | `/research-studies` | 13 | 890000 | `e7c0f4b2a695` | `b25663cd` | **New resource** (not a rebuild). A `ResearchStudy/<id>` is now existence-checked everywhere, and `AdverseEvent.study` chains, is included and is revincluded |
 | 86 | Library | `/libraries` | 24 | 880000 | `d6b9e3a1f584` | `2c2f50e7` | **New resource** (not a rebuild). A `Library/<id>` is now existence-checked everywhere; the `library` canonicals of ActivityDefinition, Measure and PlanDefinition are still never checked |
