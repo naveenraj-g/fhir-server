@@ -16,7 +16,7 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
-| 91 | DocumentManifest | `/document-manifests` | 13 | 930000 | `c1b4e8a6f039` | _pending_ | **New resource** (not a rebuild). A `DocumentManifest/<id>` is now existence-checked everywhere; no document is assembled and no recipient notified |
+| 91 | DocumentManifest | `/document-manifests` | 13 | 930000 | `c1b4e8a6f039` | ee1289d3 | **New resource** (not a rebuild). A `DocumentManifest/<id>` is now existence-checked everywhere; no document is assembled and no recipient notified |
 | 90 | MessageHeader | `/message-headers` | 14 | 920000 | `b0a3d7f5e928` | eff71702 | **New resource** (not a rebuild). A `MessageHeader/<id>` is now existence-checked everywhere; no message is processed or sent |
 | 89 | Subscription | `/subscriptions` | 6 | 910000 | `a9f2c6e4d817` | `c6a6fb96` | **New resource** (not a rebuild). A `Subscription/<id>` is now existence-checked everywhere; nothing is notified |
 | 88 | ResearchSubject | `/research-subjects` | 6 | 900000 | `f8d1a5c3b706` | `829399a8` | **New resource** (not a rebuild). A `ResearchSubject/<id>` is now existence-checked everywhere |
