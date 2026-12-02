@@ -358,7 +358,7 @@ async def test_bad_chains_are_400(client, world):
         await _status(client, **{"author:Device.colour": "x"}) == 400
     )  # Device has no such parameter
     assert (
-        await _status(client, **{"implicated:Linkage.status": "x"}) == 400
+        await _status(client, **{"implicated:CatalogEntry.status": "x"}) == 400
     )  # a valid R4 type, but not a resource built here (nothing to follow)
     assert (
         await _status(client, **{"implicated:Banana.status": "x"}) == 400

@@ -95,7 +95,7 @@ def full_body(patient_id: int, related_id: int, organization_id: int) -> dict:
             {"valueQuantity": {"value": 10, "unit": "%"}},
         ],
         subrogation=False,
-        contract=[{"reference": "Linkage/1"}],
+        contract=[{"reference": "CatalogEntry/1"}],
     )
 
 

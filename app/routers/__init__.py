@@ -64,6 +64,7 @@ from . import immunization_recommendation as immunization_recommendation
 from . import insurance_plan as insurance_plan
 from . import invoice as invoice
 from . import library as library
+from . import linkage as linkage
 from . import list_resource as list_resource
 from . import location as location
 from . import measure as measure
@@ -160,6 +161,7 @@ __all__ = [
     "insurance_plan",
     "invoice",
     "library",
+    "linkage",
     "list_resource",
     "location",
     "measure",

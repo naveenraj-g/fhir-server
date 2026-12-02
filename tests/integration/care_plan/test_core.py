@@ -374,7 +374,7 @@ async def test_create_supporting_info_is_a_reference_any(client):
         client, supportingInfo=[{"reference": "CareTeam/999999"}]
     )
     # a type that is not a resource here is stored as sent
-    assert await _created_ok(client, supportingInfo=[{"reference": "Linkage/5"}])
+    assert await _created_ok(client, supportingInfo=[{"reference": "CatalogEntry/5"}])
 
 
 async def test_create_goal_must_exist(client):

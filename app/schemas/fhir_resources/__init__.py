@@ -99,6 +99,7 @@ from app.schemas.fhir_resources.immunization_recommendation import (
 from app.schemas.fhir_resources.insurance_plan import InsurancePlan, InsurancePlanPatch
 from app.schemas.fhir_resources.invoice import Invoice, InvoicePatch
 from app.schemas.fhir_resources.library import Library, LibraryPatch
+from app.schemas.fhir_resources.linkage import Linkage, LinkagePatch
 from app.schemas.fhir_resources.list_resource import List, ListPatch
 from app.schemas.fhir_resources.location import Location, LocationPatch
 from app.schemas.fhir_resources.measure import Measure, MeasurePatch
@@ -295,6 +296,8 @@ __all__ = [
     "InvoicePatch",
     "Library",
     "LibraryPatch",
+    "Linkage",
+    "LinkagePatch",
     "List",
     "ListPatch",
     "Location",

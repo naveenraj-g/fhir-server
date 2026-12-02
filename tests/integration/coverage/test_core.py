@@ -135,7 +135,7 @@ async def test_absolute_logical_and_unbuilt_references_are_stored_as_sent(client
             {"reference": "https://other.example.org/fhir/Organization/1"},
             {"identifier": {"system": "urn:p", "value": "P-1"}},
         ],
-        "contract": [{"reference": "Linkage/999999"}],
+        "contract": [{"reference": "CatalogEntry/999999"}],
     }
     coverage = await create_coverage(client, coverage_body(**extra))
     data = (await client.get(f"{BASE}/{coverage}")).json()

@@ -68,6 +68,7 @@ from app.models.immunization_recommendation import (
 from app.models.insurance_plan import InsurancePlanModel
 from app.models.invoice import InvoiceModel
 from app.models.library import LibraryModel
+from app.models.linkage import LinkageModel
 from app.models.list_resource import ListModel
 from app.models.location import LocationModel
 from app.models.measure import MeasureModel
@@ -198,6 +199,7 @@ RESOURCE_REGISTRY: dict[str, tuple[type, str]] = {
     "Coverage": (CoverageModel, "coverage_id"),
     "Claim": (ClaimModel, "claim_id"),
     "Account": (AccountModel, "account_id"),
+    "Linkage": (LinkageModel, "linkage_id"),
     "Contract": (ContractModel, "contract_id"),
     "DocumentManifest": (DocumentManifestModel, "document_manifest_id"),
     "MessageHeader": (MessageHeaderModel, "message_header_id"),

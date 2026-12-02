@@ -130,7 +130,7 @@ async def test_references_to_a_request_and_to_unbuilt_types(client):
     request = await create_supply(client, supply_body())
     extra = {
         "basedOn": [{"reference": f"SupplyRequest/{request}"}],
-        "partOf": [{"reference": "Linkage/999999"}],
+        "partOf": [{"reference": "CatalogEntry/999999"}],
         "supplier": {"identifier": {"system": "urn:o", "value": "O-1"}},
         "destination": {"reference": "https://other.example.org/fhir/Location/1"},
     }

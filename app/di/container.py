@@ -51,6 +51,7 @@ from app.di.modules import (
     InsurancePlanContainer,
     InvoiceContainer,
     LibraryContainer,
+    LinkageContainer,
     ListContainer,
     LocationContainer,
     MeasureContainer,
@@ -521,6 +522,11 @@ class Container(containers.DeclarativeContainer):
 
     contract = providers.Container(
         ContractContainer,
+        core=core,
+    )
+
+    linkage = providers.Container(
+        LinkageContainer,
         core=core,
     )
 

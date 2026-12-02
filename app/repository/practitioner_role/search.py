@@ -94,6 +94,7 @@ from app.repository._group_revinclude import (
 from app.repository._imaging_study_revinclude import imaging_study_revincludes
 from app.repository._immunization_revinclude import performer_immunization_revincludes
 from app.repository._invoice_revinclude import invoice_revincludes
+from app.repository._linkage_revinclude import reference_linkage_revincludes
 from app.repository._list_revinclude import column_list_revincludes
 from app.repository._measure_report_revinclude import (
     column_measure_report_revincludes,
@@ -797,6 +798,9 @@ def practitioner_role_search() -> SearchRegistry:
         ),
         # Schedule.actor points here (Appointment, ... will add theirs when rebuilt).
         revincludes=(
+            *reference_linkage_revincludes(
+                ("author",), "PractitionerRole", lambda x: x.practitioner_role_id
+            ),
             *reference_contract_revincludes(
                 ("signer",), "PractitionerRole", lambda x: x.practitioner_role_id
             ),

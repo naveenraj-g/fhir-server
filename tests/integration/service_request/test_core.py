@@ -496,7 +496,7 @@ async def test_create_supporting_info_is_checked_for_rebuilt_types(client, patie
     )
     assert (await client.post(BASE + "/", json=missing)).status_code == 422
     stored = service_request_body(
-        patient, supportingInfo=[{"reference": "Linkage/999999"}]
+        patient, supportingInfo=[{"reference": "CatalogEntry/999999"}]
     )
     assert (await client.post(BASE + "/", json=stored)).status_code == 201
 
@@ -505,7 +505,7 @@ async def test_create_unbuilt_insurance_and_existing_history(client, patient):
     body = service_request_body(
         patient,
         insurance=[
-            {"reference": "Linkage/999999"},
+            {"reference": "CatalogEntry/999999"},
         ],
         relevantHistory=[{"reference": "Provenance/9"}],
     )

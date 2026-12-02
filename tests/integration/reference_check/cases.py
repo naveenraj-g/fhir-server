@@ -69,6 +69,7 @@ from tests.integration.immunization_recommendation.support import recommendation
 from tests.integration.insurance_plan.support import plan_body
 from tests.integration.invoice.support import invoice_body
 from tests.integration.library.support import library_body
+from tests.integration.linkage.support import linkage_body
 from tests.integration.list_resource.support import list_body
 from tests.integration.location.support import MINIMAL as LOCATION
 from tests.integration.measure.support import measure_body
@@ -305,6 +306,7 @@ CASES = {
     "Subscription": (f"{API}/subscriptions", _fixed(subscription_body)),
     "MessageHeader": (f"{API}/message-headers", _fixed(message_header_body)),
     "Contract": (f"{API}/contracts", _fixed(contract_body)),
+    "Linkage": (f"{API}/linkages", _fixed(linkage_body)),
     "DocumentManifest": (
         f"{API}/document-manifests",
         _fixed(document_manifest_body),

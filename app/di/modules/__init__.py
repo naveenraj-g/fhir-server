@@ -47,6 +47,7 @@ from .immunization_recommendation import ImmunizationRecommendationContainer
 from .insurance_plan import InsurancePlanContainer
 from .invoice import InvoiceContainer
 from .library import LibraryContainer
+from .linkage import LinkageContainer
 from .list_resource import ListContainer
 from .location import LocationContainer
 from .measure import MeasureContainer
@@ -143,6 +144,7 @@ __all__ = [
     "InsurancePlanContainer",
     "InvoiceContainer",
     "LibraryContainer",
+    "LinkageContainer",
     "ListContainer",
     "LocationContainer",
     "MeasureContainer",

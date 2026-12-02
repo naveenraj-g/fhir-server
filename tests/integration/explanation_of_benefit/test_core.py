@@ -178,7 +178,7 @@ async def test_absolute_logical_and_unbuilt_references_are_stored_as_sent(client
     extra = {
         "facility": {"reference": "https://other.example.org/fhir/Location/1"},
         "enterer": {"identifier": {"system": "urn:p", "value": "P-1"}},
-        "prescription": {"reference": "Linkage/999999"},
+        "prescription": {"reference": "CatalogEntry/999999"},
     }
     eob = await create_eob(client, eob_body(**extra))
     data = (await client.get(f"{BASE}/{eob}")).json()

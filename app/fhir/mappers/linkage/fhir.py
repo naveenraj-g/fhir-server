@@ -1,0 +1,24 @@
+"""LinkageModel row -> FHIR R4 Linkage. The only
+read-side mapper.
+
+The resource is stored whole in LinkageModel.content (see the
+model's docstring), so this doesn't rebuild anything from columns — see
+app.fhir.mappers.content.
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from app.fhir.mappers.content import content_resource
+
+if TYPE_CHECKING:
+    from app.models.linkage import LinkageModel
+
+
+def to_fhir_linkage(linkage: LinkageModel) -> dict:
+    return content_resource(
+        "Linkage",
+        linkage.linkage_id,
+        linkage,
+    )

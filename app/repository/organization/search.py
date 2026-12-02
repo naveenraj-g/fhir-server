@@ -96,6 +96,7 @@ from app.repository._group_revinclude import (
 from app.repository._imaging_study_revinclude import imaging_study_revincludes
 from app.repository._insurance_plan_revinclude import insurance_plan_revincludes
 from app.repository._invoice_revinclude import invoice_revincludes
+from app.repository._linkage_revinclude import reference_linkage_revincludes
 from app.repository._measure_report_revinclude import (
     column_measure_report_revincludes,
 )
@@ -744,6 +745,9 @@ def organization_search() -> SearchRegistry:
             IncludeTarget("Organization", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *reference_linkage_revincludes(
+                ("author",), "Organization", lambda x: x.organization_id
+            ),
             *reference_contract_revincludes(
                 (
                     "authority",

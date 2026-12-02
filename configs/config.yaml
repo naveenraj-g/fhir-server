@@ -251,6 +251,7 @@ routes:
     - device_request
     - device_use_statement
     - device_metric
+    - linkage
     - contract
     - document_manifest
     - nutrition_order
