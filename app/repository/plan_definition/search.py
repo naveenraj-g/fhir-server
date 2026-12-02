@@ -52,6 +52,7 @@ from app.models.plan_definition import (
     PlanDefinitionToken,
 )
 from app.models.shared.resource_types import ANY_RESOURCE_TYPES
+from app.repository._research_study_revinclude import research_study_revincludes
 from app.repository._search_targets import MODELED
 
 M = PlanDefinitionModel
@@ -751,6 +752,10 @@ def plan_definition_search() -> SearchRegistry:
                 reverse=True,
             )
             for param in REFERENCE_PARAMS
+        )
+        # A ResearchStudy's protocol names a plan definition.
+        + research_study_revincludes(
+            ("protocol",), "PlanDefinition", lambda x: x.plan_definition_id
         ),
         default_sort=lambda: [M.plan_definition_id.desc()],
     )

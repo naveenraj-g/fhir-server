@@ -91,6 +91,7 @@ from . import questionnaire as questionnaire
 from . import questionnaire_response as questionnaire_response
 from . import related_person as related_person
 from . import request_group as request_group
+from . import research_study as research_study
 from . import risk_assessment as risk_assessment
 from . import schedule as schedule
 from . import service_request as service_request
@@ -181,6 +182,7 @@ __all__ = [
     "questionnaire_response",
     "related_person",
     "request_group",
+    "research_study",
     "risk_assessment",
     "schedule",
     "service_request",

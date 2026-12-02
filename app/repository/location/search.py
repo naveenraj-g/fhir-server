@@ -76,6 +76,7 @@ from app.repository._organization_affiliation_revinclude import (
     organization_affiliation_revincludes,
 )
 from app.repository._procedure_revinclude import location_procedure_revincludes
+from app.repository._research_study_revinclude import research_study_revincludes
 from app.repository._service_request_revinclude import (
     column_service_request_revincludes,
 )
@@ -891,6 +892,7 @@ def location_search() -> SearchRegistry:
             IncludeTarget("Location", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *research_study_revincludes(("site",), "Location", lambda x: x.location_id),
             *organization_affiliation_revincludes(
                 ("location",), "Location", lambda x: x.location_id
             ),

@@ -120,6 +120,7 @@ from app.repository._person_revinclude import person_revincludes
 from app.repository._questionnaire_response_revinclude import (
     column_questionnaire_response_revincludes,
 )
+from app.repository._research_study_revinclude import research_study_revincludes
 from app.repository._service_request_revinclude import (
     column_service_request_revincludes,
     performer_service_request_revincludes,
@@ -738,6 +739,9 @@ def organization_search() -> SearchRegistry:
             IncludeTarget("Organization", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *research_study_revincludes(
+                ("sponsor",), "Organization", lambda x: x.organization_id
+            ),
             *organization_affiliation_revincludes(
                 (
                     "primary-organization",

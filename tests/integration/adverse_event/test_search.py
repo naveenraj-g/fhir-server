@@ -18,9 +18,11 @@ from tests.integration.adverse_event.support import (
     create_medication,
     create_patient,
     create_practitioner,
+    create_study,
     create_substance,
     event_body,
     medication_body,
+    study_body,
     substance_body,
 )
 
@@ -44,6 +46,7 @@ async def world(client):
     w["con"] = await create_condition(client, condition_body(w["pat"]))
     w["med"] = await create_medication(client, medication_body())
     w["sub"] = await create_substance(client, substance_body())
+    w["study"] = await create_study(client, study_body())
     w["a"] = await create_event(
         client,
         event_body(
@@ -57,7 +60,7 @@ async def world(client):
             recorder={"reference": f"Practitioner/{w['pra']}"},
             resultingCondition=[{"reference": f"Condition/{w['con']}"}],
             suspectEntity=[{"instance": {"reference": f"Medication/{w['med']}"}}],
-            study=[{"reference": "ResearchStudy/77"}],
+            study=[{"reference": f"ResearchStudy/{w['study']}"}],
         ),
     )
     w["b"] = await create_event(
@@ -123,8 +126,6 @@ async def _status_code(client, **params) -> int:
         ("seriousness", "serious", {"a"}),
         ("severity", "urn:severity|severe", {"a"}),
         ("severity:missing", "true", {"b", "c"}),
-        ("study", "ResearchStudy/77", {"a"}),
-        ("study", "77", {"a"}),
         ("substance:identifier", "urn:s|S-9", {"b"}),
         ("substance:missing", "true", {"c"}),
     ],

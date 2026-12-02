@@ -93,6 +93,7 @@ from app.repository.questionnaire.search import questionnaire_search
 from app.repository.questionnaire_response.search import questionnaire_response_search
 from app.repository.related_person.search import related_person_search
 from app.repository.request_group.search import request_group_search
+from app.repository.research_study.search import research_study_search
 from app.repository.risk_assessment.search import risk_assessment_search
 from app.repository.schedule.search import schedule_search
 from app.repository.service_request.search import service_request_search
@@ -157,6 +158,7 @@ async def test_search_params_match_registries(client):
         "coverage": ("Coverage", coverage_search()),
         "claim": ("Claim", claim_search()),
         "account": ("Account", account_search()),
+        "research_study": ("ResearchStudy", research_study_search()),
         "library": ("Library", library_search()),
         "organization_affiliation": (
             "OrganizationAffiliation",

@@ -402,6 +402,12 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "ResearchStudies",
+        "description": (
+            "FHIR R4 ResearchStudy resources — planned and executed research studies."
+        ),
+    },
+    {
         "name": "Tasks",
         "description": (
             "FHIR R4 Task resources — activities to be performed as part of a workflow. Used for "

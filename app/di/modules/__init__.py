@@ -74,6 +74,7 @@ from .questionnaire import QuestionnaireContainer
 from .questionnaire_response import QuestionnaireResponseContainer
 from .related_person import RelatedPersonContainer
 from .request_group import RequestGroupContainer
+from .research_study import ResearchStudyContainer
 from .risk_assessment import RiskAssessmentContainer
 from .schedule import ScheduleContainer
 from .service_request import ServiceRequestContainer
@@ -164,6 +165,7 @@ __all__ = [
     "QuestionnaireResponseContainer",
     "RelatedPersonContainer",
     "RequestGroupContainer",
+    "ResearchStudyContainer",
     "RiskAssessmentContainer",
     "ScheduleContainer",
     "ServiceRequestContainer",

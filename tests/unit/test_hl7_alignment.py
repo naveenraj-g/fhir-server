@@ -57,6 +57,7 @@ REQUIRED_CODE_STORAGE = {
     ("ActivityDefinition", "status"): ("activity_definition", "status"),
     ("PlanDefinition", "status"): ("plan_definition", "status"),
     ("Library", "status"): ("library", "status"),
+    ("ResearchStudy", "status"): ("research_study", "status"),
     ("Measure", "status"): ("measure", "status"),
     ("MeasureReport", "status"): ("measure_report", "status"),
     ("Communication", "status"): ("communication", "status"),

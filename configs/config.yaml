@@ -261,6 +261,7 @@ routes:
     - person
     - organization_affiliation
     - library
+    - research_study
     # - diagnostic_report
     # - document_reference
     # - encounter

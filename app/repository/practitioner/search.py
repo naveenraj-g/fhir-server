@@ -123,6 +123,7 @@ from app.repository._questionnaire_response_revinclude import (
     column_questionnaire_response_revincludes,
 )
 from app.repository._request_group_revinclude import request_group_revincludes
+from app.repository._research_study_revinclude import research_study_revincludes
 from app.repository._risk_assessment_revinclude import column_risk_revincludes
 from app.repository._service_request_revinclude import (
     column_service_request_revincludes,
@@ -658,6 +659,9 @@ def practitioner_search() -> SearchRegistry:
         includes=(),
         # PractitionerRole.practitioner points here.
         revincludes=(
+            *research_study_revincludes(
+                ("principalinvestigator",), "Practitioner", lambda x: x.practitioner_id
+            ),
             *person_revincludes(
                 (
                     "link",

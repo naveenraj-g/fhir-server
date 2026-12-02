@@ -94,6 +94,7 @@ import app.models.questionnaire
 import app.models.questionnaire_response
 import app.models.related_person
 import app.models.request_group
+import app.models.research_study
 import app.models.risk_assessment
 import app.models.schedule
 import app.models.service_request

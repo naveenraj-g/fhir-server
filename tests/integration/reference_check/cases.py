@@ -103,6 +103,9 @@ from tests.integration.provenance.support import provenance_body
 from tests.integration.questionnaire_response.support import questionnaire_response_body
 from tests.integration.related_person.support import related_person_body
 from tests.integration.request_group.support import group_body as request_group_body
+from tests.integration.research_study.support import (
+    study_body as research_study_body,
+)
 from tests.integration.risk_assessment.support import assessment_body
 from tests.integration.schedule.support import create_schedule
 from tests.integration.service_request.support import service_request_body
@@ -285,6 +288,7 @@ CASES = {
         _fixed(affiliation_body),
     ),
     "Library": (f"{API}/libraries", _fixed(library_body)),
+    "ResearchStudy": (f"{API}/research-studies", _fixed(research_study_body)),
     "SupplyRequest": (f"{API}/supply-requests", _fixed(supply_request_body)),
     "ServiceRequest": (f"{API}/service-requests", _fixed(service_request_body)),
     "Slot": (f"{API}/slots", _slot),

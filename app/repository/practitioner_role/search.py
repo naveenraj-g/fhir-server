@@ -118,6 +118,7 @@ from app.repository._questionnaire_response_revinclude import (
     column_questionnaire_response_revincludes,
 )
 from app.repository._request_group_revinclude import request_group_revincludes
+from app.repository._research_study_revinclude import research_study_revincludes
 from app.repository._risk_assessment_revinclude import column_risk_revincludes
 from app.repository._service_request_revinclude import (
     column_service_request_revincludes,
@@ -791,6 +792,11 @@ def practitioner_role_search() -> SearchRegistry:
         ),
         # Schedule.actor points here (Appointment, ... will add theirs when rebuilt).
         revincludes=(
+            *research_study_revincludes(
+                ("principalinvestigator",),
+                "PractitionerRole",
+                lambda x: x.practitioner_role_id,
+            ),
             *vision_prescription_revincludes(
                 ("prescriber",), "PractitionerRole", lambda x: x.practitioner_role_id
             ),

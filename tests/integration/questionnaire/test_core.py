@@ -239,7 +239,7 @@ async def test_create_use_context_reference_checked_and_unmodeled_stored(client)
                 **context,
                 "valueReference": {"reference": "https://other.example.org/Org/1"},
             },
-            {**context, "valueReference": {"reference": "ResearchStudy/5"}},
+            {**context, "valueReference": {"reference": "Linkage/5"}},
         ]
     )
     assert (await client.post(BASE + "/", json=stored)).status_code == 201

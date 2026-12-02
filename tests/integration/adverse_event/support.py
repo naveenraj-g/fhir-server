@@ -8,6 +8,7 @@ from tests.integration.location.support import create_location
 from tests.integration.medication.support import create_medication, medication_body
 from tests.integration.patient.support import create_patient
 from tests.integration.practitioner_role.support import create_practitioner
+from tests.integration.research_study.support import create_study, study_body
 from tests.integration.substance.support import create_substance, substance_body
 
 __all__ = [
@@ -23,10 +24,12 @@ __all__ = [
     "create_medication",
     "create_patient",
     "create_practitioner",
+    "create_study",
     "create_substance",
     "event_body",
     "full_body",
     "medication_body",
+    "study_body",
     "substance_body",
 ]
 
@@ -66,7 +69,8 @@ def event_body(**extra) -> dict:
 
 def full_body(ids: dict) -> dict:
     """Every R4 element, including the ones no search parameter reads; they must round-trip.
-    `ids` maps patient / practitioner / location / condition / medication to public ids."""
+    `ids` maps patient / practitioner / location / condition / medication / study to public
+    ids."""
 
     def ref(kind: str, resource: str) -> dict:
         return {"reference": f"{resource}/{ids[kind]}"}
@@ -102,7 +106,7 @@ def full_body(ids: dict) -> dict:
         ],
         subjectMedicalHistory=[ref("condition", "Condition")],
         referenceDocument=[{"display": "Incident report"}],
-        study=[{"reference": "ResearchStudy/1"}],
+        study=[ref("study", "ResearchStudy")],
     )
 
 

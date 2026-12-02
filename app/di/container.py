@@ -78,6 +78,7 @@ from app.di.modules import (
     QuestionnaireResponseContainer,
     RelatedPersonContainer,
     RequestGroupContainer,
+    ResearchStudyContainer,
     RiskAssessmentContainer,
     ScheduleContainer,
     ServiceRequestContainer,
@@ -485,6 +486,11 @@ class Container(containers.DeclarativeContainer):
 
     library = providers.Container(
         LibraryContainer,
+        core=core,
+    )
+
+    research_study = providers.Container(
+        ResearchStudyContainer,
         core=core,
     )
 

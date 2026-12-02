@@ -27,9 +27,11 @@ from tests.integration.adverse_event.support import (
     create_medication,
     create_patient,
     create_practitioner,
+    create_study,
     event_body,
     full_body,
     medication_body,
+    study_body,
 )
 
 
@@ -55,6 +57,7 @@ async def _full(client) -> tuple[int, dict]:
         "location": await create_location(client),
         "condition": await create_condition(client, condition_body(patient)),
         "medication": await create_medication(client, medication_body()),
+        "study": await create_study(client, study_body()),
     }
     body = full_body(ids)
     return await create_event(client, body), body
@@ -125,6 +128,7 @@ async def test_non_fhir_key_is_rejected(client, native_validation):
         {"encounter": {"reference": "Encounter/999999"}},
         {"recorder": {"reference": "Practitioner/999999"}},
         {"location": {"reference": "Location/999999"}},
+        {"study": [{"reference": "ResearchStudy/999999"}]},
         {"resultingCondition": [{"reference": "Condition/999999"}]},
         {"suspectEntity": [{"instance": {"reference": "Medication/999999"}}]},
         {
@@ -145,7 +149,6 @@ async def test_dangling_local_reference_is_rejected(client, extra):
 async def test_absolute_logical_and_unbuilt_references_are_stored_as_sent(client):
     extra = {
         "recorder": {"identifier": {"system": "urn:p", "value": "P-1"}},
-        "study": [{"reference": "ResearchStudy/999999"}],
     }
     record = await create_event(client, event_body(**extra))
     data = (await client.get(f"{BASE}/{record}")).json()

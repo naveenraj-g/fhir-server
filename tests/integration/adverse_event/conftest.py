@@ -20,6 +20,7 @@ EVENT_PERMS = [
         "related_person",
         "group",
         "provenance",
+        "research_study",
     )
     for action in ("create", "read", "update", "delete")
 ]

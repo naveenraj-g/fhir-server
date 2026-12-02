@@ -30,6 +30,7 @@ IDS = {
     "location": 230000,
     "condition": 120000,
     "medication": 250000,
+    "study": 890000,
 }
 FULL = {k: v for k, v in full_body(IDS).items() if k != "resourceType"}
 
