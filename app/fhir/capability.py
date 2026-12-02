@@ -26,6 +26,7 @@ from app.repository.allergy_intolerance.search import allergy_intolerance_search
 from app.repository.appointment.search import appointment_search
 from app.repository.appointment_response.search import appointment_response_search
 from app.repository.audit_event.search import audit_event_search
+from app.repository.basic.search import basic_search
 from app.repository.body_structure.search import body_structure_search
 from app.repository.care_plan.search import care_plan_search
 from app.repository.care_team.search import care_team_search
@@ -154,6 +155,7 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
     "coverage": coverage_search,
     "claim": claim_search,
     "account": account_search,
+    "basic": basic_search,
     "linkage": linkage_search,
     "contract": contract_search,
     "document_manifest": document_manifest_search,

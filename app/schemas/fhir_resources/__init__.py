@@ -16,6 +16,7 @@ from app.schemas.fhir_resources.appointment_response import (
     AppointmentResponsePatch,
 )
 from app.schemas.fhir_resources.audit_event import AuditEvent, AuditEventPatch
+from app.schemas.fhir_resources.basic import Basic, BasicPatch
 from app.schemas.fhir_resources.body_structure import BodyStructure, BodyStructurePatch
 from app.schemas.fhir_resources.care_plan import CarePlan, CarePlanPatch
 from app.schemas.fhir_resources.care_team import CareTeam, CareTeamPatch
@@ -214,6 +215,8 @@ __all__ = [
     "AppointmentResponsePatch",
     "AuditEvent",
     "AuditEventPatch",
+    "Basic",
+    "BasicPatch",
     "BodyStructure",
     "BodyStructurePatch",
     "CarePlan",

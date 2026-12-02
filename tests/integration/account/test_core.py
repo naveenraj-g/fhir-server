@@ -136,7 +136,7 @@ async def test_absolute_logical_and_unbuilt_references_are_stored_as_sent(client
             {"reference": "https://other.example.org/fhir/Patient/1"},
             {"identifier": {"system": "urn:s", "value": "S-1"}},
         ],
-        "owner": {"reference": "Basic/999999"},
+        "owner": {"reference": "CatalogEntry/999999"},
     }
     account = await create_account(client, account_body(**extra))
     data = (await client.get(f"{BASE}/{account}")).json()

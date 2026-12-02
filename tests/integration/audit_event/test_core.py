@@ -134,7 +134,7 @@ async def test_absolute_logical_and_unbuilt_references_are_stored_as_sent(client
     entity = [
         {"what": {"reference": f"{ELSEWHERE}/Observation/1"}},
         {"what": {"identifier": {"system": "urn:e", "value": "E-1"}}},
-        {"what": {"reference": "Basic/999999"}},
+        {"what": {"reference": "CatalogEntry/999999"}},
     ]
     event = await create_audit_event(client, audit_event_body(entity=entity))
     assert (await client.get(f"{BASE}/{event}")).json()["entity"] == entity

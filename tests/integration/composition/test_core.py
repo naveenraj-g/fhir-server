@@ -147,7 +147,7 @@ async def test_absolute_logical_and_unbuilt_references_are_stored_as_sent(client
     entry = [
         {"reference": "https://other.example.org/fhir/Observation/1"},
         {"identifier": {"system": "urn:e", "value": "E-1"}},
-        {"reference": "Basic/999999"},
+        {"reference": "CatalogEntry/999999"},
     ]
     section = [{"title": "a", "text": narrative("x"), "entry": entry}]
     composition = await create_composition(client, composition_body(section=section))

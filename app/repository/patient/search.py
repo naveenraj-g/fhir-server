@@ -19,6 +19,7 @@ from functools import cache
 
 from sqlalchemy import and_, exists, false, func, literal, or_, select, true
 
+from app.repository._basic_revinclude import column_basic_revincludes
 from app.fhir.search import (
     IncludeTarget,
     MultiValueSort,
@@ -1020,6 +1021,12 @@ def patient_search() -> SearchRegistry:
         # general-practitioner / organization are declared on Practitioner,
         # PractitionerRole and Organization.
         revincludes=(
+            *column_basic_revincludes(
+                ("subject", "patient",), "subject", "Patient", lambda x: x.patient_id
+            ),
+            *column_basic_revincludes(
+                ("author",), "author", "Patient", lambda x: x.patient_id
+            ),
             *reference_contract_revincludes(
                 (
                     "subject",

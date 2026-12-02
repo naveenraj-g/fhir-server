@@ -96,6 +96,7 @@ def test_reference_any_allows_every_r4_type_and_follows_every_rebuilt_one():
         ("Contract", "subject"),
         ("Linkage", "item"),
         ("Linkage", "source"),
+        ("Basic", "subject"),
         ("DocumentManifest", "item"),
         ("DocumentManifest", "related-ref"),
         ("Provenance", "target"),

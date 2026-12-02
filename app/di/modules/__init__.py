@@ -5,6 +5,7 @@ from .allergy_intolerance import AllergyIntoleranceContainer
 from .appointment import AppointmentContainer
 from .appointment_response import AppointmentResponseContainer
 from .audit_event import AuditEventContainer
+from .basic import BasicContainer
 from .body_structure import BodyStructureContainer
 from .care_plan import CarePlanContainer
 from .care_team import CareTeamContainer
@@ -102,6 +103,7 @@ __all__ = [
     "AppointmentContainer",
     "AppointmentResponseContainer",
     "AuditEventContainer",
+    "BasicContainer",
     "BodyStructureContainer",
     "CarePlanContainer",
     "CareTeamContainer",

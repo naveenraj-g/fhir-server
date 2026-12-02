@@ -9,6 +9,7 @@ from app.di.modules import (
     AppointmentContainer,
     AppointmentResponseContainer,
     AuditEventContainer,
+    BasicContainer,
     BodyStructureContainer,
     CarePlanContainer,
     CareTeamContainer,
@@ -527,6 +528,11 @@ class Container(containers.DeclarativeContainer):
 
     linkage = providers.Container(
         LinkageContainer,
+        core=core,
+    )
+
+    basic = providers.Container(
+        BasicContainer,
         core=core,
     )
 

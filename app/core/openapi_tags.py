@@ -445,6 +445,13 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "Basics",
+        "description": (
+            "FHIR R4 Basic resources - generic records for concepts that have no "
+            "resource of their own."
+        ),
+    },
+    {
         "name": "Tasks",
         "description": (
             "FHIR R4 Task resources — activities to be performed as part of a workflow. Used for "

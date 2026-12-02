@@ -17,6 +17,7 @@ from functools import cache
 from sqlalchemy import and_, exists, false, func, literal, or_, select, true
 from sqlalchemy.orm import aliased
 
+from app.repository._basic_revinclude import column_basic_revincludes
 from app.fhir.search import (
     IncludeTarget,
     MultiValueSort,
@@ -745,6 +746,9 @@ def organization_search() -> SearchRegistry:
             IncludeTarget("Organization", "endpoint", "Endpoint", _include_endpoint),
         ),
         revincludes=(
+            *column_basic_revincludes(
+                ("author",), "author", "Organization", lambda x: x.organization_id
+            ),
             *reference_linkage_revincludes(
                 ("author",), "Organization", lambda x: x.organization_id
             ),

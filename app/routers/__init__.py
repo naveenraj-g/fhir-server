@@ -28,6 +28,7 @@ from . import care_team as care_team
 from . import charge_item as charge_item
 from . import charge_item_definition as charge_item_definition
 from . import claim as claim
+from . import basic as basic
 from . import claim_response as claim_response
 from . import clinical_impression as clinical_impression
 from . import communication as communication
@@ -112,6 +113,7 @@ from . import vision_prescription as vision_prescription
 
 __all__ = [
     "account",
+    "basic",
     "activity_definition",
     "adverse_event",
     "allergy_intolerance",

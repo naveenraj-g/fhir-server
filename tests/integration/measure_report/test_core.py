@@ -254,7 +254,7 @@ async def test_unmodeled_targets_are_stored_as_sent(client):
         BASE + "/",
         json=measure_report_body(
             subject={"reference": "Device/5"},
-            evaluatedResource=[{"reference": "Basic/999999"}],
+            evaluatedResource=[{"reference": "CatalogEntry/999999"}],
         ),
     )
     assert resp.status_code == 201, resp.text

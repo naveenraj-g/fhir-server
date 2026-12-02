@@ -20,6 +20,7 @@ from tests.integration.allergy_intolerance.support import allergy_body
 from tests.integration.appointment.support import appointment_body
 from tests.integration.appointment_response.support import response_body
 from tests.integration.audit_event.support import audit_event_body
+from tests.integration.basic.support import basic_body
 from tests.integration.body_structure.support import body_structure_body
 from tests.integration.care_plan.support import care_plan_body
 from tests.integration.care_team.support import care_team_body
@@ -307,6 +308,7 @@ CASES = {
     "MessageHeader": (f"{API}/message-headers", _fixed(message_header_body)),
     "Contract": (f"{API}/contracts", _fixed(contract_body)),
     "Linkage": (f"{API}/linkages", _fixed(linkage_body)),
+    "Basic": (f"{API}/basics", _fixed(basic_body)),
     "DocumentManifest": (
         f"{API}/document-manifests",
         _fixed(document_manifest_body),

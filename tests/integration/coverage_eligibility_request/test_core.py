@@ -141,7 +141,7 @@ async def test_absolute_logical_and_unbuilt_references_are_stored_as_sent(client
     extra = {
         "provider": {"reference": "https://other.example.org/fhir/Organization/1"},
         "enterer": {"identifier": {"system": "urn:p", "value": "P-1"}},
-        "item": [{"detail": [{"reference": "Basic/999999"}]}],
+        "item": [{"detail": [{"reference": "CatalogEntry/999999"}]}],
     }
     request = await create_request(client, request_body(**extra))
     data = (await client.get(f"{BASE}/{request}")).json()

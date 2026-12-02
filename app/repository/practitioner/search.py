@@ -16,6 +16,7 @@ from functools import cache
 
 from sqlalchemy import and_, exists, false, func, literal, or_, select, true
 
+from app.repository._basic_revinclude import column_basic_revincludes
 from app.fhir.search import (
     IncludeTarget,
     MultiValueSort,
@@ -666,6 +667,9 @@ def practitioner_search() -> SearchRegistry:
         includes=(),
         # PractitionerRole.practitioner points here.
         revincludes=(
+            *column_basic_revincludes(
+                ("author",), "author", "Practitioner", lambda x: x.practitioner_id
+            ),
             *reference_linkage_revincludes(
                 ("author",), "Practitioner", lambda x: x.practitioner_id
             ),
