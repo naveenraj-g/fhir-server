@@ -50,22 +50,45 @@ services:
       start_period: 5s
       retries: 5
 
-  # Stopgap FHIR StructureDefinition/profile validator (HL7's Java validator,
-  # wrapped in a REST API) — see docker/fhir-validator/README.md and
-  # docs/structure-definitions/12-three-layer-validation-architecture.md.
-  # Not called by the app yet; this just makes it available to develop against.
+  # HL7 FHIR validator (hapifhir/org.hl7.fhir.validator-wrapper) — see
+  # docker/fhir-validator/README.md and docs/fhir-validator-migration-report.md.
   fhir-validator:
-    build: ./docker/fhir-validator
+    image: markiantorno/validator-wrapper:1.0.86@sha256:1d675602579cf2b0224cc17cfc2714b90d3bf27087c141abba198ef814eabc62
     container_name: fhir-validator-dev
-    ports:
-      - "${FHIR_VALIDATOR_PORT:-4567}:4567"
+    # The JVM takes 79% of the container's memory, so a limit is required.
+    # Dev: one base R4 engine (about 1 GiB) plus one being built after a
+    # profile change. Production keeps 4g (see docker-compose.yml/.prod.yml).
+    mem_limit: 2g
+    environment:
+      # Our own (empty) preset list replaces the built-in one, which would
+      # preload several engines and fill the memory limit by itself.
+      VALIDATION_SERVICE_PRESETS_FILE_PATH: /config/presets.json
+      # Engines kept warm (about 1 GiB each): the one in use and one being
+      # built after a profile change. A session idle for the default 60
+      # minutes is dropped and simply rebuilt by the next request, which
+      # always carries its whole context. (Do not set
+      # SESSION_CACHE_DURATION=-1: with 1.0.86 it rebuilds the engine on
+      # every request, about 3 s each.) Production keeps 4 so a candidate
+      # profile check does not evict the engine in use.
+      SESSION_CACHE_SIZE: "2"
+    volumes:
+      - ./docker/fhir-validator/presets.json:/config/presets.json:ro
+      # Downloaded packages (HL7 definitions, guides): without this the first
+      # validation after every container replacement downloads them again.
+      - fhir_validator_cache:/home/ktor/.fhir
+      # The API runs on the host and writes profiles here; the container reads them.
+      - ./data/validator-profiles:/profiles
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:4567/version"]
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:3500/validator/version"]
       interval: 15s
       timeout: 5s
       start_period: 60s
       retries: 5
+    ports:
+      - "${FHIR_VALIDATOR_PORT:-3500}:3500"
 
 volumes:
   postgres_dev_data:
   redis_dev_data:
+
+  fhir_validator_cache:

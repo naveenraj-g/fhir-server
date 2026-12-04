@@ -64,3 +64,7 @@ terminology_data/**
 .claude/settings.json
 
 .commandcode
+
+# Profiles the app writes for the FHIR validator container
+data/validator-profiles/
+

@@ -259,7 +259,9 @@ class _CoreMixin:
         if not canonical_url:
             raise BusinessRuleViolationError("structure_definition.url is required.")
 
-        errors = await check_profile_registers(candidate)
+        errors = await check_profile_registers(
+            candidate, parent=parent.structure_definition
+        )
         if errors:
             logger.warning(
                 "Candidate profile rejected by validator sidecar",
@@ -368,7 +370,9 @@ class _CoreMixin:
         else:
             candidate.setdefault("url", profile.canonical_url)
 
-        errors = await check_profile_registers(candidate)
+        errors = await check_profile_registers(
+            candidate, parent=parent.structure_definition
+        )
         if errors:
             raise FhirValidationError(errors)
 

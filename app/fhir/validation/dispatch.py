@@ -37,6 +37,7 @@ from app.fhir.validation.java_validator import (
     JavaValidatorUnavailable,
     ensure_profile_registered,
     validate_via_java,
+    warm_up,
 )
 from app.models.fhir_profile.enums import FhirProfileScopeLevel, FhirProfileStatus
 
@@ -239,6 +240,35 @@ async def register_configured_country_profiles() -> None:
             "total": total,
         },
     )
+    # Build the validator's engine now rather than on the first request.
+    await warm_up()
+
+
+async def _validator_down(
+    exc: JavaValidatorUnavailable, resource_type: str, fhir_resource: dict
+) -> list[dict]:
+    """The validator could not be used: validate with the native structural
+    check, or answer 503 when fallback_to_native is off."""
+    if not settings.fhir_validation.java_validator.fallback_to_native:
+        logger.error(
+            "FHIR validator unavailable and fallback_to_native is off",
+            extra={
+                "event": "fhir_validation.java_unavailable",
+                "resource_type": resource_type,
+                "reason": str(exc),
+            },
+        )
+        raise ValidatorUnavailableError(cause=exc) from exc
+    logger.warning(
+        "FHIR validator unavailable — validated with the native "
+        "structural validator only (no invariants, no country/org profile)",
+        extra={
+            "event": "fhir_validation.java_unavailable_fallback",
+            "resource_type": resource_type,
+            "reason": str(exc),
+        },
+    )
+    return validate_base_r4(resource_type, fhir_resource)
 
 
 async def validate_resource(
@@ -308,6 +338,23 @@ async def validate_resource(
                     "url"
                 ) or organization_profile_url(org_id, resource_type)
                 layer = _organization_layer(org_id)
+                # The organization profile derives from the country one, and
+                # the validator can only build it if both are loaded.
+                if country:
+                    country_definition = await _country_structure_definition(
+                        resource_type, country
+                    )
+                    if country_definition is not None:
+                        try:
+                            await ensure_profile_registered(
+                                resource_type,
+                                _country_layer(country),
+                                country_definition,
+                            )
+                        except JavaValidatorUnavailable as exc:
+                            return await _validator_down(
+                                exc, resource_type, fhir_resource
+                            )
 
         if structure_definition is None and country:
             structure_definition = await _country_structure_definition(
@@ -343,26 +390,7 @@ async def validate_resource(
             )
         except JavaValidatorUnavailable as exc:
             # Only a *system* failure lands here (unreachable/timeout/5xx).
-            # A resource the sidecar validated and rejected comes back as a
+            # A resource the validator validated and rejected comes back as a
             # normal error list above and never reaches this handler.
-            if not settings.fhir_validation.java_validator.fallback_to_native:
-                logger.error(
-                    "Java validator unavailable and fallback_to_native is off",
-                    extra={
-                        "event": "fhir_validation.java_unavailable",
-                        "resource_type": resource_type,
-                        "reason": str(exc),
-                    },
-                )
-                raise ValidatorUnavailableError(cause=exc) from exc
-            logger.warning(
-                "Java validator unavailable — validated with the native "
-                "structural validator only (no invariants, no country/org profile)",
-                extra={
-                    "event": "fhir_validation.java_unavailable_fallback",
-                    "resource_type": resource_type,
-                    "reason": str(exc),
-                },
-            )
-            return validate_base_r4(resource_type, fhir_resource)
+            return await _validator_down(exc, resource_type, fhir_resource)
     return validate_base_r4(resource_type, fhir_resource)

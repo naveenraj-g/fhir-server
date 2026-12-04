@@ -131,17 +131,23 @@ class RoutesConfig(BaseModel):
 
 
 class JavaValidatorConfig(BaseModel):
-    """Connection details for the stopgap HL7 Java FHIR validator sidecar
-    (docker/fhir-validator/) — see
-    docs/structure-definitions/12-three-layer-validation-architecture.md.
+    """Connection details for the HL7 FHIR validator sidecar
+    (docker/fhir-validator/): hapifhir/org.hl7.fhir.validator-wrapper, a REST
+    wrapper around HL7's own validator core. The config key keeps its old name
+    (`java_validator`) so existing deployments' settings and env vars still
+    apply; only the wrapper behind it changed.
+
     base_url defaults to the host-mapped port docker-compose.dev.yml exposes
     (the API runs on the host, the validator runs in Docker); override via
     FHIR_VALIDATION__JAVA_VALIDATOR__BASE_URL for docker-compose.yml/
     docker-compose.prod.yml, where it's reachable by service name
-    ("http://fhir-validator:4567") instead."""
+    ("http://fhir-validator:3500") instead."""
 
-    base_url: str = "http://localhost:4567"
-    timeout_seconds: float = 30.0
+    base_url: str = "http://localhost:3500"
+
+    # The first request on a cold engine takes 12-28 s (a published guide such
+    # as US Core 74 s), so this is far longer than a warm validation needs.
+    timeout_seconds: float = 120.0
 
     # Short, separate budget for just *reaching* the sidecar, so a dead or
     # unroutable host fails over quickly instead of eating the full
@@ -155,6 +161,31 @@ class JavaValidatorConfig(BaseModel):
     # false: a system error becomes a 503 instead.
     fallback_to_native: bool = True
 
+    # FHIR version the validator checks against (R4 only, see CLAUDE.md).
+    fhir_version: str = "4.0.1"
+
+    # The terminology server the validator asks to check codes. null turns
+    # code checking off (your own ValueSets/CodeSystems are still enforced,
+    # but SNOMED/LOINC/ICD codes are accepted unchecked). The public
+    # tx.fhir.org is not meant for production (no availability guarantee, it
+    # logs submitted codes): point this at your own FHIR terminology server
+    # there. It must speak the FHIR terminology API ($validate-code,
+    # $expand, $lookup) over the address given here.
+    tx_server: str | None = "http://tx.fhir.org/r4"
+
+    # true: a wrong display text for an otherwise valid code is a warning, not
+    # an error — so a client that sends "Dr" instead of the exact HL7 display
+    # is not rejected. false: it is rejected with a 422.
+    display_warnings: bool = True
+
+    # Where this app writes the country/organization StructureDefinitions it
+    # loads into the validator, and where the validator sees that same folder.
+    # They are one volume: a bind mount (./data/validator-profiles ->
+    # /profiles) when the API runs on the host, a shared named volume when
+    # both run in Docker (then both settings are /profiles).
+    profiles_dir: str = "data/validator-profiles"
+    validator_profiles_dir: str = "/profiles"
+
 
 class FhirValidationConfig(BaseModel):
     """Selects which engine validates a resource against base R4 (and, once
@@ -167,7 +198,7 @@ class FhirValidationConfig(BaseModel):
     This is the default so existing behavior/tests don't change underneath
     anyone.
 
-    "java_validator": delegates to the HL7 Java validator sidecar instead —
+    "java_validator": delegates to the HL7 validator sidecar (hapifhir/org.hl7.fhir.validator-wrapper) instead —
     slower (a network call per validation), but checks real invariants too.
     Swapping is this one field; no caller of app.fhir.validation needs to
     know which backend is active."""

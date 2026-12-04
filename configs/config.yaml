@@ -145,8 +145,8 @@ fhir_validation:
   # native | java_validator — see app/core/config.py's FhirValidationConfig
   # and docs/structure-definitions/12-three-layer-validation-architecture.md.
   # "native" is this project's own fhir.schema.json structural check
-  # (no invariants). "java_validator" delegates to the HL7 Java validator
-  # sidecar (docker/fhir-validator/) instead, which also enforces real
+  # (no invariants). "java_validator" delegates to the HL7 FHIR
+  # validator sidecar (docker/fhir-validator/) instead, which also enforces real
   # invariants (org-1/org-2/org-3) — opt in once that container is running.
   backend: java_validator
   # Global, deploy-time choice of which country-layer profile to apply on
@@ -169,13 +169,14 @@ fhir_validation:
   # sidecar, not what domain our own canonical URLs live under).
   canonical_base_url: https://fhir-server.dev
   java_validator:
-    # Host-mapped port from docker-compose.dev.yml (API runs on the host,
-    # validator runs in Docker). Override via
-    # FHIR_VALIDATION__JAVA_VALIDATOR__BASE_URL=http://fhir-validator:4567
-    # for the fully-containerized stacks, where it's reachable by service
-    # name on the shared network instead.
-    base_url: http://localhost:4567
-    timeout_seconds: 30
+    # HL7's validator wrapper (hapifhir/org.hl7.fhir.validator-wrapper) in
+    # Docker — see docker/fhir-validator/README.md. Host-mapped port from
+    # docker-compose.dev.yml (API on the host, validator in Docker). Override
+    # via FHIR_VALIDATION__JAVA_VALIDATOR__BASE_URL=http://fhir-validator:3500
+    # for the fully-containerized stacks, where it is reached by service name.
+    base_url: http://localhost:3500
+    # A cold engine takes 12-28 s to load; a warm validation is milliseconds.
+    timeout_seconds: 120
     # Budget for just reaching the sidecar — a dead host fails over after this
     # instead of waiting out timeout_seconds on every request.
     connect_timeout_seconds: 3
@@ -186,6 +187,19 @@ fhir_validation:
     # sidecar actually validated and rejected is a normal 422 — never a
     # fallback trigger.
     fallback_to_native: true
+    fhir_version: 4.0.1
+    # Terminology server the validator checks codes against. The public
+    # tx.fhir.org is NOT for production (no availability guarantee, logs the
+    # codes it is sent): use your own FHIR terminology server there. null
+    # turns code checking off (your own ValueSets are still enforced).
+    tx_server: http://tx.fhir.org/r4
+    # true: a wrong display text on a valid code is a warning, not a 422.
+    display_warnings: true
+    # Where the app writes country/organization profiles, and where the
+    # validator container sees the same folder (docker-compose.dev.yml bind
+    # mounts one onto the other).
+    profiles_dir: data/validator-profiles
+    validator_profiles_dir: /profiles
 
 terminology:
   # embedded | remote — see app/core/config.py's TerminologyConfig and
@@ -227,52 +241,52 @@ routes:
     # - condition
     # - consent
     # - detected_issue
-    - device
-    - substance
-    - provenance
-    - composition
-    - list_resource
-    - audit_event
+    # - device
+    # - substance
+    # - provenance
+    # - composition
+    # - list_resource
+    # - audit_event
     - coverage
-    - coverage_eligibility_request
-    - coverage_eligibility_response
-    - claim
-    - claim_response
-    - account
-    - charge_item
-    - charge_item_definition
-    - invoice
-    - insurance_plan
-    - explanation_of_benefit
-    - payment_notice
-    - payment_reconciliation
-    - imaging_study
-    - media
-    - device_request
-    - device_use_statement
-    - device_metric
-    - basic
-    - linkage
-    - contract
-    - document_manifest
-    - nutrition_order
-    - request_group
-    - supply_request
-    - supply_delivery
-    - adverse_event
-    - vision_prescription
-    - body_structure
-    - person
-    - organization_affiliation
-    - library
-    - research_study
-    - research_subject
-    - subscription
-    - message_header
+    # - coverage_eligibility_request
+    # - coverage_eligibility_response
+    # - claim
+    # - claim_response
+    # - account
+    # - charge_item
+    # - charge_item_definition
+    # - invoice
+    # - insurance_plan
+    # - explanation_of_benefit
+    # - payment_notice
+    # - payment_reconciliation
+    # - imaging_study
+    # - media
+    # - device_request
+    # - device_use_statement
+    # - device_metric
+    # - basic
+    # - linkage
+    # - contract
+    # - document_manifest
+    # - nutrition_order
+    # - request_group
+    # - supply_request
+    # - supply_delivery
+    # - adverse_event
+    # - vision_prescription
+    # - body_structure
+    # - person
+    # - organization_affiliation
+    # - library
+    # - research_study
+    # - research_subject
+    # - subscription
+    # - message_header
     # - diagnostic_report
-    # - document_reference
+    - document_reference
     # - encounter
-    # - endpoint
+    - endpoint
     # - episode_of_care
     # - flag
     # - group

@@ -1,10 +1,14 @@
-"""Java validator: which failures are "system errors" (fall back to native)
-and which are not."""
+"""HL7 validator sidecar: which failures are "system errors" (fall back to
+native) and which are not, how its answers map to our error shape, and how
+profiles reach it (a shared folder + one validator session per profile set)."""
+
+import json
 
 import httpx
 import pytest
 
 from app.core.config import settings
+from app.errors.fhir_codes import IssueType
 from app.errors.infrastructure import ValidatorUnavailableError
 from app.fhir.validation import dispatch, java_validator
 from app.fhir.validation.java_validator import JavaValidatorUnavailable
@@ -13,6 +17,11 @@ _DOC = {"resourceType": "Organization", "name": "X"}
 _NATIVE = [{"field": "native", "message": "from native"}]
 _JAVA_INVALID = [{"field": "name", "message": "java says no"}]
 _PROFILE = "http://hl7.org/fhir/StructureDefinition/Organization"
+
+
+def _outcome(*issues):
+    """The wrapper's /validate answer for one file."""
+    return {"outcomes": [{"fileInfo": {}, "issues": list(issues)}]}
 
 
 def _sidecar(monkeypatch, handler):
@@ -71,20 +80,99 @@ async def test_4xx_is_not_unavailable(monkeypatch):
 
 
 async def test_validation_errors_are_returned_not_raised(monkeypatch):
-    outcome = {
-        "resourceType": "OperationOutcome",
-        "issue": [
-            {
-                "severity": "error",
-                "code": "invariant",
-                "diagnostics": "org-1 failed",
-                "expression": ["Organization"],
-            }
-        ],
-    }
+    outcome = _outcome(
+        {"level": "ERROR", "type": "INVARIANT", "location": "Organization", "message": "org-1 failed"},
+        {"level": "WARNING", "type": "INFORMATIONAL", "location": "Organization", "message": "just a hint"},
+        {"level": "ERROR", "type": "CODEINVALID", "location": "Organization.type[0]", "message": "bad code"},
+        {"level": "FATAL", "type": "SOMETHINGNEW", "message": "odd"},
+    )
     _sidecar(monkeypatch, lambda request: httpx.Response(200, json=outcome))
     errors = await _validate()
-    assert errors and errors[0]["message"] == "org-1 failed"
+    assert [e["message"] for e in errors] == ["org-1 failed", "bad code", "odd"]
+    assert errors[0]["issue_type"] == IssueType.INVARIANT
+    assert errors[1]["field"] == "Organization.type[0]"
+    assert errors[1]["issue_type"] == IssueType.CODE_INVALID
+    # An issue type this project has no member for is left out, not an error,
+    # and a missing location is the root.
+    assert "issue_type" not in errors[2] and errors[2]["field"] == "(root)"
+
+
+async def test_server_error_with_live_validator_names_the_reason(monkeypatch):
+    """The wrapper answers a bad request (unknown profile, ...) with a bare 500
+    too: when it still answers /validator/version, say what it complained about."""
+
+    def handler(request):
+        if request.url.path == "/validator/version":
+            return httpx.Response(200, json={})
+        return httpx.Response(500, text="Unable to resolve profile")
+
+    _sidecar(monkeypatch, handler)
+    with pytest.raises(JavaValidatorUnavailable, match="Unable to resolve profile"):
+        await _validate()
+
+
+async def test_request_envelope_and_session_reuse(monkeypatch):
+    """The request names the profile, the FHIR version and the terminology
+    server, and the session id the validator issues is sent back on the next
+    request (it ignores an id it did not issue and rebuilds its engine)."""
+    monkeypatch.setattr(java_validator, "_sessions", {})
+    seen = []
+
+    def handler(request):
+        body = json.loads(request.content)
+        seen.append(body)
+        return httpx.Response(200, json={**_outcome(), "sessionId": "issued-by-validator"})
+
+    _sidecar(monkeypatch, handler)
+    await _validate()
+    await _validate()
+    first, second = seen
+    context = first["validationContext"]
+    assert context["profiles"] == [_PROFILE] and context["sv"] == "4.0.1"
+    assert "txServer" in context and "displayWarnings" in context
+    assert json.loads(first["filesToValidate"][0]["fileContent"]) == _DOC
+    assert "sessionId" not in first
+    assert second["sessionId"] == "issued-by-validator"
+
+
+async def test_profile_is_written_and_moves_the_session(monkeypatch, tmp_path):
+    """A registered profile becomes a file the validator is told to load; an
+    edit is a new file (the old one goes) and a different session key, which is
+    what makes the validator read it again."""
+    cfg = settings.fhir_validation.java_validator
+    monkeypatch.setattr(cfg, "profiles_dir", str(tmp_path))
+    monkeypatch.setattr(cfg, "validator_profiles_dir", "/profiles")
+    monkeypatch.setattr(java_validator, "_registered", {})
+    monkeypatch.setattr(java_validator, "_sessions", {})
+    sent = []
+
+    def handler(request):
+        sent.append(json.loads(request.content))
+        return httpx.Response(200, json={**_outcome(), "sessionId": "s"})
+
+    _sidecar(monkeypatch, handler)
+    sd = {"resourceType": "StructureDefinition", "url": "https://x.test/sd/org", "v": 1}
+    base_key = java_validator._session_id()
+    await java_validator.validate_via_java(
+        "Organization", _DOC, profile_url=sd["url"], layer="country_in", structure_definition=sd
+    )
+    (written,) = list(tmp_path.glob("*.json"))
+    assert json.loads(written.read_text()) == sd
+    assert sent[-1]["validationContext"]["igs"] == [f"/profiles/{written.name}"]
+    first_key = java_validator._session_id()
+    assert first_key != base_key
+
+    sd2 = {**sd, "v": 2}
+    await java_validator.ensure_profile_registered("Organization", "country_in", sd2)
+    (rewritten,) = list(tmp_path.glob("*.json"))
+    assert rewritten.name != written.name and json.loads(rewritten.read_text()) == sd2
+    assert java_validator._session_id() not in (base_key, first_key)
+
+    # A base R4 profile is built into the validator: nothing is written.
+    await java_validator.ensure_profile_registered(
+        "Organization", "base", {"url": _PROFILE}
+    )
+    assert len(list(tmp_path.glob("*.json"))) == 1
 
 
 # -- dispatch.validate_resource --------------------------------------------------

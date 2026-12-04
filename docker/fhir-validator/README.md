@@ -1,60 +1,53 @@
-# FHIR Validator sidecar
+# FHIR validator sidecar
 
-A Docker build of [`inferno-framework/fhir-validator-wrapper`](https://github.com/inferno-framework/fhir-validator-wrapper)
-(pinned to `v2.3.6`) — a REST wrapper around the official HL7 Java FHIR validator.
+[`hapifhir/org.hl7.fhir.validator-wrapper`](https://github.com/hapifhir/org.hl7.fhir.validator-wrapper) —
+a REST wrapper around HL7's own validator core, run from the published image
+`markiantorno/validator-wrapper` (pinned to a version and a digest in the compose files; bump both together).
+It replaced the older `inferno-framework/fhir-validator-wrapper`, which asked `tx.fhir.org` in a request style that
+server now refuses (every coded field failed with *"the parameter 'cache-id' is no longer supported"*).
+The analysis behind the move is in [`docs/fhir-validator-migration-report.md`](../../docs/fhir-validator-migration-report.md).
 
-## Why this exists
-
-A stopgap for structural/profile/invariant validation against real `StructureDefinition`
-documents — base R4, and eventually this project's own country/organization profile layers —
-until this project's own validation engine is built. See
-[`docs/architecture/fhir-profiling-and-extensibility-strategy.md`](../../docs/architecture/fhir-profiling-and-extensibility-strategy.md)
-and
-[`docs/structure-definitions/12-three-layer-validation-architecture.md`](../../docs/structure-definitions/12-three-layer-validation-architecture.md).
-
-The intended usage pattern: this project's own `fhir_profile` DB table (design: that
-architecture document's §3) stays the single source of truth for every profile layer. A thin
-Python client converts a resolved profile row into true `StructureDefinition` JSON and `POST`s
-it to this container's `/profiles` endpoint; validating an instance means `POST /validate?profile=<url>`.
-When the project's own engine is ready, only that thin client gets replaced — the DB table and
-the StructureDefinition-shaped data it holds don't change.
+There is nothing to build: this folder only holds `presets.json` (an empty preset list, so the container does not
+preload several engines and fill its memory) and this note.
 
 ## Running it
 
-Via the dev compose stack (recommended for local work):
-
 ```
-docker compose -f docker-compose.dev.yml up -d fhir-validator
-```
-
-Or standalone:
-
-```
-docker build -t fhir-validator-wrapper docker/fhir-validator
-docker run -p 4567:4567 fhir-validator-wrapper
+docker compose -f docker-compose.dev.yml up -d fhir-validator     # API on the host, validator on :3500
+curl http://localhost:3500/validator/version
 ```
 
-Confirm it's up:
+In `docker-compose.yml` / `docker-compose.prod.yml` the API reaches it by service name
+(`FHIR_VALIDATION__JAVA_VALIDATOR__BASE_URL=http://fhir-validator:3500`, already set there).
 
-```
-curl http://localhost:4567/version
-```
+## How the app uses it (`app/fhir/validation/java_validator.py`)
 
-## Key endpoints
+* `POST /validate` with a JSON envelope: the resource, the profile URL, the FHIR version, the terminology server and
+  the profile files to load. The answer is `outcomes[].issues[]`; `ERROR` / `FATAL` become the app's errors (a 422),
+  warnings are logged.
+* **There is no "register a profile" endpoint.** Country and organization StructureDefinitions are written by the app
+  to `fhir_validation.java_validator.profiles_dir` (a folder shared with the container as `/profiles`) and named in
+  the request. The validator reads them only when it builds an engine, so the app keeps one engine per *set* of
+  profiles: an edited or newly activated profile is a new file and a new session. The validator issues the session id;
+  the app sends back the one it was given. A restarted validator just answers with a new id.
+* One engine holds base R4, the country profile and every organization profile (about 1 GiB). The first request after a
+  change takes 4-13 s; after that a validation takes about 50 ms.
+* A bad request (unknown profile, unreachable terminology server) and a crash are both HTTP 500. The app asks
+  `/validator/version`: if it answers, the 500's text is logged as `fhir_validation.validator_rejected_request`.
+  Either way it is a *system* failure, so `fallback_to_native` decides between the weaker native check and a 503.
 
-| Method | Path | Purpose |
+## Settings that matter
+
+| Setting | Where | Why |
 |---|---|---|
-| `GET` | `/version` | Wrapper + validator version — use this to confirm the container is ready. |
-| `POST` | `/profiles` | Register a `StructureDefinition` (JSON body) — base/country/org layer. |
-| `GET` | `/profiles` | List every registered profile URL. |
-| `POST` | `/validate?profile=<url>` | Validate a resource (JSON body) against a registered profile. |
-| `POST` | `/evaluate?path=<FHIRPath>` | Evaluate a FHIRPath expression against a resource (JSON body) — usable for `org-1`/`org-2`/`org-3` and any custom invariant. |
+| `mem_limit: 4g` | compose | The JVM takes 79 % of the container's memory; without a limit it takes the host's. |
+| `VALIDATION_SERVICE_PRESETS_FILE_PATH` | compose | Points at `presets.json` (`[]`): no preloaded engines. |
+| `SESSION_CACHE_SIZE=4` | compose | Engines kept warm. **Do not set `SESSION_CACHE_DURATION=-1`**: in 1.0.86 it rebuilds the engine on every request (about 3 s each). |
+| `fhir_validator_cache` volume on `/home/ktor/.fhir` | compose | Downloaded HL7 packages; the first start with no internet fails without them. |
+| `tx_server` | `configs/config.yaml` | Where codes are checked. `http://tx.fhir.org/r4` is **not for production**; use your own FHIR terminology server (it must speak `$validate-code` / `$expand` / `$lookup`), or `null` to leave external codes unchecked. |
+| `display_warnings` | `configs/config.yaml` | `true`: a wrong display text on a valid code is a warning, not a 422. |
 
-Full reference: [upstream `rest-api.md`](https://github.com/inferno-framework/fhir-validator-wrapper/blob/main/rest-api.md).
+## Not checked yet
 
-## Open item
-
-Whether `POST /profiles` registrations survive a container restart (they're almost certainly
-held in the running JVM's in-memory validator context, not persisted to disk) hasn't been
-confirmed yet — assume they don't, and re-register from this project's `fhir_profile` table on
-every container startup once that wiring exists.
+Using this project's own `/api/v1/terminology` routes as `tx_server` (the validator expects the FHIR terminology API),
+and organization profiles derived from a published guide (US Core, ABDM). See section 14 of the migration report.

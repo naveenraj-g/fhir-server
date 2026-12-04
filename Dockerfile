@@ -36,6 +36,12 @@ COPY --chown=appuser:appgroup entrypoint.sh ./
 COPY --chown=appuser:appgroup seed-all.sh ./
 RUN chmod +x ./entrypoint.sh ./seed-all.sh
 
+# Folder the app writes country/organization StructureDefinitions to for the
+# FHIR validator container (a volume shared with it, see docker-compose.yml).
+# Created here, owned by appuser, so a fresh named volume mounted on it is
+# writable by the non-root user below.
+RUN mkdir -p /profiles && chown appuser:appgroup /profiles
+
 USER appuser
 
 # Activate venv
