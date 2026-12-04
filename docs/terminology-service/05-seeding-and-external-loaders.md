@@ -33,10 +33,13 @@ async with loader_cls(db_url) as loader:
 
 Invoked via `just terminology-<source>` recipes (see "justfile recipes"
 below) or `just terminology-all`, which chains
-`terminology-fhir-r4 → terminology-icd10cm → terminology-rxnorm →
-terminology-loinc → terminology-snomed → terminology-seed-bindings-r4` — in
-that order, because the field-binding seed (last) depends on the ValueSets
-the fhir-r4 load (first) creates.
+`terminology-fhir-r4-codesystems → terminology-icd10cm → terminology-rxnorm →
+terminology-loinc → terminology-snomed → terminology-snomed-icd10cm-map →
+terminology-fhir-r4-valuesets → terminology-seed-bindings-r4` — in that order:
+a ValueSet's explicit code lists (e.g. `DocumentReference.type`, LOINC codes)
+only link to concepts that already exist, so the ValueSets load after every
+big code system, and the field-binding seed (last) depends on the ValueSets.
+`seed-all.sh` (the production seeder) follows the same order.
 
 ## `app/terminology/import_/base.py` — `BaseLoader` (137 lines)
 
@@ -278,10 +281,10 @@ terminology-rxnorm FILE=...           # ~100k drugs, ~3 min
 terminology-loinc FILE=...            # ~100k codes, ~3 min
 terminology-snomed DIR=...            # ~350k concepts + IS-A hierarchy, ~15 min
 terminology-snomed-icd10cm-map FILE=... # requires terminology-snomed + terminology-icd10cm first, ~147k mappings
-terminology-fhir-r4                   # v3-codesystems -> v2-tables -> valuesets, load order matters
+terminology-fhir-r4                   # = terminology-fhir-r4-codesystems (v3, v2) + terminology-fhir-r4-valuesets; run the latter AFTER the big systems
 terminology-seed-bindings             # hand-curated; run after terminology-fhir-r4
 terminology-seed-bindings-r4          # "preferred over manual seed"; requires profiles-resources.json + profiles-types.json
-terminology-all: terminology-fhir-r4 terminology-icd10cm terminology-rxnorm terminology-loinc terminology-snomed terminology-snomed-icd10cm-map terminology-seed-bindings-r4
+terminology-all: terminology-fhir-r4-codesystems terminology-icd10cm terminology-rxnorm terminology-loinc terminology-snomed terminology-snomed-icd10cm-map terminology-fhir-r4-valuesets terminology-seed-bindings-r4
 ```
 
 `terminology-fhir-r4` itself is three sequential CLI invocations, order

@@ -15,20 +15,22 @@ python -m app.terminology.import_.cli --source fhir-r4 --file "$DATA/v3-codesyst
 echo "[2/8] FHIR R4 — v2-tables..."
 python -m app.terminology.import_.cli --source fhir-r4 --file "$DATA/v2-tables.json"
 
-echo "[3/8] FHIR R4 — valuesets..."
-python -m app.terminology.import_.cli --source fhir-r4 --file "$DATA/valuesets.json"
-
-echo "[4/8] ICD-10-CM..."
+echo "[3/8] ICD-10-CM..."
 python -m app.terminology.import_.cli --source icd10cm --file "$DATA/icd10cm_codes_2026.txt"
 
-echo "[5/8] RxNorm..."
+echo "[4/8] RxNorm..."
 python -m app.terminology.import_.cli --source rxnorm --file "$DATA/rrf/RXNCONSO.RRF"
 
-echo "[6/8] LOINC..."
+echo "[5/8] LOINC..."
 python -m app.terminology.import_.cli --source loinc --file "$DATA/LoincTableCore.csv"
 
-echo "[7/8] SNOMED CT..."
+echo "[6/8] SNOMED CT..."
 python -m app.terminology.import_.cli --source snomed --dir "$DATA/SnomedCT_USEdition/Snapshot/Terminology"
+
+# ValueSets MUST load after every code system they list codes from: explicit code lists
+# (e.g. DocumentReference.type = LOINC) only link to concepts that already exist.
+echo "[7/8] FHIR R4 — valuesets..."
+python -m app.terminology.import_.cli --source fhir-r4 --file "$DATA/valuesets.json"
 
 echo "[8/8] FHIR R4 field bindings..."
 python -m app.terminology.seed_field_bindings_r4 "$DATA/profiles-resources.json" "$DATA/profiles-types.json"

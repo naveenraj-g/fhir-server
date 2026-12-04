@@ -61,9 +61,21 @@ terminology-snomed-icd10cm-map FILE="terminology_data/SNOMED_CT_to_ICD-10-CM_Res
 #   1. v3-codesystems — loads http://terminology.hl7.org/ CodeSystems
 #   2. v2-tables      — loads HL7 v2 CodeSystems (e.g. v2-0131 for patient-contactrelationship)
 #   3. valuesets      — references both v3 and v2 systems in compose.include
-terminology-fhir-r4:
+#
+# A ValueSet's explicit code lists (e.g. DocumentReference.type = LOINC codes) are linked to
+# concepts that ALREADY EXIST when valuesets.json loads, so the ValueSets must load AFTER
+# LOINC / SNOMED / RxNorm / ICD-10-CM. Hence the split below: terminology-all loads the small
+# HL7 code systems first and the ValueSets last. Running terminology-fhir-r4 alone is fine
+# once the big systems are loaded (and re-running it later re-links any missed codes).
+terminology-fhir-r4: terminology-fhir-r4-codesystems terminology-fhir-r4-valuesets
+
+# HL7 v3 and v2 CodeSystems — no dependency on the big terminologies
+terminology-fhir-r4-codesystems:
     uv run python -m app.terminology.import_.cli --source fhir-r4 --file terminology_data/v3-codesystems.json
     uv run python -m app.terminology.import_.cli --source fhir-r4 --file terminology_data/v2-tables.json
+
+# HL7 ValueSets — load AFTER every code system they list codes from (see above)
+terminology-fhir-r4-valuesets:
     uv run python -m app.terminology.import_.cli --source fhir-r4 --file terminology_data/valuesets.json
 
 # Seed FHIR R4 field bindings — maps resource.field → ValueSet (run after terminology-fhir-r4)
@@ -76,7 +88,8 @@ terminology-seed-bindings-r4:
     uv run python -m app.terminology.seed_field_bindings_r4
 
 # Load all terminologies in order (each is idempotent — safe to re-run)
-terminology-all: terminology-fhir-r4 terminology-icd10cm terminology-rxnorm terminology-loinc terminology-snomed terminology-snomed-icd10cm-map terminology-seed-bindings-r4
+# Order matters: the ValueSets (and then the field bindings that point at them) go LAST.
+terminology-all: terminology-fhir-r4-codesystems terminology-icd10cm terminology-rxnorm terminology-loinc terminology-snomed terminology-snomed-icd10cm-map terminology-fhir-r4-valuesets terminology-seed-bindings-r4
 
 # ── FHIR Profiles ─────────────────────────────────────────────────────────────
 # Seeds scripts/data/profiling/ (see its README) into the fhir_profile table —
