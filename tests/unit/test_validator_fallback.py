@@ -244,3 +244,30 @@ async def test_master_switch_off_skips_everything(monkeypatch, java_backend):
 async def test_native_backend_unaffected(monkeypatch, java_backend):
     monkeypatch.setattr(java_backend, "backend", "native")
     assert await dispatch.validate_resource("Organization", _DOC) == _NATIVE
+
+
+def test_validate_resource_strips_server_managed_elements(monkeypatch):
+    """A patch is merged onto the served form, whose meta.extension is the
+    server's own bookkeeping; the validator must never see it."""
+    import asyncio
+
+    from app.core.config import settings
+    from app.fhir.validation import dispatch
+
+    seen = {}
+
+    def fake_base(resource_type, resource):
+        seen.update(resource)
+        return []
+
+    monkeypatch.setattr(settings.fhir_validation, "enabled", True)
+    monkeypatch.setattr(settings.fhir_validation, "backend", "native")
+    monkeypatch.setattr(dispatch, "validate_base_r4", fake_base)
+    served = {
+        "resourceType": "Location",
+        "id": "230001",
+        "meta": {"extension": [{"url": "https://fhir-server.dev/x/org-id"}]},
+        "name": "A",
+    }
+    asyncio.run(dispatch.validate_resource("Location", served))
+    assert seen == {"resourceType": "Location", "name": "A"}

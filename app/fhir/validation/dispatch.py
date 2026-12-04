@@ -31,6 +31,7 @@ from fastapi.encoders import jsonable_encoder
 from app.core.config import settings
 from app.core.logging import get_logger
 from app.errors.infrastructure import ValidatorUnavailableError
+from app.fhir.input_payload import strip_server_managed
 from app.fhir.profile_urls import country_profile_url, organization_profile_url
 from app.fhir.validation.base_r4 import validate_base_r4
 from app.fhir.validation.java_validator import (
@@ -321,7 +322,10 @@ async def validate_resource(
     if not settings.fhir_validation.enabled:
         return []
 
-    fhir_resource = jsonable_encoder(fhir_resource)
+    # Same server-managed elements a create body is stripped of (id, meta):
+    # a patch is merged onto the served form, whose meta.extension holds the
+    # server's own org-id / created-by / ... that no validator knows.
+    fhir_resource = strip_server_managed(jsonable_encoder(fhir_resource))
 
     if settings.fhir_validation.backend == "java_validator":
         country = settings.fhir_validation.country

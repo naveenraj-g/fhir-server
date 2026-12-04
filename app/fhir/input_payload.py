@@ -42,6 +42,21 @@ def _prune(value: Any) -> Any:
     return value
 
 
+def strip_server_managed(resource: dict) -> dict:
+    """`resource` without the elements the server owns (`id`, `meta`).
+
+    A stored record is served with `meta.extension` carrying the server's own
+    bookkeeping (org-id, created-by, ...), which no validator knows. A create
+    body never has it (fhir_create_document drops it), but a patch is merged
+    onto the served form, so validate_resource() applies this to every
+    resource it checks. `resourceType` stays: the validator needs it."""
+    return {
+        k: v
+        for k, v in resource.items()
+        if k == "resourceType" or k not in _SERVER_MANAGED
+    }
+
+
 def fhir_create_document(body: dict, resource_type: str) -> dict:
     """The full FHIR resource a CREATE body represents, ready for
     app.fhir.validation.validate_resource()."""
