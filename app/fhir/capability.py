@@ -6,10 +6,9 @@ What a resource declares comes from its `SearchRegistry` (the same one that
 drives parsing, SQL and the OpenAPI parameter list), so the statement can't
 drift from what search actually accepts.
 
-Only resources whose search runs on `app.fhir.search` are listed in detail
-(`SEARCH_REGISTRIES` below). To add a resource: give it a registry factory and
-add one line here. Resources still on the old per-resource list filters are
-not listed at all; the statement says so in `rest.documentation`.
+All 94 resources run on `app.fhir.search` and are listed (`SEARCH_REGISTRIES`
+below), each when it is in `routes.enabled`. To add a resource: give it a
+registry factory and add one line here.
 """
 
 from __future__ import annotations
@@ -325,9 +324,8 @@ def build_capability_statement(base_url: str) -> dict:
                     + _RESULT_PARAMS
                     % (settings.pagination.default_limit, settings.pagination.max_limit)
                     + ". Unknown search parameters are ignored and reported in the Bundle "
-                    "(400 with `Prefer: handling=strict`). Only the resources listed here are "
-                    "described: resources not listed still use older, non-FHIR-search list "
-                    "filters and are not covered by this statement."
+                    "(400 with `Prefer: handling=strict`). Every resource this server has "
+                    "enabled is listed, with all of its search parameters."
                 ),
                 "resource": resources,
             }
