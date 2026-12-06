@@ -12,16 +12,21 @@ version: "3.9"
 
 services:
   api:
-    image: ghcr.io/naveenraj-g/fhir-server-v1:latest
+    image: ghcr.io/naveenraj-g/hms-server:latest
     container_name: fhir-server
-    ports:
-      - "8000:8000"
+    # No published port: fhir-server is reached only inside this stack, by the
+    # GraphQL gateway (fhir-gql) at http://api:8000. To reach it from the VPS
+    # itself for a one-off check, use `docker compose exec` or add
+    #   ports: ["127.0.0.1:8000:8000"]
+    # (loopback only). Never publish it on a public interface.
     env_file:
       - .env
     environment:
       # The validator is reached by service name on the shared network, and
       # the profiles this app writes are the volume the validator reads.
       FHIR_VALIDATION__JAVA_VALIDATOR__BASE_URL: http://fhir-validator:3500
+      # Serve every resource (the image's config.yaml lists only a subset).
+      ROUTES__ENABLED: '["all"]'
       FHIR_VALIDATION__JAVA_VALIDATOR__PROFILES_DIR: /profiles
     volumes:
       - validator_profiles:/profiles
@@ -92,8 +97,9 @@ services:
     container_name: fhir-validator
     restart: unless-stopped
     # The JVM takes 79% of the container's memory, so a limit is required;
-    # one base R4 engine is about 1 GiB, a published guide on top 2.4-2.7 GiB.
-    mem_limit: 4g
+    # one base R4 engine is about 1 GiB. 2 GiB holds the one engine in use plus
+    # one being rebuilt after a profile change.
+    mem_limit: 2g
     depends_on:
       api:
         condition: service_started
@@ -101,13 +107,14 @@ services:
       # Our own (empty) preset list replaces the built-in one, which would
       # preload several engines and fill the memory limit by itself.
       VALIDATION_SERVICE_PRESETS_FILE_PATH: /config/presets.json
-      # Engines kept warm (about 1 GiB each): the one in use, one being built
-      # after a profile change, and one for checking a candidate profile. A
+      # Engines kept warm (about 1 GiB each): the one in use and one being
+      # built after a profile change (a third, for checking a candidate
+      # profile, is rebuilt on demand). A
       # session idle for the default 60 minutes is dropped and simply rebuilt
       # by the next request, which always carries its whole context. (Do not
       # set SESSION_CACHE_DURATION=-1: with 1.0.86 it rebuilds the engine on
       # every request, about 3 s each.)
-      SESSION_CACHE_SIZE: "4"
+      SESSION_CACHE_SIZE: "2"
     volumes:
       - ./docker/fhir-validator/presets.json:/config/presets.json:ro
       # Downloaded packages (HL7 definitions, guides): without this the first
@@ -123,6 +130,45 @@ services:
     networks:
       - fhir-net
 
+  # ── GraphQL gateway (fhir-gql) ───────────────────────────────────────────────
+  # The only service published to the outside. It validates the caller's JWT
+  # against the IAM, then calls fhir-server over the internal network, passing
+  # the same bearer token through. Postgres, Redis, fhir-server and the
+  # validator are not reachable from outside the stack.
+  fhir-gql:
+    image: ghcr.io/naveenraj-g/hms-gql:latest
+    container_name: fhir-gql
+    pull_policy: always
+    ports:
+      # Host port is GQL_PORT (default 8085): 8080 is taken on the VPS.
+      - "${GQL_PORT:-8085}:8000"
+    environment:
+      ENVIRONMENT: production
+      # BetterAuth / IAM: the gateway must be able to reach this URL itself.
+      IAM_JWKS_URL: ${IAM_JWKS_URL:?IAM_JWKS_URL must be set}
+      IAM_ISSUER: ${IAM_ISSUER:?IAM_ISSUER must be set}
+      # Backends, by service name on the shared network.
+      CONNECTORS__INTERNAL__BASE_URL: http://api:8000/api/fhir/v1
+      TERMINOLOGY_SERVER_URL: http://api:8000/api/v1/terminology
+      # The stack's own Redis, database 1 (fhir-server uses 0).
+      REDIS_URL: redis://redis:6379/1
+      # Every resource fhir-server serves (see RoutesConfig in fhir-gql).
+      ROUTES__ENABLED: '["all"]'
+      # The browser origins allowed to call the gateway, as a JSON list, e.g.
+      # GQL_CORS_ORIGINS='["https://app.example.com"]'
+      CORS__ENABLED: "true"
+      CORS__ALLOW_ORIGINS: ${GQL_CORS_ORIGINS:?GQL_CORS_ORIGINS must be set, e.g. ["https://app.example.com"]}
+      # Swagger/ReDoc off by default on a public gateway.
+      APP__DOCS_ENABLED: ${GQL_DOCS_ENABLED:-false}
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - fhir-net
+
   # ── One-time terminology seeder ───────────────────────────────────────────────
   # Run once after first deploy (or after a db-reset) to load all terminology data.
   #
@@ -135,7 +181,7 @@ services:
   # All imports are idempotent — safe to re-run.
 
   fhir-seeder:
-    image: ghcr.io/naveenraj-g/fhir-server-v1:latest
+    image: ghcr.io/naveenraj-g/hms-server:latest
     pull_policy: always
     container_name: fhir-seeder
     env_file: .env

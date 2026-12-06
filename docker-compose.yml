@@ -3,7 +3,7 @@ version: "3.9"
 services:
   api:
     build: .
-    # image: ghcr.io/naveenraj-g/fhir-server:latest  # use pre-built image instead
+    # image: ghcr.io/naveenraj-g/hms-server:latest  # use pre-built image instead
     container_name: fhir-server
     ports:
       - "8000:8000"
@@ -14,6 +14,8 @@ services:
       # the profiles this app writes are the volume the validator reads.
       FHIR_VALIDATION__JAVA_VALIDATOR__BASE_URL: http://fhir-validator:3500
       FHIR_VALIDATION__JAVA_VALIDATOR__PROFILES_DIR: /profiles
+      # Serve every resource (the image's config.yaml lists only a subset).
+      ROUTES__ENABLED: '["all"]'
     volumes:
       - validator_profiles:/profiles
     restart: unless-stopped

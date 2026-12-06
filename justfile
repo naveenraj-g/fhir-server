@@ -111,7 +111,7 @@ fhir-profile-seed-all: fhir-profile-seed-base fhir-profile-seed-country
 
 # ── VPS / Production ──────────────────────────────────────────────────────────
 
-IMAGE := "ghcr.io/naveenraj-g/fhir-server-v1"
+IMAGE := "ghcr.io/naveenraj-g/hms-server"
 TAG   := "latest"
 
 # Authenticate with ghcr.io (run once per machine — requires GITHUB_TOKEN env var)

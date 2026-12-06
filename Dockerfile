@@ -27,6 +27,13 @@ COPY --from=builder --chown=appuser:appgroup /app/.venv /app/.venv
 # Copy application source
 COPY --chown=appuser:appgroup app ./app
 
+# Checked-in application config (configs/config.yaml, configs/cache.yaml). It is
+# read from the working directory at startup; without it the app runs on code
+# defaults only (no resource routes enabled, native validator). Secrets are not
+# in it: they arrive as environment variables. Any value can be overridden per
+# deployment with an env var such as ROUTES__ENABLED or APP__DOCS_ENABLED.
+COPY --chown=appuser:appgroup configs ./configs
+
 # Alembic migrations — baked in so the container can apply schema on first boot
 COPY --chown=appuser:appgroup alembic.ini ./
 COPY --chown=appuser:appgroup migrations ./migrations

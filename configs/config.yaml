@@ -125,8 +125,8 @@ rate_limit:
   # redis | memory — only takes effect while redis.enabled above is true;
   # forced to "memory" otherwise.
   backend: redis
-  read_limit: 100
-  write_limit: 20
+  read_limit: 200
+  write_limit: 40
   window_seconds: 60
 
 pagination:
@@ -231,100 +231,100 @@ routes:
   # (it manages real FHIR StructureDefinition documents), so it lives at
   # /api/fhir/v1/fhir-profiles, not its own prefix.
   enabled:
-    # - activity_definition
-    # - allergy_intolerance
-    # - appointment
-    # - appointment_response
-    # - care_plan
-    # - care_team
-    # - clinical_impression
-    # - condition
-    # - consent
-    # - detected_issue
-    # - device
-    # - substance
-    # - provenance
-    # - composition
-    # - list_resource
-    # - audit_event
+    - activity_definition
+    - allergy_intolerance
+    - appointment
+    - appointment_response
+    - care_plan
+    - care_team
+    - clinical_impression
+    - condition
+    - consent
+    - detected_issue
+    - device
+    - substance
+    - provenance
+    - composition
+    - list_resource
+    - audit_event
     - coverage
-    # - coverage_eligibility_request
-    # - coverage_eligibility_response
-    # - claim
-    # - claim_response
-    # - account
-    # - charge_item
-    # - charge_item_definition
-    # - invoice
-    # - insurance_plan
-    # - explanation_of_benefit
-    # - payment_notice
-    # - payment_reconciliation
-    # - imaging_study
-    # - media
-    # - device_request
-    # - device_use_statement
-    # - device_metric
-    # - basic
-    # - linkage
-    # - contract
-    # - document_manifest
-    # - nutrition_order
-    # - request_group
-    # - supply_request
-    # - supply_delivery
-    # - adverse_event
-    # - vision_prescription
-    # - body_structure
-    # - person
-    # - organization_affiliation
-    # - library
-    # - research_study
-    # - research_subject
-    # - subscription
-    # - message_header
-    # - diagnostic_report
+    - coverage_eligibility_request
+    - coverage_eligibility_response
+    - claim
+    - claim_response
+    - account
+    - charge_item
+    - charge_item_definition
+    - invoice
+    - insurance_plan
+    - explanation_of_benefit
+    - payment_notice
+    - payment_reconciliation
+    - imaging_study
+    - media
+    - device_request
+    - device_use_statement
+    - device_metric
+    - basic
+    - linkage
+    - contract
+    - document_manifest
+    - nutrition_order
+    - request_group
+    - supply_request
+    - supply_delivery
+    - adverse_event
+    - vision_prescription
+    - body_structure
+    - person
+    - organization_affiliation
+    - library
+    - research_study
+    - research_subject
+    - subscription
+    - message_header
+    - diagnostic_report
     - document_reference
-    # - encounter
+    - encounter
     - endpoint
-    # - episode_of_care
-    # - flag
-    # - group
-    # - immunization
-    # - immunization_evaluation
-    # - immunization_recommendation
+    - episode_of_care
+    - flag
+    - group
+    - immunization
+    - immunization_evaluation
+    - immunization_recommendation
     - organization
     - location
-    # - measure
-    # - measure_report
-    # - medication
-    # - medication_administration
-    # - medication_dispense
-    # - medication_knowledge
-    # - medication_request
-    # - medication_statement
-    # - observation
-    # - observation_definition
+    - measure
+    - measure_report
+    - medication
+    - medication_administration
+    - medication_dispense
+    - medication_knowledge
+    - medication_request
+    - medication_statement
+    - observation
+    - observation_definition
     - healthcare_service
     - patient
-    # - plan_definition
+    - plan_definition
     - practitioner
     - practitioner_role
-    # - procedure
-    # - questionnaire
-    # - questionnaire_response
-    # - related_person
-    # - risk_assessment
+    - procedure
+    - questionnaire
+    - questionnaire_response
+    - related_person
+    - risk_assessment
     - schedule
-    # - service_request
+    - service_request
     - slot
-    # - specimen
-    # - specimen_definition
-    # - task
-    # - goal
-    # - communication
-    # - communication_request
-    # - family_member_history
+    - specimen
+    - specimen_definition
+    - task
+    - goal
+    - communication
+    - communication_request
+    - family_member_history
     - terminology
     - fhir_profile
     - fhir_validate

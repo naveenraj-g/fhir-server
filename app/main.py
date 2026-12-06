@@ -128,6 +128,13 @@ def mount_routers(app: FastAPI) -> None:
     Swagger UI — the same config that decides what's mounted now decides
     what's documented."""
     enabled_routes = set(settings.routes.enabled)
+    if "all" in enabled_routes:
+        # `routes.enabled: [all]` (or ROUTES__ENABLED='["all"]') mounts every
+        # router there is, so a deployment need not list ~95 names and cannot
+        # fall behind when a resource is added.
+        enabled_routes = set(discover_routers()) | {
+            name for name, _, _ in _OWN_PREFIX_ROUTERS
+        }
     api_router = APIRouter()
     active_tags = set(_ALWAYS_ON_TAGS)
     for name, router in discover_routers().items():
