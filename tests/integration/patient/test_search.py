@@ -328,11 +328,13 @@ async def test_identifier(client, world):
 
 
 async def test_identifier_text_of_type_not_and_missing(client, world):
-    assert await _keys(client, world, **{"identifier:text": "Medical"}) == {"a"}
+    assert await _keys(client, world, **{"identifier:text": "Medical"}) == ALL
     ofty = "http://terminology.hl7.org/CodeSystem/v2-0203|MR|MRN-A"
     assert await _keys(client, world, **{"identifier:of-type": ofty}) == {"a"}
     assert await _keys(client, world, **{"identifier:not": "MRN-A"}) == ALL - {"a"}
-    assert await _keys(client, world, **{"identifier:missing": "true"}) == {"c", "bare"}
+    # Every patient gets a default MRN, so none is without an identifier.
+    assert await _keys(client, world, **{"identifier:missing": "true"}) == set()
+    assert await _keys(client, world, **{"identifier:missing": "false"}) == ALL
 
 
 # ── telecom / phone / email ──────────────────────────────────────────────────

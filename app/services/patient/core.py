@@ -5,6 +5,7 @@ from app.errors.domain import BusinessRuleViolationError, NotFoundError
 from app.errors.validation import FhirValidationError
 from app.fhir.datatypes import merge_patch_fragment
 from app.fhir.input_payload import fhir_create_document, fhir_patch_fragment
+from app.fhir.mrn import with_default_mrn
 from app.fhir.mappers.patient import to_fhir_patient
 from app.fhir.search import SearchContext, SearchRequest, parse_search
 from app.fhir.validation import validate_resource
@@ -117,7 +118,9 @@ class _CoreMixin:
         # The body is already a FHIR Patient — validate it as sent,
         # then store exactly that document.
         document = fhir_create_document(self._raw(payload, body), "Patient")
-        await self._validate_base_r4(document, org_id)
+        # Validate the document as it will be stored, default MRN included
+        # (the repository adds it with the real id once that is allocated).
+        await self._validate_base_r4(with_default_mrn(document, "0"), org_id)
         if link_user_id:
             other = await self.repository.get_by_user_id_in_org(link_user_id, org_id)
             if other:

@@ -66,7 +66,7 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 | 6 | PractitionerRole | `/practitioner-roles` | 13 | 140000 | `e2b7d4f9a035` | `0015133` | First Period (`date`) search |
 | 7 | Schedule | `/schedules` | 7 | 200000 | `f3c8e5a1b947` | `ccd1b17` | First multi-target reference (`actor`) |
 | 8 | Slot | `/slots` | 8 | 220000 | `g4d9f6b2c058` | `ccd1b17` | `schedule` chains into Schedule |
-| 9 | Patient | `/patients` | 23 | 10000 | `h5e0a7c3d169` | `8d505e3` | `user_id` link, `/me`, `?link_me=true`; partial-date ranges |
+| 9 | Patient | `/patients` | 23 | 10000 | `h5e0a7c3d169` | `8d505e3` | `user_id` link, `/me`, `?link_me=true`; partial-date ranges; new records get a default MRN identifier (type MR, value = the public id) unless the client sent an MR one (`app/fhir/mrn.py`) |
 | 10 | Appointment | `/appointments` | 17 | 40000 | `i6f1b8d4e27a` | `0c99fb8` | Participant table; multi-target `actor` |
 | 11 | AppointmentResponse | `/appointment-responses` | 7 | 370000 | `j7a2c9e5f381` | `365a394` | |
 | 12 | Encounter | `/encounters` | 23 | 20000 | `k8b3d0f6a492` | `39149b0` | First quantity search (`length`); bare-Coding `class` |

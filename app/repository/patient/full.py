@@ -1,6 +1,7 @@
 from sqlalchemy import select
 
 from app.core.logging import get_logger
+from app.fhir.mrn import with_default_mrn
 from app.models.patient import PatientModel
 from app.repository._reference_check import validate_local_references
 
@@ -44,6 +45,15 @@ class _FullMixin:
             )
             session.add(patient)
             try:
+                # The public id comes from the column's sequence on insert, so
+                # flush to learn it, then give the record its default MRN (that
+                # same id) in `content` and in the identifier index, all in this
+                # one transaction. A client-supplied MR identifier is kept.
+                await session.flush()
+                with_mrn = with_default_mrn(document, patient.patient_id)
+                if with_mrn is not document:
+                    patient.content = _storable(with_mrn)
+                    patient.identifiers = index_rows(with_mrn)["identifiers"]
                 await session.commit()
                 await session.refresh(patient)
             except Exception:

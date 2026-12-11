@@ -72,6 +72,35 @@ async def test_create_patient_minimal(client):
     assert data["name"][0]["family"] == "Chalmers"
 
 
+async def test_create_assigns_public_id_as_default_mrn(client):
+    data = (await client.post(BASE + "/", json=MINIMAL)).json()
+    mrns = [
+        i for i in data["identifier"]
+        if i["type"]["coding"][0]["code"] == "MR"
+    ]
+    assert len(mrns) == 1
+    assert mrns[0]["value"] == data["id"]
+    assert mrns[0]["use"] == "usual"
+    # Indexed like any identifier: searchable by value and by type.
+    found = await client.get(BASE + "/", params={"identifier": f"{mrns[0]['system']}|{data['id']}"})
+    assert data["id"] in {e["resource"]["id"] for e in found.json()["entry"]}
+    typed = await client.get(
+        BASE + "/",
+        params={"identifier:of-type": f"http://terminology.hl7.org/CodeSystem/v2-0203|MR|{data['id']}"},
+    )
+    assert data["id"] in {e["resource"]["id"] for e in typed.json()["entry"]}
+
+
+async def test_create_keeps_a_client_supplied_mrn(client):
+    mine = {
+        "type": {"coding": [{"system": "http://terminology.hl7.org/CodeSystem/v2-0203", "code": "MR"}]},
+        "system": "https://fhir-server.dev/fhir/identifier-system/hospital-mrn",
+        "value": "H-0042",
+    }
+    data = (await client.post(BASE + "/", json={**MINIMAL, "identifier": [mine]})).json()
+    assert data["identifier"] == [mine]
+
+
 async def test_create_with_no_elements_at_all(client):
     resp = await client.post(BASE + "/", json={})
     assert resp.status_code == 201, resp.text
@@ -83,9 +112,13 @@ async def test_create_full_round_trip(client):
     assert resp.status_code == 201, resp.text
     data = resp.json()
     expected = {k: v for k, v in FULL.items() if k != "resourceType"}
-    assert {
+    stored = {
         k: v for k, v in data.items() if k not in ("resourceType", "id", "meta")
-    } == expected
+    }
+    # The server adds the default MRN; everything the client sent is untouched.
+    assert stored.pop("identifier")[: len(FULL["identifier"])] == FULL["identifier"]
+    expected.pop("identifier")
+    assert stored == expected
     got = await client.get(f"{BASE}/{data['id']}")
     assert got.status_code == 200
     assert got.json() == data
