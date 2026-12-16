@@ -1,5 +1,6 @@
 import asyncio
 import time
+import uuid
 from collections import defaultdict
 from typing import Literal
 
@@ -84,7 +85,9 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         count = await redis.zcard(key)
         if count >= limit:
             return False, 0
-        await redis.zadd(key, {str(now): now})
+        # A unique member per request: keyed by the second alone, requests in
+        # the same second collapse into one and never reach the limit.
+        await redis.zadd(key, {f"{now}:{uuid.uuid4().hex}": now})
         await redis.expire(key, self.window)
         return True, max(limit - count - 1, 0)
 
