@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-inr",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-inr"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "6301-6"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeInrCharge",
+  "title": "INR: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for INR. DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "6301-6",
+        "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+    ],
+    "text": "INR"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-inr",
+      "display": "INR"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 400,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

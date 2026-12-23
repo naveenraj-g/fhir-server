@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-stomach-biopsy",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-stomach-biopsy"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "66114-0"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeStomachBiopsyCharge",
+  "title": "Stomach biopsy: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Stomach biopsy. DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "66114-0",
+        "display": "Stomach Pathology biopsy report"
+      }
+    ],
+    "text": "Stomach biopsy"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-stomach-biopsy",
+      "display": "Stomach biopsy"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 1800,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

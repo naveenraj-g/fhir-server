@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-amylase",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-amylase"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "1798-8"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeAmylaseCharge",
+  "title": "Amylase: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Amylase. DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "1798-8",
+        "display": "Amylase [Enzymatic activity/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "Amylase"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-amylase",
+      "display": "Amylase"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 400,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

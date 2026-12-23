@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-blood-urea-nitrogen-bun",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-blood-urea-nitrogen-bun"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "3094-0"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeBloodUreaNitrogenBunCharge",
+  "title": "Blood urea nitrogen (BUN): charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Blood urea nitrogen (BUN). DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "3094-0",
+        "display": "Urea nitrogen [Mass/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "Blood urea nitrogen (BUN)"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-blood-urea-nitrogen-bun",
+      "display": "Blood urea nitrogen (BUN)"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 150,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

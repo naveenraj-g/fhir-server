@@ -103,3 +103,16 @@ Then bind the field (a row in `TerminologyFieldBinding`, for example through `ap
 
 `definitions/` holds the SpecimenDefinition, ObservationDefinition and ActivityDefinition files for these tests, with a
 seed script; see `definitions/README.md` (`just kumaran-definitions-seed`).
+
+## Prices: one ChargeItemDefinition per test (`definitions/charge-item-definitions`)
+
+ChargeItemDefinition is the one resource this server serves in **FHIR R5**, because R5 lets `instance` point at an ActivityDefinition (R4 does not). Each of the 50 tests and scans has exactly one:
+
+- `instance`: `ActivityDefinition/<test>` (the seed swaps our name for the server's id, like every other link). A price is found from its test with `GET /charge-item-definitions/?instance=ActivityDefinition/<id>`.
+- `code`: the same LOINC coding as the test; identifiers: `.../identifier/charge-definition|charge-<test>` and `http://loinc.org|<code>`.
+- Price: `propertyGroup[0].priceComponent[0]`, `type: base`, `amount` in `INR`. Taxes or discounts later become more components in the same group.
+
+**The prices are DRAFT**, typical of private diagnostic centres in India, so the demo shows real-looking numbers. The clinic's own rates replace them: edit `amount.value` in the file and run the seed with `--update`.
+
+The seed (`just kumaran-definitions-seed`) writes the prices after the tests and checks, before touching the database, that every ActivityDefinition has exactly one price and every price points at a test that exists, so the two cannot drift apart. Add a test: add its ActivityDefinition file and its charge file together.
+

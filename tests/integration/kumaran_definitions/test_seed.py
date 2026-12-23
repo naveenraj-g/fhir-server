@@ -29,6 +29,7 @@ def test_files_are_consistent():
     files = seed.load_files(seed.DEFAULT_DIR)
     assert seed.check_files(files) == []
     assert len(files["ActivityDefinition"]) == 50
+    assert len(files["ChargeItemDefinition"]) == 50
 
 
 async def test_seed_creates_everything_then_changes_nothing(client, native_validation):
@@ -40,6 +41,7 @@ async def test_seed_creates_everything_then_changes_nothing(client, native_valid
         "ObservationDefinition": len(files["ObservationDefinition"]),
         "SpecimenDefinition": len(files["SpecimenDefinition"]),
         "ActivityDefinition": len(files["ActivityDefinition"]),
+        "ChargeItemDefinition": len(files["ChargeItemDefinition"]),
     }
 
     # The links were rewritten to the server's own ids, and they resolve.
@@ -52,6 +54,14 @@ async def test_seed_creates_everything_then_changes_nothing(client, native_valid
     assert spec_id.isdigit()
     assert (await client.get(f"{seed.API}/specimen-definitions/{spec_id}")).status_code == 200
     assert len(lft["observationResultRequirement"]) == 7
+
+    # Each price points at its test through `instance` (R5), with the server's id, and is found by that link.
+    activity_id = str(lft["id"])
+    found = (await client.get(f"{seed.API}/charge-item-definitions/", params={"instance": f"ActivityDefinition/{activity_id}"})).json()
+    charges = [e["resource"] for e in found["entry"]]
+    assert len(charges) == 1
+    assert charges[0]["instance"][0]["reference"] == f"ActivityDefinition/{activity_id}"
+    assert charges[0]["propertyGroup"][0]["priceComponent"][0]["amount"] == {"value": 600, "currency": "INR"}
 
     # A second run finds everything there and writes nothing.
     second = await seed.seed(client, files, say=lambda *_: None)

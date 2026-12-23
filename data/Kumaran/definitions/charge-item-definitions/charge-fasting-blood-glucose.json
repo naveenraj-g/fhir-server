@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-fasting-blood-glucose",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-fasting-blood-glucose"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "1558-6"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeFastingBloodGlucoseCharge",
+  "title": "Fasting blood glucose: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Fasting blood glucose. DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "1558-6",
+        "display": "Fasting glucose [Mass/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "Fasting blood glucose"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-fasting-blood-glucose",
+      "display": "Fasting blood glucose"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 80,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

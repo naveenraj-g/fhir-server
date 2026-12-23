@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-hepatitis-c-antibody",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-hepatitis-c-antibody"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "13955-0"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeHepatitisCAntibodyCharge",
+  "title": "Hepatitis C antibody: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Hepatitis C antibody. DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "13955-0",
+        "display": "Hepatitis C virus Ab [Presence] in Serum or Plasma by Immunoassay"
+      }
+    ],
+    "text": "Hepatitis C antibody"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-hepatitis-c-antibody",
+      "display": "Hepatitis C antibody"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 700,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

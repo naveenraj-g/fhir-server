@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-bilirubin-total-and-direct",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-bilirubin-total-and-direct"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "34543-9"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeBilirubinTotalAndDirectCharge",
+  "title": "Bilirubin, total and direct: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Bilirubin, total and direct. DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "34543-9",
+        "display": "Bilirubin direct and total panel [Mass/volume] - Serum or Plasma"
+      }
+    ],
+    "text": "Bilirubin, total and direct"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-bilirubin-total-and-direct",
+      "display": "Bilirubin, total and direct"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 250,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

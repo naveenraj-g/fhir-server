@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lipase",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lipase"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "3040-3"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeLipaseCharge",
+  "title": "Lipase: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Lipase. DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "3040-3",
+        "display": "Lipase [Enzymatic activity/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "Lipase"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-lipase",
+      "display": "Lipase"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 500,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

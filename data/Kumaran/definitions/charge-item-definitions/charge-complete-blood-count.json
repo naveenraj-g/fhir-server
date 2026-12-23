@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-complete-blood-count",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-complete-blood-count"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "57021-8"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeCompleteBloodCountCharge",
+  "title": "Complete blood count: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Complete blood count. DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "57021-8",
+        "display": "CBC W Auto Differential panel - Blood"
+      }
+    ],
+    "text": "Complete blood count"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-complete-blood-count",
+      "display": "Complete blood count"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 350,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

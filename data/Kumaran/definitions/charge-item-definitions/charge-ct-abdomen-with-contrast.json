@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-ct-abdomen-with-contrast",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-ct-abdomen-with-contrast"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "79103-8"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeCtAbdomenWithContrastCharge",
+  "title": "CT abdomen with contrast: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for CT abdomen with contrast. DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "79103-8",
+        "display": "CT Abdomen W contrast IV"
+      }
+    ],
+    "text": "CT abdomen with contrast"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-ct-abdomen-with-contrast",
+      "display": "CT abdomen with contrast"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 9000,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

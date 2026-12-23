@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-fibroscan-liver-stiffness",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-fibroscan-liver-stiffness"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "77615-3"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeFibroscanLiverStiffnessCharge",
+  "title": "FibroScan (liver stiffness): charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for FibroScan (liver stiffness). DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "77615-3",
+        "display": "Liver stiffness by US.transient elastography"
+      }
+    ],
+    "text": "FibroScan (liver stiffness)"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-fibroscan-liver-stiffness",
+      "display": "FibroScan (liver stiffness)"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 2500,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

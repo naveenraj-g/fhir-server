@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-biopsy-surgical-pathology",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-biopsy-surgical-pathology"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "11529-5"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeBiopsySurgicalPathologyCharge",
+  "title": "Biopsy (surgical pathology): charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Biopsy (surgical pathology). DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "11529-5",
+        "display": "Surgical pathology study"
+      }
+    ],
+    "text": "Biopsy (surgical pathology)"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-biopsy-surgical-pathology",
+      "display": "Biopsy (surgical pathology)"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 1500,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

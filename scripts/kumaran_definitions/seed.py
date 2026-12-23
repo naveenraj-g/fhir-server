@@ -5,6 +5,7 @@ Reads data/Kumaran/definitions/ and writes, in this order (each one points at th
   1. ObservationDefinition  one per result value (analyte)
   2. SpecimenDefinition     one per kind of sample (tube)
   3. ActivityDefinition     one per orderable test or scan; links to its samples and its results
+  4. ChargeItemDefinition   one per ActivityDefinition: its price (FHIR R5; `instance` points at the ActivityDefinition)
 
 The files refer to each other by their own ids ("SpecimenDefinition/spec-serum"), because the server hands
 out its own numbers. This script writes them in order and swaps every such reference for the server's id.
@@ -12,7 +13,7 @@ out its own numbers. This script writes them in order and swaps every such refer
 It goes through the server's own API code (in this process, no network, no login), as the clinic's
 organisation, so every record gets the same validation, indexing and ownership as one saved over HTTP.
 
-Idempotent: every file carries an identifier (system .../identifier/lab-definition); a record that
+Idempotent: every file carries an identifier (system .../identifier/lab-definition, or .../identifier/charge-definition for a price); a record that
 already exists is left alone, or brought up to date with --update.
 
 Run (from the fhir-server folder):
@@ -41,6 +42,7 @@ sys.path.insert(0, str(ROOT))
 
 API = "/api/fhir/v1"
 ID_SYSTEM = "https://hms.drgodly.com/fhir/identifier/lab-definition"
+CHARGE_ID_SYSTEM = "https://hms.drgodly.com/fhir/identifier/charge-definition"
 DEFAULT_DIR = ROOT / "data" / "Kumaran" / "definitions"
 SEED_USER = "system:seed-kumaran-definitions"
 
@@ -49,10 +51,11 @@ KINDS = [
     ("ObservationDefinition", "observation-definitions", "observation-definitions"),
     ("SpecimenDefinition", "specimen-definitions", "specimen-definitions"),
     ("ActivityDefinition", "activity-definitions", "activity-definitions"),
+    ("ChargeItemDefinition", "charge-item-definitions", "charge-item-definitions"),
 ]
 PERMISSIONS = [
     f"{resource}:{action}"
-    for resource in ("observation_definition", "specimen_definition", "activity_definition")
+    for resource in ("observation_definition", "specimen_definition", "activity_definition", "charge_item_definition")
     for action in ("create", "read", "update")
 ]
 
@@ -63,10 +66,10 @@ _LOCAL_REFERENCE = re.compile(r"^(ObservationDefinition|SpecimenDefinition|Activ
 
 
 def identifier_of(resource: dict) -> str | None:
-    """Our identifier value (a SpecimenDefinition has one Identifier, the others a list)."""
+    """Our identifier value (a SpecimenDefinition has one Identifier, the others a list). A price has its own system."""
     raw = resource.get("identifier")
     for item in [raw] if isinstance(raw, dict) else (raw or []):
-        if item.get("system") == ID_SYSTEM:
+        if item.get("system") in (ID_SYSTEM, CHARGE_ID_SYSTEM):
             return item.get("value")
     return None
 
@@ -80,7 +83,7 @@ def load_files(directory: Path) -> dict[str, list[dict]]:
             if resource.get("resourceType") != resource_type:
                 raise SystemExit(f"{path.name}: expected a {resource_type}, found {resource.get('resourceType')}")
             if not identifier_of(resource):
-                raise SystemExit(f"{path.name}: no identifier with the system {ID_SYSTEM}")
+                raise SystemExit(f"{path.name}: no identifier with the system {ID_SYSTEM} or {CHARGE_ID_SYSTEM}")
             resource["_file"] = path.name
             items.append(resource)
         found[resource_type] = items
@@ -99,6 +102,22 @@ def check_files(files: dict[str, list[dict]]) -> list[str]:
                 problems.append(f"{item['_file']}: the identifier {value} appears twice")
             seen.add(value)
         known[resource_type] = seen
+
+    # Prices and tests stay in step: every ActivityDefinition has exactly one ChargeItemDefinition pointing at it, and the reverse.
+    priced: dict[str, int] = {}
+    for charge in files.get("ChargeItemDefinition", []):
+        targets = [i.get("reference", "") for i in charge.get("instance") or []]
+        if len(targets) != 1 or not targets[0].startswith("ActivityDefinition/"):
+            problems.append(f"{charge['_file']}: `instance` must be exactly one ActivityDefinition")
+            continue
+        priced[targets[0].split("/", 1)[1]] = priced.get(targets[0].split("/", 1)[1], 0) + 1
+        components = [c for g in charge.get("propertyGroup") or [] for c in g.get("priceComponent") or []]
+        if not any(c.get("type") == "base" and (c.get("amount") or {}).get("currency") == "INR" for c in components):
+            problems.append(f"{charge['_file']}: no base price in INR")
+    for activity in files.get("ActivityDefinition", []):
+        count = priced.get(identifier_of(activity), 0)
+        if count != 1:
+            problems.append(f"{activity['_file']}: has {count} charge definitions (it needs exactly one)")
 
     def walk(node, file):
         if isinstance(node, dict):
@@ -233,8 +252,8 @@ async def find_organisation() -> str:
 
 
 async def run(args) -> None:
-    # Only the three routers this script needs; set before the app is imported.
-    os.environ["ROUTES__ENABLED"] = json.dumps(["activity_definition", "observation_definition", "specimen_definition"])
+    # Only the four routers this script needs; set before the app is imported.
+    os.environ["ROUTES__ENABLED"] = json.dumps(["activity_definition", "observation_definition", "specimen_definition", "charge_item_definition"])
 
     from httpx import ASGITransport, AsyncClient
 

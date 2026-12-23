@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-rectal-biopsy",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-rectal-biopsy"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "65755-1"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeRectalBiopsyCharge",
+  "title": "Rectal biopsy: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Rectal biopsy. DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "65755-1",
+        "display": "Rectum Pathology biopsy report"
+      }
+    ],
+    "text": "Rectal biopsy"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-rectal-biopsy",
+      "display": "Rectal biopsy"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 1800,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

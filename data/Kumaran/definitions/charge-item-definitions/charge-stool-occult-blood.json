@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-stool-occult-blood",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-stool-occult-blood"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "57803-9"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeStoolOccultBloodCharge",
+  "title": "Stool occult blood: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Stool occult blood. DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "57803-9",
+        "display": "Occult blood panel - Stool by Immunoassay"
+      }
+    ],
+    "text": "Stool occult blood"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-stool-occult-blood",
+      "display": "Stool occult blood"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 250,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

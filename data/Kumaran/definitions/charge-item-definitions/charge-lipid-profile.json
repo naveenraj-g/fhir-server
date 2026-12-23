@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lipid-profile",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lipid-profile"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "100898-6"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeLipidProfileCharge",
+  "title": "Lipid profile: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Lipid profile. DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "100898-6",
+        "display": "Lipid panel - Serum or Plasma"
+      }
+    ],
+    "text": "Lipid profile"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-lipid-profile",
+      "display": "Lipid profile"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 600,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

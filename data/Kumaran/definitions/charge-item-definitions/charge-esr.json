@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-esr",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-esr"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "4537-7"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeEsrCharge",
+  "title": "ESR: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for ESR. DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "4537-7",
+        "display": "Erythrocyte [Sedimentation Rate] in Blood by Westergren method"
+      }
+    ],
+    "text": "ESR"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-esr",
+      "display": "ESR"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 100,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

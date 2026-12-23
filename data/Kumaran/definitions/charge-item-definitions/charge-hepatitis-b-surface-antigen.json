@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-hepatitis-b-surface-antigen",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-hepatitis-b-surface-antigen"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "5196-1"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeHepatitisBSurfaceAntigenCharge",
+  "title": "Hepatitis B surface antigen: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Hepatitis B surface antigen. DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "5196-1",
+        "display": "Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Immunoassay"
+      }
+    ],
+    "text": "Hepatitis B surface antigen"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-hepatitis-b-surface-antigen",
+      "display": "Hepatitis B surface antigen"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 400,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

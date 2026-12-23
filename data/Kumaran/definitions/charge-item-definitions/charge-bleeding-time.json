@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-bleeding-time",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-bleeding-time"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "11067-6"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeBleedingTimeCharge",
+  "title": "Bleeding time: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Bleeding time. DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "11067-6",
+        "display": "Bleeding time"
+      }
+    ],
+    "text": "Bleeding time"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-bleeding-time",
+      "display": "Bleeding time"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 100,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -85,7 +85,8 @@ terminology-kumaran-valuesets:
     uv run python -m app.terminology.import_.cli --source fhir-r4 --file data/Kumaran
 
 # Kumaran clinic's lab definitions: one ObservationDefinition per result value, one SpecimenDefinition per kind of
-# sample, one ActivityDefinition per orderable test or scan (data/Kumaran/definitions, see its README).
+# sample, one ActivityDefinition per orderable test or scan, and one ChargeItemDefinition (its price, FHIR R5) per
+# ActivityDefinition (data/Kumaran/definitions, see data/Kumaran/README.md).
 # Writes through the server's own API code as the clinic's organisation (found by itself when the database has one).
 # Idempotent. Pass flags after the name: `just kumaran-definitions-seed --dry-run` (check the files only),
 # `--update` (also update what exists), `--org <id>` (when the database has more than one organisation).

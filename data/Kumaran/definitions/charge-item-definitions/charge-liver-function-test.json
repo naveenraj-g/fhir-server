@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-liver-function-test",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-liver-function-test"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "24325-3"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeLiverFunctionTestCharge",
+  "title": "Liver function test: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Liver function test. DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "24325-3",
+        "display": "Hepatic function 2000 panel - Serum or Plasma"
+      }
+    ],
+    "text": "Liver function test"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-liver-function-test",
+      "display": "Liver function test"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 600,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

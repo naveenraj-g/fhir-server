@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-ultrasound-liver",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-ultrasound-liver"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "28614-6"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeUltrasoundLiverCharge",
+  "title": "Ultrasound liver: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Ultrasound liver. DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "28614-6",
+        "display": "US Liver"
+      }
+    ],
+    "text": "Ultrasound liver"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-ultrasound-liver",
+      "display": "Ultrasound liver"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 700,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

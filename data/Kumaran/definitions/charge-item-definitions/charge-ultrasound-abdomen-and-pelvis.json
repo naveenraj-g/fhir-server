@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-ultrasound-abdomen-and-pelvis",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-ultrasound-abdomen-and-pelvis"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "103901-5"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeUltrasoundAbdomenAndPelvisCharge",
+  "title": "Ultrasound abdomen and pelvis: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Ultrasound abdomen and pelvis. DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "103901-5",
+        "display": "US Abdomen and Pelvis"
+      }
+    ],
+    "text": "Ultrasound abdomen and pelvis"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-ultrasound-abdomen-and-pelvis",
+      "display": "Ultrasound abdomen and pelvis"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 1200,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-alpha-fetoprotein",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-alpha-fetoprotein"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "1834-1"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeAlphaFetoproteinCharge",
+  "title": "Alpha-fetoprotein: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Alpha-fetoprotein. DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "1834-1",
+        "display": "Alpha-1-Fetoprotein [Mass/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "Alpha-fetoprotein"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-alpha-fetoprotein",
+      "display": "Alpha-fetoprotein"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 800,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

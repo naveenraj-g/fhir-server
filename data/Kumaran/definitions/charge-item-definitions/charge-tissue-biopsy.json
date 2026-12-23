@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-tissue-biopsy",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-tissue-biopsy"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "66121-5"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeTissueBiopsyCharge",
+  "title": "Tissue biopsy: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Tissue biopsy. DRAFT price in Indian rupees, typical of private diagnostic centres; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "66121-5",
+        "display": "Tissue Pathology biopsy report"
+      }
+    ],
+    "text": "Tissue biopsy"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/test-tissue-biopsy",
+      "display": "Tissue biopsy"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-23"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 1500,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}
