@@ -193,6 +193,10 @@ fhir_validation:
     # codes it is sent): use your own FHIR terminology server there. null
     # turns code checking off (your own ValueSets are still enforced).
     tx_server: http://tx.fhir.org/r4
+    # The same server's FHIR R5 address, used for the resources served in R5
+    # (app/fhir/versions.py: ChargeItemDefinition). Omitted / null: derived from
+    # tx_server by replacing a trailing /r4 with /r5.
+    # tx_server_r5: http://tx.fhir.org/r5
     # true: a wrong display text on a valid code is a warning, not a 422.
     display_warnings: true
     # Where the app writes country/organization profiles, and where the

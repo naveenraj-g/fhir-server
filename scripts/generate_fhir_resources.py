@@ -10,7 +10,11 @@ Writes:
   app/schemas/<resource>/response/core.py    FHIR<R>Schema / FHIR<R>BundleEntry / FHIR<R>Bundle
 
 Source of truth: app/fhir/spec/fhir.schema.json (see generate_fhir_datatypes.py for the datatype
-models these build on). Per-resource request examples are carried over from the existing schema
+models these build on). A resource served in another FHIR version (app/fhir/versions.py: R5 for
+ChargeItemDefinition) is generated from that version's own definitions (app/fhir/spec/r5/,
+built by scripts/build_r5_spec.py), and the datatypes it uses whose R5 definition differs from the
+R4 model (Expression, Quantity, Attachment, RelatedArtifact, MonetaryComponent, ...) are generated
+into the resource's own module, named `<Type>R5` (or plain, when R4 has no such type). Per-resource request examples are carried over from the existing schema
 classes, so regenerating never loses them; every resource needs one, because the response examples
 are derived from it (app/schemas/common/examples.py).
 """
@@ -28,7 +32,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import json
+
 import generate_fhir_datatypes as g
+
+from app.fhir.versions import R4, SPEC_FOLDERS, fhir_version
 
 ROOT = g.ROOT
 SCHEMAS = ROOT / "app" / "schemas"
@@ -122,7 +130,107 @@ class DomainResource(BaseModel):
 '''
 
 
+def _strip_descriptions(node):
+    """A definition with every `description` removed, to compare R4 and R5 structurally."""
+    if isinstance(node, dict):
+        return {
+            k: _strip_descriptions(v) for k, v in node.items() if k != "description"
+        }
+    if isinstance(node, list):
+        return [_strip_descriptions(v) for v in node]
+    return node
+
+
+def _refs(node) -> set[str]:
+    return set(re.findall(r'"#/definitions/([A-Za-z0-9_]+)"', json.dumps(node)))
+
+
+def r5_local_types(r5: dict, r4: dict, resource: str) -> dict[str, str]:
+    """def name -> class name, for the datatypes the R5 resource reaches whose model must be
+    written for R5: the R5 definition differs from R4's (or R4 has none), or it holds a type that
+    does. Extension, the primitives and the resource's own backbone types are not datatypes to
+    compare (Extension keeps its complex values as objects)."""
+    own = {resource, *(k for k in r5 if k.startswith(resource + "_"))}
+    skip = {"Extension", "Element", "ResourceList"} | set(g.PRIMITIVES) | {"integer64"}
+    reach: set[str] = set()
+    todo = list(own)
+    while todo:
+        name = todo.pop()
+        for ref in _refs(r5[name]):
+            if ref in own or ref in skip or ref in reach or ref not in r5:
+                continue
+            reach.add(ref)
+            todo.append(ref)
+
+    def shape(definition: dict):
+        # the elements and what is required of them; R5's schema also says `type: object`
+        return (
+            _strip_descriptions(definition.get("properties", {})),
+            sorted(definition.get("required", [])),
+        )
+
+    changed = {n for n in reach if n not in r4 or shape(r5[n]) != shape(r4[n])}
+    grew = True
+    while grew:
+        grew = False
+        for name in reach - changed:
+            if _refs(r5[name]) & changed:
+                changed.add(name)
+                grew = True
+    return {n: (n + "R5" if n in r4 else n) for n in sorted(changed)}
+
+
 def resource_module(resource: str, folder: str) -> tuple[str, set[str]]:
+    if fhir_version(resource) != R4:
+        return r5_resource_module(resource, folder)
+    return _resource_module(resource, folder)
+
+
+def r5_resource_module(resource: str, folder: str) -> tuple[str, set[str]]:
+    """The module of a resource served in FHIR R5, from app/fhir/spec/r5/fhir.schema.json."""
+    path = ROOT / "app" / "fhir" / "spec" / SPEC_FOLDERS[fhir_version(resource)]
+    r5 = json.loads((path / "fhir.schema.json").read_text(encoding="utf-8"))[
+        "definitions"
+    ]
+    local = r5_local_types(r5, g.DEFS, resource)
+    saved = (
+        g.DEFS,
+        dict(g.PRIMITIVES),
+        dict(g.RENAMES),
+        dict(g.REQUIRED_CODES),
+        dict(g.MIN_ONE),
+    )
+    primitives = {k: v for k, v in g.DEFS.items() if k in g.PRIMITIVES}
+    try:
+        g.DEFS = {**primitives, **r5}
+        g.PRIMITIVES["integer64"] = "Integer64"
+        g.RENAMES.update(local)
+        # R5's own required elements and code lists are in the pruned schema (build_r5_spec.py)
+        g.REQUIRED_CODES.clear()
+        g.MIN_ONE.clear()
+        text, exports = _resource_module(
+            resource, folder, local_types=local, version="R5"
+        )
+    finally:
+        g.DEFS, primitives_saved, renames_saved, codes_saved, min_saved = saved
+        g.PRIMITIVES.clear()
+        g.PRIMITIVES.update(primitives_saved)
+        g.RENAMES.clear()
+        g.RENAMES.update(renames_saved)
+        g.REQUIRED_CODES.clear()
+        g.REQUIRED_CODES.update(codes_saved)
+        g.MIN_ONE.clear()
+        g.MIN_ONE.update(min_saved)
+    return text, exports
+
+
+def _resource_module(
+    resource: str,
+    folder: str,
+    local_types: dict[str, str] | None = None,
+    version: str = "R4",
+) -> tuple[str, set[str]]:
+    local_types = local_types or {}
     schema = g.DEFS[resource]
     g.HINTS[resource] = search_hints(folder, resource)
     used: set[str] = set()
@@ -149,6 +257,23 @@ def resource_module(resource: str, folder: str) -> tuple[str, set[str]]:
         + "\n".join([rt, *body])
     ]
     exports = {resource, resource + "Patch"}
+    # R5 datatypes whose model differs from the R4 one (see r5_local_types)
+    for def_name, cls in local_types.items():
+        parts.append(
+            g.render_class(
+                cls, "Element", g.DEFS[def_name]["description"], g.DEFS[def_name], used
+            )
+        )
+        exports.add(cls)
+    if "Integer64" in used:
+        parts.insert(
+            0,
+            _INTEGER64.format(
+                desc=g.lit(g.DEFS["integer64"]["description"].strip()),
+                pattern=g.lit(g.DEFS["integer64"]["pattern"]),
+            ),
+        )
+        exports.add("Integer64")
     for nested in g.nested_of(resource):
         ns = g.DEFS[nested]
         base = (
@@ -180,16 +305,25 @@ def resource_module(resource: str, folder: str) -> tuple[str, set[str]]:
 
     own = {n for n in exports} | {g.class_name(n) for n in g.nested_of(resource)}
     external = sorted(used - own)
+    version_label = version
     uses_literal = "Literal[" in "\n".join(parts)
     lines = [
-        '"""Generated by scripts/generate_fhir_resources.py from the HL7 R4 JSON schema - do not edit by hand."""',
+        f'"""Generated by scripts/generate_fhir_resources.py from the HL7 {version_label} JSON schema - do not edit by hand."""',
         "",
         "from __future__ import annotations",
         "",
     ]
-    if uses_literal:
-        lines += ["from typing import Literal", ""]
-    lines += ["from pydantic import Field", ""]
+    if "Integer64" in exports:
+        lines += (
+            ["from typing import Annotated, Literal", ""]
+            if uses_literal
+            else ["from typing import Annotated", ""]
+        )
+        lines += ["from pydantic import Field, StringConstraints", ""]
+    else:
+        if uses_literal:
+            lines += ["from typing import Literal", ""]
+        lines += ["from pydantic import Field", ""]
     dt = list(external)
     if dt:
         lines += [
@@ -206,7 +340,9 @@ def resource_module(resource: str, folder: str) -> tuple[str, set[str]]:
     lines += ["from app.schemas.fhir_resources.base import DomainResource", ""]
     # Backbone classes refer to ones defined further down; resolve them now so that subclasses in
     # other modules see fully-built models.
-    rebuild = "\n".join(f"{n}.model_rebuild()" for n in sorted(exports))
+    rebuild = "\n".join(
+        f"{n}.model_rebuild()" for n in sorted(exports) if n != "Integer64"
+    )
     text = "\n".join(lines) + "\n\n" + "\n\n\n".join(parts) + "\n\n\n" + rebuild + "\n"
     return text, exports
 
@@ -227,6 +363,10 @@ def literal(value) -> str:
     return pprint.pformat(value, width=88, sort_dicts=False)
 
 
+_INTEGER64 = """Integer64 = Annotated[
+    str, StringConstraints(pattern={pattern}), Field(description={desc})
+]"""
+
 # Appended to every create schema's description: why its example has no `reference` strings.
 _EXAMPLE_REFERENCES = (
     " The example can be sent as it is: where it points at another record it gives only `type` "
@@ -235,9 +375,15 @@ _EXAMPLE_REFERENCES = (
 )
 
 
+def label(resource: str) -> str:
+    """`R4` / `R5`: the FHIR release a resource is served in."""
+    return "R4" if fhir_version(resource) == R4 else "R" + fhir_version(resource)[0]
+
+
 def input_module(folder: str, resource: str, create, patch) -> str:
+    fhir = label(resource)
     lines = [
-        '"""Request schemas: the FHIR R4 resource as the caller sends it (generated; see',
+        f'"""Request schemas: the FHIR {fhir} resource as the caller sends it (generated; see',
         "scripts/generate_fhir_resources.py). The models are in app/schemas/fhir_resources/.",
         '"""',
         "",
@@ -253,7 +399,7 @@ def input_module(folder: str, resource: str, create, patch) -> str:
     if patch is not None:
         lines += [f"_PATCH_EXAMPLE = {literal(patch)}", ""]
     common = (
-        "The body is validated as sent against base FHIR R4 and stored whole, so any valid R4 "
+        f"The body is validated as sent against base FHIR {fhir} and stored whole, so any valid {fhir} "
         "element is kept, including ones nothing searches on. `id` and `meta` are server-managed "
         "and ignored if sent. The organization and the audit fields come from the verified token, "
         "never the body."
@@ -261,7 +407,7 @@ def input_module(folder: str, resource: str, create, patch) -> str:
     lines += [
         "",
         f"class {resource}CreateSchema({resource}):",
-        f"    {g.lit('POST body - a FHIR R4 ' + resource + ' resource. ' + common + _EXAMPLE_REFERENCES)}",
+        f"    {g.lit(f'POST body - a FHIR {fhir} ' + resource + ' resource. ' + common + _EXAMPLE_REFERENCES)}",
         "",
     ]
     lines += (
@@ -275,7 +421,7 @@ def input_module(folder: str, resource: str, create, patch) -> str:
         "",
         "",
         f"class {resource}PatchSchema({resource}Patch):",
-        f"    {g.lit('PATCH body - a partial FHIR R4 ' + resource + ' (merge-patch on top-level elements). Only supplied elements are written; a supplied element replaces the stored value wholesale (a list, even [], replaces every entry; null clears it). ' + common)}",
+        f"    {g.lit(f'PATCH body - a partial FHIR {fhir} ' + resource + ' (merge-patch on top-level elements). Only supplied elements are written; a supplied element replaces the stored value wholesale (a list, even [], replaces every entry; null clears it). ' + common)}",
         "",
     ]
     lines += (
@@ -297,6 +443,7 @@ def example_facts(folder: str) -> tuple[str, str]:
 
 
 def response_module(folder: str, resource: str, path: str, first_id: str) -> str:
+    fhir = label(resource)
     return f'''"""Response schemas for {resource} (generated; see scripts/generate_fhir_resources.py)."""
 
 from __future__ import annotations
@@ -314,7 +461,7 @@ _EXAMPLE = served_example("{resource}", "{first_id}", _CREATE_EXAMPLE)
 
 
 class FHIR{resource}Schema({resource}):
-    "A FHIR R4 {resource} as served: the stored document with `id` and `meta` stamped on."
+    "A FHIR {fhir} {resource} as served: the stored document with `id` and `meta` stamped on."
 
     model_config = ConfigDict(json_schema_extra={{"example": _EXAMPLE}})
 
@@ -322,7 +469,7 @@ class FHIR{resource}Schema({resource}):
     id: str = Field(..., description="Public {folder}_id as a string.")
     meta: Meta | None = Field(
         None,
-        description="Infrastructure-maintained resource metadata - lastUpdated, plus this server's org_id/created_by/updated_by/created_at as extensions (FHIR R4's Meta has no native field for those). Response-only.",
+        description="Infrastructure-maintained resource metadata - lastUpdated, plus this server's org_id/created_by/updated_by/created_at as extensions (FHIR {fhir}'s Meta has no native field for those). Response-only.",
     )
 
 

@@ -9,6 +9,7 @@ sequence id) and `meta` (from the TenantAuditMixin columns).
 from __future__ import annotations
 
 from app.fhir.datatypes import fhir_instant
+from app.fhir.versions import R4, fhir_version
 
 # Base URL for this server's own, not-yet-formally-registered extensions —
 # same convention as scripts/data/profiling/resources/organization/country_in.json's
@@ -49,9 +50,17 @@ def audit_meta(row) -> dict:
 
 
 def content_resource(resource_type: str, public_id, row) -> dict:
-    """`{"resourceType", "id", "meta", **row.content}`."""
+    """`{"resourceType", "id", "meta", **row.content}`. A resource served in another FHIR version
+    than the server's R4 (app/fhir/versions.py) names it in `meta.profile`
+    (`http://hl7.org/fhir/StructureDefinition/<Type>|5.0.0`), the standard way for a resource to
+    say which release's definition it follows."""
     result: dict = {"resourceType": resource_type, "id": str(public_id)}
     meta = audit_meta(row)
+    version = fhir_version(resource_type)
+    if version != R4:
+        meta["profile"] = [
+            f"http://hl7.org/fhir/StructureDefinition/{resource_type}|{version}"
+        ]
     if meta:
         result["meta"] = meta
     result.update(row.content or {})

@@ -2,7 +2,7 @@
 
 Checklist for changing a resource that is **already rebuilt** per `/new-fhir-resource` (its whole document is in `content`, only search-parameter values are indexed): a new or changed search parameter, a new reference to another resource, a changed storage type, a new `_include`/`_revinclude`, or a fix to the engine it runs on. Building a resource from scratch, or rebuilding an old normalized one, is `/new-fhir-resource`; the modelling rules are `/fhir-db-model`; the tests are `/add-resource-tests`.
 
-**Always work from the HL7 R4 documentation, never memory, never R5**: the resource page (`https://www.hl7.org/fhir/R4/<resource>.html#search`), `search.html`, `searchparameter-registry.html`.
+**Always work from the HL7 R4 documentation, never memory, never R5** - the one exception is a resource `app/fhir/versions.py` serves in R5 (ChargeItemDefinition): for it read the R5 page (`https://hl7.org/fhir/R5/<resource>.html#search`), and its definitions in `app/fhir/spec/r5/` (CLAUDE.md, "FHIR versions"). The resource page (`https://www.hl7.org/fhir/R4/<resource>.html#search`), `search.html`, `searchparameter-registry.html`.
 
 ## 1. What kind of change is it?
 

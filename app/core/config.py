@@ -161,7 +161,8 @@ class JavaValidatorConfig(BaseModel):
     # false: a system error becomes a 503 instead.
     fallback_to_native: bool = True
 
-    # FHIR version the validator checks against (R4 only, see CLAUDE.md).
+    # FHIR version the validator checks against (R4; a resource served in R5 is validated against
+    # 5.0.0 regardless - see app/fhir/versions.py).
     fhir_version: str = "4.0.1"
 
     # The terminology server the validator asks to check codes. null turns
@@ -172,6 +173,11 @@ class JavaValidatorConfig(BaseModel):
     # there. It must speak the FHIR terminology API ($validate-code,
     # $expand, $lookup) over the address given here.
     tx_server: str | None = "http://tx.fhir.org/r4"
+    # The terminology server for a resource served in FHIR R5 (app/fhir/versions.py): a
+    # terminology server answers for one FHIR version, so the R4 address above cannot check an R5
+    # resource's codes. None = derive it from `tx_server` (a trailing /r4 becomes /r5); set it
+    # when your own server's R5 address does not follow that pattern.
+    tx_server_r5: str | None = None
 
     # true: a wrong display text for an otherwise valid code is a warning, not
     # an error — so a client that sends "Dr" instead of the exact HL7 display

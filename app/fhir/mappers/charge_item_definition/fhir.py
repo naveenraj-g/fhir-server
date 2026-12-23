@@ -1,4 +1,4 @@
-"""ChargeItemDefinitionModel row -> FHIR R4 ChargeItemDefinition. The only
+"""ChargeItemDefinitionModel row -> FHIR R5 ChargeItemDefinition. The only
 read-side mapper.
 
 The resource is stored whole in ChargeItemDefinitionModel.content (see the

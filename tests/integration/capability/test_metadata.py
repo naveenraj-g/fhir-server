@@ -304,3 +304,39 @@ async def test_includes_and_param_types(client):
     assert loc["near"]["type"] == "special"
     assert loc["_id"]["definition"] == "http://hl7.org/fhir/SearchParameter/Resource-id"
     assert loc["address-city"]["definition"].endswith("/Location-address-city")
+
+
+async def test_resource_served_in_r5_says_so(client):
+    """ChargeItemDefinition is the one resource served in FHIR R5; the statement's own
+    `fhirVersion` is R4's, so the resource's entry names its release."""
+    if "charge_item_definition" not in settings.routes.enabled:
+        pytest.skip("charge_item_definition router not enabled in configs/config.yaml")
+    cs = await _statement(client)
+    by_type = {r["type"]: r for r in cs["rest"][0]["resource"]}
+    entry = by_type["ChargeItemDefinition"]
+    assert (
+        entry["profile"]
+        == "http://hl7.org/fhir/StructureDefinition/ChargeItemDefinition|5.0.0"
+    )
+    assert "FHIR 5.0.0" in entry["documentation"]
+    assert "R5" in cs["rest"][0]["documentation"]
+    params = {p["name"]: p for p in entry["searchParam"]}
+    # `instance` is this server's own parameter, so it points at this server's definition
+    assert params["instance"]["definition"].startswith("https://fhir-server.dev/")
+    assert params["effective"]["definition"].startswith("http://hl7.org/fhir/")
+    assert "ChargeItemDefinition:instance" in entry["searchInclude"]
+    assert "documentation" not in by_type["Organization"]
+    assert by_type["Organization"]["profile"].endswith("/Organization")
+    # the six resources an instance can name declare the reverse include
+    for target in (
+        "Medication",
+        "Substance",
+        "Device",
+        "ActivityDefinition",
+        "PlanDefinition",
+        "HealthcareService",
+    ):
+        if target in by_type:
+            assert (
+                "ChargeItemDefinition:instance" in by_type[target]["searchRevInclude"]
+            )

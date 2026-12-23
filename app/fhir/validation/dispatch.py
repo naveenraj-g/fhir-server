@@ -40,6 +40,7 @@ from app.fhir.validation.java_validator import (
     validate_via_java,
     warm_up,
 )
+from app.fhir.versions import R4, fhir_version
 from app.models.fhir_profile.enums import FhirProfileScopeLevel, FhirProfileStatus
 
 logger = get_logger(__name__)
@@ -185,6 +186,10 @@ async def register_configured_country_profiles() -> None:
     failed = 0
     for row in rows:
         resource_type = row.resource_type
+        if fhir_version(resource_type) != R4:
+            # A country profile derives from the R4 base; a resource served in another FHIR
+            # version is validated against that version's base definition only.
+            continue
         structure_definition = await service.get_country_profile(resource_type, country)
         if structure_definition is None:
             # Can't happen in practice (we just listed this exact row as
@@ -326,6 +331,21 @@ async def validate_resource(
     # a patch is merged onto the served form, whose meta.extension holds the
     # server's own org-id / created-by / ... that no validator knows.
     fhir_resource = strip_server_managed(jsonable_encoder(fhir_resource))
+
+    version = fhir_version(resource_type)
+    if settings.fhir_validation.backend == "java_validator" and version != R4:
+        # Served in another FHIR version (app/fhir/versions.py): that version's base definition
+        # in its own validator session. The country / organization layers are R4 profiles and
+        # do not apply.
+        try:
+            return await validate_via_java(
+                resource_type,
+                fhir_resource,
+                profile_url=_BASE_PROFILE_URL.format(resource_type=resource_type),
+                version=version,
+            )
+        except JavaValidatorUnavailable as exc:
+            return await _validator_down(exc, resource_type, fhir_resource)
 
     if settings.fhir_validation.backend == "java_validator":
         country = settings.fhir_validation.country

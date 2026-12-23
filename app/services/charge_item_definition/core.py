@@ -1,14 +1,17 @@
+import re
+
 from app.core.config import settings
 from app.core.logging import get_logger
 from app.errors.auth import PermissionDeniedError
 from app.errors.domain import NotFoundError
+from app.errors.fhir_codes import IssueType
 from app.errors.validation import FhirValidationError
 from app.fhir.datatypes import merge_patch_fragment
 from app.fhir.input_payload import fhir_create_document, fhir_patch_fragment
 from app.fhir.mappers.charge_item_definition import to_fhir_charge_item_definition
 from app.fhir.search import SearchContext, SearchRequest, parse_search
 from app.fhir.validation import validate_resource
-from app.models.charge_item_definition import ChargeItemDefinitionModel
+from app.models.charge_item_definition import INSTANCE_TYPES, ChargeItemDefinitionModel
 from app.repository.charge_item_definition import ChargeItemDefinitionRepository
 from app.repository.charge_item_definition.search import charge_item_definition_search
 from app.schemas.charge_item_definition import (
@@ -18,10 +21,41 @@ from app.schemas.charge_item_definition import (
 
 logger = get_logger(__name__)
 
+# A relative reference: `Type/<id>`, optionally versioned.
+_RELATIVE = re.compile(
+    r"^(?P<type>[A-Za-z]+)/[A-Za-z0-9\-.]{1,64}(?:/_history/[A-Za-z0-9\-.]{1,64})?$"
+)
+
+
+def instance_target_errors(document: dict) -> list[dict]:
+    """`instance` is a Reference to one of seven resource types (R5). Neither validator reliably
+    rejects another type (the HL7 validator cannot see what a relative reference points at, and
+    the native check only reads that `reference` is a string), so a relative `Type/<id>`, and the
+    `type` element a Reference may carry, are checked here against INSTANCE_TYPES. An absolute
+    URL or a logical reference with no `type` names no type to check."""
+    errors = []
+    for index, ref in enumerate(document.get("instance") or []):
+        match = _RELATIVE.match(ref.get("reference") or "")
+        named = {match["type"] if match else None, ref.get("type")} - {None}
+        for resource_type in sorted(named - set(INSTANCE_TYPES)):
+            field = f"instance[{index}]"
+            errors.append(
+                {
+                    "field": field,
+                    "message": (
+                        f"{field}: {resource_type} is not a valid target; instance is a "
+                        f"reference to one of {', '.join(INSTANCE_TYPES)}"
+                    ),
+                    "issue_type": IssueType.VALUE,
+                }
+            )
+    return errors
+
 
 class _CoreMixin:
     """All ChargeItemDefinition business logic. Like Organization, create/patch take
-    a FHIR R4 ChargeItemDefinition as the request body and store it whole — see
+    a FHIR R5 ChargeItemDefinition (the one resource served in R5) as the request body and
+    store it whole — see
     ChargeItemDefinitionCreateSchema's docstring. Auth is identical: org_id comes
     from the verified JWT's activeOrganizationId claim (actor.org_id), never
     a client-suppliable field, and there's no org-less/super-admin bypass."""
@@ -69,7 +103,7 @@ class _CoreMixin:
         int | None,
         list[ChargeItemDefinitionModel],
     ]:
-        """FHIR R4 search. `query` is the raw (key, value) parameter list
+        """FHIR search. `query` is the raw (key, value) parameter list
         — parsed and validated here against the ChargeItemDefinition search
         registry (SearchError -> 400 OperationOutcome). `strict` is
         `Prefer: handling=strict`. Raises PermissionDeniedError (403) for an
@@ -104,7 +138,7 @@ class _CoreMixin:
         supplied field — there is no bypass, so an org-less/platform token
         cannot create a ChargeItemDefinition at all.
 
-        `body` is the raw request JSON, which is what base R4 validation
+        `body` is the raw request JSON, which is what base R5 validation
         checks (see app.fhir.input_payload); falls back to the parsed
         payload for internal callers that have no raw body."""
         if not org_id:
@@ -142,7 +176,7 @@ class _CoreMixin:
         raise NotFoundError (404), never 403, so existence isn't leaked.
 
         The current row is fetched (rather than a lightweight existence
-        check) because base R4 validation needs it: a PATCH payload is
+        check) because base R5 validation needs it: a PATCH payload is
         partial by nature, so it's merged onto the resource's current full
         FHIR representation before validating — see
         app.fhir.input_payload.fhir_patch_fragment()."""
@@ -215,9 +249,8 @@ class _CoreMixin:
     @staticmethod
     async def _validate_base_r4(fhir_resource: dict, org_id: str | None = None) -> None:
         """Raises FhirValidationError (422) if `fhir_resource` fails
-        validation against the most specific applicable layer of the
-        base -> country -> organization profile chain (see
-        docs/architecture/fhir-profiling-and-extensibility-strategy.md).
+        validation against FHIR R5's base definition (this resource is served in R5, so the
+        R4 country / organization profile chain does not apply - see app/fhir/versions.py).
         Delegates to validate_resource(), which picks the actual backend
         (this project's own structural-only check, or the HL7 Java validator
         sidecar) per settings.fhir_validation.backend — see
@@ -225,9 +258,10 @@ class _CoreMixin:
         errors = await validate_resource(
             "ChargeItemDefinition", fhir_resource, org_id=org_id
         )
+        errors = [*errors, *instance_target_errors(fhir_resource)]
         if errors:
             logger.warning(
-                "ChargeItemDefinition failed base R4 validation",
+                "ChargeItemDefinition failed base R5 validation",
                 extra={
                     "event": "charge_item_definition.base_r4_invalid",
                     "errors": errors,

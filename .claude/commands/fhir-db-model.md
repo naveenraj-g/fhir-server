@@ -8,7 +8,7 @@ Use `/new-fhir-resource` for the whole checklist; this skill is only the modelli
 
 ## Step 1 — Read the R4 documentation first
 
-**Never model from memory and never from R5.**
+**Never model from memory and never from R5** (except a resource `app/fhir/versions.py` serves in R5 - ChargeItemDefinition - which is modelled from R5 and its `app/fhir/spec/r5/` files; see CLAUDE.md, "FHIR versions").
 
 - Resource page: `https://www.hl7.org/fhir/R4/<resource>.html` — read the **Search Parameters** table (`#search`): each parameter's name, type, FHIRPath expression, and (references) target types.
 - Search rules: `https://www.hl7.org/fhir/R4/search.html` — what each type matches and which modifiers it takes (string: `:exact`/`:contains`, default starts-with and case/accent-insensitive; token: `system|code`, `:not`/`:text`/`:in`/`:not-in`/`:above`/`:below`/`:of-type`; reference: `Type/id`, URL, `:[type]`/`:identifier`, chaining; date: the nine prefixes; `:missing` on all).

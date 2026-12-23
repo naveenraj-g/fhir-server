@@ -1,11 +1,12 @@
 """Core ChargeItemDefinition endpoint coverage.
 
-The resource is stored content-based: the request body (genuine FHIR R4 JSON) is validated and
-stored whole in `content`, every response is FHIR R4, and only the FHIR R4 search parameters are
-indexed (https://www.hl7.org/fhir/R4/chargeitemdefinition.html#search).
+ChargeItemDefinition is the one resource this server serves in FHIR R5 (the rest are R4): the
+request body (genuine FHIR R5 JSON) is validated against R5 and stored whole in `content`, every
+response is FHIR R5, and only the R5 search parameters (plus `instance`) are indexed
+(https://hl7.org/fhir/R5/chargeitemdefinition.html#search).
 
-Create, read, patch, delete, auth and the existence checks on local references; search lives in
-test_search.py. R4 requires `url` and `status`.
+Create, read, patch, delete, auth, the R5 shape and the checks on `instance`; search lives in
+test_search.py. R5 requires only `status`.
 """
 
 import pytest
@@ -18,8 +19,11 @@ from tests.conftest import make_test_user
 from tests.helpers.assertions import assert_operation_outcome
 from tests.integration.charge_item_definition.conftest import DEFINITION_PERMS
 from tests.integration.charge_item_definition.support import (
+    API,
     BASE,
+    INSTANCE_ROUTES,
     create_definition,
+    create_instance,
     create_medication,
     create_organization,
     definition_body,
@@ -29,7 +33,7 @@ from tests.integration.charge_item_definition.support import (
 
 @pytest.fixture
 def native_validation(monkeypatch):
-    """The base R4 validator may be switched off in configs/config.yaml. Tests that assert "a
+    """The base validator may be switched off in configs/config.yaml. Tests that assert "a
     key that isn't FHIR is a 422" need it on: the project's own structural check."""
     monkeypatch.setattr(settings.fhir_validation, "enabled", True)
     monkeypatch.setattr(settings.fhir_validation, "backend", "native")
@@ -82,12 +86,160 @@ async def test_every_status_round_trips(client, status):
     assert await _total(client, status=status) == 1
 
 
-@pytest.mark.parametrize("missing", ["url", "status"])
-async def test_required_elements(client, missing):
+async def test_status_is_the_only_required_element(client, native_validation):
     body = definition_body()
-    del body[missing]
+    del body["status"]
     resp = await client.post(BASE + "/", json=body)
     assert resp.status_code == 422, resp.text
+    # R4 also required `url`; R5 does not
+    created = await client.post(BASE + "/", json={"status": "draft"})
+    assert created.status_code == 201, created.text
+
+
+async def test_served_as_r5(client):
+    """The resource says which release it follows, in `meta.profile`; R4 resources do not."""
+    definition = await create_definition(client, definition_body())
+    meta = (await client.get(f"{BASE}/{definition}")).json()["meta"]
+    assert meta["profile"] == [
+        "http://hl7.org/fhir/StructureDefinition/ChargeItemDefinition|5.0.0"
+    ]
+    organization = await create_organization(client)
+    other = (await client.get(f"{API}/organizations/{organization}")).json()
+    assert "profile" not in other["meta"]
+
+
+# -- The R5 shape ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("label", "extra"),
+    [
+        (
+            "top-level effectivePeriod (R4)",
+            {"effectivePeriod": {"start": "2026-01-01"}},
+        ),
+        (
+            "applicability description/language/expression (R4)",
+            {"applicability": [{"description": "d", "expression": "true"}]},
+        ),
+        ("topic (a stale R5 schema element)", {"topic": [{"text": "x"}]}),
+        ("a misspelled element", {"titel": "x"}),
+    ],
+)
+async def test_r4_shape_is_rejected(client, native_validation, label, extra):
+    resp = await client.post(BASE + "/", json=definition_body(**extra))
+    assert resp.status_code == 422, (label, resp.text)
+
+
+async def test_r5_elements_round_trip(client, native_validation):
+    extra = {
+        "name": "ConsultationTariff",
+        "versionAlgorithmCoding": {"system": "urn:va", "code": "semver"},
+        "copyrightLabel": "Example hospital",
+        "applicability": [
+            {
+                "condition": {
+                    "language": "text/cql-identifier",  # an R5 Expression language
+                    "expression": "Over18",
+                },
+                "relatedArtifact": {"type": "justification", "display": "Policy 4"},
+            },
+            {"effectivePeriod": {"start": "2026-07-01"}},
+        ],
+        "propertyGroup": [
+            {
+                "applicability": [{"condition": {"expression": "true"}}],
+                "priceComponent": [
+                    {"type": "discount", "factor": 0.1},
+                    {"type": "tax", "amount": {"value": 5, "currency": "INR"}},
+                ],
+            }
+        ],
+    }
+    definition = await create_definition(client, definition_body(**extra))
+    data = (await client.get(f"{BASE}/{definition}")).json()
+    assert {k: data[k] for k in extra} == extra
+
+
+@pytest.mark.parametrize(
+    ("label", "extra"),
+    [
+        (
+            "price without type",
+            {"propertyGroup": [{"priceComponent": [{"factor": 1}]}]},
+        ),
+        (
+            "price with an unknown type",
+            {"propertyGroup": [{"priceComponent": [{"type": "free"}]}]},
+        ),
+        (
+            "related artifact without type",
+            {"applicability": [{"relatedArtifact": {"display": "x"}}]},
+        ),
+        (
+            "related artifact with an unknown type",
+            {"applicability": [{"relatedArtifact": {"type": "mentions"}}]},
+        ),
+    ],
+)
+async def test_price_component_and_related_artifact_rules(
+    client, native_validation, label, extra
+):
+    resp = await client.post(BASE + "/", json=definition_body(**extra))
+    assert resp.status_code == 422, (label, resp.text)
+
+
+# -- instance -------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("resource_type", sorted(INSTANCE_ROUTES))
+async def test_every_instance_type_is_accepted_and_checked(client, resource_type):
+    """The seven R5 targets: a real row is accepted, a missing one is a 422."""
+    row = await create_instance(client, resource_type)
+    definition = await create_definition(
+        client,
+        definition_body(instance=[{"reference": f"{resource_type}/{row}"}]),
+    )
+    data = (await client.get(f"{BASE}/{definition}")).json()
+    assert data["instance"] == [{"reference": f"{resource_type}/{row}"}]
+    missing = await client.post(
+        BASE + "/",
+        json=definition_body(instance=[{"reference": f"{resource_type}/999999"}]),
+    )
+    assert missing.status_code == 422, missing.text
+    assert "does not exist" in missing.text
+
+
+async def test_device_definition_is_a_valid_target_stored_as_sent(client):
+    """This server has no DeviceDefinition resource, so nothing can be checked."""
+    body = definition_body(instance=[{"reference": "DeviceDefinition/5"}])
+    definition = await create_definition(client, body)
+    data = (await client.get(f"{BASE}/{definition}")).json()
+    assert data["instance"] == [{"reference": "DeviceDefinition/5"}]
+
+
+@pytest.mark.parametrize(
+    "instance",
+    [
+        {"reference": "Patient/1"},
+        {"reference": "Organization/190001"},
+        {"type": "Patient", "identifier": {"system": "urn:i", "value": "P-1"}},
+        {"reference": "Medication/250001", "type": "Patient"},
+    ],
+)
+async def test_other_resource_types_are_not_instance_targets(client, instance):
+    resp = await client.post(BASE + "/", json=definition_body(instance=[instance]))
+    assert resp.status_code == 422, resp.text
+    assert "is not a valid target" in resp.text
+
+
+async def test_patch_checks_instance_targets_too(client):
+    definition = await create_definition(client, definition_body())
+    resp = await client.patch(
+        f"{BASE}/{definition}", json={"instance": [{"reference": "Patient/1"}]}
+    )
+    assert resp.status_code == 422, resp.text
+    assert "instance" not in (await client.get(f"{BASE}/{definition}")).json()
 
 
 async def test_bad_status_is_rejected(client):
@@ -163,7 +315,7 @@ async def test_patch_replaces_lists_and_null_clears(client):
             "jurisdiction": [],
             "identifier": [],
             "title": None,
-            "effectivePeriod": None,
+            "applicability": [],
         },
     )
     assert resp.status_code == 200, resp.text

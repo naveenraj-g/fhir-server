@@ -11,6 +11,11 @@ DEFINITION_PERMS = [
         "charge_item_definition",
         "organization",
         "medication",
+        "substance",
+        "device",
+        "activity_definition",
+        "plan_definition",
+        "healthcare_service",
         "provenance",
     )
     for action in ("create", "read", "update", "delete")

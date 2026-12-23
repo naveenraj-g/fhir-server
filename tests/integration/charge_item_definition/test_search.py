@@ -1,8 +1,8 @@
-"""FHIR R4 search over ChargeItemDefinition (https://www.hl7.org/fhir/R4/search.html,
-https://www.hl7.org/fhir/R4/chargeitemdefinition.html#search).
+"""FHIR search over ChargeItemDefinition, served in R5 (https://hl7.org/fhir/R5/search.html,
+https://hl7.org/fhir/R5/chargeitemdefinition.html#search).
 
-One block per search parameter, then the composites, `_revinclude`, result parameters and
-handling.
+One block per search parameter - R5's, then `instance`, the one this server adds - then the
+composites, `_include` / `_revinclude`, result parameters and handling.
 """
 
 import pytest
@@ -11,9 +11,11 @@ from tests.integration.charge_item_definition.support import (
     API,
     BASE,
     DEFINITION_IDS,
+    INSTANCE_ROUTES,
     URL,
     concept,
     create_definition,
+    create_instance,
     create_organization,
     definition_body,
 )
@@ -28,12 +30,18 @@ VALUE = "urn:v"
 @pytest.fixture
 async def world(client):
     """c  a minimal draft definition
-    a  active "Consultation tariff of Zoë" 1.0 in India, dated 2026-01-15, in use during 2026,
-       identifier CID-A; use contexts: focus = opd, and age = 18 years or more
+    a  active "Consultation tariff of Zoë" 1.0 in India, dated 2026-01-15, in use during 2026
+       and again during 2028 (two applicability entries), identifier CID-A; use contexts:
+       focus = opd, and age = 18 years or more; instance: a HealthcareService and a Medication
     b  retired "Surgery tariff" 2.0, dated 2025-06-01, open ended from 2025-07-01; use contexts:
-       focus = surgery, and age = 5 years
+       focus = surgery, and age = 5 years; instance: a PlanDefinition and a Device known only by
+       its identifier
     """
-    w = {}
+    w = {
+        "healthcare_service": await create_instance(client, "HealthcareService"),
+        "medication": await create_instance(client, "Medication"),
+        "plan_definition": await create_instance(client, "PlanDefinition"),
+    }
     w["c"] = await create_definition(
         client, definition_body(status="draft", url=f"{URL}/draft")
     )
@@ -47,7 +55,14 @@ async def world(client):
             publisher="Example hospital",
             description="Outpatient pricing",
             date="2026-01-15",
-            effectivePeriod={"start": "2026-01-01", "end": "2026-12-31"},
+            applicability=[
+                {"effectivePeriod": {"start": "2026-01-01", "end": "2026-12-31"}},
+                {"effectivePeriod": {"start": "2028-01-01", "end": "2028-12-31"}},
+            ],
+            instance=[
+                {"reference": f"HealthcareService/{w['healthcare_service']}"},
+                {"reference": f"Medication/{w['medication']}"},
+            ],
             jurisdiction=[concept("urn:iso:std:iso:3166", "IN")],
             useContext=[
                 {
@@ -71,7 +86,14 @@ async def world(client):
             publisher="Other trust",
             description="Theatre pricing",
             date="2025-06-01",
-            effectivePeriod={"start": "2025-07-01"},
+            applicability=[{"effectivePeriod": {"start": "2025-07-01"}}],
+            instance=[
+                {"reference": f"PlanDefinition/{w['plan_definition']}"},
+                {
+                    "type": "Device",
+                    "identifier": {"system": "urn:i", "value": "dev-7"},
+                },
+            ],
             useContext=[
                 {
                     "code": {"system": CONTEXT, "code": "focus"},
@@ -150,9 +172,21 @@ async def test_strings(client, world, params, expected):
 async def test_date_and_effective(client, world):
     assert await _keys(client, world, date="2026-01-15") == {"a"}
     assert await _keys(client, world, date="lt2026") == {"b"}
-    assert await _keys(client, world, effective="gt2027") == {"b"}  # open ended
+    assert await _keys(client, world, **{"date:missing": "true"}) == {"c"}
+
+
+async def test_effective_reads_every_applicability_period(client, world):
+    # R5: `applicability.effectivePeriod`, one period per applicability entry
+    assert await _keys(client, world, effective="gt2027") == {
+        "a",
+        "b",
+    }  # 2028; open ended
     assert await _keys(client, world, effective="2026") == {"a"}
+    assert await _keys(client, world, effective="2028") == {"a"}  # the second entry
+    assert await _keys(client, world, effective="2027") == set()  # between the two
+    assert await _keys(client, world, effective="lt2025-07-01") == set()
     assert await _keys(client, world, **{"effective:missing": "true"}) == {"c"}
+    assert await _keys(client, world, **{"effective:missing": "false"}) == {"a", "b"}
 
 
 async def test_identifier_jurisdiction_context(client, world):
@@ -184,11 +218,124 @@ async def test_composites_pair_the_same_use_context(client, world):
 
 
 async def test_unsearched_elements_are_unknown_parameters(client, world):
-    assert await _keys(client, world, code="CONS") == ALL  # ignored: R4 defines none
-    strict = await client.get(
-        BASE + "/", params={"code": "CONS"}, headers={"Prefer": "handling=strict"}
+    for name in ("code", "name", "derivedFromUri", "effectivePeriod"):
+        # ignored: R5 defines no search parameter for it
+        assert await _keys(client, world, **{name: "x"}) == ALL, name
+        strict = await client.get(
+            BASE + "/", params={name: "x"}, headers={"Prefer": "handling=strict"}
+        )
+        assert strict.status_code == 400, name
+
+
+# -- instance (server-defined) --------------------------------------------------------------
+
+
+async def test_instance_by_reference(client, world):
+    hs, med, plan = (
+        world["healthcare_service"],
+        world["medication"],
+        world["plan_definition"],
     )
-    assert strict.status_code == 400
+    assert await _keys(client, world, instance=f"HealthcareService/{hs}") == {"a"}
+    assert await _keys(client, world, instance=f"Medication/{med}") == {"a"}
+    assert await _keys(client, world, instance=f"PlanDefinition/{plan}") == {"b"}
+    assert (
+        await _keys(client, world, instance=f"Medication/{plan}") == set()
+    )  # type counts
+    assert await _keys(client, world, **{"instance:HealthcareService": str(hs)}) == {
+        "a"
+    }
+    assert await _keys(
+        client, world, instance=f"HealthcareService/{hs},PlanDefinition/{plan}"
+    ) == {"a", "b"}
+
+
+async def test_instance_needs_a_type_and_only_takes_its_targets(client, world):
+    hs = world["healthcare_service"]
+    assert await _status(client, instance=str(hs)) == 400  # a bare id is ambiguous
+    assert await _status(client, **{"instance:Patient": "1"}) == 400  # not a target
+    # a full reference of another type simply matches nothing
+    assert await _keys(client, world, instance="Patient/1") == set()
+
+
+async def test_instance_missing_and_identifier(client, world):
+    assert await _keys(client, world, **{"instance:missing": "true"}) == {"c"}
+    assert await _keys(client, world, **{"instance:missing": "false"}) == {"a", "b"}
+    assert await _keys(client, world, **{"instance:identifier": "urn:i|dev-7"}) == {"b"}
+    assert await _keys(client, world, **{"instance:identifier": "urn:i|other"}) == set()
+
+
+async def test_instance_chains_through_the_instances(client, world):
+    assert await _keys(
+        client, world, **{"instance:HealthcareService.name": "outpatient"}
+    ) == {"a"}
+    assert (
+        await _keys(client, world, **{"instance:HealthcareService.name": "surgery"})
+        == set()
+    )
+    assert await _keys(
+        client, world, **{"instance:PlanDefinition.status": "active"}
+    ) == {"b"}
+    # a type that is not a target of `instance` cannot be chained through
+    assert await _status(client, **{"instance:Patient.name": "x"}) == 400
+
+
+async def test_include_instance(client, world):
+    bundle = await _search(
+        client, {"_id": str(world["a"]), "_include": "ChargeItemDefinition:instance"}
+    )
+    included = {
+        (e["resource"]["resourceType"], int(e["resource"]["id"]))
+        for e in bundle["entry"]
+        if e["search"]["mode"] == "include"
+    }
+    assert included == {
+        ("HealthcareService", world["healthcare_service"]),
+        ("Medication", world["medication"]),
+    }
+    narrowed = await _search(
+        client,
+        {
+            "_id": str(world["a"]),
+            "_include": "ChargeItemDefinition:instance:HealthcareService",
+        },
+    )
+    assert {
+        e["resource"]["resourceType"]
+        for e in narrowed["entry"]
+        if e["search"]["mode"] == "include"
+    } == {"HealthcareService"}
+
+
+@pytest.mark.parametrize("resource_type", sorted(INSTANCE_ROUTES))
+async def test_revinclude_from_every_instance_type(client, resource_type):
+    """`GET /<type>?_revinclude=ChargeItemDefinition:instance` brings in the definitions that
+    name the matched resource - declared on all six resources an instance can be."""
+    row = await create_instance(client, resource_type)
+    definition = await create_definition(
+        client, definition_body(instance=[{"reference": f"{resource_type}/{row}"}])
+    )
+    await create_definition(client, definition_body(url=f"{URL}/unrelated"))
+    route = INSTANCE_ROUTES[resource_type][0]
+    resp = await client.get(
+        f"{API}/{route}/",
+        params={"_id": str(row), "_revinclude": "ChargeItemDefinition:instance"},
+    )
+    assert resp.status_code == 200, resp.text
+    included = [
+        (e["resource"]["resourceType"], int(e["resource"]["id"]))
+        for e in resp.json()["entry"]
+        if e["search"]["mode"] == "include"
+    ]
+    assert included == [("ChargeItemDefinition", definition)]
+
+
+async def test_instance_sort_and_other_definitions_are_untouched(client, world):
+    bundle = await _search(client, {"instance:missing": "false", "_sort": "instance"})
+    assert {int(e["resource"]["id"]) for e in bundle["entry"]} == {
+        world["a"],
+        world["b"],
+    }
 
 
 async def test_revinclude_provenance(client, world):

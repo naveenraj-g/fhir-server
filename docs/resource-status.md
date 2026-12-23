@@ -1,8 +1,8 @@
 # FHIR Resource Status
 
-The single record of which FHIR R4 resources are built on the current architecture, what each one serves, and what is still open. **Update it in the same commit as any change to a resource** (see [Keeping this file current](#keeping-this-file-current)).
+The single record of which FHIR resources (R4; **ChargeItemDefinition is R5**) are built on the current architecture, what each one serves, and what is still open. **Update it in the same commit as any change to a resource** (see [Keeping this file current](#keeping-this-file-current)).
 
-_Last updated: 2026-12-02, after adding Basic (a new resource)._
+_Last updated: 2026-12-23, after serving ChargeItemDefinition in FHIR R5._
 
 ## Architecture in one line
 
@@ -44,7 +44,7 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 | 69 | InsurancePlan | `/insurance-plans` | 14 | 360000 | `e9b2d6f4a817` | `84a3f637` | **New resource** (not a rebuild). Organization's name / alias / phonetic and address search over `contact.address`. An `InsurancePlan/<id>` is now existence-checked everywhere |
 | 68 | ExplanationOfBenefit | `/explanation-of-benefits` | 17 | 720000 | `d8a1c5e3f796` | `369cddb7` | **New resource** (not a rebuild). Claim's index plus `claim`, `coverage` and `disposition`; revincludes declared on Claim and Coverage. An `ExplanationOfBenefit/<id>` is now existence-checked everywhere |
 | 67 | Invoice | `/invoices` | 13 | 210000 | `c7f0b4d2e685` | `4c03a957` | **New resource** (not a rebuild). `totalnet` / `totalgross` (quantity, Money by currency). An `Invoice/<id>` is now existence-checked everywhere |
-| 66 | ChargeItemDefinition | `/charge-item-definitions` | 15 | 710000 | `b6e9a3c1d574` | `5368969e` | **New resource** (not a rebuild). ActivityDefinition's canonical-resource index; no reference search parameter |
+| 66 | ChargeItemDefinition | `/charge-item-definitions` | 16 | 710000 | `b6e9a3c1d574`, `a8c2e5f1d397` | `5368969e`, _pending_ | **Served in FHIR R5** (the only R5 resource; see CLAUDE.md "FHIR versions"). 15 R5 parameters + `instance`, which this server adds: reference over the seven R5 targets (Medication, Substance, Device, DeviceDefinition, ActivityDefinition, PlanDefinition, HealthcareService), chains, `_include`d, `_revinclude`d from the six that are resources here. `effective` reads `applicability.effectivePeriod` (child table); R4 `effectivePeriod` / `applicability` documents were converted by the migration |
 | 65 | ChargeItem | `/charge-items` | 17 | 700000 | `a5d8f2b0c463` | `312dcc21` | **New resource** (not a rebuild). No `status` search in R4; `factor-override` (number), `quantity` and `price-override` (quantity, Money by currency). A `ChargeItem/<id>` is now existence-checked everywhere |
 | 64 | Account | `/accounts` | 8 | 690000 | `f4c7e1a9b352` | `5033573d` | **New resource** (not a rebuild). `patient` = the Patient subjects; `Encounter.account` now chains, includes and revincludes. An `Account/<id>` is now existence-checked everywhere |
 | 63 | ClaimResponse | `/claim-responses` | 11 | 180000 | `e3b6d0f8a241` | `bfdbe86` | **New resource** (not a rebuild). Answers a Claim (`request`, `_revinclude` declared on Claim). A `ClaimResponse/<id>` is now existence-checked everywhere |
@@ -174,7 +174,7 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | InsurancePlan | `plan.identifier` / `plan.type`, coverage and costs are not searchable (R4 defines no parameter); fhir-gql does not serve it yet | InsurancePlan |
 | ExplanationOfBenefit | No adjudication, total checks or payment; no `use` / `insurer` / `outcome` search (R4 defines none); fhir-gql does not serve it yet | ExplanationOfBenefit |
 | Invoice | No total calculation and no posting to the Account; line items are not searchable (R4 defines none); fhir-gql does not serve it yet | Invoice |
-| ChargeItemDefinition | No applicability evaluation or pricing; canonical strings are not checked or followed; fhir-gql does not serve it yet | ChargeItemDefinition |
+| ChargeItemDefinition | No applicability evaluation or pricing; canonical strings are not checked or followed; a `DeviceDefinition` instance is stored as sent (not built); R5 content only (a Medplum / R4-only consumer cannot hold it); fhir-gql does not serve it yet | ChargeItemDefinition |
 | ChargeItem | No `status` search (R4 defines none); no pricing and no posting to the Account; SupplyDelivery services do not chain; fhir-gql does not serve it yet | ChargeItem |
 | Account | Rows below that say an Account is stored as sent are superseded. No balance or charge posting; fhir-gql does not serve it yet | Account |
 | Encounter references | Targets that are not rebuilt are stored as sent; a Group subject is existence-checked and chains (`subject:Group.`) but is not `_include`d | Encounter, Appointment |
@@ -240,6 +240,7 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | `number` search over a decimal or a Range (`number_range_match`) | RiskAssessment | `app/fhir/search/quantity.py` |
 | Derived chain / include targets and `Reference(Any)` = every R4 type a search parameter may target (145: not `Resource`, `DomainResource` or `Parameters`) (`MODELED`, `ANY_RESOURCE_TYPES`; guard `tests/unit/test_search_targets.py`) | cross-resource refactor | `app/repository/_search_targets.py`, `app/models/shared/resource_types.py` |
 | `composite` search (`split_composite`; a resource-side `$` builder pairing a code row and a value row of the same element, `slot`) and the `combo-*` union parameters | Observation | `app/fhir/search/composite.py` |
+| A resource served in another FHIR version than R4 (`app/fhir/versions.py`: its own definitions in `app/fhir/spec/r5/`, version-aware native + HL7 validation, generator support for R5-only datatypes, `meta.profile`, capability entry) | ChargeItemDefinition (R5) | `app/fhir/versions.py`, `scripts/build_r5_spec.py`, `scripts/generate_fhir_resources.py`, `app/fhir/validation/` |
 | Fully-typed request/response schemas generated from HL7's R4 definitions: every datatype (`app/schemas/fhir_datatypes/`) and every resource with all nested elements, descriptions, required elements per R4 minimum cardinality, required-binding code enums and per-element search-parameter hints (`app/schemas/fhir_resources/`); shared OpenAPI components instead of inlined copies | all resources | `scripts/generate_fhir_datatypes.py`, `scripts/generate_fhir_resources.py`, `app/core/schema_utils.py` |
 | OpenAPI examples on every request body and success response: request examples that can be sent as they are on an empty server (related records named by `type` and `display`), response examples derived from them (`app/schemas/common/examples.py`), hand-written ones for terminology, FHIR profiles, `/validate`, `/metadata` and health (`app/core/openapi_examples.py`) | all routes | `scripts/generate_fhir_resources.py` |
 

@@ -4,7 +4,16 @@ never read to build a response. No UniqueConstraint.
 The parent column is `definition_pk`: the full resource name would make index names close to
 Postgres's 63-character limit."""
 
-from sqlalchemy import BigInteger, Column, ForeignKey, Index, Integer, Numeric, String
+from sqlalchemy import (
+    BigInteger,
+    Column,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    Numeric,
+    String,
+)
 from sqlalchemy.orm import relationship
 
 from app.core.database import FHIRBase as Base
@@ -77,3 +86,52 @@ class ChargeItemDefinitionContextQuantity(Base):
     definition = relationship(
         "ChargeItemDefinitionModel", back_populates="context_quantities"
     )
+
+
+class ChargeItemDefinitionApplicability(Base):
+    """`effective`: one row per `applicability` entry that has an `effectivePeriod`, the half-open
+    range [start, end) the period covers (NULL = open), so each period is matched on its own."""
+
+    __tablename__ = "charge_item_definition_applicability"
+    __table_args__ = (
+        Index(
+            "ix_charge_item_definition_applicability_effective",
+            "effective_start",
+            "effective_end",
+        ),
+    )
+
+    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    definition_pk = _parent()
+    effective_start = Column(DateTime(timezone=True), nullable=True)
+    effective_end = Column(DateTime(timezone=True), nullable=True)
+
+    definition = relationship(
+        "ChargeItemDefinitionModel", back_populates="applicabilities"
+    )
+
+
+class ChargeItemDefinitionInstance(Base):
+    """`instance`: one row per `instance` Reference that has a `reference` or an `identifier`. The
+    resolved type is a plain string (the element allows seven resource types); a versioned
+    `Type/<id>/_history/<v>` is indexed under the resource. No ForeignKey on `reference_id` (the
+    public id of another resource)."""
+
+    __tablename__ = "charge_item_definition_instance"
+    __table_args__ = (
+        Index(
+            "ix_charge_item_definition_instance_type_id",
+            "reference_type",
+            "reference_id",
+        ),
+    )
+
+    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    definition_pk = _parent()
+    reference_reference = Column(String, nullable=True)
+    reference_type = Column(String, nullable=True)
+    reference_id = Column(BigInteger, nullable=True)
+    reference_identifier_system = Column(String, nullable=True)
+    reference_identifier_value = Column(String, nullable=True)
+
+    definition = relationship("ChargeItemDefinitionModel", back_populates="instances")

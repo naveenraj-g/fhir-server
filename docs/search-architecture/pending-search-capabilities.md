@@ -87,7 +87,7 @@ beyond what each repository hand-rolled. Moving them onto the engine is the bigg
 | ClaimResponse | 11 | 11 | none |
 | Account | 8 | 8 | none |
 | ChargeItem | 17 | 17 | none |
-| ChargeItemDefinition | 15 | 15 | none |
+| ChargeItemDefinition (R5) | 15 | 16 | none (`instance` is this server's own parameter; R5 defines none) |
 | Invoice | 13 | 13 | none |
 | ExplanationOfBenefit | 17 | 17 | none |
 | InsurancePlan | 14 | 14 | none |
@@ -188,7 +188,7 @@ beyond what each repository hand-rolled. Moving them onto the engine is the bigg
 - ClaimResponse: `created`, `disposition`, `identifier`, `insurer`, `outcome`, `patient`, `payment-date`, `request`, `requestor`, `status`, `use`.
 - Account: `identifier`, `name`, `owner`, `patient`, `period`, `status`, `subject`, `type`.
 - ChargeItem: `account`, `code`, `context`, `entered-date`, `enterer`, `factor-override`, `identifier`, `occurrence`, `patient`, `performer-actor`, `performer-function`, `performing-organization`, `price-override`, `quantity`, `requesting-organization`, `service`, `subject` — R4 defines no `status` parameter.
-- ChargeItemDefinition: `context`, `context-quantity`, `context-type`, `context-type-quantity`, `context-type-value`, `date`, `description`, `effective`, `identifier`, `jurisdiction`, `publisher`, `status`, `title`, `url`, `version`.
+- ChargeItemDefinition (FHIR R5): `context`, `context-quantity`, `context-type`, `context-type-quantity`, `context-type-value`, `date`, `description`, `effective` (reads `applicability.effectivePeriod`), `identifier`, `instance` (server-defined), `jurisdiction`, `publisher`, `status`, `title`, `url`, `version`.
 - Invoice: `account`, `date`, `identifier`, `issuer`, `participant`, `participant-role`, `patient`, `recipient`, `status`, `subject`, `totalgross`, `totalnet`, `type`.
 - ExplanationOfBenefit: `care-team`, `claim`, `coverage`, `created`, `detail-udi`, `disposition`, `encounter`, `enterer`, `facility`, `identifier`, `item-udi`, `patient`, `payee`, `procedure-udi`, `provider`, `status`, `subdetail-udi`.
 - InsurancePlan: `address`, `address-city`, `address-country`, `address-postalcode`, `address-state`, `address-use`, `administered-by`, `endpoint`, `identifier`, `name`, `owned-by`, `phonetic`, `status`, `type`.

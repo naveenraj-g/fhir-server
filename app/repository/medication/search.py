@@ -39,6 +39,9 @@ from app.models.medication import (
     MedicationToken,
 )
 from app.repository._adverse_event_revinclude import adverse_event_revincludes
+from app.repository._charge_item_definition_revinclude import (
+    instance_charge_item_definition_revincludes,
+)
 from app.repository._flag_revinclude import column_flag_revincludes
 from app.repository._group_revinclude import (
     member_group_revincludes,
@@ -560,6 +563,9 @@ def medication_search() -> SearchRegistry:
         ),
         # A Medication that has another one as an ingredient points back at it.
         revincludes=(
+            *instance_charge_item_definition_revincludes(
+                "Medication", lambda x: x.medication_id
+            ),
             *adverse_event_revincludes(
                 ("substance",), "Medication", lambda x: x.medication_id
             ),

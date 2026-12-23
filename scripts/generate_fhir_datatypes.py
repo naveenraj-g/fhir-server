@@ -145,8 +145,13 @@ ELEMENT_DESCRIPTION = (
 )
 
 
+# def name -> class name, for a datatype generated under another name (set by the resource
+# generator for the R5 datatypes whose model differs from the R4 one: `Quantity` -> `QuantityR5`)
+RENAMES: dict[str, str] = {}
+
+
 def class_name(def_name: str) -> str:
-    return def_name.replace("_", "")
+    return RENAMES.get(def_name) or def_name.replace("_", "")
 
 
 # A module called `list` would shadow Python's built-in in its parent package.
@@ -190,7 +195,7 @@ def choice_groups(props: dict[str, dict]) -> dict[str, str]:
     name, shared by at least two properties that carry the identical HL7 description (every member
     of a choice element has the one definition; `reasonCode` / `reasonReference` do not)."""
     type_names = {t[0].upper() + t[1:] for t in PRIMITIVES} | {
-        class_name(k) for k in DEFS if k[0].isupper() and "_" not in k
+        k for k in DEFS if k[0].isupper() and "_" not in k
     }
     by_key: dict[tuple[str, str], list[str]] = {}
     for name, prop in props.items():

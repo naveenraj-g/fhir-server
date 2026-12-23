@@ -43,3 +43,12 @@ against a real JSON Schema validator:
 If this project ever needs to move to a different FHIR version, replace this
 file with the matching `fhir.schema.json` from that version's own
 "definitions" download — don't hand-edit it.
+
+## r5/ - the one resource served in FHIR R5
+
+`r5/` holds FHIR **R5** (5.0.0) definitions for the resources `app/fhir/versions.py` serves in R5
+(ChargeItemDefinition): a cut-down `fhir.schema.json`, their StructureDefinitions, their
+SearchParameters and the required-binding code lists. They are built from hl7.org by
+`scripts/build_r5_spec.py`, not copied: HL7's published R5 JSON schema is stale for some resources, so
+the script corrects it from the StructureDefinition (see its docstring). Do not edit them by hand;
+re-run the script (`--refresh` to download again).

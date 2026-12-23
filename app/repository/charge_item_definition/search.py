@@ -1,11 +1,18 @@
 """
-FHIR R4 ChargeItemDefinition search parameters
-(https://www.hl7.org/fhir/R4/chargeitemdefinition.html#search) plus the common `_id` /
+FHIR R5 ChargeItemDefinition search parameters
+(https://hl7.org/fhir/R5/chargeitemdefinition.html#search) plus the common `_id` /
 `_lastUpdated`, declared once for app.fhir.search: parsing, SQL, `_sort` and the OpenAPI docs all
 come from charge_item_definition_search() below. A definitional resource, like
 ActivityDefinition: strings, a uri, dates, tokens held in one shared table, a quantity over an
 Age/Range-like value (`context-quantity`) and two composites that pair a useContext's code with
-its value (same `slot`). It has no reference search parameter.
+its value (same `slot`).
+
+R5 reads `effective` from `applicability.effectivePeriod` (a repeating element, held in a child
+table), and defines no search parameter for `instance`. This server adds one - `instance`, a
+reference parameter over the seven resource types the R5 element allows (Medication, Substance,
+Device, DeviceDefinition, ActivityDefinition, PlanDefinition, HealthcareService) - because
+"which charge definitions apply to this service / medication / device" is what the element is for.
+It chains, is `_include`d, and the resources it names `_revinclude` it.
 
 Each parameter's SQL reads only the search index (the model's columns and child tables, see its
 docstring) - never `content`.
@@ -13,39 +20,79 @@ docstring) - never `content`.
 
 from __future__ import annotations
 
+import importlib
 from functools import cache
 
 from sqlalchemy import exists, false, func, literal, or_, select, true
 from sqlalchemy.orm import aliased
 
-from app.fhir.search import MultiValueSort, SearchParam, SearchRegistry
+from app.fhir.search import (
+    IncludeTarget,
+    MultiValueSort,
+    SearchParam,
+    SearchRegistry,
+)
 from app.fhir.search.composite import split_composite
 from app.fhir.search.quantity import quantity_range_match
 from app.fhir.search.sql import (
     coded_token_match,
     date_match,
     period_match,
+    reference_match,
     string_match,
+    token_condition,
     token_match,
     token_text_match,
     uri_match,
 )
 from app.fhir.search.values import parse_of_type, parse_token
 from app.models.charge_item_definition import (
+    INSTANCE_TYPES,
+    ChargeItemDefinitionApplicability,
     ChargeItemDefinitionContextQuantity,
     ChargeItemDefinitionIdentifier,
+    ChargeItemDefinitionInstance,
     ChargeItemDefinitionModel,
     ChargeItemDefinitionStatus,
     ChargeItemDefinitionToken,
 )
+from app.repository._search_targets import MODELED
 
 M = ChargeItemDefinitionModel
 _I = ChargeItemDefinitionIdentifier
 _Tk = ChargeItemDefinitionToken
 _Q = ChargeItemDefinitionContextQuantity
+_Ap = ChargeItemDefinitionApplicability
+_In = ChargeItemDefinitionInstance
 
-# ChargeItemDefinition.status is a `code` from the R4 publication-status system.
+# ChargeItemDefinition.status is a `code` from the publication-status system.
 _STATUS_SYSTEM = "http://hl7.org/fhir/publication-status"
+
+# Every rebuilt resource type this server can chain through and `_include`: derived from
+# RESOURCE_REGISTRY by app/repository/_search_targets.py, so there is no list to keep here.
+#   type -> (model module, model class, public id column, search module, search factory)
+_MODELED = MODELED
+
+
+def _model(resource_type: str):
+    module, cls, id_col, *_ = _MODELED[resource_type]
+    model = getattr(importlib.import_module(module), cls)
+    return model, getattr(model, id_col)
+
+
+def _registry_of(resource_type: str):
+    def get():
+        _m, _c, _i, module, factory = _MODELED[resource_type]
+        return getattr(importlib.import_module(module), factory)()
+
+    return get
+
+
+def _referenced(target: str, inner, ctx):
+    """ids of `target` rows (same tenant) matching a chained condition. Does not correlate to
+    the outer row - it ranges over the referenced resource."""
+    model, id_col = _model(target)
+    return select(id_col).where(model.tenant_id == ctx.tenant_id, inner).correlate(None)
 
 
 def _exists(model, *conditions):
@@ -111,7 +158,8 @@ def _date_match(value, modifier, ctx):
 
 
 def _effective_match(value, modifier, ctx):
-    return period_match(M.effective_start, M.effective_end, value)
+    # R5: `applicability.effectivePeriod`, one row per applicability that has one.
+    return _exists(_Ap, period_match(_Ap.effective_start, _Ap.effective_end, value))
 
 
 def _identifier_match(value, modifier, ctx):
@@ -230,6 +278,100 @@ def _composite(value_kind: str):
     return match
 
 
+def _instance_reference():
+    """(match, present, chain, sort) for `instance`, held in ChargeItemDefinitionInstance rows
+    (the element is 0..* and names one of seven resource types)."""
+
+    def match(value, modifier, ctx):
+        if modifier == "identifier":
+            return _exists(
+                _In,
+                token_condition(
+                    _In.reference_identifier_system,
+                    _In.reference_identifier_value,
+                    parse_token(value),
+                ),
+            )
+        return _exists(
+            _In,
+            reference_match(
+                _In.reference_type,
+                _In.reference_id,
+                _In.reference_reference,
+                value,
+                modifier,
+                ctx,
+                INSTANCE_TYPES,
+                str,
+            ),
+        )
+
+    def present(ctx):
+        return _exists(
+            _In,
+            or_(
+                _In.reference_reference.is_not(None),
+                _In.reference_identifier_value.is_not(None),
+            ),
+        )
+
+    def chain(target, inner, ctx):
+        return _exists(
+            _In,
+            _In.reference_type == target,
+            _In.reference_id.in_(_referenced(target, inner, ctx)),
+        )
+
+    def sort():
+        return _child_sort(_In.reference_id, _In)
+
+    return match, present, chain, sort
+
+
+# -- _include / _revinclude ----------------------------------------------------------------
+
+
+async def _fetch(session, stmt) -> list:
+    return list((await session.execute(stmt)).scalars().all())
+
+
+def _include_instance(resource_type: str):
+    async def fetch(session, ctx, definitions):
+        model, id_col = _model(resource_type)
+        ids = select(_In.reference_id).where(
+            _In.definition_pk.in_({d.id for d in definitions}),
+            _In.reference_type == resource_type,
+            _In.reference_id.is_not(None),
+        )
+        wanted = set((await session.execute(ids)).scalars().all())
+        if not wanted:
+            return []
+        return await _fetch(
+            session,
+            select(model).where(model.tenant_id == ctx.tenant_id, id_col.in_(wanted)),
+        )
+
+    return fetch
+
+
+def revinclude_charge_item_definitions(param: str, resource_type: str, key):
+    """_revinclude=ChargeItemDefinition:instance - the definitions whose `instance` names one of
+    the matched rows of `resource_type`."""
+
+    async def fetch(session, ctx, rows):
+        ids = {key(r) for r in rows}
+        condition = M.id.in_(
+            select(_In.definition_pk).where(
+                _In.reference_type == resource_type, _In.reference_id.in_(ids)
+            )
+        )
+        return await _fetch(
+            session, select(M).where(M.tenant_id == ctx.tenant_id, condition)
+        )
+
+    return fetch
+
+
 def _register_kind() -> None:
     """How the search engine identifies and renders ChargeItemDefinition rows."""
     from app.fhir.mappers.charge_item_definition import to_fhir_charge_item_definition
@@ -249,6 +391,10 @@ def _register_kind() -> None:
 
 _TOKEN = frozenset({"text", "not", "in", "not-in", "above", "below", "missing"})
 _STRING = frozenset({"exact", "contains", "missing"})
+_REFERENCE = frozenset({"identifier", "missing"})
+_IDENTIFIER_DOC = {
+    "identifier": "`:identifier` — match the logical identifier of a target that has no resource here."
+}
 _IDENTIFIER = frozenset({"text", "not", "of-type", "missing"})
 _TEXT_DOC = {
     "text": "`:text` — string search (starts-with) on Identifier.type.text / type.coding.display."
@@ -291,6 +437,10 @@ def charge_item_definition_search() -> SearchRegistry:
             sort=sort,
             example=example,
         )
+
+    instance_match, instance_present, instance_chain, instance_sort = (
+        _instance_reference()
+    )
 
     params = [
         SearchParam(
@@ -381,12 +531,10 @@ def charge_item_definition_search() -> SearchRegistry:
             "effective",
             "date",
             "The time during which the charge item definition is intended to be in use",
-            "ChargeItemDefinition.effectivePeriod",
+            "ChargeItemDefinition.applicability.effectivePeriod",
             _effective_match,
-            lambda ctx: or_(
-                M.effective_start.is_not(None), M.effective_end.is_not(None)
-            ),
-            sort=lambda: M.effective_start,
+            lambda ctx: _exists(_Ap),
+            sort=lambda: _child_sort(_Ap.effective_start, _Ap),
             example="ge2026-01-01",
         ),
         SearchParam(
@@ -400,6 +548,23 @@ def charge_item_definition_search() -> SearchRegistry:
             sort=lambda: _child_sort(_I.value, _I),
             example="https://fhir-server.dev/fhir/identifier-system/charge-item-definition|CID-1",
             modifier_docs=_TEXT_DOC,
+        ),
+        SearchParam(
+            "instance",
+            "reference",
+            "Instances this definition applies to: a Medication, Substance, Device, DeviceDefinition, "
+            "ActivityDefinition, PlanDefinition or HealthcareService. Not an R5 search parameter: "
+            "this server adds it.",
+            "ChargeItemDefinition.instance",
+            instance_match,
+            instance_present,
+            _REFERENCE,
+            targets=INSTANCE_TYPES,
+            chain=instance_chain,
+            chain_targets={t: _registry_of(t) for t in INSTANCE_TYPES if t in _MODELED},
+            sort=instance_sort,
+            example="HealthcareService/150001",
+            modifier_docs=_IDENTIFIER_DOC,
         ),
         token(
             "jurisdiction",
@@ -465,17 +630,22 @@ def charge_item_definition_search() -> SearchRegistry:
     return SearchRegistry(
         resource_type="ChargeItemDefinition",
         params={p.name: p for p in params},
-        # Σ elements in the R4 definition (beyond id/meta/implicitRules).
+        # Σ elements in the R5 definition (beyond id/meta/implicitRules).
         summary_elements=frozenset(
-            {"url", "identifier", "version", "title", "derivedFromUri", "partOf"}
+            {"url", "identifier", "version", "versionAlgorithmString"}
+            | {"versionAlgorithmCoding", "name", "title", "derivedFromUri", "partOf"}
             | {"replaces", "status", "experimental", "date", "publisher", "contact"}
-            | {"description", "useContext", "jurisdiction", "effectivePeriod", "code"}
+            | {"description", "useContext", "jurisdiction", "code"}
         ),
-        # Elements with min cardinality 1 in R4 - kept by _summary=text / _elements.
-        mandatory_elements=frozenset({"url", "status"}),
-        # No reference search parameter: only `Provenance:target` (added to every registry)
-        # points back here.
-        includes=(),
+        # Elements with min cardinality 1 in R5 - kept by _summary=text / _elements.
+        mandatory_elements=frozenset({"status"}),
+        includes=tuple(
+            IncludeTarget("ChargeItemDefinition", "instance", t, _include_instance(t))
+            for t in INSTANCE_TYPES
+            if t in _MODELED
+        ),
+        # Nothing names a ChargeItemDefinition through a search parameter; `Provenance:target`
+        # (added to every registry) points back here.
         revincludes=(),
         default_sort=lambda: [M.charge_item_definition_id.desc()],
     )

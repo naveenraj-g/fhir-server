@@ -46,6 +46,7 @@ import httpx
 from app.core.config import settings
 from app.core.logging import get_logger
 from app.errors.fhir_codes import IssueType
+from app.fhir.versions import R4, RESOURCE_VERSIONS, fhir_version
 
 logger = get_logger(__name__)
 
@@ -140,8 +141,17 @@ def _session_id(extra: dict[str, tuple[str, str]] | None = None) -> str:
     entries = {**_registered, **(extra or {})}
     if not entries:
         return "fhir-server-base"
-    joined = "|".join(f"{name}:{digest}" for name, (digest, _) in sorted(entries.items()))
+    joined = "|".join(
+        f"{name}:{digest}" for name, (digest, _) in sorted(entries.items())
+    )
     return "fhir-server-" + hashlib.sha256(joined.encode("utf-8")).hexdigest()[:20]
+
+
+def _version_session_id(version: str) -> str:
+    """The session of a resource served in another FHIR version than the profiles' R4: base
+    definitions only (a country / organization profile derives from the R4 base, so it cannot
+    be loaded next to R5)."""
+    return f"fhir-server-base-{version}"
 
 
 def _igs(extra: dict[str, tuple[str, str]] | None = None) -> list[str]:
@@ -149,13 +159,28 @@ def _igs(extra: dict[str, tuple[str, str]] | None = None) -> list[str]:
     return [path for _, (_, path) in sorted(entries.items())]
 
 
-def _validation_context(profile_url: str, igs: list[str]) -> dict:
+def _tx_server(version: str | None) -> str | None:
+    """The terminology server for a validation in `version`: a terminology server answers for
+    one FHIR version, so a resource served in R5 needs the R5 address."""
+    cfg = settings.fhir_validation.java_validator
+    if version is None or version == cfg.fhir_version:
+        return cfg.tx_server
+    if cfg.tx_server_r5:
+        return cfg.tx_server_r5
+    if cfg.tx_server and cfg.tx_server.rstrip("/").endswith("/r4"):
+        return cfg.tx_server.rstrip("/")[: -len("/r4")] + "/r5"
+    return cfg.tx_server
+
+
+def _validation_context(
+    profile_url: str, igs: list[str], version: str | None = None
+) -> dict:
     cfg = settings.fhir_validation.java_validator
     context = {
-        "sv": cfg.fhir_version,
+        "sv": version or cfg.fhir_version,
         "igs": igs,
         "profiles": [profile_url],
-        "txServer": cfg.tx_server,
+        "txServer": _tx_server(version),
         "displayWarnings": cfg.display_warnings,
     }
     return context
@@ -262,14 +287,21 @@ async def _explain_server_error(response: httpx.Response) -> str:
     if alive:
         logger.error(
             "FHIR validator is up but could not run this validation",
-            extra={"event": "fhir_validation.validator_rejected_request", "detail": detail},
+            extra={
+                "event": "fhir_validation.validator_rejected_request",
+                "detail": detail,
+            },
         )
         return f"FHIR validator could not run the validation: {detail}"
     return f"FHIR validator returned HTTP {response.status_code}"
 
 
 async def _post_validate(
-    resource: dict, profile_url: str, session_key: str, igs: list[str]
+    resource: dict,
+    profile_url: str,
+    session_key: str,
+    igs: list[str],
+    version: str | None = None,
 ) -> dict:
     """POST one resource to /validate and return the response body. The
     engine for `session_key` is built by one request at a time (see
@@ -277,7 +309,7 @@ async def _post_validate(
 
     async def send() -> dict:
         body = {
-            "validationContext": _validation_context(profile_url, igs),
+            "validationContext": _validation_context(profile_url, igs, version),
             "filesToValidate": [
                 {
                     "fileName": "resource.json",
@@ -330,6 +362,23 @@ async def warm_up() -> None:
             "FHIR validator warm-up failed — the first validation will build the engine",
             extra={"event": "fhir_validation.warm_up_failed", "reason": str(exc)},
         )
+    # A resource served in another FHIR version has its own engine (its own core package).
+    for version in {fhir_version(t) for t in RESOURCE_VERSIONS} - {R4}:
+        try:
+            await _post_validate(
+                {"resourceType": "Basic"},
+                profile_url,
+                _version_session_id(version),
+                [],
+                version,
+            )
+        except (JavaValidatorUnavailable, httpx.HTTPError) as exc:
+            logger.warning(
+                "FHIR validator warm-up failed for FHIR %s — the first validation will "
+                "build the engine",
+                version,
+                extra={"event": "fhir_validation.warm_up_failed", "reason": str(exc)},
+            )
 
 
 async def check_profile_registers(
@@ -358,7 +407,9 @@ async def check_profile_registers(
     check_dir = Path(cfg.profiles_dir) / "candidates"
     extra: dict[str, tuple[str, str]] = {}
     documents = [structure_definition]
-    if parent is not None and not str(parent.get("url", "")).startswith(_HL7_BASE_PREFIX):
+    if parent is not None and not str(parent.get("url", "")).startswith(
+        _HL7_BASE_PREFIX
+    ):
         documents.insert(0, parent)
     try:
         for document in documents:
@@ -383,13 +434,18 @@ async def check_profile_registers(
         if key not in {_slug(u) for u in candidate_urls}
     }
     entries = {**own, **extra}
-    session_id = "fhir-server-check-" + hashlib.sha256(
-        "|".join(f"{n}:{d}" for n, (d, _) in sorted(entries.items())).encode()
-    ).hexdigest()[:20]
+    session_id = (
+        "fhir-server-check-"
+        + hashlib.sha256(
+            "|".join(f"{n}:{d}" for n, (d, _) in sorted(entries.items())).encode()
+        ).hexdigest()[:20]
+    )
     igs = [path for _, (_, path) in sorted(entries.items())]
 
     try:
-        body = await _post_validate({"resourceType": resource_type}, url, session_id, igs)
+        body = await _post_validate(
+            {"resourceType": resource_type}, url, session_id, igs
+        )
     except JavaValidatorUnavailable as exc:
         message = str(exc)
         # "could not run the validation: ..." means the validator is up and
@@ -402,7 +458,9 @@ async def check_profile_registers(
     errors = []
     for error in _issues_to_errors(body):
         text = error["message"].lower()
-        if any(word in text for word in ("snapshot", "unable to", "could not be resolved")):
+        if any(
+            word in text for word in ("snapshot", "unable to", "could not be resolved")
+        ):
             errors.append(error)
     return errors
 
@@ -414,9 +472,14 @@ async def validate_via_java(
     profile_url: str,
     layer: str | None = None,
     structure_definition: dict | None = None,
+    version: str | None = None,
 ) -> list[dict]:
     """Validates `fhir_resource` (true FHIR JSON, same shape validate_base_r4()
     takes) against `profile_url` via the FHIR validator sidecar.
+
+    `version` is the FHIR version of a resource served in a version other than the
+    configured one (see app/fhir/versions.py): it is validated against that version's base
+    definition in its own session, with no country / organization profile.
 
     `layer=None` (the default) means "plain base R4" — every base R4
     definition ships with the validator itself, so nothing needs registering
@@ -428,11 +491,14 @@ async def validate_via_java(
     resolved by dispatch.py from FhirProfileService) only for a profile this
     project authored itself: it is written to the shared profile folder first
     if this process hasn't already."""
+    if version is not None:
+        body = await _post_validate(
+            fhir_resource, profile_url, _version_session_id(version), [], version
+        )
+        return _issues_to_errors(body)
     if layer is not None and structure_definition is None:
         raise ValueError("structure_definition is required when layer is set")
     if layer is not None:
         await _ensure_registered(resource_type, layer, structure_definition)
-    body = await _post_validate(
-        fhir_resource, profile_url, _session_id(), _igs()
-    )
+    body = await _post_validate(fhir_resource, profile_url, _session_id(), _igs())
     return _issues_to_errors(body)

@@ -51,6 +51,9 @@ from app.models.activity_definition import (
     ActivityDefinitionToken,
 )
 from app.models.shared.resource_types import ANY_RESOURCE_TYPES
+from app.repository._charge_item_definition_revinclude import (
+    instance_charge_item_definition_revincludes,
+)
 from app.repository._plan_definition_revinclude import (
     definition_plan_definition_revincludes,
 )
@@ -725,6 +728,10 @@ def activity_definition_search() -> SearchRegistry:
         )
         # A PlanDefinition's action can perform an activity definition.
         + definition_plan_definition_revincludes(
+            "ActivityDefinition", lambda r: r.activity_definition_id
+        )
+        # A ChargeItemDefinition's instance can be the activity it prices.
+        + instance_charge_item_definition_revincludes(
             "ActivityDefinition", lambda r: r.activity_definition_id
         ),
         default_sort=lambda: [M.activity_definition_id.desc()],

@@ -14,6 +14,11 @@ profiles-resources, profiles-types, valuesets. For each resource in SEARCH_REGIS
   4. every enum column in a rebuilt table is backed by such a parameter (no enum for an
      extensible/preferred/example code).
 
+A resource served in another FHIR version (app/fhir/versions.py: ChargeItemDefinition, R5) is not
+audited here: it is compared with that version's definitions by tests/unit/test_hl7_alignment.py
+and tests/unit/test_r5_resources.py, which read app/fhir/spec/r5/ (scripts/build_r5_spec.py
+downloads it from hl7.org/fhir/R5).
+
 Exit code 1 when anything is wrong. Differences that are deliberate (a `patient` parameter narrowed
 to Patient where R4 also lists Group; EpisodeOfCare, which is not rebuilt yet) are printed as notes.
 """
@@ -62,6 +67,7 @@ def main() -> int:
     import app.main  # noqa: F401 - imports every model and registry
     from app.core.database import FHIRBase
     from app.fhir.capability import SEARCH_REGISTRIES
+    from app.fhir.versions import R4, fhir_version
     from tests.unit.test_hl7_alignment import REQUIRED_CODE_STORAGE
 
     structure = {}
@@ -139,6 +145,11 @@ def main() -> int:
     registries = {f().resource_type: f() for f in SEARCH_REGISTRIES.values()}
 
     for rt, reg in sorted(registries.items()):
+        if fhir_version(rt) != R4:
+            notes.append(
+                f"{rt}: served in FHIR {fhir_version(rt)}, audited by the R5 unit tests"
+            )
+            continue
         theirs = {
             c: s
             for c, s in live.get(rt, {}).items()

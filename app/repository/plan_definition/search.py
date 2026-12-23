@@ -52,6 +52,9 @@ from app.models.plan_definition import (
     PlanDefinitionToken,
 )
 from app.models.shared.resource_types import ANY_RESOURCE_TYPES
+from app.repository._charge_item_definition_revinclude import (
+    instance_charge_item_definition_revincludes,
+)
 from app.repository._research_study_revinclude import research_study_revincludes
 from app.repository._search_targets import MODELED
 
@@ -756,6 +759,10 @@ def plan_definition_search() -> SearchRegistry:
         # A ResearchStudy's protocol names a plan definition.
         + research_study_revincludes(
             ("protocol",), "PlanDefinition", lambda x: x.plan_definition_id
+        )
+        # A ChargeItemDefinition's instance can be the plan it prices.
+        + instance_charge_item_definition_revincludes(
+            "PlanDefinition", lambda x: x.plan_definition_id
         ),
         default_sort=lambda: [M.plan_definition_id.desc()],
     )

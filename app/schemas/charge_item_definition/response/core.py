@@ -15,7 +15,7 @@ _EXAMPLE = served_example("ChargeItemDefinition", "710000", _CREATE_EXAMPLE)
 
 
 class FHIRChargeItemDefinitionSchema(ChargeItemDefinition):
-    "A FHIR R4 ChargeItemDefinition as served: the stored document with `id` and `meta` stamped on."
+    "A FHIR R5 ChargeItemDefinition as served: the stored document with `id` and `meta` stamped on."
 
     model_config = ConfigDict(json_schema_extra={"example": _EXAMPLE})
 
@@ -25,7 +25,7 @@ class FHIRChargeItemDefinitionSchema(ChargeItemDefinition):
     id: str = Field(..., description="Public charge_item_definition_id as a string.")
     meta: Meta | None = Field(
         None,
-        description="Infrastructure-maintained resource metadata - lastUpdated, plus this server's org_id/created_by/updated_by/created_at as extensions (FHIR R4's Meta has no native field for those). Response-only.",
+        description="Infrastructure-maintained resource metadata - lastUpdated, plus this server's org_id/created_by/updated_by/created_at as extensions (FHIR R5's Meta has no native field for those). Response-only.",
     )
 
 

@@ -5,9 +5,9 @@ from app.schemas.charge_item_definition import (
 )
 
 # ChargeItemDefinition is stored whole in `content` and
-# always responds with FHIR R4 JSON — there is no plain representation.
+# always responds with FHIR JSON (R5 for this resource) — there is no plain representation.
 _CONTENT_NEG = (
-    "Always responds with FHIR R4 JSON (`application/fhir+json`), whatever the Accept header "
+    "Always responds with FHIR R5 JSON (`application/fhir+json`; this is the one resource this server serves in R5, the rest are R4), whatever the Accept header "
     "says; only a client that accepts no JSON at all (e.g. `Accept: application/fhir+xml`, "
     "`_format=xml`) gets 406 Not Acceptable."
 )

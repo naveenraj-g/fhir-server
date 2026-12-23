@@ -1,6 +1,7 @@
-"""Base-layer FHIR R4 structural validation.
+"""Base-layer FHIR structural validation (R4, and R5 for the resources in app/fhir/versions.py).
 
-Uses HL7's published `fhir.schema.json` (app/fhir/spec/, see its README) as
+Uses HL7's published `fhir.schema.json` (app/fhir/spec/, see its README; for a resource served in
+R5, app/fhir/spec/r5/fhir.schema.json, built by scripts/build_r5_spec.py) as
 an independent oracle — the first link in the base -> country -> resource
 profile chain described in
 docs/architecture/fhir-profiling-and-extensibility-strategy.md. This layer
@@ -17,10 +18,26 @@ from pathlib import Path
 from jsonschema import Draft6Validator
 
 from app.errors.fhir_codes import IssueType
+from app.fhir.versions import R4, SPEC_FOLDERS, fhir_version
 
-_SCHEMA_PATH = Path(__file__).resolve().parent.parent / "spec" / "fhir.schema.json"
+_SPEC = Path(__file__).resolve().parent.parent / "spec"
+_SCHEMA_PATH = _SPEC / "fhir.schema.json"
 _FHIR_SCHEMA = json.loads(_SCHEMA_PATH.read_text(encoding="utf-8"))
 _DEFINITIONS = _FHIR_SCHEMA["definitions"]
+
+# FHIR version -> (schema document, its definitions). R4 is the whole server; any other version
+# holds only the resources app/fhir/versions.py serves in it.
+_SCHEMAS: dict[str, tuple[dict, dict]] = {R4: (_FHIR_SCHEMA, _DEFINITIONS)}
+
+
+def _schema_for(version: str) -> tuple[dict, dict]:
+    loaded = _SCHEMAS.get(version)
+    if loaded is None:
+        path = _SPEC / SPEC_FOLDERS[version] / "fhir.schema.json"
+        document = json.loads(path.read_text(encoding="utf-8"))
+        loaded = _SCHEMAS[version] = (document, document["definitions"])
+    return loaded
+
 
 # jsonschema's own `ValidationError.validator` keyword -> the nearest real
 # HL7 IssueType. Not exhaustive (jsonschema has more keywords than FHIR has
@@ -50,13 +67,14 @@ def _validator_for(resource_type: str) -> Draft6Validator:
     still resolves within the same schema document."""
     validator = _validators.get(resource_type)
     if validator is None:
-        if resource_type not in _DEFINITIONS:
+        document, definitions = _schema_for(fhir_version(resource_type))
+        if resource_type not in definitions:
             raise ValueError(
-                f"No base R4 definition for resource type {resource_type!r}"
+                f"No base FHIR definition for resource type {resource_type!r}"
             )
         schema = {
-            "$schema": _FHIR_SCHEMA["$schema"],
-            "definitions": _DEFINITIONS,
+            "$schema": document["$schema"],
+            "definitions": definitions,
             "$ref": f"#/definitions/{resource_type}",
         }
         validator = Draft6Validator(schema)
@@ -66,8 +84,8 @@ def _validator_for(resource_type: str) -> Draft6Validator:
 
 def validate_base_r4(resource_type: str, fhir_resource: dict) -> list[dict]:
     """Validates `fhir_resource` (a true FHIR JSON dict — e.g. a payload
-    mapper's output, not the DB-shaped input schema) against HL7's base R4
-    JSON Schema for `resource_type`. Returns a list of
+    mapper's output, not the DB-shaped input schema) against HL7's base
+    JSON Schema for `resource_type` (R4, or R5 for a resource served in R5). Returns a list of
     `{"field": str, "message": str, "issue_type": IssueType}` dicts, sorted
     by path, empty when valid — `issue_type` is a best-effort mapping from
     jsonschema's own failure keyword (see _JSONSCHEMA_KEYWORD_TO_ISSUE_TYPE

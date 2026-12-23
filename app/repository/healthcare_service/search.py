@@ -43,6 +43,9 @@ from app.repository._account_revinclude import account_revincludes
 from app.repository._appointment_response_revinclude import actor_response_revincludes
 from app.repository._appointment_revinclude import participant_revincludes
 from app.repository._care_plan_revinclude import performer_care_plan_revincludes
+from app.repository._charge_item_definition_revinclude import (
+    instance_charge_item_definition_revincludes,
+)
 from app.repository._communication_request_revinclude import (
     column_communication_request_revincludes,
     reference_communication_request_revincludes,
@@ -597,6 +600,9 @@ def healthcare_service_search() -> SearchRegistry:
         # PractitionerRole.healthcareService points here (Schedule, ... will add
         # theirs when they are rebuilt).
         revincludes=(
+            *instance_charge_item_definition_revincludes(
+                "HealthcareService", lambda x: x.healthcare_service_id
+            ),
             *organization_affiliation_revincludes(
                 ("service",), "HealthcareService", lambda x: x.healthcare_service_id
             ),

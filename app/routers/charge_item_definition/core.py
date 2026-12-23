@@ -38,7 +38,7 @@ from ._responses import (
     _SINGLE_201,
 )
 
-# ChargeItemDefinition always responds with FHIR R4 JSON, whatever the Accept
+# ChargeItemDefinition always responds with FHIR R5 JSON, whatever the Accept
 # header says — only a client that rules JSON out
 # entirely (Accept: application/fhir+xml, _format=xml) gets a 406.
 router = APIRouter(
@@ -60,16 +60,20 @@ logger = get_logger(__name__)
     description=(
         "Records a charge item definition - the rules for pricing a charge: which codes and "
         "products it covers, when it applies and its price components (base price, surcharges, "
-        "discounts, taxes). The request body is a FHIR R4 ChargeItemDefinition resource "
+        "discounts, taxes). This resource is served in **FHIR R5**, unlike the rest of the "
+        "server (R4). The request body is a FHIR R5 ChargeItemDefinition resource "
         "(camelCase, nested datatypes - "
-        "https://www.hl7.org/fhir/R4/chargeitemdefinition.html); every supplied element is "
-        "stored as sent. `url` and `status` are required; every price component needs a "
-        "`type`. The body is checked against base FHIR R4: any valid R4 element is accepted "
-        "(server-managed `id`/`meta` are ignored); a key that is not FHIR at all is rejected "
-        "with 422. Every relative `Type/<id>` to a resource of this server is rejected with "
-        "422 if it does not exist in the caller's org; an absolute URL, a logical reference or "
-        "a canonical string is stored as sent. This stores the definition only; the server "
-        "does not evaluate its rules or price anything. " + _CONTENT_NEG
+        "https://hl7.org/fhir/R5/chargeitemdefinition.html); every supplied element is "
+        "stored as sent. `status` is required; every price component needs a `type`. "
+        "`instance` names what the definition is the template for: a Medication, Substance, "
+        "Device, DeviceDefinition, ActivityDefinition, PlanDefinition or HealthcareService "
+        "(any other type is rejected with 422). The body is checked against base FHIR R5: any "
+        "valid R5 element is accepted (server-managed `id`/`meta` are ignored); a key that is "
+        "not FHIR R5 at all - including R4-only elements such as the top-level "
+        "`effectivePeriod` - is rejected with 422. Every relative `Type/<id>` to a resource of "
+        "this server is rejected with 422 if it does not exist in the caller's org; an absolute "
+        "URL, a logical reference or a canonical string is stored as sent. This stores the "
+        "definition only; the server does not evaluate its rules or price anything. " + _CONTENT_NEG
     ),
     responses={**_SINGLE_201, **_ERR_VALIDATION},
 )
@@ -101,7 +105,7 @@ async def create_charge_item_definition(
 
 
 # ── Search ─────────────────────────────────────────────────────────────────
-# FHIR R4 search (https://www.hl7.org/fhir/R4/search.html). Query
+# FHIR search (https://hl7.org/fhir/R5/search.html). Query
 # parameters are read raw from the request — FHIR parameter names carry
 # modifiers (`name:exact`), chains and repeat for AND, none of which fit
 # FastAPI's per-name Query() declarations — and validated against the
@@ -166,7 +170,7 @@ async def _search(
 @router.get(
     "/",
     operation_id="search_charge_item_definitions",
-    summary="Search ChargeItemDefinition resources (FHIR R4 search)",
+    summary="Search ChargeItemDefinition resources (FHIR search)",
     description=_SEARCH_DESCRIPTION,
     responses={**_LIST_200, **_ERR_SEARCH},
     openapi_extra={"parameters": _SEARCH_PARAMETERS},
@@ -192,10 +196,10 @@ async def search_charge_item_definitions(
 @router.post(
     "/_search",
     operation_id="search_charge_item_definitions_post",
-    summary="Search ChargeItemDefinition resources (FHIR R4 search via POST)",
+    summary="Search ChargeItemDefinition resources (FHIR search via POST)",
     description=(
         "Same search as `GET /`, with the parameters sent as an "
-        "`application/x-www-form-urlencoded` body (R4 `POST [base]/[type]/_search`) — use it when "
+        "`application/x-www-form-urlencoded` body (`POST [base]/[type]/_search`) — use it when "
         "the query string would be too long, or to keep search values out of URLs. Query-string "
         "parameters, if any, are combined with the body. " + _SEARCH_DESCRIPTION
     ),
@@ -267,11 +271,11 @@ async def get_charge_item_definition(
     operation_id="patch_charge_item_definition",
     summary="Update a ChargeItemDefinition resource",
     description=(
-        "The request body is a partial FHIR R4 ChargeItemDefinition (merge-patch on "
+        "The request body is a partial FHIR R5 ChargeItemDefinition (merge-patch on "
         "top-level elements). Only supplied elements are written; omitted elements are left "
         "unchanged. A supplied list (identifier, useContext, jurisdiction, instance, "
         "applicability, propertyGroup) atomically replaces the stored entries, a supplied "
-        "`code` or `effectivePeriod` replaces the whole value, and `null` clears an optional "
+        "`code` replaces the whole value, and `null` clears an optional "
         "element. Scoped to the caller's own org — patch_charge_item_definition() raises "
         "NotFoundError (404, not 403 — avoids leaking that a definition with this id exists "
         "in another org) if actor.org_id doesn't match. " + _CONTENT_NEG

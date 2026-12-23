@@ -18,6 +18,7 @@ from datetime import UTC, datetime
 
 from app.core.config import settings
 from app.fhir.search import SearchParam, SearchRegistry
+from app.fhir.versions import R4, R5, fhir_version, resources_in
 from app.repository.account.search import account_search
 from app.repository.activity_definition.search import activity_definition_search
 from app.repository.adverse_event.search import adverse_event_search
@@ -254,12 +255,23 @@ def _param_documentation(param: SearchParam) -> str:
     return doc
 
 
+# Search parameters this server defines beyond what HL7 lists for the resource, on purpose.
+#   ChargeItemDefinition.instance - R5 defines no search parameter for `instance`; finding the
+#   definitions that apply to a given service, medication or device is what the element is for.
+SERVER_DEFINED_PARAMETERS = frozenset({("ChargeItemDefinition", "instance")})
+
+
 def _search_param(resource_type: str, param: SearchParam) -> dict:
     # Common (Resource-level) parameters carry the `Resource-` definition.
     owner = "Resource" if param.name in ("_id", "_lastUpdated") else resource_type
+    base = (
+        "https://fhir-server.dev/fhir/SearchParameter"
+        if (resource_type, param.name) in SERVER_DEFINED_PARAMETERS
+        else "http://hl7.org/fhir/SearchParameter"
+    )
     return {
         "name": param.name,
-        "definition": f"http://hl7.org/fhir/SearchParameter/{owner}-{param.name.lstrip('_')}",
+        "definition": f"{base}/{owner}-{param.name.lstrip('_')}",
         "type": param.type,
         "documentation": _param_documentation(param),
     }
@@ -270,9 +282,11 @@ def _include_strings(targets) -> list[str]:
 
 
 def _resource_entry(resource_type: str, registry: SearchRegistry) -> dict:
+    version = fhir_version(resource_type)
     entry = {
         "type": resource_type,
-        "profile": f"http://hl7.org/fhir/StructureDefinition/{resource_type}",
+        "profile": f"http://hl7.org/fhir/StructureDefinition/{resource_type}"
+        + ("" if version == R4 else f"|{version}"),
         "interaction": [
             {"code": code}
             for code in (
@@ -289,6 +303,14 @@ def _resource_entry(resource_type: str, registry: SearchRegistry) -> dict:
             _search_param(resource_type, p) for p in registry.params.values()
         ],
     }
+    if version != R4:
+        # `fhirVersion` above is R4's: a resource served in another release says so here.
+        entry["documentation"] = (
+            f"This resource is served in FHIR {version} (not the server's R4): its elements, "
+            f"search parameters and validation follow that release's definition "
+            f"(https://hl7.org/fhir/R{version[0]}/{resource_type.lower()}.html). Every "
+            f"served instance names the release in meta.profile."
+        )
     if registry.includes:
         entry["searchInclude"] = _include_strings(registry.includes)
     if registry.all_revincludes:
@@ -325,7 +347,9 @@ def build_capability_statement(base_url: str) -> dict:
                     % (settings.pagination.default_limit, settings.pagination.max_limit)
                     + ". Unknown search parameters are ignored and reported in the Bundle "
                     "(400 with `Prefer: handling=strict`). Every resource this server has "
-                    "enabled is listed, with all of its search parameters."
+                    "enabled is listed, with all of its search parameters. The server speaks "
+                    "FHIR R4 except for the resources whose entry below says otherwise "
+                    f"({', '.join(resources_in(R5))}: R5)."
                 ),
                 "resource": resources,
             }
