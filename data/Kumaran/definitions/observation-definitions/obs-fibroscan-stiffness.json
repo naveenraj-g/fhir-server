@@ -1,0 +1,89 @@
+{
+  "resourceType": "ObservationDefinition",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "obs-fibroscan-stiffness"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "imaging",
+          "display": "Imaging"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "77615-3",
+        "display": "Liver stiffness by US.transient elastography"
+      }
+    ],
+    "text": "Liver stiffness"
+  },
+  "permittedDataType": [
+    "Quantity"
+  ],
+  "multipleResultsAllowed": false,
+  "method": {
+    "text": "Transient elastography (FibroScan)"
+  },
+  "preferredReportName": "Liver stiffness",
+  "quantitativeDetails": {
+    "customaryUnit": {
+      "coding": [
+        {
+          "system": "http://unitsofmeasure.org",
+          "code": "kPa",
+          "display": "kPa"
+        }
+      ]
+    },
+    "unit": {
+      "coding": [
+        {
+          "system": "http://unitsofmeasure.org",
+          "code": "kPa",
+          "display": "kPa"
+        }
+      ]
+    },
+    "decimalPrecision": 1
+  },
+  "qualifiedInterval": [
+    {
+      "category": "reference",
+      "range": {
+        "low": {
+          "value": 2.5,
+          "unit": "kPa",
+          "system": "http://unitsofmeasure.org",
+          "code": "kPa"
+        },
+        "high": {
+          "value": 7.0,
+          "unit": "kPa",
+          "system": "http://unitsofmeasure.org",
+          "code": "kPa"
+        }
+      },
+      "context": {
+        "text": "Adult"
+      },
+      "age": {
+        "low": {
+          "value": 18,
+          "unit": "a",
+          "system": "http://unitsofmeasure.org",
+          "code": "a"
+        }
+      }
+    }
+  ]
+}

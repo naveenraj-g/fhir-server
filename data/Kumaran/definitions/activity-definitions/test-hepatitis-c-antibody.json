@@ -1,0 +1,73 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-hepatitis-c-antibody",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-hepatitis-c-antibody"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "13955-0"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "HepatitisCAntibody",
+  "title": "Hepatitis C antibody",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Hepatitis C antibody (Hepatitis C virus Ab [Presence] in Serum or Plasma by Immunoassay).",
+  "usage": "No fasting needed.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Serology"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "13955-0",
+        "display": "Hepatitis C virus Ab [Presence] in Serum or Plasma by Immunoassay"
+      }
+    ],
+    "text": "Hepatitis C antibody"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-serum",
+      "display": "Serum from venous blood"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/obs-hcv-ab",
+      "display": "Hepatitis C antibody (anti-HCV)"
+    }
+  ]
+}

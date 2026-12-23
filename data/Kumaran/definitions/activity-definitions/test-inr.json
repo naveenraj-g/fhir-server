@@ -1,0 +1,73 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-inr",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-inr"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "6301-6"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "Inr",
+  "title": "INR",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "INR (INR in Platelet poor plasma by Coagulation assay).",
+  "usage": "No fasting needed.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Coagulation"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "6301-6",
+        "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+    ],
+    "text": "INR"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-citrate-plasma",
+      "display": "Citrate plasma (clotting tests)"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/obs-inr",
+      "display": "INR"
+    }
+  ]
+}

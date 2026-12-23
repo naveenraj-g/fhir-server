@@ -78,6 +78,20 @@ terminology-fhir-r4-codesystems:
 terminology-fhir-r4-valuesets:
     uv run python -m app.terminology.import_.cli --source fhir-r4 --file terminology_data/valuesets.json
 
+# Kumaran clinic's own ValueSets (LOINC lists of orderable tests and imaging, see data/Kumaran/README.md).
+# Needs LOINC loaded first (terminology-loinc). Not part of terminology-all: it is clinic data, not a standard.
+# Idempotent; it only adds codes, never removes them.
+terminology-kumaran-valuesets:
+    uv run python -m app.terminology.import_.cli --source fhir-r4 --file data/Kumaran
+
+# Kumaran clinic's lab definitions: one ObservationDefinition per result value, one SpecimenDefinition per kind of
+# sample, one ActivityDefinition per orderable test or scan (data/Kumaran/definitions, see its README).
+# Writes through the server's own API code as the clinic's organisation (found by itself when the database has one).
+# Idempotent. Pass flags after the name: `just kumaran-definitions-seed --dry-run` (check the files only),
+# `--update` (also update what exists), `--org <id>` (when the database has more than one organisation).
+kumaran-definitions-seed *ARGS:
+    uv run python scripts/kumaran_definitions/seed.py {{ARGS}}
+
 # Seed FHIR R4 field bindings — maps resource.field → ValueSet (run after terminology-fhir-r4)
 terminology-seed-bindings:
     uv run python -m app.terminology.seed_field_bindings

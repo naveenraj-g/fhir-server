@@ -1,0 +1,166 @@
+{
+  "resourceType": "SpecimenDefinition",
+  "identifier": {
+    "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+    "value": "spec-urine"
+  },
+  "typeCollected": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0487",
+        "code": "UR",
+        "display": "Urine"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "122575003",
+        "display": "Urine specimen"
+      }
+    ],
+    "text": "Urine, clean-catch midstream"
+  },
+  "patientPreparation": [
+    {
+      "text": "First-morning sample preferred. Clean the genital area first, pass the first part of the stream into the toilet and collect the middle part."
+    }
+  ],
+  "collection": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "73416001",
+          "display": "Urine specimen collection, clean catch"
+        }
+      ],
+      "text": "Clean-catch midstream urine."
+    }
+  ],
+  "typeTested": [
+    {
+      "isDerived": false,
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0487",
+            "code": "UR",
+            "display": "Urine"
+          },
+          {
+            "system": "http://snomed.info/sct",
+            "code": "122575003",
+            "display": "Urine specimen"
+          }
+        ],
+        "text": "Urine, clean-catch midstream"
+      },
+      "preference": "preferred",
+      "container": {
+        "material": {
+          "text": "Plastic"
+        },
+        "type": {
+          "text": "Sterile wide-mouth urine container"
+        },
+        "cap": {
+          "text": "Screw cap"
+        },
+        "description": "Collect 20 to 50 mL. Label the container, not the lid.",
+        "capacity": {
+          "value": 50,
+          "unit": "mL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL"
+        },
+        "minimumVolumeQuantity": {
+          "value": 10,
+          "unit": "mL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL"
+        },
+        "additive": [
+          {
+            "additiveCodeableConcept": {
+              "text": "None"
+            }
+          }
+        ]
+      },
+      "requirement": "At least 10 mL.",
+      "retentionTime": {
+        "value": 1,
+        "unit": "d",
+        "system": "http://unitsofmeasure.org",
+        "code": "d"
+      },
+      "rejectionCriterion": [
+        {
+          "text": "Older than 2 hours at room temperature without a preservative"
+        },
+        {
+          "text": "Not labelled, or the label does not match the patient"
+        },
+        {
+          "text": "Leaking container"
+        },
+        {
+          "text": "Contaminated by stool or by a menstrual flow"
+        }
+      ],
+      "handling": [
+        {
+          "temperatureQualifier": {
+            "text": "Room temperature"
+          },
+          "temperatureRange": {
+            "low": {
+              "value": 15,
+              "unit": "Cel",
+              "system": "http://unitsofmeasure.org",
+              "code": "Cel"
+            },
+            "high": {
+              "value": 25,
+              "unit": "Cel",
+              "system": "http://unitsofmeasure.org",
+              "code": "Cel"
+            }
+          },
+          "maxDuration": {
+            "value": 2,
+            "unit": "h",
+            "system": "http://unitsofmeasure.org",
+            "code": "h"
+          },
+          "instruction": "Examine within 2 hours."
+        },
+        {
+          "temperatureQualifier": {
+            "text": "Refrigerated"
+          },
+          "temperatureRange": {
+            "low": {
+              "value": 2,
+              "unit": "Cel",
+              "system": "http://unitsofmeasure.org",
+              "code": "Cel"
+            },
+            "high": {
+              "value": 8,
+              "unit": "Cel",
+              "system": "http://unitsofmeasure.org",
+              "code": "Cel"
+            }
+          },
+          "maxDuration": {
+            "value": 24,
+            "unit": "h",
+            "system": "http://unitsofmeasure.org",
+            "code": "h"
+          }
+        }
+      ]
+    }
+  ],
+  "timeAspect": "First-morning sample preferred."
+}

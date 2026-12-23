@@ -1,0 +1,93 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-stool-routine-examination",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-stool-routine-examination"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "10704-5"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "StoolRoutineExamination",
+  "title": "Stool routine examination",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Stool routine examination (Ova and parasites identified in Stool by Light microscopy).",
+  "usage": "Fresh sample, examined within 2 hours.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Urine and stool"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "10704-5",
+        "display": "Ova and parasites identified in Stool by Light microscopy"
+      }
+    ],
+    "text": "Stool routine examination"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-stool",
+      "display": "Stool sample"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/obs-stool-colour",
+      "display": "Colour"
+    },
+    {
+      "reference": "ObservationDefinition/obs-stool-consistency",
+      "display": "Consistency"
+    },
+    {
+      "reference": "ObservationDefinition/obs-stool-occult-blood",
+      "display": "Occult blood, stool"
+    },
+    {
+      "reference": "ObservationDefinition/obs-stool-pus-cells",
+      "display": "Pus cells"
+    },
+    {
+      "reference": "ObservationDefinition/obs-stool-rbc",
+      "display": "Red blood cells"
+    },
+    {
+      "reference": "ObservationDefinition/obs-stool-ova-parasites",
+      "display": "Ova and parasites"
+    }
+  ]
+}

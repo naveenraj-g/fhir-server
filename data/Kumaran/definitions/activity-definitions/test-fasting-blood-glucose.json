@@ -1,0 +1,73 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-fasting-blood-glucose",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-fasting-blood-glucose"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "1558-6"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "FastingBloodGlucose",
+  "title": "Fasting blood glucose",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Fasting blood glucose (Fasting glucose [Mass/volume] in Serum or Plasma).",
+  "usage": "Fasting for 8 hours. Water is allowed.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Biochemistry"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "1558-6",
+        "display": "Fasting glucose [Mass/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "Fasting blood glucose"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-fluoride-plasma",
+      "display": "Fluoride plasma from venous blood (blood sugar)"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/obs-glucose-fasting",
+      "display": "Glucose, fasting"
+    }
+  ]
+}

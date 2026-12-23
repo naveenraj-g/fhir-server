@@ -1,0 +1,81 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-tissue-biopsy",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-tissue-biopsy"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "66121-5"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "TissueBiopsy",
+  "title": "Tissue biopsy",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Tissue biopsy (Tissue Pathology biopsy report).",
+  "usage": "Write the site on the container and on the request.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Histopathology"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "66121-5",
+        "display": "Tissue Pathology biopsy report"
+      }
+    ],
+    "text": "Tissue biopsy"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-tissue-formalin",
+      "display": "Tissue biopsy in formalin"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/obs-path-gross",
+      "display": "Gross description"
+    },
+    {
+      "reference": "ObservationDefinition/obs-path-microscopic",
+      "display": "Microscopic description"
+    },
+    {
+      "reference": "ObservationDefinition/obs-path-diagnosis",
+      "display": "Diagnosis"
+    }
+  ]
+}

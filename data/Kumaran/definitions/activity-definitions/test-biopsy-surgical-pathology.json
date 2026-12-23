@@ -1,0 +1,81 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-biopsy-surgical-pathology",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-biopsy-surgical-pathology"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "11529-5"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "BiopsySurgicalPathology",
+  "title": "Biopsy (surgical pathology)",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Biopsy (surgical pathology) (Surgical pathology study).",
+  "usage": "Write the site of each biopsy on its container and on the request.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Histopathology"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "11529-5",
+        "display": "Surgical pathology study"
+      }
+    ],
+    "text": "Biopsy (surgical pathology)"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-tissue-formalin",
+      "display": "Tissue biopsy in formalin"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/obs-path-gross",
+      "display": "Gross description"
+    },
+    {
+      "reference": "ObservationDefinition/obs-path-microscopic",
+      "display": "Microscopic description"
+    },
+    {
+      "reference": "ObservationDefinition/obs-path-diagnosis",
+      "display": "Diagnosis"
+    }
+  ]
+}

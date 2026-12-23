@@ -1,0 +1,73 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-bilirubin-total",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-bilirubin-total"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "1975-2"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "BilirubinTotal",
+  "title": "Bilirubin, total",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Bilirubin, total (Bilirubin.total [Mass/volume] in Serum or Plasma).",
+  "usage": "No fasting needed. Protect the sample from light.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Biochemistry"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "1975-2",
+        "display": "Bilirubin.total [Mass/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "Bilirubin, total"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-serum",
+      "display": "Serum from venous blood"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/obs-bilirubin-total",
+      "display": "Bilirubin, total"
+    }
+  ]
+}

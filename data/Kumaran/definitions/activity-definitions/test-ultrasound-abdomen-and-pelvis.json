@@ -1,0 +1,61 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-ultrasound-abdomen-and-pelvis",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-ultrasound-abdomen-and-pelvis"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "103901-5"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "UltrasoundAbdomenAndPelvis",
+  "title": "Ultrasound abdomen and pelvis",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Ultrasound abdomen and pelvis (US Abdomen and Pelvis).",
+  "usage": "No sample. Fasting for 6 hours, and a full bladder.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Imaging"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "103901-5",
+        "display": "US Abdomen and Pelvis"
+      }
+    ],
+    "text": "Ultrasound abdomen and pelvis"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Radiologist or radiographer"
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-lipid-profile",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-lipid-profile"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "100898-6"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "LipidProfile",
+  "title": "Lipid profile",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Lipid profile (Lipid panel - Serum or Plasma).",
+  "usage": "Fasting for 9 to 12 hours. No alcohol for 24 hours.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Biochemistry"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "100898-6",
+        "display": "Lipid panel - Serum or Plasma"
+      }
+    ],
+    "text": "Lipid profile"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-serum",
+      "display": "Serum from venous blood"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/obs-cholesterol-total",
+      "display": "Cholesterol, total"
+    },
+    {
+      "reference": "ObservationDefinition/obs-triglycerides",
+      "display": "Triglycerides"
+    },
+    {
+      "reference": "ObservationDefinition/obs-hdl",
+      "display": "Cholesterol, HDL"
+    },
+    {
+      "reference": "ObservationDefinition/obs-ldl",
+      "display": "Cholesterol, LDL (calculated)"
+    },
+    {
+      "reference": "ObservationDefinition/obs-vldl",
+      "display": "Cholesterol, VLDL (calculated)"
+    }
+  ]
+}

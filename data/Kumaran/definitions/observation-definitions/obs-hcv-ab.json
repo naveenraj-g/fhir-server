@@ -1,0 +1,38 @@
+{
+  "resourceType": "ObservationDefinition",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "obs-hcv-ab"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "13955-0",
+        "display": "Hepatitis C virus Ab [Presence] in Serum or Plasma by Immunoassay"
+      }
+    ],
+    "text": "Hepatitis C antibody (anti-HCV)"
+  },
+  "permittedDataType": [
+    "CodeableConcept"
+  ],
+  "multipleResultsAllowed": false,
+  "method": {
+    "text": "Immunoassay (ELISA or CLIA), or a rapid card"
+  },
+  "preferredReportName": "Hepatitis C antibody (anti-HCV)"
+}

@@ -1,0 +1,143 @@
+{
+  "resourceType": "SpecimenDefinition",
+  "identifier": {
+    "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+    "value": "spec-citrate-plasma"
+  },
+  "typeCollected": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0487",
+        "code": "PLAS",
+        "display": "Plasma"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "119361006",
+        "display": "Plasma specimen"
+      }
+    ],
+    "text": "Citrate plasma (clotting tests)"
+  },
+  "patientPreparation": [
+    {
+      "text": "No preparation is needed. Tell the technician about blood thinners (warfarin, heparin)."
+    }
+  ],
+  "collection": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "28520004",
+          "display": "Venipuncture"
+        }
+      ],
+      "text": "Clean venipuncture, with no struggle. Draw the citrate tube first or after a discard tube."
+    }
+  ],
+  "typeTested": [
+    {
+      "isDerived": true,
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0487",
+            "code": "PLAS",
+            "display": "Plasma"
+          },
+          {
+            "system": "http://snomed.info/sct",
+            "code": "119361006",
+            "display": "Plasma specimen"
+          }
+        ],
+        "text": "Citrate plasma (clotting tests)"
+      },
+      "preference": "preferred",
+      "container": {
+        "material": {
+          "text": "Plastic"
+        },
+        "type": {
+          "text": "Sodium citrate tube, 3.2 percent (light blue cap)"
+        },
+        "cap": {
+          "text": "Light blue"
+        },
+        "description": "Fill the tube exactly to the mark (9 parts blood to 1 part citrate) and mix gently by turning it over 3 to 4 times. Spin to get platelet poor plasma.",
+        "capacity": {
+          "value": 2.7,
+          "unit": "mL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL"
+        },
+        "minimumVolumeQuantity": {
+          "value": 1.8,
+          "unit": "mL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL"
+        },
+        "additive": [
+          {
+            "additiveCodeableConcept": {
+              "text": "Sodium citrate 3.2 percent, 1 part to 9 parts of blood"
+            }
+          }
+        ]
+      },
+      "requirement": "Exactly to the fill mark: an underfilled tube lengthens the clotting time.",
+      "retentionTime": {
+        "value": 1,
+        "unit": "d",
+        "system": "http://unitsofmeasure.org",
+        "code": "d"
+      },
+      "rejectionCriterion": [
+        {
+          "text": "Underfilled or overfilled tube"
+        },
+        {
+          "text": "Clotted sample"
+        },
+        {
+          "text": "Haemolysed sample"
+        },
+        {
+          "text": "Wrong tube"
+        },
+        {
+          "text": "Sample older than 4 hours at room temperature"
+        }
+      ],
+      "handling": [
+        {
+          "temperatureQualifier": {
+            "text": "Room temperature"
+          },
+          "temperatureRange": {
+            "low": {
+              "value": 15,
+              "unit": "Cel",
+              "system": "http://unitsofmeasure.org",
+              "code": "Cel"
+            },
+            "high": {
+              "value": 25,
+              "unit": "Cel",
+              "system": "http://unitsofmeasure.org",
+              "code": "Cel"
+            }
+          },
+          "maxDuration": {
+            "value": 4,
+            "unit": "h",
+            "system": "http://unitsofmeasure.org",
+            "code": "h"
+          },
+          "instruction": "Run within 4 hours. Do not refrigerate (it activates factor VII)."
+        }
+      ]
+    }
+  ]
+}

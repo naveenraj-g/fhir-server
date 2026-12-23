@@ -1,0 +1,89 @@
+{
+  "resourceType": "ObservationDefinition",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "obs-fibroscan-cap"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "imaging",
+          "display": "Imaging"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "81894-8",
+        "display": "Liver ultrasound attenuation by transient elastography"
+      }
+    ],
+    "text": "Controlled attenuation parameter (CAP)"
+  },
+  "permittedDataType": [
+    "Quantity"
+  ],
+  "multipleResultsAllowed": false,
+  "method": {
+    "text": "Transient elastography (FibroScan)"
+  },
+  "preferredReportName": "Controlled attenuation parameter (CAP)",
+  "quantitativeDetails": {
+    "customaryUnit": {
+      "coding": [
+        {
+          "system": "http://unitsofmeasure.org",
+          "code": "dB/m",
+          "display": "dB/m"
+        }
+      ]
+    },
+    "unit": {
+      "coding": [
+        {
+          "system": "http://unitsofmeasure.org",
+          "code": "dB/m",
+          "display": "dB/m"
+        }
+      ]
+    },
+    "decimalPrecision": 0
+  },
+  "qualifiedInterval": [
+    {
+      "category": "reference",
+      "range": {
+        "low": {
+          "value": 100,
+          "unit": "dB/m",
+          "system": "http://unitsofmeasure.org",
+          "code": "dB/m"
+        },
+        "high": {
+          "value": 238,
+          "unit": "dB/m",
+          "system": "http://unitsofmeasure.org",
+          "code": "dB/m"
+        }
+      },
+      "context": {
+        "text": "Adult"
+      },
+      "age": {
+        "low": {
+          "value": 18,
+          "unit": "a",
+          "system": "http://unitsofmeasure.org",
+          "code": "a"
+        }
+      }
+    }
+  ]
+}

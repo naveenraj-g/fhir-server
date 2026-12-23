@@ -1,0 +1,89 @@
+{
+  "resourceType": "ObservationDefinition",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "obs-urine-rbc"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "13945-1",
+        "display": "Erythrocytes [#/area] in Urine sediment by Microscopy high power field"
+      }
+    ],
+    "text": "Red blood cells"
+  },
+  "permittedDataType": [
+    "Quantity"
+  ],
+  "multipleResultsAllowed": false,
+  "method": {
+    "text": "Microscopy of the spun sediment"
+  },
+  "preferredReportName": "Red blood cells",
+  "quantitativeDetails": {
+    "customaryUnit": {
+      "coding": [
+        {
+          "system": "http://unitsofmeasure.org",
+          "code": "/[HPF]",
+          "display": "/[HPF]"
+        }
+      ]
+    },
+    "unit": {
+      "coding": [
+        {
+          "system": "http://unitsofmeasure.org",
+          "code": "/[HPF]",
+          "display": "/[HPF]"
+        }
+      ]
+    },
+    "decimalPrecision": 0
+  },
+  "qualifiedInterval": [
+    {
+      "category": "reference",
+      "range": {
+        "low": {
+          "value": 0,
+          "unit": "/[HPF]",
+          "system": "http://unitsofmeasure.org",
+          "code": "/[HPF]"
+        },
+        "high": {
+          "value": 2,
+          "unit": "/[HPF]",
+          "system": "http://unitsofmeasure.org",
+          "code": "/[HPF]"
+        }
+      },
+      "context": {
+        "text": "Adult"
+      },
+      "age": {
+        "low": {
+          "value": 18,
+          "unit": "a",
+          "system": "http://unitsofmeasure.org",
+          "code": "a"
+        }
+      }
+    }
+  ]
+}

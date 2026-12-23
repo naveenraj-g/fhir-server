@@ -1,0 +1,61 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-ct-abdomen-without-contrast",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-ct-abdomen-without-contrast"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "36424-0"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "CtAbdomenWithoutContrast",
+  "title": "CT abdomen without contrast",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "CT abdomen without contrast (CT Abdomen WO contrast).",
+  "usage": "No sample. Fasting is usually not needed without contrast. Tell the radiographer about pregnancy.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Imaging"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "36424-0",
+        "display": "CT Abdomen WO contrast"
+      }
+    ],
+    "text": "CT abdomen without contrast"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Radiologist or radiographer"
+      }
+    }
+  ]
+}

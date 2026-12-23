@@ -1,0 +1,180 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-pathology-tests",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-pathology-tests",
+  "version": "0.1.0",
+  "name": "KumaranPathologyTests",
+  "title": "Kumaran pathology tests",
+  "status": "draft",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Laboratory tests and panels the doctor can order (ServiceRequest.code). Draft from the clinic's public profile plus typical gastro and liver tests; to be confirmed with the clinic.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "24325-3",
+            "display": "Hepatic function 2000 panel - Serum or Plasma"
+          },
+          {
+            "code": "34543-9",
+            "display": "Bilirubin direct and total panel [Mass/volume] - Serum or Plasma"
+          },
+          {
+            "code": "1975-2",
+            "display": "Bilirubin.total [Mass/volume] in Serum or Plasma"
+          },
+          {
+            "code": "1968-7",
+            "display": "Bilirubin.direct [Mass/volume] in Serum or Plasma"
+          },
+          {
+            "code": "6768-6",
+            "display": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma"
+          },
+          {
+            "code": "1920-8",
+            "display": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+          },
+          {
+            "code": "1742-6",
+            "display": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+          },
+          {
+            "code": "2885-2",
+            "display": "Protein [Mass/volume] in Serum or Plasma"
+          },
+          {
+            "code": "1751-7",
+            "display": "Albumin [Mass/volume] in Serum or Plasma"
+          },
+          {
+            "code": "1798-8",
+            "display": "Amylase [Enzymatic activity/volume] in Serum or Plasma"
+          },
+          {
+            "code": "3040-3",
+            "display": "Lipase [Enzymatic activity/volume] in Serum or Plasma"
+          },
+          {
+            "code": "24362-6",
+            "display": "Renal function 2000 panel - Serum or Plasma"
+          },
+          {
+            "code": "3094-0",
+            "display": "Urea nitrogen [Mass/volume] in Serum or Plasma"
+          },
+          {
+            "code": "2160-0",
+            "display": "Creatinine [Mass/volume] in Serum or Plasma"
+          },
+          {
+            "code": "2951-2",
+            "display": "Sodium [Moles/volume] in Serum or Plasma"
+          },
+          {
+            "code": "2823-3",
+            "display": "Potassium [Moles/volume] in Serum or Plasma"
+          },
+          {
+            "code": "1558-6",
+            "display": "Fasting glucose [Mass/volume] in Serum or Plasma"
+          },
+          {
+            "code": "1521-4",
+            "display": "Glucose [Mass/volume] in Serum or Plasma --2 hours post meal"
+          },
+          {
+            "code": "2345-7",
+            "display": "Glucose [Mass/volume] in Serum or Plasma"
+          },
+          {
+            "code": "4548-4",
+            "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+          },
+          {
+            "code": "100898-6",
+            "display": "Lipid panel - Serum or Plasma"
+          },
+          {
+            "code": "57021-8",
+            "display": "CBC W Auto Differential panel - Blood"
+          },
+          {
+            "code": "4537-7",
+            "display": "Erythrocyte [Sedimentation Rate] in Blood by Westergren method"
+          },
+          {
+            "code": "5902-2",
+            "display": "Prothrombin time (PT)"
+          },
+          {
+            "code": "6301-6",
+            "display": "INR in Platelet poor plasma by Coagulation assay"
+          },
+          {
+            "code": "11067-6",
+            "display": "Bleeding time"
+          },
+          {
+            "code": "5196-1",
+            "display": "Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Immunoassay"
+          },
+          {
+            "code": "13955-0",
+            "display": "Hepatitis C virus Ab [Presence] in Serum or Plasma by Immunoassay"
+          },
+          {
+            "code": "16126-5",
+            "display": "Helicobacter pylori IgG Ab [Presence] in Serum"
+          },
+          {
+            "code": "17780-8",
+            "display": "Helicobacter pylori Ag [Presence] in Stool by Immunoassay"
+          },
+          {
+            "code": "1834-1",
+            "display": "Alpha-1-Fetoprotein [Mass/volume] in Serum or Plasma"
+          },
+          {
+            "code": "24108-3",
+            "display": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma"
+          },
+          {
+            "code": "24356-8",
+            "display": "Urinalysis complete panel - Urine"
+          },
+          {
+            "code": "57803-9",
+            "display": "Occult blood panel - Stool by Immunoassay"
+          },
+          {
+            "code": "10704-5",
+            "display": "Ova and parasites identified in Stool by Light microscopy"
+          },
+          {
+            "code": "11529-5",
+            "display": "Surgical pathology study"
+          },
+          {
+            "code": "65752-8",
+            "display": "Liver Pathology biopsy report"
+          },
+          {
+            "code": "66114-0",
+            "display": "Stomach Pathology biopsy report"
+          },
+          {
+            "code": "65755-1",
+            "display": "Rectum Pathology biopsy report"
+          },
+          {
+            "code": "66121-5",
+            "display": "Tissue Pathology biopsy report"
+          }
+        ]
+      }
+    ]
+  }
+}

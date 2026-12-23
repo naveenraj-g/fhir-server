@@ -1,0 +1,61 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-ct-abdomen-with-contrast",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-ct-abdomen-with-contrast"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "79103-8"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "CtAbdomenWithContrast",
+  "title": "CT abdomen with contrast",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "CT abdomen with contrast (CT Abdomen W contrast IV).",
+  "usage": "No sample. Fasting for 4 to 6 hours. Kidney function is checked before contrast, and allergies to contrast are asked about. Tell the radiographer about pregnancy.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Imaging"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "79103-8",
+        "display": "CT Abdomen W contrast IV"
+      }
+    ],
+    "text": "CT abdomen with contrast"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Radiologist or radiographer"
+      }
+    }
+  ]
+}

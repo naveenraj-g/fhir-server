@@ -1,0 +1,73 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-hepatitis-b-surface-antigen",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-hepatitis-b-surface-antigen"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "5196-1"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "HepatitisBSurfaceAntigen",
+  "title": "Hepatitis B surface antigen",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Hepatitis B surface antigen (Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Immunoassay).",
+  "usage": "No fasting needed.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Serology"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "5196-1",
+        "display": "Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Immunoassay"
+      }
+    ],
+    "text": "Hepatitis B surface antigen"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-serum",
+      "display": "Serum from venous blood"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/obs-hbsag",
+      "display": "Hepatitis B surface antigen (HBsAg)"
+    }
+  ]
+}

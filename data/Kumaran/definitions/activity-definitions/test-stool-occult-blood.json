@@ -1,0 +1,73 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-stool-occult-blood",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-stool-occult-blood"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "57803-9"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "StoolOccultBlood",
+  "title": "Stool occult blood",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Stool occult blood (Occult blood panel - Stool by Immunoassay).",
+  "usage": "Follow the diet advice on the container.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Urine and stool"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "57803-9",
+        "display": "Occult blood panel - Stool by Immunoassay"
+      }
+    ],
+    "text": "Stool occult blood"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-stool",
+      "display": "Stool sample"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/obs-stool-occult-blood",
+      "display": "Occult blood, stool"
+    }
+  ]
+}

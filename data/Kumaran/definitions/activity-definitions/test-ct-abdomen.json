@@ -1,0 +1,61 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-ct-abdomen",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-ct-abdomen"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "41806-1"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "CtAbdomen",
+  "title": "CT abdomen",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "CT abdomen (CT Abdomen).",
+  "usage": "No sample. Fasting for 4 to 6 hours. Tell the radiographer about pregnancy.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Imaging"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "41806-1",
+        "display": "CT Abdomen"
+      }
+    ],
+    "text": "CT abdomen"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Radiologist or radiographer"
+      }
+    }
+  ]
+}

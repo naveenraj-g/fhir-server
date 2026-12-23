@@ -1,0 +1,67 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-fibroscan-fat-score-cap",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-fibroscan-fat-score-cap"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "81894-8"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "FibroscanFatScoreCap",
+  "title": "FibroScan fat score (CAP)",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "FibroScan fat score (CAP) (Liver ultrasound attenuation by transient elastography).",
+  "usage": "No sample. Fasting for 3 hours before the scan.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Imaging"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "81894-8",
+        "display": "Liver ultrasound attenuation by transient elastography"
+      }
+    ],
+    "text": "FibroScan fat score (CAP)"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Radiologist or radiographer"
+      }
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/obs-fibroscan-cap",
+      "display": "Controlled attenuation parameter (CAP)"
+    }
+  ]
+}

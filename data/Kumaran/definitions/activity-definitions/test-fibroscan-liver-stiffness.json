@@ -1,0 +1,67 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-fibroscan-liver-stiffness",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-fibroscan-liver-stiffness"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "77615-3"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "FibroscanLiverStiffness",
+  "title": "FibroScan (liver stiffness)",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "FibroScan (liver stiffness) (Liver stiffness by US.transient elastography).",
+  "usage": "No sample. Fasting for 3 hours before the scan. Tell the technician about a pacemaker or an implanted device.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Imaging"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "77615-3",
+        "display": "Liver stiffness by US.transient elastography"
+      }
+    ],
+    "text": "FibroScan (liver stiffness)"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Radiologist or radiographer"
+      }
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/obs-fibroscan-stiffness",
+      "display": "Liver stiffness"
+    }
+  ]
+}

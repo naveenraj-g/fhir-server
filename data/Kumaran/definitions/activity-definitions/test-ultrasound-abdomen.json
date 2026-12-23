@@ -1,0 +1,61 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-ultrasound-abdomen",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-ultrasound-abdomen"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "24558-9"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "UltrasoundAbdomen",
+  "title": "Ultrasound abdomen",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Ultrasound abdomen (US Abdomen).",
+  "usage": "No sample. Fasting for 6 hours before an abdominal ultrasound, with a full bladder if the pelvis is also scanned.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Imaging"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "24558-9",
+        "display": "US Abdomen"
+      }
+    ],
+    "text": "Ultrasound abdomen"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Radiologist or radiographer"
+      }
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-urine-routine-examination",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-urine-routine-examination"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "24356-8"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "UrineRoutineExamination",
+  "title": "Urine routine examination",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Urine routine examination (Urinalysis complete panel - Urine).",
+  "usage": "First-morning clean-catch sample preferred.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Urine and stool"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "24356-8",
+        "display": "Urinalysis complete panel - Urine"
+      }
+    ],
+    "text": "Urine routine examination"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-urine",
+      "display": "Urine, clean-catch midstream"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/obs-urine-colour",
+      "display": "Colour"
+    },
+    {
+      "reference": "ObservationDefinition/obs-urine-appearance",
+      "display": "Appearance"
+    },
+    {
+      "reference": "ObservationDefinition/obs-urine-sg",
+      "display": "Specific gravity"
+    },
+    {
+      "reference": "ObservationDefinition/obs-urine-ph",
+      "display": "pH"
+    },
+    {
+      "reference": "ObservationDefinition/obs-urine-protein",
+      "display": "Protein"
+    },
+    {
+      "reference": "ObservationDefinition/obs-urine-glucose",
+      "display": "Glucose"
+    },
+    {
+      "reference": "ObservationDefinition/obs-urine-ketones",
+      "display": "Ketones"
+    },
+    {
+      "reference": "ObservationDefinition/obs-urine-blood",
+      "display": "Blood"
+    },
+    {
+      "reference": "ObservationDefinition/obs-urine-bilirubin",
+      "display": "Bilirubin"
+    },
+    {
+      "reference": "ObservationDefinition/obs-urine-nitrite",
+      "display": "Nitrite"
+    },
+    {
+      "reference": "ObservationDefinition/obs-urine-leukocyte-esterase",
+      "display": "Leukocyte esterase"
+    },
+    {
+      "reference": "ObservationDefinition/obs-urine-pus-cells",
+      "display": "Pus cells (WBC)"
+    },
+    {
+      "reference": "ObservationDefinition/obs-urine-rbc",
+      "display": "Red blood cells"
+    },
+    {
+      "reference": "ObservationDefinition/obs-urine-epithelial",
+      "display": "Epithelial cells (squamous)"
+    }
+  ]
+}

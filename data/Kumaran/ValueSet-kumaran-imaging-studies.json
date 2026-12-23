@@ -1,0 +1,60 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-imaging-studies",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-imaging-studies",
+  "version": "0.1.0",
+  "name": "KumaranImagingStudies",
+  "title": "Kumaran imaging studies",
+  "status": "draft",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Imaging studies the doctor can order (ServiceRequest.code). Draft; to be confirmed with the clinic.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "77615-3",
+            "display": "Liver stiffness by US.transient elastography"
+          },
+          {
+            "code": "81894-8",
+            "display": "Liver ultrasound attenuation by transient elastography"
+          },
+          {
+            "code": "24558-9",
+            "display": "US Abdomen"
+          },
+          {
+            "code": "28614-6",
+            "display": "US Liver"
+          },
+          {
+            "code": "103901-5",
+            "display": "US Abdomen and Pelvis"
+          },
+          {
+            "code": "24648-8",
+            "display": "XR Chest PA upright"
+          },
+          {
+            "code": "24647-0",
+            "display": "XR Chest PA and Lateral upright"
+          },
+          {
+            "code": "41806-1",
+            "display": "CT Abdomen"
+          },
+          {
+            "code": "36424-0",
+            "display": "CT Abdomen WO contrast"
+          },
+          {
+            "code": "79103-8",
+            "display": "CT Abdomen W contrast IV"
+          }
+        ]
+      }
+    ]
+  }
+}

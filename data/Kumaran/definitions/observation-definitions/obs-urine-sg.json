@@ -1,0 +1,89 @@
+{
+  "resourceType": "ObservationDefinition",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "obs-urine-sg"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "5811-5",
+        "display": "Specific gravity of Urine by Test strip"
+      }
+    ],
+    "text": "Specific gravity"
+  },
+  "permittedDataType": [
+    "Quantity"
+  ],
+  "multipleResultsAllowed": false,
+  "method": {
+    "text": "Test strip (reagent pad)"
+  },
+  "preferredReportName": "Specific gravity",
+  "quantitativeDetails": {
+    "customaryUnit": {
+      "coding": [
+        {
+          "system": "http://unitsofmeasure.org",
+          "code": "{sg}",
+          "display": "{sg}"
+        }
+      ]
+    },
+    "unit": {
+      "coding": [
+        {
+          "system": "http://unitsofmeasure.org",
+          "code": "{sg}",
+          "display": "{sg}"
+        }
+      ]
+    },
+    "decimalPrecision": 3
+  },
+  "qualifiedInterval": [
+    {
+      "category": "reference",
+      "range": {
+        "low": {
+          "value": 1.005,
+          "unit": "{sg}",
+          "system": "http://unitsofmeasure.org",
+          "code": "{sg}"
+        },
+        "high": {
+          "value": 1.03,
+          "unit": "{sg}",
+          "system": "http://unitsofmeasure.org",
+          "code": "{sg}"
+        }
+      },
+      "context": {
+        "text": "Adult"
+      },
+      "age": {
+        "low": {
+          "value": 18,
+          "unit": "a",
+          "system": "http://unitsofmeasure.org",
+          "code": "a"
+        }
+      }
+    }
+  ]
+}

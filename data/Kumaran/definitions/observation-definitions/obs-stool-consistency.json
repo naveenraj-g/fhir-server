@@ -1,0 +1,38 @@
+{
+  "resourceType": "ObservationDefinition",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "obs-stool-consistency"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "11029-6",
+        "display": "Consistency of Stool"
+      }
+    ],
+    "text": "Consistency"
+  },
+  "permittedDataType": [
+    "string"
+  ],
+  "multipleResultsAllowed": false,
+  "method": {
+    "text": "Visual"
+  },
+  "preferredReportName": "Consistency"
+}

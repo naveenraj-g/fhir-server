@@ -1,0 +1,61 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-x-ray-chest-pa-view",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-x-ray-chest-pa-view"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "24648-8"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "XRayChestPaView",
+  "title": "X-ray chest, PA view",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "X-ray chest, PA view (XR Chest PA upright).",
+  "usage": "No sample. Remove metal objects and jewellery from the chest area. Tell the radiographer if pregnant.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Imaging"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "24648-8",
+        "display": "XR Chest PA upright"
+      }
+    ],
+    "text": "X-ray chest, PA view"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Radiologist or radiographer"
+      }
+    }
+  ]
+}

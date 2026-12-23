@@ -1,0 +1,141 @@
+{
+  "resourceType": "SpecimenDefinition",
+  "identifier": {
+    "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+    "value": "spec-tissue-formalin"
+  },
+  "typeCollected": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0487",
+        "code": "TISS",
+        "display": "Tissue"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "119376003",
+        "display": "Tissue specimen"
+      }
+    ],
+    "text": "Tissue biopsy in formalin"
+  },
+  "patientPreparation": [
+    {
+      "text": "No preparation by the lab. The endoscopist or surgeon takes the biopsy. Anticoagulants are handled by the doctor before the procedure."
+    }
+  ],
+  "collection": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "86273004",
+          "display": "Biopsy"
+        }
+      ],
+      "text": "Biopsy taken by the doctor during endoscopy or another procedure."
+    }
+  ],
+  "typeTested": [
+    {
+      "isDerived": false,
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0487",
+            "code": "TISS",
+            "display": "Tissue"
+          },
+          {
+            "system": "http://snomed.info/sct",
+            "code": "119376003",
+            "display": "Tissue specimen"
+          }
+        ],
+        "text": "Tissue biopsy in formalin"
+      },
+      "preference": "preferred",
+      "container": {
+        "material": {
+          "text": "Plastic"
+        },
+        "type": {
+          "text": "Leak-proof container with 10 percent neutral buffered formalin"
+        },
+        "cap": {
+          "text": "Screw cap"
+        },
+        "description": "Put the tissue in formalin straight away, at least 10 times the volume of the tissue. Write the site of each biopsy on the container.",
+        "capacity": {
+          "value": 30,
+          "unit": "mL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL"
+        },
+        "minimumVolumeQuantity": {
+          "value": 10,
+          "unit": "mL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL"
+        },
+        "additive": [
+          {
+            "additiveCodeableConcept": {
+              "text": "10 percent neutral buffered formalin"
+            }
+          }
+        ]
+      },
+      "requirement": "Tissue completely covered in formalin. One container per site.",
+      "retentionTime": {
+        "value": 1,
+        "unit": "a",
+        "system": "http://unitsofmeasure.org",
+        "code": "a"
+      },
+      "rejectionCriterion": [
+        {
+          "text": "No formalin, or a dry specimen"
+        },
+        {
+          "text": "Not labelled, or the site is not written"
+        },
+        {
+          "text": "Label does not match the patient or the request form"
+        },
+        {
+          "text": "Leaking container"
+        }
+      ],
+      "handling": [
+        {
+          "temperatureQualifier": {
+            "text": "Room temperature"
+          },
+          "temperatureRange": {
+            "low": {
+              "value": 15,
+              "unit": "Cel",
+              "system": "http://unitsofmeasure.org",
+              "code": "Cel"
+            },
+            "high": {
+              "value": 25,
+              "unit": "Cel",
+              "system": "http://unitsofmeasure.org",
+              "code": "Cel"
+            }
+          },
+          "maxDuration": {
+            "value": 7,
+            "unit": "d",
+            "system": "http://unitsofmeasure.org",
+            "code": "d"
+          },
+          "instruction": "Keep in formalin at room temperature until it is processed."
+        }
+      ]
+    }
+  ],
+  "timeAspect": "Send to the laboratory the same day."
+}

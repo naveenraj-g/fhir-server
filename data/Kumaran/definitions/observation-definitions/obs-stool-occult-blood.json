@@ -1,0 +1,38 @@
+{
+  "resourceType": "ObservationDefinition",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "obs-stool-occult-blood"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "2335-8",
+        "display": "Hemoglobin [Presence] in Stool from gastrointestinal"
+      }
+    ],
+    "text": "Occult blood, stool"
+  },
+  "permittedDataType": [
+    "CodeableConcept"
+  ],
+  "multipleResultsAllowed": false,
+  "method": {
+    "text": "Immunochemical (FIT) or guaiac"
+  },
+  "preferredReportName": "Occult blood, stool"
+}

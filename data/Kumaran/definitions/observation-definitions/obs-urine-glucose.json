@@ -1,0 +1,38 @@
+{
+  "resourceType": "ObservationDefinition",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "obs-urine-glucose"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "5792-7",
+        "display": "Glucose [Mass/volume] in Urine by Test strip"
+      }
+    ],
+    "text": "Glucose"
+  },
+  "permittedDataType": [
+    "string"
+  ],
+  "multipleResultsAllowed": false,
+  "method": {
+    "text": "Test strip (reagent pad)"
+  },
+  "preferredReportName": "Glucose"
+}

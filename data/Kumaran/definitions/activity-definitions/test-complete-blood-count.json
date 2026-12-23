@@ -1,0 +1,125 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-complete-blood-count",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-complete-blood-count"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "57021-8"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "CompleteBloodCount",
+  "title": "Complete blood count",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Complete blood count (CBC W Auto Differential panel - Blood).",
+  "usage": "No fasting needed.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Haematology"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "57021-8",
+        "display": "CBC W Auto Differential panel - Blood"
+      }
+    ],
+    "text": "Complete blood count"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-edta-blood",
+      "display": "EDTA whole blood"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/obs-hemoglobin",
+      "display": "Haemoglobin"
+    },
+    {
+      "reference": "ObservationDefinition/obs-rbc",
+      "display": "Red blood cell count"
+    },
+    {
+      "reference": "ObservationDefinition/obs-hematocrit",
+      "display": "Packed cell volume (haematocrit)"
+    },
+    {
+      "reference": "ObservationDefinition/obs-mcv",
+      "display": "MCV"
+    },
+    {
+      "reference": "ObservationDefinition/obs-mch",
+      "display": "MCH"
+    },
+    {
+      "reference": "ObservationDefinition/obs-mchc",
+      "display": "MCHC"
+    },
+    {
+      "reference": "ObservationDefinition/obs-rdw",
+      "display": "RDW"
+    },
+    {
+      "reference": "ObservationDefinition/obs-wbc",
+      "display": "Total WBC count"
+    },
+    {
+      "reference": "ObservationDefinition/obs-neutrophils",
+      "display": "Neutrophils"
+    },
+    {
+      "reference": "ObservationDefinition/obs-lymphocytes",
+      "display": "Lymphocytes"
+    },
+    {
+      "reference": "ObservationDefinition/obs-monocytes",
+      "display": "Monocytes"
+    },
+    {
+      "reference": "ObservationDefinition/obs-eosinophils",
+      "display": "Eosinophils"
+    },
+    {
+      "reference": "ObservationDefinition/obs-basophils",
+      "display": "Basophils"
+    },
+    {
+      "reference": "ObservationDefinition/obs-platelets",
+      "display": "Platelet count"
+    }
+  ]
+}

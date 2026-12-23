@@ -1,0 +1,85 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/test-renal-function-test",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "test-renal-function-test"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "24362-6"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "RenalFunctionTest",
+  "title": "Renal function test",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-23",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Renal function test (Renal function 2000 panel - Serum or Plasma).",
+  "usage": "No fasting needed. A fasting sample is fine.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Biochemistry"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "24362-6",
+        "display": "Renal function 2000 panel - Serum or Plasma"
+      }
+    ],
+    "text": "Renal function test"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-serum",
+      "display": "Serum from venous blood"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/obs-bun",
+      "display": "Blood urea nitrogen (BUN)"
+    },
+    {
+      "reference": "ObservationDefinition/obs-creatinine",
+      "display": "Creatinine"
+    },
+    {
+      "reference": "ObservationDefinition/obs-sodium",
+      "display": "Sodium"
+    },
+    {
+      "reference": "ObservationDefinition/obs-potassium",
+      "display": "Potassium"
+    }
+  ]
+}

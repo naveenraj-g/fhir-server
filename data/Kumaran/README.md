@@ -1,0 +1,105 @@
+# Kumaran Gastro and Liver Care Center: orderable services (value sets)
+
+Three FHIR `ValueSet` files for `ServiceRequest.code`, all LOINC (`http://loinc.org`). No code system of our own.
+
+| File | Contents |
+|---|---|
+| `ValueSet-kumaran-pathology-tests.json` | 40 laboratory tests and panels |
+| `ValueSet-kumaran-imaging-studies.json` | 10 imaging studies |
+| `ValueSet-kumaran-orderable-services.json` | the two above together (50): bind `ServiceRequest.code` to this one |
+
+**Status: draft.** The list comes from the clinic's public profiles plus tests typical for a gastro and liver clinic. The clinic has not confirmed it. When it does, edit the two small files and regenerate or edit the combined file the same way.
+
+## Codes are checked
+
+Every code and name was read from `terminology_data/LoincTableCore.csv` (the same file `just terminology-loinc` loads): each code exists, is ACTIVE or TRIAL, and appears once. Names are LOINC's `LONG_COMMON_NAME`, not typed by hand.
+
+## The combined set repeats the codes
+
+The loader (`app/terminology/import_/loaders/fhir_r4.py`) reads only `include` entries with `system` and `concept`, and skips `include.valueSet`. So the combined set lists the codes itself and cannot just point at the other two. Keep the three files in step.
+
+## Loading
+
+Not loaded yet. The loader accepts a folder of `ValueSet-*.json` files, and LOINC must be loaded first (it is):
+
+```
+uv run python -m app.terminology.import_.cli --source fhir-r4 --file data/Kumaran
+```
+
+Then bind the field (a row in `TerminologyFieldBinding`, for example through `app/terminology/seed_field_bindings.py`): `ServiceRequest` / `code` -> `https://hms.drgodly.com/fhir/ValueSet/kumaran-orderable-services`. Until then the field stays bound to HL7's SNOMED procedure set, which is empty on this server. The canonical address uses `hms.drgodly.com` as a base; change `BASE` if the clinic should use another.
+
+## Notes on specific codes
+
+- Panels (liver, kidney, lipid, CBC, bilirubin, urinalysis, occult blood) are ordered as ONE test and give several results.
+- The histopathology codes are LOINC *report* codes (`PATH` class), used here as the thing to order. LOINC has no separate order code for a biopsy.
+- FibroScan has two LOINC codes: liver stiffness (kPa) and ultrasound attenuation (CAP, fat score). The clinic may want only one.
+- Glucose: fasting, 2 hours after a meal and random are separate codes, because LOINC makes them separate tests.
+- Not included: procedures (endoscopy, ERCP, banding, PEG), which are not lab or radiology.
+
+
+## What is in each set
+
+## Pathology
+
+| Group | LOINC | Name |
+|---|---|---|
+| Biochemistry: liver | 24325-3 | Hepatic function 2000 panel - Serum or Plasma |
+| Biochemistry: liver | 34543-9 | Bilirubin direct and total panel [Mass/volume] - Serum or Plasma |
+| Biochemistry: liver | 1975-2 | Bilirubin.total [Mass/volume] in Serum or Plasma |
+| Biochemistry: liver | 1968-7 | Bilirubin.direct [Mass/volume] in Serum or Plasma |
+| Biochemistry: liver | 6768-6 | Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma |
+| Biochemistry: liver | 1920-8 | Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma |
+| Biochemistry: liver | 1742-6 | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma |
+| Biochemistry: liver | 2885-2 | Protein [Mass/volume] in Serum or Plasma |
+| Biochemistry: liver | 1751-7 | Albumin [Mass/volume] in Serum or Plasma |
+| Biochemistry: pancreas | 1798-8 | Amylase [Enzymatic activity/volume] in Serum or Plasma |
+| Biochemistry: pancreas | 3040-3 | Lipase [Enzymatic activity/volume] in Serum or Plasma |
+| Biochemistry: kidney | 24362-6 | Renal function 2000 panel - Serum or Plasma |
+| Biochemistry: kidney | 3094-0 | Urea nitrogen [Mass/volume] in Serum or Plasma |
+| Biochemistry: kidney | 2160-0 | Creatinine [Mass/volume] in Serum or Plasma |
+| Biochemistry: kidney | 2951-2 | Sodium [Moles/volume] in Serum or Plasma |
+| Biochemistry: kidney | 2823-3 | Potassium [Moles/volume] in Serum or Plasma |
+| Biochemistry: sugar and lipids | 1558-6 | Fasting glucose [Mass/volume] in Serum or Plasma |
+| Biochemistry: sugar and lipids | 1521-4 | Glucose [Mass/volume] in Serum or Plasma --2 hours post meal |
+| Biochemistry: sugar and lipids | 2345-7 | Glucose [Mass/volume] in Serum or Plasma |
+| Biochemistry: sugar and lipids | 4548-4 | Hemoglobin A1c/Hemoglobin.total in Blood |
+| Biochemistry: sugar and lipids | 100898-6 | Lipid panel - Serum or Plasma |
+| Haematology | 57021-8 | CBC W Auto Differential panel - Blood |
+| Haematology | 4537-7 | Erythrocyte [Sedimentation Rate] in Blood by Westergren method |
+| Coagulation | 5902-2 | Prothrombin time (PT) |
+| Coagulation | 6301-6 | INR in Platelet poor plasma by Coagulation assay |
+| Coagulation | 11067-6 | Bleeding time |
+| Serology | 5196-1 | Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Immunoassay |
+| Serology | 13955-0 | Hepatitis C virus Ab [Presence] in Serum or Plasma by Immunoassay |
+| Serology | 16126-5 | Helicobacter pylori IgG Ab [Presence] in Serum |
+| Serology | 17780-8 | Helicobacter pylori Ag [Presence] in Stool by Immunoassay |
+| Tumour markers | 1834-1 | Alpha-1-Fetoprotein [Mass/volume] in Serum or Plasma |
+| Tumour markers | 24108-3 | Cancer Ag 19-9 [Units/volume] in Serum or Plasma |
+| Urine and stool | 24356-8 | Urinalysis complete panel - Urine |
+| Urine and stool | 57803-9 | Occult blood panel - Stool by Immunoassay |
+| Urine and stool | 10704-5 | Ova and parasites identified in Stool by Light microscopy |
+| Histopathology | 11529-5 | Surgical pathology study |
+| Histopathology | 65752-8 | Liver Pathology biopsy report |
+| Histopathology | 66114-0 | Stomach Pathology biopsy report |
+| Histopathology | 65755-1 | Rectum Pathology biopsy report |
+| Histopathology | 66121-5 | Tissue Pathology biopsy report |
+
+## Imaging
+
+| Group | LOINC | Name |
+|---|---|---|
+| Liver elastography | 77615-3 | Liver stiffness by US.transient elastography |
+| Liver elastography | 81894-8 | Liver ultrasound attenuation by transient elastography |
+| Ultrasound | 24558-9 | US Abdomen |
+| Ultrasound | 28614-6 | US Liver |
+| Ultrasound | 103901-5 | US Abdomen and Pelvis |
+| X-ray | 24648-8 | XR Chest PA upright |
+| X-ray | 24647-0 | XR Chest PA and Lateral upright |
+| CT | 41806-1 | CT Abdomen |
+| CT | 36424-0 | CT Abdomen WO contrast |
+| CT | 79103-8 | CT Abdomen W contrast IV |
+
+## Lab definitions
+
+`definitions/` holds the SpecimenDefinition, ObservationDefinition and ActivityDefinition files for these tests, with a
+seed script; see `definitions/README.md` (`just kumaran-definitions-seed`).
