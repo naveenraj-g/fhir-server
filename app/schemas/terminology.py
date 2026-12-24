@@ -22,6 +22,8 @@ class ConceptResponse(BaseModel):
     code: str
     display: str
     definition: str | None = None
+    # Everyday names of the concept (terminology_concept_synonym), sorted. Empty when it has none.
+    synonyms: list[str] = []
     active: bool
     system: str
     system_name: str

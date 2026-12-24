@@ -85,10 +85,13 @@ class TerminologyConcept(FHIRBase):
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())
 
     code_system = relationship("TerminologyCodeSystem", back_populates="concepts")
+    # selectin: every query that returns concepts brings their synonyms in one extra query, so the
+    # API can show them (the response is built outside the session's await, where a lazy load fails).
     synonyms = relationship(
         "TerminologyConceptSynonym",
         back_populates="concept",
         cascade="all, delete-orphan",
+        lazy="selectin",
     )
     translations = relationship(
         "TerminologyConceptTranslation",

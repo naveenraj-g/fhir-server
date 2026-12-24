@@ -45,10 +45,19 @@ def _concept_response(
         code=concept.code,
         display=concept.display,
         definition=concept.definition,
+        synonyms=_synonyms(concept),
         active=concept.active,
         system=cs.canonical_url,
         system_name=cs.name,
     )
+
+
+def _synonyms(concept: TerminologyConcept) -> list[str]:
+    """The concept's synonyms, sorted. Empty when they were not loaded (a lazy load here would fail
+    outside the session's await), so a concept built by hand never breaks the response."""
+    if "synonyms" not in concept.__dict__:
+        return []
+    return sorted({row.synonym for row in concept.synonyms})
 
 
 def _org_concept_response(
