@@ -116,3 +116,14 @@ ChargeItemDefinition is the one resource this server serves in **FHIR R5**, beca
 
 The seed (`just kumaran-definitions-seed`) writes the prices after the tests and checks, before touching the database, that every ActivityDefinition has exactly one price and every price points at a test that exists, so the two cannot drift apart. Add a test: add its ActivityDefinition file and its charge file together.
 
+## Names and descriptions of each code (`designation`)
+
+Every concept in the three value sets also carries two `designation` entries (R4 `ValueSet.compose.include.concept.designation`, language `en`):
+
+- **Synonym** (SNOMED designation type `900000000000013009`): the everyday name the clinic uses ("Liver function test"), the same names as the console's `orderable-services.json`.
+- **Definition** (`900000000000550004`): a one-sentence plain description of what the test or scan is for.
+
+**The descriptions are ours, not LOINC's.** The LOINC Core table that was loaded (`LoincTableCore.csv`) has only the code, the long and short names, and the component, property, system and method; it has no description or consumer name. They are written for the demo and a doctor of the clinic should review them. A value set concept has no `definition` element of its own in FHIR (that lives on the CodeSystem concept, here LOINC), which is why `designation` is used.
+
+The terminology loader (`app/terminology/import_/loaders/fhir_r4.py`, `_apply_designations`) stores them when `just terminology-kumaran-valuesets` runs: the Definition goes to `terminology_concept.definition`, each Synonym to `terminology_concept_synonym` (added once), and the concept's `search_vector` is rebuilt from display + definition + synonyms, so both are searchable. The concepts are the shared ones (`org_id IS NULL`), so the wording is the same for every organisation. Running it again is safe.
+

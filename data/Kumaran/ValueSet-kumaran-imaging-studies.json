@@ -15,43 +15,243 @@
         "concept": [
           {
             "code": "77615-3",
-            "display": "Liver stiffness by US.transient elastography"
+            "display": "Liver stiffness by US.transient elastography",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "FibroScan (liver stiffness)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "An ultrasound-based scan that measures liver stiffness in kPa, which shows how much scarring (fibrosis) the liver has."
+              }
+            ]
           },
           {
             "code": "81894-8",
-            "display": "Liver ultrasound attenuation by transient elastography"
+            "display": "Liver ultrasound attenuation by transient elastography",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "FibroScan fat score (CAP)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "An ultrasound-based measurement (CAP) of the amount of fat in the liver. Used to grade fatty liver."
+              }
+            ]
           },
           {
             "code": "24558-9",
-            "display": "US Abdomen"
+            "display": "US Abdomen",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ultrasound abdomen"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "An ultrasound scan of the abdominal organs: liver, gallbladder, bile ducts, pancreas, spleen and kidneys."
+              }
+            ]
           },
           {
             "code": "28614-6",
-            "display": "US Liver"
+            "display": "US Liver",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ultrasound liver"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "An ultrasound scan focused on the liver: its size and texture, and any lesion, fatty change or blocked duct."
+              }
+            ]
           },
           {
             "code": "103901-5",
-            "display": "US Abdomen and Pelvis"
+            "display": "US Abdomen and Pelvis",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ultrasound abdomen and pelvis"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "An ultrasound scan of the abdominal organs and the pelvis. The bladder needs to be full."
+              }
+            ]
           },
           {
             "code": "24648-8",
-            "display": "XR Chest PA upright"
+            "display": "XR Chest PA upright",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "X-ray chest, PA view"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A chest X-ray taken from the front with the patient standing. Shows the lungs and heart and, in a belly-pain work-up, free air under the diaphragm."
+              }
+            ]
           },
           {
             "code": "24647-0",
-            "display": "XR Chest PA and Lateral upright"
+            "display": "XR Chest PA and Lateral upright",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "X-ray chest, PA and lateral views"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A chest X-ray from the front and from the side with the patient standing. Gives a fuller view than the front view alone."
+              }
+            ]
           },
           {
             "code": "41806-1",
-            "display": "CT Abdomen"
+            "display": "CT Abdomen",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "CT abdomen"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A CT scan of the abdomen: cross-sectional pictures of the organs (whether contrast is used is not stated)."
+              }
+            ]
           },
           {
             "code": "36424-0",
-            "display": "CT Abdomen WO contrast"
+            "display": "CT Abdomen WO contrast",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "CT abdomen without contrast"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A CT scan of the abdomen done without contrast dye."
+              }
+            ]
           },
           {
             "code": "79103-8",
-            "display": "CT Abdomen W contrast IV"
+            "display": "CT Abdomen W contrast IV",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "CT abdomen with contrast"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A CT scan of the abdomen with contrast dye given into a vein, to show blood vessels and how tissues take up contrast."
+              }
+            ]
           }
         ]
       }

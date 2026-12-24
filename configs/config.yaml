@@ -125,8 +125,8 @@ rate_limit:
   # redis | memory — only takes effect while redis.enabled above is true;
   # forced to "memory" otherwise.
   backend: redis
-  read_limit: 200
-  write_limit: 40
+  read_limit: 400
+  write_limit: 80
   window_seconds: 60
 
 pagination:

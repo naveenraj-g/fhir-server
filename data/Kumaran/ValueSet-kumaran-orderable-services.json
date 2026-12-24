@@ -15,203 +15,1203 @@
         "concept": [
           {
             "code": "24325-3",
-            "display": "Hepatic function 2000 panel - Serum or Plasma"
+            "display": "Hepatic function 2000 panel - Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Liver function test"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A group of blood tests that show how well the liver is working: bilirubin, the liver enzymes (ALT, AST, ALP) and proteins (albumin, total protein)."
+              }
+            ]
           },
           {
             "code": "34543-9",
-            "display": "Bilirubin direct and total panel [Mass/volume] - Serum or Plasma"
+            "display": "Bilirubin direct and total panel [Mass/volume] - Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Bilirubin, total and direct"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Measures total and direct bilirubin in blood. Raised levels point to jaundice and help tell liver, bile duct and red-cell causes apart."
+              }
+            ]
           },
           {
             "code": "1975-2",
-            "display": "Bilirubin.total [Mass/volume] in Serum or Plasma"
+            "display": "Bilirubin.total [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Bilirubin, total"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Total bilirubin in blood, the yellow pigment made when red cells break down. High levels cause jaundice."
+              }
+            ]
           },
           {
             "code": "1968-7",
-            "display": "Bilirubin.direct [Mass/volume] in Serum or Plasma"
+            "display": "Bilirubin.direct [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Bilirubin, direct"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Direct (conjugated) bilirubin in blood. A raised level suggests bile is not draining well, as in bile duct blockage or liver disease."
+              }
+            ]
           },
           {
             "code": "6768-6",
-            "display": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma"
+            "display": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Alkaline phosphatase"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "An enzyme found mainly in the liver and bones. Raised in bile duct blockage, some liver diseases and bone disease."
+              }
+            ]
           },
           {
             "code": "1920-8",
-            "display": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+            "display": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "AST (SGOT)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A liver enzyme (SGOT) that is also found in the heart and muscles. It rises when liver cells are damaged."
+              }
+            ]
           },
           {
             "code": "1742-6",
-            "display": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+            "display": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ALT (SGPT)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A liver enzyme (SGPT) found mostly in the liver. A rise is a fairly specific sign of liver cell injury."
+              }
+            ]
           },
           {
             "code": "2885-2",
-            "display": "Protein [Mass/volume] in Serum or Plasma"
+            "display": "Protein [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Total protein"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Total protein in the blood (albumin and globulins). Helps assess liver function, nutrition and protein loss through the kidneys."
+              }
+            ]
           },
           {
             "code": "1751-7",
-            "display": "Albumin [Mass/volume] in Serum or Plasma"
+            "display": "Albumin [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Albumin"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "The main protein made by the liver. Low levels point to long-standing liver disease, poor nutrition or protein loss."
+              }
+            ]
           },
           {
             "code": "1798-8",
-            "display": "Amylase [Enzymatic activity/volume] in Serum or Plasma"
+            "display": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Amylase"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A pancreatic enzyme in blood. Raised in pancreatitis and some other abdominal conditions."
+              }
+            ]
           },
           {
             "code": "3040-3",
-            "display": "Lipase [Enzymatic activity/volume] in Serum or Plasma"
+            "display": "Lipase [Enzymatic activity/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Lipase"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A pancreatic enzyme in blood. More specific than amylase for acute pancreatitis."
+              }
+            ]
           },
           {
             "code": "24362-6",
-            "display": "Renal function 2000 panel - Serum or Plasma"
+            "display": "Renal function 2000 panel - Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Renal function test"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A group of blood tests that show how well the kidneys are working: urea, creatinine and the blood salts and related chemistry."
+              }
+            ]
           },
           {
             "code": "3094-0",
-            "display": "Urea nitrogen [Mass/volume] in Serum or Plasma"
+            "display": "Urea nitrogen [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Blood urea nitrogen (BUN)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Urea, measured as nitrogen, in blood. It is a waste product cleared by the kidneys and rises in kidney problems and dehydration."
+              }
+            ]
           },
           {
             "code": "2160-0",
-            "display": "Creatinine [Mass/volume] in Serum or Plasma"
+            "display": "Creatinine [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Creatinine"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A waste product from muscles that the kidneys clear. The main blood test of kidney function."
+              }
+            ]
           },
           {
             "code": "2951-2",
-            "display": "Sodium [Moles/volume] in Serum or Plasma"
+            "display": "Sodium [Moles/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Sodium"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "The main salt of the blood. Levels outside the range upset the body's fluid balance and can cause confusion or seizures."
+              }
+            ]
           },
           {
             "code": "2823-3",
-            "display": "Potassium [Moles/volume] in Serum or Plasma"
+            "display": "Potassium [Moles/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Potassium"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A salt needed for heart and muscle function. High or low levels can disturb the heart rhythm."
+              }
+            ]
           },
           {
             "code": "1558-6",
-            "display": "Fasting glucose [Mass/volume] in Serum or Plasma"
+            "display": "Fasting glucose [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Fasting blood glucose"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Blood sugar after fasting for at least 8 hours. Used to screen for and monitor diabetes."
+              }
+            ]
           },
           {
             "code": "1521-4",
-            "display": "Glucose [Mass/volume] in Serum or Plasma --2 hours post meal"
+            "display": "Glucose [Mass/volume] in Serum or Plasma --2 hours post meal",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Post-meal blood glucose"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Blood sugar 2 hours after a meal. Shows how well the body handles sugar after eating."
+              }
+            ]
           },
           {
             "code": "2345-7",
-            "display": "Glucose [Mass/volume] in Serum or Plasma"
+            "display": "Glucose [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Random blood glucose"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Blood sugar at any time of day, whether or not the patient has eaten."
+              }
+            ]
           },
           {
             "code": "4548-4",
-            "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+            "display": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "HbA1c"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Average blood sugar over the past 2 to 3 months. Used to diagnose and monitor diabetes."
+              }
+            ]
           },
           {
             "code": "100898-6",
-            "display": "Lipid panel - Serum or Plasma"
+            "display": "Lipid panel - Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Lipid profile"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Blood fats: total cholesterol, HDL and LDL cholesterol and triglycerides. Used to assess heart risk and fatty liver."
+              }
+            ]
           },
           {
             "code": "57021-8",
-            "display": "CBC W Auto Differential panel - Blood"
+            "display": "CBC W Auto Differential panel - Blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Complete blood count"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Counts of red cells, white cells and platelets, with haemoglobin and the types of white cell. Screens for anaemia, infection and bleeding problems."
+              }
+            ]
           },
           {
             "code": "4537-7",
-            "display": "Erythrocyte [Sedimentation Rate] in Blood by Westergren method"
+            "display": "Erythrocyte [Sedimentation Rate] in Blood by Westergren method",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ESR"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "How fast red cells settle in one hour. A general sign of inflammation or infection, not specific to one disease."
+              }
+            ]
           },
           {
             "code": "5902-2",
-            "display": "Prothrombin time (PT)"
+            "display": "Prothrombin time (PT)",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Prothrombin time"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "The time blood takes to clot. Checks clotting, liver function and warfarin treatment."
+              }
+            ]
           },
           {
             "code": "6301-6",
-            "display": "INR in Platelet poor plasma by Coagulation assay"
+            "display": "INR in Platelet poor plasma by Coagulation assay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "INR"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Prothrombin time written as a standard ratio (INR). Used to monitor warfarin and to judge how well the liver makes clotting factors."
+              }
+            ]
           },
           {
             "code": "11067-6",
-            "display": "Bleeding time"
+            "display": "Bleeding time",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Bleeding time"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "The time a small skin cut takes to stop bleeding. A simple check of platelet function."
+              }
+            ]
           },
           {
             "code": "5196-1",
-            "display": "Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Immunoassay"
+            "display": "Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Hepatitis B surface antigen"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Looks for the hepatitis B surface antigen in blood. A positive result means a current hepatitis B infection."
+              }
+            ]
           },
           {
             "code": "13955-0",
-            "display": "Hepatitis C virus Ab [Presence] in Serum or Plasma by Immunoassay"
+            "display": "Hepatitis C virus Ab [Presence] in Serum or Plasma by Immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Hepatitis C antibody"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Looks for antibodies to the hepatitis C virus. Positive means exposure and needs a confirmatory test for active infection."
+              }
+            ]
           },
           {
             "code": "16126-5",
-            "display": "Helicobacter pylori IgG Ab [Presence] in Serum"
+            "display": "Helicobacter pylori IgG Ab [Presence] in Serum",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "H. pylori antibody (blood)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Antibodies to H. pylori in blood. Shows past or present exposure but cannot tell whether the infection is still active."
+              }
+            ]
           },
           {
             "code": "17780-8",
-            "display": "Helicobacter pylori Ag [Presence] in Stool by Immunoassay"
+            "display": "Helicobacter pylori Ag [Presence] in Stool by Immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "H. pylori antigen (stool)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Looks for H. pylori in a stool sample. Used to find an active infection and to check that treatment worked."
+              }
+            ]
           },
           {
             "code": "1834-1",
-            "display": "Alpha-1-Fetoprotein [Mass/volume] in Serum or Plasma"
+            "display": "Alpha-1-Fetoprotein [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Alpha-fetoprotein"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A protein made by the liver and by some tumours. Raised in liver cancer and used to follow treatment."
+              }
+            ]
           },
           {
             "code": "24108-3",
-            "display": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma"
+            "display": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "CA 19-9"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A tumour marker raised in pancreatic and bile duct cancer, and in some non-cancer conditions. Used for follow-up, not for screening."
+              }
+            ]
           },
           {
             "code": "24356-8",
-            "display": "Urinalysis complete panel - Urine"
+            "display": "Urinalysis complete panel - Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine routine examination"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A complete urine examination: appearance, the chemical strip results (protein, sugar, blood, bilirubin and others) and the deposit under the microscope."
+              }
+            ]
           },
           {
             "code": "57803-9",
-            "display": "Occult blood panel - Stool by Immunoassay"
+            "display": "Occult blood panel - Stool by Immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool occult blood"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Tests stool for hidden blood that cannot be seen. Used to look for bleeding in the digestive tract."
+              }
+            ]
           },
           {
             "code": "10704-5",
-            "display": "Ova and parasites identified in Stool by Light microscopy"
+            "display": "Ova and parasites identified in Stool by Light microscopy",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool routine examination"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Examines a stool sample under the microscope for ova, cysts and parasites."
+              }
+            ]
           },
           {
             "code": "11529-5",
-            "display": "Surgical pathology study"
+            "display": "Surgical pathology study",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Biopsy (surgical pathology)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "The pathologist's report on tissue removed at surgery or biopsy, examined under the microscope."
+              }
+            ]
           },
           {
             "code": "65752-8",
-            "display": "Liver Pathology biopsy report"
+            "display": "Liver Pathology biopsy report",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Liver biopsy"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "The microscope report on a liver tissue sample. Used to grade liver damage and find its cause."
+              }
+            ]
           },
           {
             "code": "66114-0",
-            "display": "Stomach Pathology biopsy report"
+            "display": "Stomach Pathology biopsy report",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stomach biopsy"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "The microscope report on a stomach tissue sample, for example for gastritis, H. pylori, ulcers or cancer."
+              }
+            ]
           },
           {
             "code": "65755-1",
-            "display": "Rectum Pathology biopsy report"
+            "display": "Rectum Pathology biopsy report",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Rectal biopsy"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "The microscope report on a rectal tissue sample, for example for colitis or cancer."
+              }
+            ]
           },
           {
             "code": "66121-5",
-            "display": "Tissue Pathology biopsy report"
+            "display": "Tissue Pathology biopsy report",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Tissue biopsy"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "The microscope report on a tissue sample taken by biopsy."
+              }
+            ]
           },
           {
             "code": "77615-3",
-            "display": "Liver stiffness by US.transient elastography"
+            "display": "Liver stiffness by US.transient elastography",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "FibroScan (liver stiffness)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "An ultrasound-based scan that measures liver stiffness in kPa, which shows how much scarring (fibrosis) the liver has."
+              }
+            ]
           },
           {
             "code": "81894-8",
-            "display": "Liver ultrasound attenuation by transient elastography"
+            "display": "Liver ultrasound attenuation by transient elastography",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "FibroScan fat score (CAP)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "An ultrasound-based measurement (CAP) of the amount of fat in the liver. Used to grade fatty liver."
+              }
+            ]
           },
           {
             "code": "24558-9",
-            "display": "US Abdomen"
+            "display": "US Abdomen",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ultrasound abdomen"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "An ultrasound scan of the abdominal organs: liver, gallbladder, bile ducts, pancreas, spleen and kidneys."
+              }
+            ]
           },
           {
             "code": "28614-6",
-            "display": "US Liver"
+            "display": "US Liver",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ultrasound liver"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "An ultrasound scan focused on the liver: its size and texture, and any lesion, fatty change or blocked duct."
+              }
+            ]
           },
           {
             "code": "103901-5",
-            "display": "US Abdomen and Pelvis"
+            "display": "US Abdomen and Pelvis",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ultrasound abdomen and pelvis"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "An ultrasound scan of the abdominal organs and the pelvis. The bladder needs to be full."
+              }
+            ]
           },
           {
             "code": "24648-8",
-            "display": "XR Chest PA upright"
+            "display": "XR Chest PA upright",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "X-ray chest, PA view"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A chest X-ray taken from the front with the patient standing. Shows the lungs and heart and, in a belly-pain work-up, free air under the diaphragm."
+              }
+            ]
           },
           {
             "code": "24647-0",
-            "display": "XR Chest PA and Lateral upright"
+            "display": "XR Chest PA and Lateral upright",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "X-ray chest, PA and lateral views"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A chest X-ray from the front and from the side with the patient standing. Gives a fuller view than the front view alone."
+              }
+            ]
           },
           {
             "code": "41806-1",
-            "display": "CT Abdomen"
+            "display": "CT Abdomen",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "CT abdomen"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A CT scan of the abdomen: cross-sectional pictures of the organs (whether contrast is used is not stated)."
+              }
+            ]
           },
           {
             "code": "36424-0",
-            "display": "CT Abdomen WO contrast"
+            "display": "CT Abdomen WO contrast",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "CT abdomen without contrast"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A CT scan of the abdomen done without contrast dye."
+              }
+            ]
           },
           {
             "code": "79103-8",
-            "display": "CT Abdomen W contrast IV"
+            "display": "CT Abdomen W contrast IV",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "CT abdomen with contrast"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "A CT scan of the abdomen with contrast dye given into a vein, to show blood vessels and how tissues take up contrast."
+              }
+            ]
           }
         ]
       }

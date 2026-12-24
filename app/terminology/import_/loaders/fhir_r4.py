@@ -158,6 +158,79 @@ class FhirR4Loader(BaseLoader):
             cs_id,
         )
 
+    async def _apply_designations(
+        self, cs_id: int, concepts: list[dict[str, Any]]
+    ) -> None:
+        """Store a ValueSet concept's `designation` list on the concept.
+
+        Definition (SNOMED 900000000000550004) -> terminology_concept.definition,
+        Synonym (SNOMED 900000000000013009) -> terminology_concept_synonym (once per text),
+        then the search vector is rebuilt from display + definition + synonyms, so the
+        everyday names and the description are searchable. Only the shared concepts
+        (org_id IS NULL) are touched. Re-running changes nothing that is already stored.
+        """
+        for c in concepts:
+            code = c.get("code")
+            designations = c.get("designation") or []
+            if not code or not designations:
+                continue
+
+            definition: str | None = None
+            synonyms: list[str] = []
+            for d in designations:
+                value = (d.get("value") or "").strip()
+                if not value:
+                    continue
+                use_code = (d.get("use") or {}).get("code")
+                if use_code == "900000000000550004":
+                    definition = value
+                elif use_code == "900000000000013009":
+                    synonyms.append(value)
+
+            concept_id = await self.conn.fetchval(
+                """
+                SELECT id FROM terminology_concept
+                WHERE code_system_id = $1 AND code = $2 AND org_id IS NULL
+                """,
+                cs_id,
+                code,
+            )
+            if concept_id is None:
+                continue
+
+            if definition:
+                await self.conn.execute(
+                    "UPDATE terminology_concept SET definition = $2, updated_at = NOW() WHERE id = $1",
+                    concept_id,
+                    definition,
+                )
+            for s in dict.fromkeys(synonyms):
+                await self.conn.execute(
+                    """
+                    INSERT INTO terminology_concept_synonym (concept_id, synonym)
+                    SELECT $1::integer, $2::varchar
+                    WHERE NOT EXISTS (
+                        SELECT 1 FROM terminology_concept_synonym
+                        WHERE concept_id = $1::integer AND synonym = $2::varchar
+                    )
+                    """,
+                    concept_id,
+                    s,
+                )
+            await self.conn.execute(
+                """
+                UPDATE terminology_concept tc
+                SET search_vector = to_tsvector(
+                    'english',
+                    concat_ws(' ', tc.display, tc.definition,
+                        (SELECT string_agg(s.synonym, ' ')
+                         FROM terminology_concept_synonym s WHERE s.concept_id = tc.id))
+                )
+                WHERE tc.id = $1
+                """,
+                concept_id,
+            )
+
     async def _load_value_set(self, vs: dict[str, Any]) -> bool:
         url = vs.get("url") or vs.get("id")
         if not url:
@@ -271,6 +344,8 @@ class FhirR4Loader(BaseLoader):
                     system_url,
                 )
             concept_db_ids.extend(r["id"] for r in rows)
+            if codes:
+                await self._apply_designations(cs_id, codes)
 
         if not concept_db_ids:
             return False
