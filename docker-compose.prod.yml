@@ -50,6 +50,9 @@ services:
       retries: 3
     networks:
       - fhir-net
+      # Shared only with hms-server (its docker-compose.prod.yml), so it can reach this server by the name
+      # fhir-server without joining fhir-net (both stacks have services called api, db and redis).
+      - fhir-link
 
   db:
     image: postgres:15-alpine
@@ -237,4 +240,8 @@ volumes:
 
 networks:
   fhir-net:
+    driver: bridge
+  # Joined by this stack's api and by hms-server's api, nobody else. The name is fixed: the other stack refers to it.
+  fhir-link:
+    name: fhir-link
     driver: bridge
