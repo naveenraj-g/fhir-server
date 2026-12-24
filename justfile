@@ -172,6 +172,11 @@ vps-logs-app:
 vps-seed:
     docker compose -f docker-compose.prod.yml run --rm fhir-seeder
 
+# Seed the Kumaran clinic's value sets, lab definitions and prices (one-shot, idempotent).
+# Run after vps-seed. Arguments go to the definitions seed: just vps-seed-kumaran --dry-run | --org <id> | --update
+vps-seed-kumaran *ARGS:
+    docker compose -f docker-compose.prod.yml run --rm fhir-seeder-kumaran {{ARGS}}
+
 # ── Migrations ────────────────────────────────────────────────────────────────
 
 # Apply all pending migrations

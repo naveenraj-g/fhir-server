@@ -197,6 +197,38 @@ services:
     networks:
       - fhir-net
 
+  # ── Kumaran clinic seeder (value sets, lab definitions, prices) ──────────────
+  # Run after `fhir-seeder` (LOINC must be loaded first). Idempotent. The data is
+  # inside the image, nothing to mount. Arguments after the service name go to the
+  # definitions seed:
+  #   docker compose -f docker-compose.prod.yml run --rm fhir-seeder-kumaran --dry-run
+  #   docker compose -f docker-compose.prod.yml run --rm fhir-seeder-kumaran --org <id>
+  #   -- or --
+  #   just vps-seed-kumaran --org <id>
+  #
+  # The seed goes through the server's own API code in this process, so it needs the
+  # same settings as `api`: every route on, and the same validator and profiles folder.
+  fhir-seeder-kumaran:
+    image: ghcr.io/naveenraj-g/hms-server:latest
+    pull_policy: always
+    container_name: fhir-seeder-kumaran
+    env_file: .env
+    environment:
+      FHIR_VALIDATION__JAVA_VALIDATOR__BASE_URL: http://fhir-validator:3500
+      ROUTES__ENABLED: '["all"]'
+      FHIR_VALIDATION__JAVA_VALIDATOR__PROFILES_DIR: /profiles
+    volumes:
+      - validator_profiles:/profiles
+    entrypoint: ["/app/seed-kumaran.sh"]
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: "no"
+    profiles:
+      - seed
+    networks:
+      - fhir-net
+
 volumes:
   postgres_data:
   redis_data:

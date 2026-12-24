@@ -41,7 +41,14 @@ COPY --chown=appuser:appgroup migrations ./migrations
 # Entrypoint runs migrations then hands off to uvicorn
 COPY --chown=appuser:appgroup entrypoint.sh ./
 COPY --chown=appuser:appgroup seed-all.sh ./
-RUN chmod +x ./entrypoint.sh ./seed-all.sh
+COPY --chown=appuser:appgroup seed-kumaran.sh ./
+RUN chmod +x ./entrypoint.sh ./seed-all.sh ./seed-kumaran.sh
+
+# The Kumaran clinic's data and its seed (value sets, lab definitions, prices). Small
+# (under 1 MB). Nothing here runs at start-up: `seed-kumaran.sh` is started by hand
+# (see the fhir-seeder-kumaran service in docker-compose.prod.yml).
+COPY --chown=appuser:appgroup data/Kumaran ./data/Kumaran
+COPY --chown=appuser:appgroup scripts/kumaran_definitions ./scripts/kumaran_definitions
 
 # Folder the app writes country/organization StructureDefinitions to for the
 # FHIR validator container (a volume shared with it, see docker-compose.yml).
