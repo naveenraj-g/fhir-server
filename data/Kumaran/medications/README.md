@@ -10,6 +10,7 @@ the Indian brand names are from memory and must be checked against the clinic's 
 | `formulary.csv` | The sheet to edit: one row per medicine. Open it in Excel (UTF-8). |
 | `../ValueSet-kumaran-medications.json` | Made from the sheet. The doctor's medicine list: a FHIR ValueSet, with names, brands and a one-line description on each concept. |
 | `../definitions/medications/med-<id>.json` | Made from the sheet. One FHIR `Medication` per row (code, form, ingredient and strength). |
+| `picker.json` | Made from the sheet. What the doctor's picker in hms-console needs per code: the clinic's name, the brands and the group. Copy it to `hms-console/src/modules/shared/config/medications.json` (or build with `--console <that file>`). The names are NOT read from the synonyms: a SNOMED CT concept arrives with SNOMED's own synonyms, stored first, so the clinic's name cannot be told apart there. |
 
 Do not edit the two generated outputs by hand: change the sheet and run the build.
 
@@ -24,7 +25,7 @@ Do not edit the two generated outputs by hand: change the sheet and run the buil
 | `atc` | WHO ATC class code, when there is one for the single medicine (left empty for most combinations). |
 | `group` | Where the picker will group it ("Acid and stomach", "Liver and bile" ...). Not stored in FHIR. |
 | `class`, `use` | What kind of medicine it is, and what it is for, in plain words. They become the concept's description. |
-| `brands` | Indian brand names, `;` between. They become synonyms, so a doctor who types a brand finds the medicine. The concept's FIRST synonym is the clinic's own name (made from the ingredients, strength and form), the brands follow; the doctor's picker shows the first as the name and the rest as brands, so keep that order. |
+| `brands` | Indian brand names, `;` between. They become synonyms, so a doctor who types a brand finds the medicine. They are saved as synonyms of the concept in the terminology database (in the order given, after any synonyms the code system already has, so a SNOMED CT concept lists SNOMED's own first). |
 | `us_name` | The name RxNorm uses, if it differs (paracetamol is "acetaminophen", ursodeoxycholic acid is "ursodiol"). |
 | `code_system`, `code`, `code_display` | Filled in by the build. Change them to correct a wrong match. |
 
@@ -52,6 +53,7 @@ From the `fhir-server` folder (needs the terminology database for rows that have
 just kumaran-medications-build           # build the outputs
 just kumaran-medications-build --write-codes   # also write the codes it found into the sheet
 just kumaran-medications-build --offline       # only rows that already have a code (no database)
+just kumaran-medications-build --offline --console ../hms-console/src/modules/shared/config/medications.json   # also update the console's picker config
 ```
 
 Commit the sheet and the generated files together. It stops with a message if two rows end up with one code.
@@ -67,3 +69,7 @@ Nothing new to run beyond the existing Kumaran seed, which now also covers medic
 
 On the VPS: `just vps-seed-kumaran --dry-run`, then `just vps-seed-kumaran --org <id>`. The IAM roles need `medication` create, read and update
 for whoever manages the catalogue.
+
+## Known limit
+
+The clinic's name, brands and group for the picker live in a console config file generated from this sheet, because the terminology database cannot store them per list. The plan to replace that with data in the terminology and an administration screen is in `hms-console/docs/terminology/clinic-lists.md`.

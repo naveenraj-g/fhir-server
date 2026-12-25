@@ -3,6 +3,8 @@
 Input   data/Kumaran/medications/formulary.csv   (edit this in Excel: one row per medicine)
 Output  data/Kumaran/ValueSet-kumaran-medications.json            the doctor's medicine list (ValueSet, with names and brands)
         data/Kumaran/definitions/medications/med-<id>.json        one Medication resource per row (what it is: code, form, strength)
+        data/Kumaran/medications/picker.json                      what the doctor's picker needs per code: the clinic's name, the brands, the group
+                                                                  (copy it to hms-console/src/modules/shared/config/medications.json, or pass --console <file>)
 
 Every code is looked up in the terminology database (RxNorm first, SNOMED CT second), never typed by hand, exactly like the
 LOINC codes of the tests. The first run writes the code it found into the sheet (columns code_system, code, code_display) so
@@ -30,6 +32,7 @@ sys.path.insert(0, str(ROOT))
 
 SHEET = ROOT / "data" / "Kumaran" / "medications" / "formulary.csv"
 VALUE_SET_FILE = ROOT / "data" / "Kumaran" / "ValueSet-kumaran-medications.json"
+PICKER_FILE = ROOT / "data" / "Kumaran" / "medications" / "picker.json"
 MEDICATION_DIR = ROOT / "data" / "Kumaran" / "definitions" / "medications"
 
 BASE = "https://hms.drgodly.com/fhir"
@@ -364,10 +367,39 @@ def value_set(rows: list[dict]) -> dict:
     }
 
 
+SHORT_SYSTEM = {"RxNorm": "rxnorm", "SNOMED_CT": "sct"}
+
+
+def group_id(name: str) -> str:
+    """'Acid and stomach' -> 'acidAndStomach' (a key of the picker's translated group headings)."""
+    words = re.findall(r"[A-Za-z0-9]+", name)
+    return words[0].lower() + "".join(w.capitalize() for w in words[1:]) if words else "other"
+
+
+def picker_config(rows: list[dict]) -> dict:
+    """What the console's picker needs besides the value set. The clinic's name and the brands are NOT taken from the
+    terminology service's synonyms: a SNOMED CT concept arrives with SNOMED's own synonyms, stored before ours, so the clinic's
+    own name cannot be told apart there."""
+    groups: dict[str, list[dict]] = {}
+    for row in rows:
+        brands = [b.strip() for b in row["brands"].split(";") if b.strip()]
+        groups.setdefault(row["group"] or "Other", []).append({
+            "system": SHORT_SYSTEM[row["code_system"]],
+            "code": row["code"],
+            "name": friendly_name(row),
+            "brands": brands,
+        })
+    return {
+        "valueSet": {"id": "kumaran-medications", "url": VALUE_SET_URL},
+        "groups": [{"id": group_id(name), "codes": codes} for name, codes in groups.items()],
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--write-codes", action="store_true", help="write the codes found into the sheet")
     parser.add_argument("--offline", action="store_true", help="do not look codes up; use only rows that have one")
+    parser.add_argument("--console", help="also write the picker config to this file (hms-console/src/modules/shared/config/medications.json)")
     args = parser.parse_args()
 
     rows = read_sheet()
@@ -399,6 +431,10 @@ def main() -> int:
     for row in coded:
         (MEDICATION_DIR / f"med-{row['id']}.json").write_text(json.dumps(medication_resource(row), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     VALUE_SET_FILE.write_text(json.dumps(value_set(coded), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    picker = json.dumps(picker_config(coded), indent=2, ensure_ascii=False) + "\n"
+    PICKER_FILE.write_text(picker, encoding="utf-8")
+    if args.console:
+        Path(args.console).write_text(picker, encoding="utf-8")
 
     print(f"{len(coded)} of {len(rows)} medicines have a code and were written ({sum(r['code_system'] == 'RxNorm' for r in coded)} RxNorm, {sum(r['code_system'] == 'SNOMED_CT' for r in coded)} SNOMED CT).")
     if missing:

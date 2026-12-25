@@ -1,0 +1,814 @@
+{
+  "valueSet": {
+    "id": "kumaran-medications",
+    "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-medications"
+  },
+  "groups": [
+    {
+      "id": "acidAndStomach",
+      "codes": [
+        {
+          "system": "rxnorm",
+          "code": "314200",
+          "name": "Pantoprazole 40 mg tablet (delayed release)",
+          "brands": [
+            "Pantocid",
+            "Pan 40",
+            "Pantop",
+            "Pantocip"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "283669",
+          "name": "Pantoprazole 40 mg injection",
+          "brands": [
+            "Pantocid IV"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "854868",
+          "name": "Rabeprazole 20 mg tablet (delayed release)",
+          "brands": [
+            "Razo",
+            "Rablet",
+            "Veloz"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "433787",
+          "name": "Esomeprazole 40 mg tablet (delayed release)",
+          "brands": [
+            "Nexpro",
+            "Sompraz"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "198051",
+          "name": "Omeprazole 20 mg capsule (delayed release)",
+          "brands": [
+            "Omez",
+            "Ocid"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "311277",
+          "name": "Lansoprazole 30 mg capsule (delayed release)",
+          "brands": [
+            "Lanzol"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "310273",
+          "name": "Famotidine 20 mg tablet",
+          "brands": [
+            "Famocid"
+          ]
+        },
+        {
+          "system": "sct",
+          "code": "1177135000",
+          "name": "Pantoprazole 40 mg + Domperidone 30 mg capsule (extended release)",
+          "brands": [
+            "Pantocid DSR",
+            "Pan-D"
+          ]
+        },
+        {
+          "system": "sct",
+          "code": "1252688004",
+          "name": "Rabeprazole 20 mg + Domperidone 30 mg capsule (extended release)",
+          "brands": [
+            "Razo-D",
+            "Veloz-D"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "314234",
+          "name": "Sucralfate 1 g tablet",
+          "brands": []
+        }
+      ]
+    },
+    {
+      "id": "nauseaAndMotility",
+      "codes": [
+        {
+          "system": "rxnorm",
+          "code": "199733",
+          "name": "Domperidone 10 mg tablet",
+          "brands": [
+            "Domstal",
+            "Motilium"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "311666",
+          "name": "Metoclopramide 10 mg tablet",
+          "brands": [
+            "Perinorm"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "1740918",
+          "name": "Metoclopramide 10 mg/2 mL injection",
+          "brands": [
+            "Perinorm"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "198052",
+          "name": "Ondansetron 4 mg tablet",
+          "brands": [
+            "Emeset",
+            "Vomikind",
+            "Zofer"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "1740468",
+          "name": "Ondansetron 4 mg/2 mL injection",
+          "brands": [
+            "Emeset",
+            "Zofer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crampsAndSpasm",
+      "codes": [
+        {
+          "system": "sct",
+          "code": "1173007000",
+          "name": "Drotaverine 80 mg tablet",
+          "brands": [
+            "Drotin",
+            "No-Spa"
+          ]
+        },
+        {
+          "system": "sct",
+          "code": "317117001",
+          "name": "Hyoscine butylbromide 10 mg tablet",
+          "brands": [
+            "Buscopan"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "199580",
+          "name": "Mebeverine 135 mg tablet",
+          "brands": [
+            "Colospa"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "991086",
+          "name": "Dicyclomine 20 mg tablet",
+          "brands": []
+        }
+      ]
+    },
+    {
+      "id": "bowelAndStools",
+      "codes": [
+        {
+          "system": "rxnorm",
+          "code": "391937",
+          "name": "Lactulose 10 g/15 mL oral solution",
+          "brands": [
+            "Duphalac",
+            "Looz"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "308753",
+          "name": "Bisacodyl 5 mg tablet (delayed release)",
+          "brands": [
+            "Dulcolax"
+          ]
+        },
+        {
+          "system": "sct",
+          "code": "772540006",
+          "name": "Psyllium husk 3.5 g powder",
+          "brands": [
+            "Sat Isabgol",
+            "Naturolax"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "876193",
+          "name": "Polyethylene glycol 3350 17 g powder for drinking",
+          "brands": []
+        },
+        {
+          "system": "rxnorm",
+          "code": "410316",
+          "name": "Racecadotril 100 mg capsule",
+          "brands": [
+            "Redotil"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "978006",
+          "name": "Loperamide 2 mg capsule",
+          "brands": [
+            "Eldoper"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "430237",
+          "name": "Zinc sulfate 20 mg dispersible tablet",
+          "brands": []
+        }
+      ]
+    },
+    {
+      "id": "liverAndBile",
+      "codes": [
+        {
+          "system": "rxnorm",
+          "code": "858329",
+          "name": "Ursodeoxycholic acid 300 mg tablet",
+          "brands": [
+            "Udiliv",
+            "Ursocol",
+            "Ursofalk"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "858335",
+          "name": "Ursodeoxycholic acid 150 mg tablet",
+          "brands": [
+            "Udiliv",
+            "Ursocol"
+          ]
+        },
+        {
+          "system": "sct",
+          "code": "768321007",
+          "name": "Ursodeoxycholic acid 600 mg tablet",
+          "brands": [
+            "Udiliv",
+            "Ursocol"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "427252",
+          "name": "Silymarin 140 mg tablet",
+          "brands": [
+            "Silybon",
+            "Legalon"
+          ]
+        },
+        {
+          "system": "sct",
+          "code": "715706004",
+          "name": "L-ornithine L-aspartate 3 g granules for drinking",
+          "brands": [
+            "Hepa-Merz"
+          ]
+        },
+        {
+          "system": "sct",
+          "code": "715708003",
+          "name": "L-ornithine L-aspartate 500 mg/mL injection",
+          "brands": [
+            "Hepa-Merz"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "856664",
+          "name": "Rifaximin 550 mg tablet",
+          "brands": [
+            "Rifagut",
+            "Rixmin",
+            "Xifaxan"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "856448",
+          "name": "Propranolol 10 mg tablet",
+          "brands": [
+            "Ciplar",
+            "Inderal"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "856519",
+          "name": "Propranolol 40 mg tablet",
+          "brands": [
+            "Ciplar",
+            "Inderal"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "200031",
+          "name": "Carvedilol 6.25 mg tablet",
+          "brands": [
+            "Cardivas"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "1654351",
+          "name": "Octreotide 100 mcg/mL injection",
+          "brands": [
+            "Sandostatin"
+          ]
+        },
+        {
+          "system": "sct",
+          "code": "1254817000",
+          "name": "Terlipressin 1 mg injection",
+          "brands": [
+            "Glypressin"
+          ]
+        },
+        {
+          "system": "sct",
+          "code": "782060001",
+          "name": "Phytonadione 10 mg/mL injection",
+          "brands": []
+        }
+      ]
+    },
+    {
+      "id": "heartAndFluidBalance",
+      "codes": [
+        {
+          "system": "rxnorm",
+          "code": "198223",
+          "name": "Spironolactone 50 mg tablet",
+          "brands": [
+            "Aldactone"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "198222",
+          "name": "Spironolactone 100 mg tablet",
+          "brands": [
+            "Aldactone"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "313988",
+          "name": "Furosemide 40 mg tablet",
+          "brands": [
+            "Lasix"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "1719287",
+          "name": "Furosemide 20 mg/2 mL injection",
+          "brands": [
+            "Lasix"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "198369",
+          "name": "Torsemide 10 mg tablet",
+          "brands": [
+            "Dytor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hepatitisBAndC",
+      "codes": [
+        {
+          "system": "rxnorm",
+          "code": "485434",
+          "name": "Entecavir 0.5 mg tablet",
+          "brands": [
+            "Baraclude",
+            "Entavir"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "349251",
+          "name": "Tenofovir disoproxil fumarate 300 mg tablet",
+          "brands": [
+            "Viread"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "1858261",
+          "name": "Tenofovir alafenamide 25 mg tablet",
+          "brands": [
+            "Vemlidy"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "1484916",
+          "name": "Sofosbuvir 400 mg tablet",
+          "brands": [
+            "Sovaldi",
+            "Hepcvir",
+            "Resof"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "1799212",
+          "name": "Sofosbuvir 400 mg + Velpatasvir 100 mg tablet",
+          "brands": [
+            "Epclusa",
+            "Velpanat"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "1660194",
+          "name": "Daclatasvir 60 mg tablet",
+          "brands": [
+            "Daklinza",
+            "Daclahep"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infections",
+      "codes": [
+        {
+          "system": "rxnorm",
+          "code": "197517",
+          "name": "Clarithromycin 500 mg tablet",
+          "brands": [
+            "Claribid",
+            "Clarithral"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "308191",
+          "name": "Amoxicillin 500 mg capsule",
+          "brands": [
+            "Mox",
+            "Novamox"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "617296",
+          "name": "Amoxicillin 500 mg + Clavulanate 125 mg tablet",
+          "brands": [
+            "Augmentin",
+            "Clavam"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "199327",
+          "name": "Metronidazole 400 mg tablet",
+          "brands": [
+            "Flagyl",
+            "Metrogyl"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "199519",
+          "name": "Tinidazole 500 mg tablet",
+          "brands": [
+            "Tiniba",
+            "Fasigyn"
+          ]
+        },
+        {
+          "system": "sct",
+          "code": "1172752000",
+          "name": "Ofloxacin 200 mg + Ornidazole 500 mg tablet",
+          "brands": [
+            "Oflox-OZ",
+            "O2"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "309309",
+          "name": "Ciprofloxacin 500 mg tablet",
+          "brands": [
+            "Ciplox",
+            "Cifran"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "248656",
+          "name": "Azithromycin 500 mg tablet",
+          "brands": [
+            "Azithral",
+            "Azee"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "197450",
+          "name": "Cefixime 200 mg tablet",
+          "brands": [
+            "Taxim-O",
+            "Zifi"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "1665021",
+          "name": "Ceftriaxone 1 g injection",
+          "brands": [
+            "Monocef"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "199885",
+          "name": "Levofloxacin 500 mg tablet",
+          "brands": [
+            "Levoflox",
+            "Tavanic"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "105352",
+          "name": "Albendazole 400 mg tablet",
+          "brands": [
+            "Zentel",
+            "Bandy"
+          ]
+        },
+        {
+          "system": "sct",
+          "code": "1197463003",
+          "name": "Ivermectin 12 mg tablet",
+          "brands": []
+        },
+        {
+          "system": "rxnorm",
+          "code": "197699",
+          "name": "Fluconazole 150 mg tablet",
+          "brands": [
+            "Forcan",
+            "Zocon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inflammatoryBowelAndSteroids",
+      "codes": [
+        {
+          "system": "rxnorm",
+          "code": "833234",
+          "name": "Mesalazine 800 mg tablet (delayed release)",
+          "brands": [
+            "Mesacol",
+            "Asacol"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "198232",
+          "name": "Sulfasalazine 500 mg tablet",
+          "brands": [
+            "Salazopyrin"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "197388",
+          "name": "Azathioprine 50 mg tablet",
+          "brands": [
+            "Imuran",
+            "Azoran"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "436279",
+          "name": "Prednisolone 10 mg tablet",
+          "brands": [
+            "Wysolone",
+            "Omnacortil"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "198142",
+          "name": "Prednisolone 5 mg tablet",
+          "brands": [
+            "Wysolone",
+            "Omnacortil"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "328161",
+          "name": "Methylprednisolone 16 mg tablet",
+          "brands": [
+            "Medrol"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pancreasAndDigestion",
+      "codes": [
+        {
+          "system": "sct",
+          "code": "48647005",
+          "name": "Pancrelipase 25000 [USP'U] capsule (delayed release)",
+          "brands": [
+            "Creon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vitaminsAndMinerals",
+      "codes": [
+        {
+          "system": "sct",
+          "code": "714607006",
+          "name": "Cholecalciferol 60000 [IU] capsule",
+          "brands": [
+            "Calcirol",
+            "D-Rise",
+            "Uprise-D3"
+          ]
+        },
+        {
+          "system": "sct",
+          "code": "329392007",
+          "name": "Tocopherol 400 [IU] capsule",
+          "brands": [
+            "Evion"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "199318",
+          "name": "Folic acid 5 mg tablet",
+          "brands": [
+            "Folvite"
+          ]
+        },
+        {
+          "system": "sct",
+          "code": "768042001",
+          "name": "Calcium carbonate 500 mg + Cholecalciferol 250 [IU] tablet",
+          "brands": [
+            "Shelcal",
+            "Calcimax"
+          ]
+        },
+        {
+          "system": "sct",
+          "code": "1375940005",
+          "name": "Ferrous ascorbate 100 mg + Folic acid 1.5 mg tablet",
+          "brands": [
+            "Orofer-XT"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "1741264",
+          "name": "Iron sucrose 100 mg/5 mL injection",
+          "brands": [
+            "Venofer",
+            "Orofer-S"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "painAndFever",
+      "codes": [
+        {
+          "system": "rxnorm",
+          "code": "198440",
+          "name": "Paracetamol 500 mg tablet",
+          "brands": [
+            "Dolo",
+            "Calpol",
+            "Crocin"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "198444",
+          "name": "Paracetamol 650 mg tablet",
+          "brands": [
+            "Dolo 650",
+            "Calpol 650"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "855172",
+          "name": "Levocetirizine 5 mg tablet",
+          "brands": [
+            "Levocet",
+            "Xyzal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diabetesAndCholesterol",
+      "codes": [
+        {
+          "system": "rxnorm",
+          "code": "861007",
+          "name": "Metformin 500 mg tablet",
+          "brands": [
+            "Glycomet",
+            "Glucophage"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "617312",
+          "name": "Atorvastatin 10 mg tablet",
+          "brands": [
+            "Atorva",
+            "Lipitor"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "617310",
+          "name": "Atorvastatin 20 mg tablet",
+          "brands": [
+            "Atorva",
+            "Lipitor"
+          ]
+        },
+        {
+          "system": "rxnorm",
+          "code": "859747",
+          "name": "Rosuvastatin 10 mg tablet",
+          "brands": [
+            "Rosuvas",
+            "Crestor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluidsAndInjections",
+      "codes": [
+        {
+          "system": "rxnorm",
+          "code": "313002",
+          "name": "Sodium chloride 0.9 g/100 mL infusion",
+          "brands": []
+        },
+        {
+          "system": "rxnorm",
+          "code": "309778",
+          "name": "Dextrose 5 g/100 mL infusion",
+          "brands": []
+        },
+        {
+          "system": "sct",
+          "code": "1197550006",
+          "name": "Sodium chloride 6 g/L + Potassium chloride 0.4 g/L + Calcium chloride 0.27 g/L + Sodium lactate 3.1 g/L infusion",
+          "brands": []
+        }
+      ]
+    }
+  ]
+}
