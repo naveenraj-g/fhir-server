@@ -93,6 +93,11 @@ terminology-kumaran-valuesets:
 kumaran-definitions-seed *ARGS:
     uv run python scripts/kumaran_definitions/seed.py {{ARGS}}
 
+# Builds the Kumaran medicine files (a ValueSet and one Medication per row) from data/Kumaran/medications/formulary.csv.
+# Looks up RxNorm and SNOMED CT codes in the terminology database. Flags: --write-codes (keep the codes in the sheet), --offline.
+kumaran-medications-build *ARGS:
+    uv run python scripts/kumaran_medications/build.py {{ARGS}}
+
 # Seed FHIR R4 field bindings — maps resource.field → ValueSet (run after terminology-fhir-r4)
 terminology-seed-bindings:
     uv run python -m app.terminology.seed_field_bindings

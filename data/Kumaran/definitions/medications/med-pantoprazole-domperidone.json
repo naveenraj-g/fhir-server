@@ -1,0 +1,65 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "pantoprazole-domperidone"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "1177135000",
+        "display": "Product containing domperidone and pantoprazole in oral dose form"
+      }
+    ],
+    "text": "Pantoprazole 40 mg + Domperidone 30 mg capsule (extended release)"
+  },
+  "status": "active",
+  "form": {
+    "text": "capsule (extended release)"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Pantoprazole"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 40,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "capsule",
+          "system": "http://unitsofmeasure.org",
+          "code": "{capsule}"
+        }
+      }
+    },
+    {
+      "itemCodeableConcept": {
+        "text": "Domperidone"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 30,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "capsule",
+          "system": "http://unitsofmeasure.org",
+          "code": "{capsule}"
+        }
+      }
+    }
+  ]
+}

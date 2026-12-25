@@ -1,0 +1,45 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "lansoprazole-30-capsule"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "311277",
+        "display": "lansoprazole 30 MG Delayed Release Oral Capsule"
+      }
+    ],
+    "text": "Lansoprazole 30 mg capsule (delayed release)"
+  },
+  "status": "active",
+  "form": {
+    "text": "capsule (delayed release)"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Lansoprazole"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 30,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "capsule",
+          "system": "http://unitsofmeasure.org",
+          "code": "{capsule}"
+        }
+      }
+    }
+  ]
+}

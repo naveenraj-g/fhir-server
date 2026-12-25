@@ -1,0 +1,45 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "mebeverine-135-tablet"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "199580",
+        "display": "mebeverine 135 MG Oral Tablet"
+      }
+    ],
+    "text": "Mebeverine 135 mg tablet"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Mebeverine"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 135,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "tablet",
+          "system": "http://unitsofmeasure.org",
+          "code": "{tablet}"
+        }
+      }
+    }
+  ]
+}

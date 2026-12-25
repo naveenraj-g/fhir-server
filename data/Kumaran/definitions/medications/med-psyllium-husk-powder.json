@@ -1,0 +1,45 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "psyllium-husk-powder"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "772540006",
+        "display": "Product containing ispaghula husk in oral dose form"
+      }
+    ],
+    "text": "Psyllium husk 3.5 g powder"
+  },
+  "status": "active",
+  "form": {
+    "text": "powder"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Psyllium husk"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 3.5,
+          "unit": "g",
+          "system": "http://unitsofmeasure.org",
+          "code": "g"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "powder",
+          "system": "http://unitsofmeasure.org",
+          "code": "{sachet}"
+        }
+      }
+    }
+  ]
+}

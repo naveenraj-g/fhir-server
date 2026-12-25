@@ -1,0 +1,45 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "phytonadione-10-injection"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "782060001",
+        "display": "Product containing precisely phytomenadione 10 milligram/1 milliliter conventional release solution for injection"
+      }
+    ],
+    "text": "Phytonadione 10 mg/mL injection"
+  },
+  "status": "active",
+  "form": {
+    "text": "injection"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Phytonadione"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 10,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "mL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL"
+        }
+      }
+    }
+  ]
+}

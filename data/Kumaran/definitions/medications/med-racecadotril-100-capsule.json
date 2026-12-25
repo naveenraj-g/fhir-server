@@ -1,0 +1,45 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "racecadotril-100-capsule"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "410316",
+        "display": "racecadotril 100 MG Oral Capsule"
+      }
+    ],
+    "text": "Racecadotril 100 mg capsule"
+  },
+  "status": "active",
+  "form": {
+    "text": "capsule"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Racecadotril"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 100,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "capsule",
+          "system": "http://unitsofmeasure.org",
+          "code": "{capsule}"
+        }
+      }
+    }
+  ]
+}

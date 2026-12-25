@@ -1,0 +1,45 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "sucralfate-1g"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "314234",
+        "display": "sucralfate 1000 MG Oral Tablet"
+      }
+    ],
+    "text": "Sucralfate 1 g tablet"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Sucralfate"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 1,
+          "unit": "g",
+          "system": "http://unitsofmeasure.org",
+          "code": "g"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "tablet",
+          "system": "http://unitsofmeasure.org",
+          "code": "{tablet}"
+        }
+      }
+    }
+  ]
+}

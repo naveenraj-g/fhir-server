@@ -1,0 +1,45 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "iron-sucrose-100-injection"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1741264",
+        "display": "iron sucrose 20 MG/ML Injection"
+      }
+    ],
+    "text": "Iron sucrose 100 mg/5 mL injection"
+  },
+  "status": "active",
+  "form": {
+    "text": "injection"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Iron sucrose"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 100,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+        },
+        "denominator": {
+          "value": 5,
+          "unit": "mL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL"
+        }
+      }
+    }
+  ]
+}

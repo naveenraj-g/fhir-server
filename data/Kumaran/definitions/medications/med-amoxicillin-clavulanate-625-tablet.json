@@ -1,0 +1,65 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "amoxicillin-clavulanate-625-tablet"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "617296",
+        "display": "amoxicillin 500 MG / clavulanate 125 MG Oral Tablet"
+      }
+    ],
+    "text": "Amoxicillin 500 mg + Clavulanate 125 mg tablet"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Amoxicillin"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 500,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "tablet",
+          "system": "http://unitsofmeasure.org",
+          "code": "{tablet}"
+        }
+      }
+    },
+    {
+      "itemCodeableConcept": {
+        "text": "Clavulanate"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 125,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "tablet",
+          "system": "http://unitsofmeasure.org",
+          "code": "{tablet}"
+        }
+      }
+    }
+  ]
+}

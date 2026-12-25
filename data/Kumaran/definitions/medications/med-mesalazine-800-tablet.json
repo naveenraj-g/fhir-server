@@ -1,0 +1,45 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "mesalazine-800-tablet"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "833234",
+        "display": "mesalamine 800 MG Delayed Release Oral Tablet"
+      }
+    ],
+    "text": "Mesalazine 800 mg tablet (delayed release)"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet (delayed release)"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Mesalazine"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 800,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "tablet",
+          "system": "http://unitsofmeasure.org",
+          "code": "{tablet}"
+        }
+      }
+    }
+  ]
+}

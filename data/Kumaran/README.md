@@ -10,6 +10,10 @@ Three FHIR `ValueSet` files for `ServiceRequest.code`, all LOINC (`http://loinc.
 
 **Status: draft.** The list comes from the clinic's public profiles plus tests typical for a gastro and liver clinic. The clinic has not confirmed it. When it does, edit the two small files and regenerate or edit the combined file the same way.
 
+## Medicines
+
+The medicine list (`ValueSet-kumaran-medications.json`) and the `Medication` resources are made from a sheet by a script; see `medications/README.md`.
+
 ## Codes are checked
 
 Every code and name was read from `terminology_data/LoincTableCore.csv` (the same file `just terminology-loinc` loads): each code exists, is ACTIVE or TRIAL, and appears once. Names are LOINC's `LONG_COMMON_NAME`, not typed by hand.

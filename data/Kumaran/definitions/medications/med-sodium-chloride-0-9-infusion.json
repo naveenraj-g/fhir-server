@@ -1,0 +1,45 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "sodium-chloride-0-9-infusion"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "313002",
+        "display": "sodium chloride 9 MG/ML Injectable Solution"
+      }
+    ],
+    "text": "Sodium chloride 0.9 g/100 mL infusion"
+  },
+  "status": "active",
+  "form": {
+    "text": "infusion"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Sodium chloride"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 0.9,
+          "unit": "g",
+          "system": "http://unitsofmeasure.org",
+          "code": "g"
+        },
+        "denominator": {
+          "value": 100,
+          "unit": "mL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL"
+        }
+      }
+    }
+  ]
+}

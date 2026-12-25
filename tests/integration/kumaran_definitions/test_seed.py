@@ -30,6 +30,7 @@ def test_files_are_consistent():
     assert seed.check_files(files) == []
     assert len(files["ActivityDefinition"]) == 50
     assert len(files["ChargeItemDefinition"]) == 50
+    assert len(files["Medication"]) >= 80
 
 
 async def test_seed_creates_everything_then_changes_nothing(client, native_validation):
@@ -42,6 +43,7 @@ async def test_seed_creates_everything_then_changes_nothing(client, native_valid
         "SpecimenDefinition": len(files["SpecimenDefinition"]),
         "ActivityDefinition": len(files["ActivityDefinition"]),
         "ChargeItemDefinition": len(files["ChargeItemDefinition"]),
+        "Medication": len(files["Medication"]),
     }
 
     # The links were rewritten to the server's own ids, and they resolve.
@@ -62,6 +64,16 @@ async def test_seed_creates_everything_then_changes_nothing(client, native_valid
     assert len(charges) == 1
     assert charges[0]["instance"][0]["reference"] == f"ActivityDefinition/{activity_id}"
     assert charges[0]["propertyGroup"][0]["priceComponent"][0]["amount"] == {"value": 600, "currency": "INR"}
+
+    # The medicines are saved with their code, form and strength.
+    medications = [
+        e["resource"]
+        for e in (await client.get(f"{seed.API}/medications/", params={"_count": 200})).json()["entry"]
+    ]
+    assert len(medications) == len(files["Medication"])
+    pantoprazole = next(m for m in medications if seed.identifier_of(m) == "pantoprazole-40-tablet")
+    assert pantoprazole["code"]["coding"][0]["code"] == "314200"
+    assert pantoprazole["ingredient"][0]["strength"]["numerator"] == {"value": 40, "unit": "mg", "system": "http://unitsofmeasure.org", "code": "mg"}
 
     # A second run finds everything there and writes nothing.
     second = await seed.seed(client, files, say=lambda *_: None)

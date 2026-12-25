@@ -1,0 +1,45 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "vitamin-d3-60000-capsule"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "714607006",
+        "display": "Product containing colecalciferol in oral dose form"
+      }
+    ],
+    "text": "Cholecalciferol 60000 [IU] capsule"
+  },
+  "status": "active",
+  "form": {
+    "text": "capsule"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Cholecalciferol"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 60000,
+          "unit": "[IU]",
+          "system": "http://unitsofmeasure.org",
+          "code": "[IU]"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "capsule",
+          "system": "http://unitsofmeasure.org",
+          "code": "{capsule}"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "lactulose-solution"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "391937",
+        "display": "lactulose 667 MG/ML Oral Solution"
+      }
+    ],
+    "text": "Lactulose 10 g/15 mL oral solution"
+  },
+  "status": "active",
+  "form": {
+    "text": "oral solution"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Lactulose"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 10,
+          "unit": "g",
+          "system": "http://unitsofmeasure.org",
+          "code": "g"
+        },
+        "denominator": {
+          "value": 15,
+          "unit": "mL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL"
+        }
+      }
+    }
+  ]
+}

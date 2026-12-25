@@ -1,0 +1,45 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "pantoprazole-40-injection"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "283669",
+        "display": "pantoprazole 40 MG Injection"
+      }
+    ],
+    "text": "Pantoprazole 40 mg injection"
+  },
+  "status": "active",
+  "form": {
+    "text": "injection"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Pantoprazole"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 40,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "injection",
+          "system": "http://unitsofmeasure.org",
+          "code": "{vial}"
+        }
+      }
+    }
+  ]
+}

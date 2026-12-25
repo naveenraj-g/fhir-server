@@ -1,0 +1,45 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rabeprazole-20-tablet"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "854868",
+        "display": "rabeprazole sodium 20 MG Delayed Release Oral Tablet"
+      }
+    ],
+    "text": "Rabeprazole 20 mg tablet (delayed release)"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet (delayed release)"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Rabeprazole"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 20,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "tablet",
+          "system": "http://unitsofmeasure.org",
+          "code": "{tablet}"
+        }
+      }
+    }
+  ]
+}

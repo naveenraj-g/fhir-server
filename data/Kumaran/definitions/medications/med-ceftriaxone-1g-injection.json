@@ -1,0 +1,45 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "ceftriaxone-1g-injection"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1665021",
+        "display": "ceftriaxone 1000 MG Injection"
+      }
+    ],
+    "text": "Ceftriaxone 1 g injection"
+  },
+  "status": "active",
+  "form": {
+    "text": "injection"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Ceftriaxone"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 1,
+          "unit": "g",
+          "system": "http://unitsofmeasure.org",
+          "code": "g"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "injection",
+          "system": "http://unitsofmeasure.org",
+          "code": "{vial}"
+        }
+      }
+    }
+  ]
+}

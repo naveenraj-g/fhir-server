@@ -1,0 +1,45 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "vitamin-e-400-capsule"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "329392007",
+        "display": "Product containing precisely alpha tocopherol acetate 400 unit/1 each conventional release oral capsule"
+      }
+    ],
+    "text": "Tocopherol 400 [IU] capsule"
+  },
+  "status": "active",
+  "form": {
+    "text": "capsule"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Tocopherol"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 400,
+          "unit": "[IU]",
+          "system": "http://unitsofmeasure.org",
+          "code": "[IU]"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "capsule",
+          "system": "http://unitsofmeasure.org",
+          "code": "{capsule}"
+        }
+      }
+    }
+  ]
+}

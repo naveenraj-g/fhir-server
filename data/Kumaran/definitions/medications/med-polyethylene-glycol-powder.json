@@ -1,0 +1,45 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "polyethylene-glycol-powder"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "876193",
+        "display": "polyethylene glycol 3350 17000 MG Powder for Oral Solution"
+      }
+    ],
+    "text": "Polyethylene glycol 3350 17 g powder for drinking"
+  },
+  "status": "active",
+  "form": {
+    "text": "powder for drinking"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Polyethylene glycol 3350"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 17,
+          "unit": "g",
+          "system": "http://unitsofmeasure.org",
+          "code": "g"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "powder",
+          "system": "http://unitsofmeasure.org",
+          "code": "{sachet}"
+        }
+      }
+    }
+  ]
+}

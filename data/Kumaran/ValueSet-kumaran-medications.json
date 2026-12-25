@@ -1,0 +1,3409 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-medications",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-medications",
+  "version": "0.1.0",
+  "name": "KumaranMedications",
+  "title": "Kumaran medicines",
+  "status": "draft",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Medicines the doctor can prescribe (MedicationRequest.medication). A starting list drafted for a gastro and liver clinic, NOT confirmed by the clinic: a doctor and a pharmacist must correct it. Brand names are Indian brands given as synonyms.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "314200",
+            "display": "pantoprazole 40 MG Delayed Release Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Pantoprazole 40 mg tablet (delayed release)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Pantocid"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Pan 40"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Pantop"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Pantocip"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Proton pump inhibitor (ATC A02BC02): Reduces stomach acid; used for acid reflux, gastritis and stomach ulcers."
+              }
+            ]
+          },
+          {
+            "code": "283669",
+            "display": "pantoprazole 40 MG Injection",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Pantoprazole 40 mg injection"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Pantocid IV"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Proton pump inhibitor (ATC A02BC02): The same acid-reducing medicine given into a vein for people who cannot take tablets or who are bleeding."
+              }
+            ]
+          },
+          {
+            "code": "854868",
+            "display": "rabeprazole sodium 20 MG Delayed Release Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Rabeprazole 20 mg tablet (delayed release)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Razo"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Rablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Veloz"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Proton pump inhibitor (ATC A02BC04): Reduces stomach acid; used for acid reflux and ulcers."
+              }
+            ]
+          },
+          {
+            "code": "433787",
+            "display": "esomeprazole 40 MG Delayed Release Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Esomeprazole 40 mg tablet (delayed release)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Nexpro"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Sompraz"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Proton pump inhibitor (ATC A02BC05): Reduces stomach acid; used for severe acid reflux and ulcers."
+              }
+            ]
+          },
+          {
+            "code": "198051",
+            "display": "omeprazole 20 MG Delayed Release Oral Capsule",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Omeprazole 20 mg capsule (delayed release)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Omez"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ocid"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Proton pump inhibitor (ATC A02BC01): Reduces stomach acid; used for acid reflux, gastritis and ulcers."
+              }
+            ]
+          },
+          {
+            "code": "311277",
+            "display": "lansoprazole 30 MG Delayed Release Oral Capsule",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Lansoprazole 30 mg capsule (delayed release)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Lanzol"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Proton pump inhibitor (ATC A02BC03): Reduces stomach acid; used for acid reflux and ulcers."
+              }
+            ]
+          },
+          {
+            "code": "310273",
+            "display": "famotidine 20 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Famotidine 20 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Famocid"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Acid blocker (H2 blocker) (ATC A02BA03): Lowers stomach acid; used for heartburn and mild acid problems."
+              }
+            ]
+          },
+          {
+            "code": "314234",
+            "display": "sucralfate 1000 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Sucralfate 1 g tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Stomach lining protector (ATC A02BX02): Forms a protective coat over ulcers so they can heal."
+              }
+            ]
+          },
+          {
+            "code": "199733",
+            "display": "domperidone 10 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Domperidone 10 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Domstal"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Motilium"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Stomach-emptying medicine (ATC A03FA03): Helps food leave the stomach faster; used for nausea, vomiting and bloating."
+              }
+            ]
+          },
+          {
+            "code": "311666",
+            "display": "metoclopramide 10 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Metoclopramide 10 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Perinorm"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Anti-nausea and stomach-emptying medicine (ATC A03FA01): Controls nausea and vomiting and speeds stomach emptying."
+              }
+            ]
+          },
+          {
+            "code": "1740918",
+            "display": "metoclopramide 5 MG/ML Injection",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Metoclopramide 10 mg/2 mL injection"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Perinorm"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Anti-nausea and stomach-emptying medicine (ATC A03FA01): Injection for severe nausea and vomiting."
+              }
+            ]
+          },
+          {
+            "code": "198052",
+            "display": "ondansetron 4 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ondansetron 4 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Emeset"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Vomikind"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Zofer"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Anti-nausea medicine (ATC A04AA01): Prevents and treats nausea and vomiting."
+              }
+            ]
+          },
+          {
+            "code": "1740468",
+            "display": "ondansetron 2 MG/ML Injection",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ondansetron 4 mg/2 mL injection"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Emeset"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Zofer"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Anti-nausea medicine (ATC A04AA01): Injection for severe nausea and vomiting."
+              }
+            ]
+          },
+          {
+            "code": "199580",
+            "display": "mebeverine 135 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Mebeverine 135 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Colospa"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Antispasmodic (ATC A03AA04): Relaxes the gut muscle; used for irritable bowel syndrome cramps."
+              }
+            ]
+          },
+          {
+            "code": "991086",
+            "display": "dicyclomine hydrochloride 20 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Dicyclomine 20 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Antispasmodic (ATC A03AA07): Relaxes the gut muscle; used for cramps and irritable bowel syndrome."
+              }
+            ]
+          },
+          {
+            "code": "391937",
+            "display": "lactulose 667 MG/ML Oral Solution",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Lactulose 10 g/15 mL oral solution"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Duphalac"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Looz"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Laxative (ATC A06AD11): Softens stools and draws water into the bowel; used for constipation and to prevent confusion in liver disease."
+              }
+            ]
+          },
+          {
+            "code": "308753",
+            "display": "bisacodyl 5 MG Delayed Release Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Bisacodyl 5 mg tablet (delayed release)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Dulcolax"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Stimulant laxative (ATC A06AB02): Makes the bowel move; used for constipation and bowel clearing before a test."
+              }
+            ]
+          },
+          {
+            "code": "876193",
+            "display": "polyethylene glycol 3350 17000 MG Powder for Oral Solution",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Polyethylene glycol 3350 17 g powder for drinking"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Laxative (ATC A06AD15): Draws water into the bowel; used for constipation and for clearing the bowel before a colonoscopy."
+              }
+            ]
+          },
+          {
+            "code": "410316",
+            "display": "racecadotril 100 MG Oral Capsule",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Racecadotril 100 mg capsule"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Redotil"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Anti-diarrhoea medicine (ATC A07XA04): Reduces the water lost in diarrhoea."
+              }
+            ]
+          },
+          {
+            "code": "978006",
+            "display": "loperamide hydrochloride 2 MG Oral Capsule",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Loperamide 2 mg capsule"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Eldoper"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Anti-diarrhoea medicine (ATC A07DA03): Slows the bowel; used for short-term diarrhoea."
+              }
+            ]
+          },
+          {
+            "code": "430237",
+            "display": "zinc sulfate 20 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Zinc sulfate 20 mg dispersible tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Mineral supplement (ATC A07CA): Zinc given with ORS to shorten diarrhoea, mainly in children."
+              }
+            ]
+          },
+          {
+            "code": "858329",
+            "display": "ursodiol 300 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ursodeoxycholic acid 300 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Udiliv"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ursocol"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ursofalk"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ursodiol 300 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Bile acid (ATC A05AA02): Helps bile flow and dissolves some gallstones; used in cholestatic liver disease and fatty liver."
+              }
+            ]
+          },
+          {
+            "code": "858335",
+            "display": "ursodiol 150 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ursodeoxycholic acid 150 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Udiliv"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ursocol"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ursodiol 150 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Bile acid (ATC A05AA02): Helps bile flow and dissolves some gallstones; used in cholestatic liver disease and fatty liver."
+              }
+            ]
+          },
+          {
+            "code": "427252",
+            "display": "silymarin 140 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Silymarin 140 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Silybon"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Legalon"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Liver supplement (ATC A05BA03): A plant extract taken as supportive treatment in fatty liver and other liver conditions."
+              }
+            ]
+          },
+          {
+            "code": "856664",
+            "display": "rifaximin 550 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Rifaximin 550 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Rifagut"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Rixmin"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Xifaxan"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Gut-acting antibiotic (ATC A07AA11): Reduces gut bacteria that produce ammonia; used to prevent and treat hepatic encephalopathy and for traveller's diarrhoea and IBS."
+              }
+            ]
+          },
+          {
+            "code": "856448",
+            "display": "propranolol hydrochloride 10 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Propranolol 10 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ciplar"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Inderal"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Beta blocker (ATC C07AA05): Lowers the pressure in the veins of the food pipe; used to prevent bleeding in cirrhosis, and for blood pressure and heart rate."
+              }
+            ]
+          },
+          {
+            "code": "856519",
+            "display": "propranolol hydrochloride 40 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Propranolol 40 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ciplar"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Inderal"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Beta blocker (ATC C07AA05): Lowers the pressure in the veins of the food pipe; used to prevent bleeding in cirrhosis, and for blood pressure and heart rate."
+              }
+            ]
+          },
+          {
+            "code": "200031",
+            "display": "carvedilol 6.25 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Carvedilol 6.25 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Cardivas"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Beta blocker (ATC C07AG02): Lowers portal vein pressure in cirrhosis, and treats blood pressure and heart failure."
+              }
+            ]
+          },
+          {
+            "code": "198223",
+            "display": "spironolactone 50 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Spironolactone 50 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Aldactone"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Water tablet (diuretic) (ATC C03DA01): Removes extra fluid; used for ascites (fluid in the belly) in cirrhosis and for heart failure."
+              }
+            ]
+          },
+          {
+            "code": "198222",
+            "display": "spironolactone 100 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Spironolactone 100 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Aldactone"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Water tablet (diuretic) (ATC C03DA01): Removes extra fluid; used for ascites (fluid in the belly) in cirrhosis and for heart failure."
+              }
+            ]
+          },
+          {
+            "code": "313988",
+            "display": "furosemide 40 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Furosemide 40 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Lasix"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Water tablet (diuretic) (ATC C03CA01): Removes extra fluid from the body quickly; used for swelling and ascites."
+              }
+            ]
+          },
+          {
+            "code": "1719287",
+            "display": "furosemide 10 MG/ML Injection",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Furosemide 20 mg/2 mL injection"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Lasix"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Water tablet (diuretic) (ATC C03CA01): Injection that removes extra fluid quickly."
+              }
+            ]
+          },
+          {
+            "code": "198369",
+            "display": "torsemide 10 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Torsemide 10 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Dytor"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Water tablet (diuretic) (ATC C03CA04): Removes extra fluid; used for swelling and ascites."
+              }
+            ]
+          },
+          {
+            "code": "1654351",
+            "display": "octreotide 0.1 MG/ML Injection",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Octreotide 100 mcg/mL injection"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Sandostatin"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Hormone-like injection (ATC H01CB02): Lowers the pressure in gut veins; used when a varix (swollen vein) in the food pipe bleeds."
+              }
+            ]
+          },
+          {
+            "code": "485434",
+            "display": "entecavir 0.5 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Entecavir 0.5 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Baraclude"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Entavir"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Hepatitis B antiviral (ATC J05AF10): Controls hepatitis B by stopping the virus multiplying."
+              }
+            ]
+          },
+          {
+            "code": "349251",
+            "display": "tenofovir disoproxil fumarate 300 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Tenofovir disoproxil fumarate 300 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Viread"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Hepatitis B antiviral (ATC J05AF07): Controls hepatitis B (and HIV) by stopping the virus multiplying."
+              }
+            ]
+          },
+          {
+            "code": "1858261",
+            "display": "tenofovir alafenamide 25 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Tenofovir alafenamide 25 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Vemlidy"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Hepatitis B antiviral (ATC J05AF13): Controls hepatitis B; gentler on kidneys and bones than the older tenofovir."
+              }
+            ]
+          },
+          {
+            "code": "1484916",
+            "display": "sofosbuvir 400 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Sofosbuvir 400 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Sovaldi"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Hepcvir"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Resof"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Hepatitis C antiviral (ATC J05AP08): Cures hepatitis C when taken with another antiviral for the course."
+              }
+            ]
+          },
+          {
+            "code": "1799212",
+            "display": "sofosbuvir 400 MG / velpatasvir 100 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Sofosbuvir 400 mg + Velpatasvir 100 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Epclusa"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Velpanat"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Hepatitis C antiviral (ATC J05AP55): Cures hepatitis C in one tablet a day for the course."
+              }
+            ]
+          },
+          {
+            "code": "1660194",
+            "display": "daclatasvir 60 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Daclatasvir 60 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Daklinza"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Daclahep"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Hepatitis C antiviral (ATC J05AP07): Used together with sofosbuvir to cure hepatitis C."
+              }
+            ]
+          },
+          {
+            "code": "197517",
+            "display": "clarithromycin 500 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Clarithromycin 500 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Claribid"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Clarithral"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Antibiotic (ATC J01FA09): Antibiotic used in the combination that clears the H. pylori stomach infection."
+              }
+            ]
+          },
+          {
+            "code": "308191",
+            "display": "amoxicillin 500 MG Oral Capsule",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Amoxicillin 500 mg capsule"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Mox"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Novamox"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Antibiotic (ATC J01CA04): Antibiotic for bacterial infections; also part of the H. pylori treatment."
+              }
+            ]
+          },
+          {
+            "code": "617296",
+            "display": "amoxicillin 500 MG / clavulanate 125 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Amoxicillin 500 mg + Clavulanate 125 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Augmentin"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Clavam"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Antibiotic (ATC J01CR02): Broad antibiotic for bacterial infections that plain amoxicillin may not clear."
+              }
+            ]
+          },
+          {
+            "code": "199327",
+            "display": "metronidazole 400 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Metronidazole 400 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Flagyl"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Metrogyl"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Antibiotic and anti-parasite (ATC P01AB01): Treats amoebic dysentery, giardia and some gut and liver infections."
+              }
+            ]
+          },
+          {
+            "code": "199519",
+            "display": "tinidazole 500 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Tinidazole 500 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Tiniba"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Fasigyn"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Antibiotic and anti-parasite (ATC P01AB02): Treats amoebic dysentery and giardia; part of the H. pylori treatment."
+              }
+            ]
+          },
+          {
+            "code": "309309",
+            "display": "ciprofloxacin 500 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ciprofloxacin 500 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ciplox"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Cifran"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Antibiotic (ATC J01MA02): Antibiotic for urinary, gut and other bacterial infections."
+              }
+            ]
+          },
+          {
+            "code": "248656",
+            "display": "azithromycin 500 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Azithromycin 500 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Azithral"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Azee"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Antibiotic (ATC J01FA10): Antibiotic for chest, throat, gut and other bacterial infections."
+              }
+            ]
+          },
+          {
+            "code": "197450",
+            "display": "cefixime 200 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Cefixime 200 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Taxim-O"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Zifi"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Antibiotic (ATC J01DD08): Antibiotic for typhoid, urinary and other bacterial infections."
+              }
+            ]
+          },
+          {
+            "code": "1665021",
+            "display": "ceftriaxone 1000 MG Injection",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ceftriaxone 1 g injection"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Monocef"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Antibiotic (ATC J01DD04): Strong injectable antibiotic for serious infections such as peritonitis and typhoid."
+              }
+            ]
+          },
+          {
+            "code": "199885",
+            "display": "levofloxacin 500 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Levofloxacin 500 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Levoflox"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Tavanic"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Antibiotic (ATC J01MA12): Antibiotic for chest, urinary and gut infections; used in H. pylori rescue treatment."
+              }
+            ]
+          },
+          {
+            "code": "105352",
+            "display": "albendazole 400 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Albendazole 400 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Zentel"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Bandy"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Worm medicine (ATC P02CA03): Treats intestinal worms."
+              }
+            ]
+          },
+          {
+            "code": "197699",
+            "display": "fluconazole 150 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Fluconazole 150 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Forcan"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Zocon"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Antifungal (ATC J02AC01): Treats yeast infections, including of the mouth and food pipe."
+              }
+            ]
+          },
+          {
+            "code": "833234",
+            "display": "mesalamine 800 MG Delayed Release Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Mesalazine 800 mg tablet (delayed release)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Mesacol"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Asacol"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Mesalamine 800 mg tablet (delayed release)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Anti-inflammatory for the bowel (ATC A07EC02): Calms inflammation in ulcerative colitis."
+              }
+            ]
+          },
+          {
+            "code": "198232",
+            "display": "sulfasalazine 500 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Sulfasalazine 500 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Salazopyrin"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Anti-inflammatory for the bowel (ATC A07EC01): Calms inflammation in ulcerative colitis and arthritis."
+              }
+            ]
+          },
+          {
+            "code": "197388",
+            "display": "azathioprine 50 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Azathioprine 50 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Imuran"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Azoran"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Immune-suppressing medicine (ATC L04AX01): Calms an overactive immune system; used in Crohn's disease, ulcerative colitis and autoimmune hepatitis."
+              }
+            ]
+          },
+          {
+            "code": "436279",
+            "display": "prednisolone 10 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Prednisolone 10 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Wysolone"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Omnacortil"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Steroid (ATC H02AB06): Strong anti-inflammatory; used for flare-ups of bowel disease and autoimmune liver disease."
+              }
+            ]
+          },
+          {
+            "code": "198142",
+            "display": "prednisolone 5 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Prednisolone 5 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Wysolone"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Omnacortil"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Steroid (ATC H02AB06): Strong anti-inflammatory; used for flare-ups of bowel disease and autoimmune liver disease."
+              }
+            ]
+          },
+          {
+            "code": "328161",
+            "display": "methylprednisolone 16 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Methylprednisolone 16 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Medrol"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Steroid (ATC H02AB04): Strong anti-inflammatory used for severe inflammation."
+              }
+            ]
+          },
+          {
+            "code": "199318",
+            "display": "folic acid 5 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Folic acid 5 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Folvite"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Vitamin B9 (ATC B03BB01): Treats folate deficiency and some anaemia."
+              }
+            ]
+          },
+          {
+            "code": "1741264",
+            "display": "iron sucrose 20 MG/ML Injection",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Iron sucrose 100 mg/5 mL injection"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Venofer"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Orofer-S"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Iron (ATC B03AC): Iron given into a vein when tablets do not work or cannot be taken."
+              }
+            ]
+          },
+          {
+            "code": "198440",
+            "display": "acetaminophen 500 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Paracetamol 500 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Dolo"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Calpol"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Crocin"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Acetaminophen 500 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Pain and fever medicine (ATC N02BE01): Lowers fever and relieves mild pain; the safer choice in liver disease at the right dose."
+              }
+            ]
+          },
+          {
+            "code": "198444",
+            "display": "acetaminophen 650 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Paracetamol 650 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Dolo 650"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Calpol 650"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Acetaminophen 650 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Pain and fever medicine (ATC N02BE01): Lowers fever and relieves mild pain; the safer choice in liver disease at the right dose."
+              }
+            ]
+          },
+          {
+            "code": "855172",
+            "display": "levocetirizine dihydrochloride 5 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Levocetirizine 5 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Levocet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Xyzal"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Antihistamine (ATC R06AE09): Relieves allergy and itching."
+              }
+            ]
+          },
+          {
+            "code": "861007",
+            "display": "metformin hydrochloride 500 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Metformin 500 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Glycomet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Glucophage"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Diabetes medicine (ATC A10BA02): Lowers blood sugar; used in type 2 diabetes and often in fatty liver with diabetes."
+              }
+            ]
+          },
+          {
+            "code": "617312",
+            "display": "atorvastatin 10 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Atorvastatin 10 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Atorva"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Lipitor"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Cholesterol medicine (ATC C10AA05): Lowers cholesterol; used in fatty liver with high cholesterol."
+              }
+            ]
+          },
+          {
+            "code": "617310",
+            "display": "atorvastatin 20 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Atorvastatin 20 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Atorva"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Lipitor"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Cholesterol medicine (ATC C10AA05): Lowers cholesterol; used in fatty liver with high cholesterol."
+              }
+            ]
+          },
+          {
+            "code": "859747",
+            "display": "rosuvastatin calcium 10 MG Oral Tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Rosuvastatin 10 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Rosuvas"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Crestor"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Cholesterol medicine (ATC C10AA07): Lowers cholesterol; used in fatty liver with high cholesterol."
+              }
+            ]
+          },
+          {
+            "code": "313002",
+            "display": "sodium chloride 9 MG/ML Injectable Solution",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Sodium chloride 0.9 g/100 mL infusion"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Intravenous fluid (ATC B05BB01): Normal saline drip to replace body water and salt."
+              }
+            ]
+          },
+          {
+            "code": "309778",
+            "display": "glucose 50 MG/ML Injectable Solution",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Dextrose 5 g/100 mL infusion"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Glucose 5 g/100 mL infusion"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Intravenous fluid (ATC B05BA03): 5% dextrose drip to give water and a little energy."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "1177135000",
+            "display": "Product containing domperidone and pantoprazole in oral dose form",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Pantoprazole 40 mg + Domperidone 30 mg capsule (extended release)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Pantocid DSR"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Pan-D"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Acid reducer with stomach-emptying medicine: Reduces stomach acid and helps the stomach empty; used for reflux with bloating or nausea."
+              }
+            ]
+          },
+          {
+            "code": "1252688004",
+            "display": "Product containing domperidone and rabeprazole in oral dose form",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Rabeprazole 20 mg + Domperidone 30 mg capsule (extended release)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Razo-D"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Veloz-D"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Acid reducer with stomach-emptying medicine: Reduces stomach acid and helps the stomach empty; used for reflux with bloating or nausea."
+              }
+            ]
+          },
+          {
+            "code": "1173007000",
+            "display": "Product containing drotaverine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Drotaverine 80 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Drotin"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "No-Spa"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Antispasmodic (ATC A03AD02): Relaxes the smooth muscle of the gut; used for stomach cramps and colicky pain."
+              }
+            ]
+          },
+          {
+            "code": "317117001",
+            "display": "Product containing precisely scopolamine butylbromide 10 milligram/1 each conventional release oral tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Hyoscine butylbromide 10 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Buscopan"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Scopolamine butylbromide 10 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Antispasmodic (ATC A03BB01): Relaxes the gut muscle; used for abdominal cramps."
+              }
+            ]
+          },
+          {
+            "code": "772540006",
+            "display": "Product containing ispaghula husk in oral dose form",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Psyllium husk 3.5 g powder"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Sat Isabgol"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Naturolax"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Fibre supplement (ATC A06AC01): Adds bulk to stools; used for constipation and mild diarrhoea."
+              }
+            ]
+          },
+          {
+            "code": "768321007",
+            "display": "Product containing ursodeoxycholic acid in oral dose form",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ursodeoxycholic acid 600 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Udiliv"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ursocol"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ursodiol 600 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Bile acid (ATC A05AA02): Helps bile flow and dissolves some gallstones; used in cholestatic liver disease."
+              }
+            ]
+          },
+          {
+            "code": "715706004",
+            "display": "Product containing L-ornithine L-aspartate in oral dose form",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "L-ornithine L-aspartate 3 g granules for drinking"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Hepa-Merz"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Liver medicine (ATC A05BA): Lowers blood ammonia; used in hepatic encephalopathy (confusion from liver failure)."
+              }
+            ]
+          },
+          {
+            "code": "715708003",
+            "display": "Product containing L-ornithine L-aspartate in parenteral dose form",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "L-ornithine L-aspartate 500 mg/mL injection"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Hepa-Merz"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Liver medicine (ATC A05BA): Injection that lowers blood ammonia in hepatic encephalopathy."
+              }
+            ]
+          },
+          {
+            "code": "1254817000",
+            "display": "Product containing precisely terlipressin acetate 1 milligram/1 vial powder for conventional release solution for injection",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Terlipressin 1 mg injection"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Glypressin"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Vasopressin-like injection (ATC H01BA04): Narrows gut blood vessels; used for bleeding varices and for kidney failure in cirrhosis."
+              }
+            ]
+          },
+          {
+            "code": "782060001",
+            "display": "Product containing precisely phytomenadione 10 milligram/1 milliliter conventional release solution for injection",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Phytonadione 10 mg/mL injection"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Vitamin K (ATC B02BA01): Helps the blood clot; given when clotting is poor in liver disease or before a biopsy."
+              }
+            ]
+          },
+          {
+            "code": "1172752000",
+            "display": "Product containing precisely ofloxacin 200 milligram and ornidazole 500 milligram/1 each conventional release oral tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ofloxacin 200 mg + Ornidazole 500 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Oflox-OZ"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "O2"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Antibiotic combination: Treats infectious diarrhoea and dysentery caused by bacteria and amoeba."
+              }
+            ]
+          },
+          {
+            "code": "1197463003",
+            "display": "Product containing precisely ivermectin 12 milligram/1 each conventional release oral tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ivermectin 12 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Worm medicine (ATC P02CF01): Treats threadworm, roundworm and scabies."
+              }
+            ]
+          },
+          {
+            "code": "48647005",
+            "display": "Product containing pancrelipase",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Pancrelipase 25000 [USP'U] capsule (delayed release)"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Creon"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Digestive enzymes (ATC A09AA02): Replaces the digestive enzymes the pancreas does not make; used in chronic pancreatitis."
+              }
+            ]
+          },
+          {
+            "code": "714607006",
+            "display": "Product containing colecalciferol in oral dose form",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Cholecalciferol 60000 [IU] capsule"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Calcirol"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "D-Rise"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Uprise-D3"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Vitamin D (ATC A11CC05): Raises vitamin D; given weekly for deficiency."
+              }
+            ]
+          },
+          {
+            "code": "329392007",
+            "display": "Product containing precisely alpha tocopherol acetate 400 unit/1 each conventional release oral capsule",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Tocopherol 400 [IU] capsule"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Evion"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Vitamin E (ATC A11HA03): Antioxidant sometimes used in fatty liver disease."
+              }
+            ]
+          },
+          {
+            "code": "768042001",
+            "display": "Product containing calcium carbonate and colecalciferol in oral dose form",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Calcium carbonate 500 mg + Cholecalciferol 250 [IU] tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Shelcal"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Calcimax"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Calcium with vitamin D (ATC A12AX): Strengthens bones; used when calcium or vitamin D is low."
+              }
+            ]
+          },
+          {
+            "code": "1375940005",
+            "display": "Product containing precisely ferrous ascorbate 100 milligram and folic acid 1.5 milligram/1 each conventional release oral tablet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ferrous ascorbate 100 mg + Folic acid 1.5 mg tablet"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Orofer-XT"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Iron (ATC B03AD): Treats iron deficiency anaemia, which is common after gut bleeding."
+              }
+            ]
+          },
+          {
+            "code": "1197550006",
+            "display": "Product containing calcium chloride and potassium chloride and sodium chloride and sodium lactate in parenteral dose form",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Sodium chloride 6 g/L + Potassium chloride 0.4 g/L + Calcium chloride 0.27 g/L + Sodium lactate 3.1 g/L infusion"
+              },
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000550004",
+                  "display": "Definition"
+                },
+                "value": "Intravenous fluid (ATC B05BB01): Ringer's lactate drip to replace body water and salts."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

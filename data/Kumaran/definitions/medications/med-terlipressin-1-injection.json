@@ -1,0 +1,45 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "terlipressin-1-injection"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "1254817000",
+        "display": "Product containing precisely terlipressin acetate 1 milligram/1 vial powder for conventional release solution for injection"
+      }
+    ],
+    "text": "Terlipressin 1 mg injection"
+  },
+  "status": "active",
+  "form": {
+    "text": "injection"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Terlipressin"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 1,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "injection",
+          "system": "http://unitsofmeasure.org",
+          "code": "{vial}"
+        }
+      }
+    }
+  ]
+}

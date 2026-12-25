@@ -1,0 +1,105 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "ringer-lactate-infusion"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "1197550006",
+        "display": "Product containing calcium chloride and potassium chloride and sodium chloride and sodium lactate in parenteral dose form"
+      }
+    ],
+    "text": "Sodium chloride 6 g/L + Potassium chloride 0.4 g/L + Calcium chloride 0.27 g/L + Sodium lactate 3.1 g/L infusion"
+  },
+  "status": "active",
+  "form": {
+    "text": "infusion"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Sodium chloride"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 6,
+          "unit": "g",
+          "system": "http://unitsofmeasure.org",
+          "code": "g"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "L",
+          "system": "http://unitsofmeasure.org",
+          "code": "L"
+        }
+      }
+    },
+    {
+      "itemCodeableConcept": {
+        "text": "Potassium chloride"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 0.4,
+          "unit": "g",
+          "system": "http://unitsofmeasure.org",
+          "code": "g"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "L",
+          "system": "http://unitsofmeasure.org",
+          "code": "L"
+        }
+      }
+    },
+    {
+      "itemCodeableConcept": {
+        "text": "Calcium chloride"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 0.27,
+          "unit": "g",
+          "system": "http://unitsofmeasure.org",
+          "code": "g"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "L",
+          "system": "http://unitsofmeasure.org",
+          "code": "L"
+        }
+      }
+    },
+    {
+      "itemCodeableConcept": {
+        "text": "Sodium lactate"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 3.1,
+          "unit": "g",
+          "system": "http://unitsofmeasure.org",
+          "code": "g"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "L",
+          "system": "http://unitsofmeasure.org",
+          "code": "L"
+        }
+      }
+    }
+  ]
+}

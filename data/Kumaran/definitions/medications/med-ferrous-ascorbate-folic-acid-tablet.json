@@ -1,0 +1,65 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "ferrous-ascorbate-folic-acid-tablet"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "1375940005",
+        "display": "Product containing precisely ferrous ascorbate 100 milligram and folic acid 1.5 milligram/1 each conventional release oral tablet"
+      }
+    ],
+    "text": "Ferrous ascorbate 100 mg + Folic acid 1.5 mg tablet"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Ferrous ascorbate"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 100,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "tablet",
+          "system": "http://unitsofmeasure.org",
+          "code": "{tablet}"
+        }
+      }
+    },
+    {
+      "itemCodeableConcept": {
+        "text": "Folic acid"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 1.5,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "tablet",
+          "system": "http://unitsofmeasure.org",
+          "code": "{tablet}"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "dextrose-5-infusion"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "309778",
+        "display": "glucose 50 MG/ML Injectable Solution"
+      }
+    ],
+    "text": "Dextrose 5 g/100 mL infusion"
+  },
+  "status": "active",
+  "form": {
+    "text": "infusion"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Dextrose"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 5,
+          "unit": "g",
+          "system": "http://unitsofmeasure.org",
+          "code": "g"
+        },
+        "denominator": {
+          "value": 100,
+          "unit": "mL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL"
+        }
+      }
+    }
+  ]
+}

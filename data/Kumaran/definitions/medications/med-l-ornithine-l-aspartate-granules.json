@@ -1,0 +1,45 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "l-ornithine-l-aspartate-granules"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "715706004",
+        "display": "Product containing L-ornithine L-aspartate in oral dose form"
+      }
+    ],
+    "text": "L-ornithine L-aspartate 3 g granules for drinking"
+  },
+  "status": "active",
+  "form": {
+    "text": "granules for drinking"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "L-ornithine L-aspartate"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 3,
+          "unit": "g",
+          "system": "http://unitsofmeasure.org",
+          "code": "g"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "granules",
+          "system": "http://unitsofmeasure.org",
+          "code": "{sachet}"
+        }
+      }
+    }
+  ]
+}

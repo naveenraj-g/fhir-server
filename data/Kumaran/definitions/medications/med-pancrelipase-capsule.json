@@ -1,0 +1,45 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "pancrelipase-capsule"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "48647005",
+        "display": "Product containing pancrelipase"
+      }
+    ],
+    "text": "Pancrelipase 25000 [USP'U] capsule (delayed release)"
+  },
+  "status": "active",
+  "form": {
+    "text": "capsule (delayed release)"
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "text": "Pancrelipase"
+      },
+      "isActive": true,
+      "strength": {
+        "numerator": {
+          "value": 25000,
+          "unit": "[USP'U]",
+          "system": "http://unitsofmeasure.org",
+          "code": "[USP'U]"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "capsule",
+          "system": "http://unitsofmeasure.org",
+          "code": "{capsule}"
+        }
+      }
+    }
+  ]
+}
