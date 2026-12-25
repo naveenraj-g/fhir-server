@@ -32,6 +32,17 @@ def test_files_are_consistent():
     assert len(files["ChargeItemDefinition"]) == 50
     assert len(files["Medication"]) >= 80
 
+    # Strengths use only UCUM codes the server's validator knows ("mcg" is not one: UCUM writes "ug"). The native test
+    # validator does not check UCUM, so this list is the guard; extend it only after checking https://ucum.org/ucum.
+    valid = {"mg", "g", "ug", "mL", "L", "[IU]", "[USP'U]", "{tablet}", "{capsule}", "{vial}", "{sachet}", "{bag}"}
+    used = {
+        part["code"]
+        for medication in files["Medication"]
+        for ingredient in medication["ingredient"]
+        for part in (ingredient["strength"]["numerator"], ingredient["strength"]["denominator"])
+    }
+    assert used <= valid, f"not valid UCUM codes: {sorted(used - valid)}"
+
 
 async def test_seed_creates_everything_then_changes_nothing(client, native_validation):
     app.dependency_overrides[get_current_user] = seed.acting_as("org-test")

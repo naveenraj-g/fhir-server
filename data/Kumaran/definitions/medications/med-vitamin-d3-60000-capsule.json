@@ -29,7 +29,7 @@
       "strength": {
         "numerator": {
           "value": 60000,
-          "unit": "[IU]",
+          "unit": "IU",
           "system": "http://unitsofmeasure.org",
           "code": "[IU]"
         },

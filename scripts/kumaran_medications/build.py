@@ -77,6 +77,21 @@ PER_UNIT = {  # what one dose is, for the denominator of a strength given as pla
 }
 MASS_MG = {"g": 1000.0, "gm": 1000.0, "mg": 1.0, "ug": 0.001, "mcg": 0.001}
 
+# The unit a person writes in the sheet -> (UCUM code, text shown). UCUM spells micrograms "ug" and international units "[IU]":
+# "mcg" is not a UCUM code, and the FHIR server's validator refuses the whole Medication for it.
+UCUM_UNITS = {
+    "mg": ("mg", "mg"), "g": ("g", "g"), "gm": ("g", "g"), "ug": ("ug", "mcg"), "mcg": ("ug", "mcg"),
+    "ml": ("mL", "mL"), "l": ("L", "L"), "[iu]": ("[IU]", "IU"), "iu": ("[IU]", "IU"), "[usp'u]": ("[USP'U]", "USP unit"),
+}
+
+
+def ucum(unit: str) -> tuple[str, str]:
+    """(code, text) for a unit written in the sheet; stops the build for a unit that is not known to be valid UCUM."""
+    try:
+        return UCUM_UNITS[unit.lower()]
+    except KeyError:
+        raise SystemExit(f"The unit '{unit}' is not one the build knows as UCUM. Add it to UCUM_UNITS (code and text) after checking https://ucum.org/ucum") from None
+
 
 # ── the sheet ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -299,9 +314,11 @@ def medication_resource(row: dict) -> dict:
     system, _ = SYSTEMS[row["code_system"]]
     items = []
     for item in ingredients:
-        numerator = {"value": number(item["value"]), "unit": item["unit"], "system": UCUM, "code": item["unit"]}
+        code, shown = ucum(item["unit"])
+        numerator = {"value": number(item["value"]), "unit": shown, "system": UCUM, "code": code}
         if item["per_unit"]:
-            denominator = {"value": number(item["per"] or 1), "unit": item["per_unit"], "system": UCUM, "code": item["per_unit"]}
+            per_code, per_shown = ucum(item["per_unit"])
+            denominator = {"value": number(item["per"] or 1), "unit": per_shown, "system": UCUM, "code": per_code}
         else:
             denominator = {"value": 1, "unit": kind.strip("{}"), "system": UCUM, "code": PER_UNIT[kind]}
         items.append({"itemCodeableConcept": {"text": item["name"][:1].upper() + item["name"][1:]}, "isActive": True, "strength": {"numerator": numerator, "denominator": denominator}})

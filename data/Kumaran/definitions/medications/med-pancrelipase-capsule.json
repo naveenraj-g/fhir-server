@@ -29,7 +29,7 @@
       "strength": {
         "numerator": {
           "value": 25000,
-          "unit": "[USP'U]",
+          "unit": "USP unit",
           "system": "http://unitsofmeasure.org",
           "code": "[USP'U]"
         },

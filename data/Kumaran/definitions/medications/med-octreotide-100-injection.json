@@ -31,7 +31,7 @@
           "value": 100,
           "unit": "mcg",
           "system": "http://unitsofmeasure.org",
-          "code": "mcg"
+          "code": "ug"
         },
         "denominator": {
           "value": 1,
