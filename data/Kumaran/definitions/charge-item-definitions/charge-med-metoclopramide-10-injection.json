@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-med-metoclopramide-10-injection",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-med-metoclopramide-10-injection"
+    },
+    {
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+      "value": "1740918"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeMetoclopramide10InjectionMedicine",
+  "title": "Metoclopramide 10 mg/2 mL injection: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-25",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one vial of Metoclopramide 10 mg/2 mL injection. DRAFT price in Indian rupees, typical of Indian pharmacies; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1740918",
+        "display": "metoclopramide 5 MG/ML Injection"
+      }
+    ],
+    "text": "Metoclopramide 10 mg/2 mL injection"
+  },
+  "instance": [
+    {
+      "reference": "Medication/metoclopramide-10-injection",
+      "display": "Metoclopramide 10 mg/2 mL injection"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-25"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per vial"
+          },
+          "amount": {
+            "value": 10,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

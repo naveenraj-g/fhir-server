@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-med-vitamin-e-400-capsule",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-med-vitamin-e-400-capsule"
+    },
+    {
+      "system": "http://snomed.info/sct",
+      "value": "329392007"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeVitaminE400CapsuleMedicine",
+  "title": "Tocopherol 400 [IU] capsule: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-25",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one capsule of Tocopherol 400 [IU] capsule. DRAFT price in Indian rupees, typical of Indian pharmacies; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "329392007",
+        "display": "Product containing precisely alpha tocopherol acetate 400 unit/1 each conventional release oral capsule"
+      }
+    ],
+    "text": "Tocopherol 400 [IU] capsule"
+  },
+  "instance": [
+    {
+      "reference": "Medication/vitamin-e-400-capsule",
+      "display": "Tocopherol 400 [IU] capsule"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-25"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per capsule"
+          },
+          "amount": {
+            "value": 8,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

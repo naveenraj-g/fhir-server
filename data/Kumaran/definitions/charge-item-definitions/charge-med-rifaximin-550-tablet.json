@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-med-rifaximin-550-tablet",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-med-rifaximin-550-tablet"
+    },
+    {
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+      "value": "856664"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeRifaximin550TabletMedicine",
+  "title": "Rifaximin 550 mg tablet: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-25",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one tablet of Rifaximin 550 mg tablet. DRAFT price in Indian rupees, typical of Indian pharmacies; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "856664",
+        "display": "rifaximin 550 MG Oral Tablet"
+      }
+    ],
+    "text": "Rifaximin 550 mg tablet"
+  },
+  "instance": [
+    {
+      "reference": "Medication/rifaximin-550-tablet",
+      "display": "Rifaximin 550 mg tablet"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-25"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per tablet"
+          },
+          "amount": {
+            "value": 40,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

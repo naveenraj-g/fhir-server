@@ -29,7 +29,7 @@ def test_files_are_consistent():
     files = seed.load_files(seed.DEFAULT_DIR)
     assert seed.check_files(files) == []
     assert len(files["ActivityDefinition"]) == 50
-    assert len(files["ChargeItemDefinition"]) == 50
+    assert len(files["ChargeItemDefinition"]) == 50 + len(files["Medication"])  # a price for every test and every medicine
     assert len(files["Medication"]) >= 80
 
     # Strengths use only UCUM codes the server's validator knows ("mcg" is not one: UCUM writes "ug"). The native test
@@ -85,6 +85,15 @@ async def test_seed_creates_everything_then_changes_nothing(client, native_valid
     pantoprazole = next(m for m in medications if seed.identifier_of(m) == "pantoprazole-40-tablet")
     assert pantoprazole["code"]["coding"][0]["code"] == "314200"
     assert pantoprazole["ingredient"][0]["strength"]["numerator"] == {"value": 40, "unit": "mg", "system": "http://unitsofmeasure.org", "code": "mg"}
+
+    # A medicine's price points at the Medication the same way, and says what one price covers.
+    medication_id = str(pantoprazole["id"])
+    found = (await client.get(f"{seed.API}/charge-item-definitions/", params={"instance": f"Medication/{medication_id}"})).json()
+    charges = [e["resource"] for e in found["entry"]]
+    assert len(charges) == 1
+    component = charges[0]["propertyGroup"][0]["priceComponent"][0]
+    assert component["amount"] == {"value": 8, "currency": "INR"}
+    assert component["code"]["text"] == "Price per tablet"
 
     # A second run finds everything there and writes nothing.
     second = await seed.seed(client, files, say=lambda *_: None)

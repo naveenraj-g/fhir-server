@@ -115,13 +115,13 @@
           "temperatureRange": {
             "low": {
               "value": 15,
-              "unit": "Cel",
+              "unit": "°C",
               "system": "http://unitsofmeasure.org",
               "code": "Cel"
             },
             "high": {
               "value": 25,
-              "unit": "Cel",
+              "unit": "°C",
               "system": "http://unitsofmeasure.org",
               "code": "Cel"
             }
@@ -141,13 +141,13 @@
           "temperatureRange": {
             "low": {
               "value": 2,
-              "unit": "Cel",
+              "unit": "°C",
               "system": "http://unitsofmeasure.org",
               "code": "Cel"
             },
             "high": {
               "value": 8,
-              "unit": "Cel",
+              "unit": "°C",
               "system": "http://unitsofmeasure.org",
               "code": "Cel"
             }

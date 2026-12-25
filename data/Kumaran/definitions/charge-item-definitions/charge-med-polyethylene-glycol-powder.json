@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-med-polyethylene-glycol-powder",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-med-polyethylene-glycol-powder"
+    },
+    {
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+      "value": "876193"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargePolyethyleneGlycolPowderMedicine",
+  "title": "Polyethylene glycol 3350 17 g powder for drinking: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-25",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one sachet of Polyethylene glycol 3350 17 g powder for drinking. DRAFT price in Indian rupees, typical of Indian pharmacies; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "876193",
+        "display": "polyethylene glycol 3350 17000 MG Powder for Oral Solution"
+      }
+    ],
+    "text": "Polyethylene glycol 3350 17 g powder for drinking"
+  },
+  "instance": [
+    {
+      "reference": "Medication/polyethylene-glycol-powder",
+      "display": "Polyethylene glycol 3350 17 g powder for drinking"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-25"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per sachet"
+          },
+          "amount": {
+            "value": 30,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-med-lactulose-solution",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-med-lactulose-solution"
+    },
+    {
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+      "value": "391937"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeLactuloseSolutionMedicine",
+  "title": "Lactulose 10 g/15 mL oral solution: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-25",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one bottle of Lactulose 10 g/15 mL oral solution. DRAFT price in Indian rupees, typical of Indian pharmacies; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "391937",
+        "display": "lactulose 667 MG/ML Oral Solution"
+      }
+    ],
+    "text": "Lactulose 10 g/15 mL oral solution"
+  },
+  "instance": [
+    {
+      "reference": "Medication/lactulose-solution",
+      "display": "Lactulose 10 g/15 mL oral solution"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-25"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per bottle"
+          },
+          "amount": {
+            "value": 180,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

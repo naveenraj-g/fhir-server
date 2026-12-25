@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-med-furosemide-20-injection",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-med-furosemide-20-injection"
+    },
+    {
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+      "value": "1719287"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeFurosemide20InjectionMedicine",
+  "title": "Furosemide 20 mg/2 mL injection: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-25",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one vial of Furosemide 20 mg/2 mL injection. DRAFT price in Indian rupees, typical of Indian pharmacies; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1719287",
+        "display": "furosemide 10 MG/ML Injection"
+      }
+    ],
+    "text": "Furosemide 20 mg/2 mL injection"
+  },
+  "instance": [
+    {
+      "reference": "Medication/furosemide-20-injection",
+      "display": "Furosemide 20 mg/2 mL injection"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-25"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per vial"
+          },
+          "amount": {
+            "value": 5,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

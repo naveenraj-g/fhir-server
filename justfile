@@ -86,7 +86,8 @@ terminology-kumaran-valuesets:
 
 # Kumaran clinic's lab definitions: one ObservationDefinition per result value, one SpecimenDefinition per kind of
 # sample, one ActivityDefinition per orderable test or scan, and one ChargeItemDefinition (its price, FHIR R5) per
-# ActivityDefinition (data/Kumaran/definitions, see data/Kumaran/README.md).
+# ActivityDefinition, then one Medication per medicine with its own ChargeItemDefinition (price per tablet, vial ...)
+# (data/Kumaran/definitions, see data/Kumaran/README.md).
 # Writes through the server's own API code as the clinic's organisation (found by itself when the database has one).
 # Idempotent. Pass flags after the name: `just kumaran-definitions-seed --dry-run` (check the files only),
 # `--update` (also update what exists), `--org <id>` (when the database has more than one organisation).

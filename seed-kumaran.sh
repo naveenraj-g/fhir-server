@@ -5,7 +5,8 @@
 #   1. The value sets: the three of orderable tests and scans and the one of medicines (names,
 #      descriptions and synonyms are stored too, so they are searchable).
 #   2. The lab definitions and prices (ObservationDefinition, SpecimenDefinition,
-#      ActivityDefinition, ChargeItemDefinition) and the Medication resources.
+#      ActivityDefinition, ChargeItemDefinition) and the Medication resources with their
+#      prices (ChargeItemDefinition per medicine).
 #
 # Arguments go to the definitions seed, for example:
 #   --dry-run          check the files only, write nothing

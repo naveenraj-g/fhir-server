@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-med-zinc-sulfate-20-tablet",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-med-zinc-sulfate-20-tablet"
+    },
+    {
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+      "value": "430237"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeZincSulfate20TabletMedicine",
+  "title": "Zinc sulfate 20 mg dispersible tablet: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-25",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one tablet of Zinc sulfate 20 mg dispersible tablet. DRAFT price in Indian rupees, typical of Indian pharmacies; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "430237",
+        "display": "zinc sulfate 20 MG Oral Tablet"
+      }
+    ],
+    "text": "Zinc sulfate 20 mg dispersible tablet"
+  },
+  "instance": [
+    {
+      "reference": "Medication/zinc-sulfate-20-tablet",
+      "display": "Zinc sulfate 20 mg dispersible tablet"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-25"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per tablet"
+          },
+          "amount": {
+            "value": 4,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

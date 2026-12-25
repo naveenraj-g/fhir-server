@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-med-ceftriaxone-1g-injection",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-med-ceftriaxone-1g-injection"
+    },
+    {
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+      "value": "1665021"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeCeftriaxone1gInjectionMedicine",
+  "title": "Ceftriaxone 1 g injection: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-25",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one vial of Ceftriaxone 1 g injection. DRAFT price in Indian rupees, typical of Indian pharmacies; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1665021",
+        "display": "ceftriaxone 1000 MG Injection"
+      }
+    ],
+    "text": "Ceftriaxone 1 g injection"
+  },
+  "instance": [
+    {
+      "reference": "Medication/ceftriaxone-1g-injection",
+      "display": "Ceftriaxone 1 g injection"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-25"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per vial"
+          },
+          "amount": {
+            "value": 55,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

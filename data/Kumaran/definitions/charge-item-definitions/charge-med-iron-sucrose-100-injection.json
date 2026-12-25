@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-med-iron-sucrose-100-injection",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-med-iron-sucrose-100-injection"
+    },
+    {
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+      "value": "1741264"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeIronSucrose100InjectionMedicine",
+  "title": "Iron sucrose 100 mg/5 mL injection: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-25",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one vial of Iron sucrose 100 mg/5 mL injection. DRAFT price in Indian rupees, typical of Indian pharmacies; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1741264",
+        "display": "iron sucrose 20 MG/ML Injection"
+      }
+    ],
+    "text": "Iron sucrose 100 mg/5 mL injection"
+  },
+  "instance": [
+    {
+      "reference": "Medication/iron-sucrose-100-injection",
+      "display": "Iron sucrose 100 mg/5 mL injection"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-25"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per vial"
+          },
+          "amount": {
+            "value": 500,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

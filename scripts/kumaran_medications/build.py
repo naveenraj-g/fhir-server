@@ -3,6 +3,8 @@
 Input   data/Kumaran/medications/formulary.csv   (edit this in Excel: one row per medicine)
 Output  data/Kumaran/ValueSet-kumaran-medications.json            the doctor's medicine list (ValueSet, with names and brands)
         data/Kumaran/definitions/medications/med-<id>.json        one Medication resource per row (what it is: code, form, strength)
+        data/Kumaran/definitions/charge-item-definitions/charge-med-<id>.json   one ChargeItemDefinition per medicine (its price per tablet, vial ...),
+                                                                  from data/Kumaran/medications/prices.csv; `instance` points at the Medication
         data/Kumaran/medications/picker.json                      what the doctor's picker needs per code: the clinic's name, the brands, the group
                                                                   (copy it to hms-console/src/modules/shared/config/medications.json, or pass --console <file>)
 
@@ -33,6 +35,12 @@ sys.path.insert(0, str(ROOT))
 SHEET = ROOT / "data" / "Kumaran" / "medications" / "formulary.csv"
 VALUE_SET_FILE = ROOT / "data" / "Kumaran" / "ValueSet-kumaran-medications.json"
 PICKER_FILE = ROOT / "data" / "Kumaran" / "medications" / "picker.json"
+PRICES = ROOT / "data" / "Kumaran" / "medications" / "prices.csv"
+CHARGE_DIR = ROOT / "data" / "Kumaran" / "definitions" / "charge-item-definitions"
+CHARGE_PREFIX = "charge-med-"  # the tests' prices are charge-<test>.json in the same folder: only ours are rewritten
+CHARGE_ID_SYSTEM = "https://hms.drgodly.com/fhir/identifier/charge-definition"
+PRICE_DATE = "2026-12-25"
+PUBLISHER = "Kumaran Gastro and Liver Care Center"
 MEDICATION_DIR = ROOT / "data" / "Kumaran" / "definitions" / "medications"
 
 BASE = "https://hms.drgodly.com/fhir"
@@ -335,6 +343,48 @@ def medication_resource(row: dict) -> dict:
     }
 
 
+def read_prices() -> dict[str, float]:
+    with open(PRICES, encoding="utf-8-sig", newline="") as handle:
+        return {row["id"].strip(): float(row["price_inr"]) for row in csv.DictReader(handle) if row["id"].strip()}
+
+
+def sold_per(row: dict) -> str:
+    """What one price covers: the smallest thing a pharmacy hands over (one tablet, one vial ...), from the form."""
+    form = row["form"]
+    for word, unit in (("tablet", "tablet"), ("capsule", "capsule"), ("injection", "vial"), ("infusion", "bag"), ("powder", "sachet"), ("granules", "sachet"), ("solution", "bottle")):
+        if word in form:
+            return unit
+    raise SystemExit(f"{row['id']}: no unit to price the form '{form}' per. Add it to sold_per().")
+
+
+def charge_resource(row: dict, price: float) -> dict:
+    """The price of one medicine (FHIR R5 ChargeItemDefinition; `instance` is the Medication, found by its identifier at seed time)."""
+    system, _ = SYSTEMS[row["code_system"]]
+    name = friendly_name(row)
+    unit = sold_per(row)
+    return {
+        "resourceType": "ChargeItemDefinition",
+        "url": f"{BASE}/ChargeItemDefinition/{CHARGE_PREFIX}{row['id']}",
+        "identifier": [
+            {"system": CHARGE_ID_SYSTEM, "value": f"{CHARGE_PREFIX}{row['id']}"},
+            {"system": system, "value": row["code"]},
+        ],
+        "version": "1.0.0",
+        "name": "Charge" + "".join(part.capitalize() for part in re.split(r"[^A-Za-z0-9]+", row["id"]) if part) + "Medicine",
+        "title": f"{name}: charge",
+        "status": "active",
+        "experimental": False,
+        "date": PRICE_DATE,
+        "publisher": PUBLISHER,
+        "description": f"What the clinic charges for one {unit} of {name}. DRAFT price in Indian rupees, typical of Indian pharmacies; the clinic replaces it with its own rate.",
+        "jurisdiction": [{"coding": [{"system": "urn:iso:std:iso:3166", "code": "IN", "display": "India"}]}],
+        "code": {"coding": [{"system": system, "code": row["code"], "display": row["code_display"]}], "text": name},
+        "instance": [{"reference": f"Medication/{row['id']}", "display": name}],
+        "applicability": [{"effectivePeriod": {"start": PRICE_DATE}}],
+        "propertyGroup": [{"priceComponent": [{"type": "base", "code": {"text": f"Price per {unit}"}, "amount": {"value": number(price), "currency": "INR"}}]}],
+    }
+
+
 def designation(use: dict, value: str) -> dict:
     return {"language": "en", "use": use, "value": value}
 
@@ -430,12 +480,28 @@ def main() -> int:
         old.unlink()
     for row in coded:
         (MEDICATION_DIR / f"med-{row['id']}.json").write_text(json.dumps(medication_resource(row), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    prices = read_prices()
+    unpriced = [row["id"] for row in coded if row["id"] not in prices]
+    unknown = sorted(set(prices) - {row["id"] for row in rows})
+    if unpriced or unknown:
+        print("prices.csv is out of step with the sheet:")
+        for text in unpriced:
+            print(f"  no price for {text}")
+        for text in unknown:
+            print(f"  a price for {text}, which is not in the sheet")
+        return 1
+    CHARGE_DIR.mkdir(parents=True, exist_ok=True)
+    for old in CHARGE_DIR.glob(f"{CHARGE_PREFIX}*.json"):
+        old.unlink()
+    for row in coded:
+        (CHARGE_DIR / f"{CHARGE_PREFIX}{row['id']}.json").write_text(json.dumps(charge_resource(row, prices[row["id"]]), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     VALUE_SET_FILE.write_text(json.dumps(value_set(coded), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     picker = json.dumps(picker_config(coded), indent=2, ensure_ascii=False) + "\n"
     PICKER_FILE.write_text(picker, encoding="utf-8")
     if args.console:
         Path(args.console).write_text(picker, encoding="utf-8")
 
+    print(f"{len(coded)} prices written.")
     print(f"{len(coded)} of {len(rows)} medicines have a code and were written ({sum(r['code_system'] == 'RxNorm' for r in coded)} RxNorm, {sum(r['code_system'] == 'SNOMED_CT' for r in coded)} SNOMED CT).")
     if missing:
         print(f"{len(missing)} have no code yet and are left out:")

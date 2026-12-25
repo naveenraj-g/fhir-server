@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-med-vitamin-d3-60000-capsule",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-med-vitamin-d3-60000-capsule"
+    },
+    {
+      "system": "http://snomed.info/sct",
+      "value": "714607006"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeVitaminD360000CapsuleMedicine",
+  "title": "Cholecalciferol 60000 [IU] capsule: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-25",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one capsule of Cholecalciferol 60000 [IU] capsule. DRAFT price in Indian rupees, typical of Indian pharmacies; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "714607006",
+        "display": "Product containing colecalciferol in oral dose form"
+      }
+    ],
+    "text": "Cholecalciferol 60000 [IU] capsule"
+  },
+  "instance": [
+    {
+      "reference": "Medication/vitamin-d3-60000-capsule",
+      "display": "Cholecalciferol 60000 [IU] capsule"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-25"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per capsule"
+          },
+          "amount": {
+            "value": 30,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

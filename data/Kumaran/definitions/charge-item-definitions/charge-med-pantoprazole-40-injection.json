@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-med-pantoprazole-40-injection",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-med-pantoprazole-40-injection"
+    },
+    {
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+      "value": "283669"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargePantoprazole40InjectionMedicine",
+  "title": "Pantoprazole 40 mg injection: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-25",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one vial of Pantoprazole 40 mg injection. DRAFT price in Indian rupees, typical of Indian pharmacies; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "283669",
+        "display": "pantoprazole 40 MG Injection"
+      }
+    ],
+    "text": "Pantoprazole 40 mg injection"
+  },
+  "instance": [
+    {
+      "reference": "Medication/pantoprazole-40-injection",
+      "display": "Pantoprazole 40 mg injection"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-25"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per vial"
+          },
+          "amount": {
+            "value": 60,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

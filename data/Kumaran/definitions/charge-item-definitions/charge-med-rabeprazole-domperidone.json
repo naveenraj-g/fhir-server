@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-med-rabeprazole-domperidone",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-med-rabeprazole-domperidone"
+    },
+    {
+      "system": "http://snomed.info/sct",
+      "value": "1252688004"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeRabeprazoleDomperidoneMedicine",
+  "title": "Rabeprazole 20 mg + Domperidone 30 mg capsule (extended release): charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-25",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one capsule of Rabeprazole 20 mg + Domperidone 30 mg capsule (extended release). DRAFT price in Indian rupees, typical of Indian pharmacies; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "1252688004",
+        "display": "Product containing domperidone and rabeprazole in oral dose form"
+      }
+    ],
+    "text": "Rabeprazole 20 mg + Domperidone 30 mg capsule (extended release)"
+  },
+  "instance": [
+    {
+      "reference": "Medication/rabeprazole-domperidone",
+      "display": "Rabeprazole 20 mg + Domperidone 30 mg capsule (extended release)"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-25"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per capsule"
+          },
+          "amount": {
+            "value": 14,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

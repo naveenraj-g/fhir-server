@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-med-bisacodyl-5-tablet",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-med-bisacodyl-5-tablet"
+    },
+    {
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+      "value": "308753"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeBisacodyl5TabletMedicine",
+  "title": "Bisacodyl 5 mg tablet (delayed release): charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-25",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one tablet of Bisacodyl 5 mg tablet (delayed release). DRAFT price in Indian rupees, typical of Indian pharmacies; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "308753",
+        "display": "bisacodyl 5 MG Delayed Release Oral Tablet"
+      }
+    ],
+    "text": "Bisacodyl 5 mg tablet (delayed release)"
+  },
+  "instance": [
+    {
+      "reference": "Medication/bisacodyl-5-tablet",
+      "display": "Bisacodyl 5 mg tablet (delayed release)"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-25"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per tablet"
+          },
+          "amount": {
+            "value": 1.5,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

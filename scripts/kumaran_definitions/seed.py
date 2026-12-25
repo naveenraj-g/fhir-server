@@ -5,8 +5,9 @@ Reads data/Kumaran/definitions/ and writes, in this order (each one points at th
   1. ObservationDefinition  one per result value (analyte)
   2. SpecimenDefinition     one per kind of sample (tube)
   3. ActivityDefinition     one per orderable test or scan; links to its samples and its results
-  4. ChargeItemDefinition   one per ActivityDefinition: its price (FHIR R5; `instance` points at the ActivityDefinition)
-  5. Medication             one per medicine of the clinic's list (made by scripts/kumaran_medications/build.py); no links to the others
+  4. Medication             one per medicine of the clinic's list (made by scripts/kumaran_medications/build.py); no links to the others
+  5. ChargeItemDefinition   one per ActivityDefinition and one per Medication: its price (FHIR R5; `instance` points at the ActivityDefinition
+                            or the Medication; the medicines' prices are made by the same build from medications/prices.csv)
 
 The files refer to each other by their own ids ("SpecimenDefinition/spec-serum"), because the server hands
 out its own numbers. This script writes them in order and swaps every such reference for the server's id.
@@ -53,8 +54,8 @@ KINDS = [
     ("ObservationDefinition", "observation-definitions", "observation-definitions"),
     ("SpecimenDefinition", "specimen-definitions", "specimen-definitions"),
     ("ActivityDefinition", "activity-definitions", "activity-definitions"),
-    ("ChargeItemDefinition", "charge-item-definitions", "charge-item-definitions"),
     ("Medication", "medications", "medications"),
+    ("ChargeItemDefinition", "charge-item-definitions", "charge-item-definitions"),
 ]
 PERMISSIONS = [
     f"{resource}:{action}"
@@ -62,7 +63,8 @@ PERMISSIONS = [
     for action in ("create", "read", "update")
 ]
 
-_LOCAL_REFERENCE = re.compile(r"^(ObservationDefinition|SpecimenDefinition|ActivityDefinition)/(.+)$")
+_LOCAL_REFERENCE = re.compile(r"^(ObservationDefinition|SpecimenDefinition|ActivityDefinition|Medication)/(.+)$")
+PRICED_TYPES = ("ActivityDefinition", "Medication")  # what a ChargeItemDefinition's `instance` may point at here
 
 
 # ── Files ──────────────────────────────────────────────────────────────────
@@ -106,21 +108,23 @@ def check_files(files: dict[str, list[dict]]) -> list[str]:
             seen.add(value)
         known[resource_type] = seen
 
-    # Prices and tests stay in step: every ActivityDefinition has exactly one ChargeItemDefinition pointing at it, and the reverse.
+    # Prices and what they price stay in step: every ActivityDefinition and every Medication has exactly one
+    # ChargeItemDefinition pointing at it, and the reverse.
     priced: dict[str, int] = {}
     for charge in files.get("ChargeItemDefinition", []):
         targets = [i.get("reference", "") for i in charge.get("instance") or []]
-        if len(targets) != 1 or not targets[0].startswith("ActivityDefinition/"):
-            problems.append(f"{charge['_file']}: `instance` must be exactly one ActivityDefinition")
+        if len(targets) != 1 or targets[0].split("/", 1)[0] not in PRICED_TYPES:
+            problems.append(f"{charge['_file']}: `instance` must be exactly one ActivityDefinition or Medication")
             continue
-        priced[targets[0].split("/", 1)[1]] = priced.get(targets[0].split("/", 1)[1], 0) + 1
+        priced[targets[0]] = priced.get(targets[0], 0) + 1
         components = [c for g in charge.get("propertyGroup") or [] for c in g.get("priceComponent") or []]
         if not any(c.get("type") == "base" and (c.get("amount") or {}).get("currency") == "INR" for c in components):
             problems.append(f"{charge['_file']}: no base price in INR")
-    for activity in files.get("ActivityDefinition", []):
-        count = priced.get(identifier_of(activity), 0)
-        if count != 1:
-            problems.append(f"{activity['_file']}: has {count} charge definitions (it needs exactly one)")
+    for resource_type in PRICED_TYPES:
+        for item in files.get(resource_type, []):
+            count = priced.get(f"{resource_type}/{identifier_of(item)}", 0)
+            if count != 1:
+                problems.append(f"{item['_file']}: has {count} charge definitions (it needs exactly one)")
 
     def walk(node, file):
         if isinstance(node, dict):

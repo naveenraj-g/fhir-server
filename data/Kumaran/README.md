@@ -120,6 +120,8 @@ ChargeItemDefinition is the one resource this server serves in **FHIR R5**, beca
 
 The seed (`just kumaran-definitions-seed`) writes the prices after the tests and checks, before touching the database, that every ActivityDefinition has exactly one price and every price points at a test that exists, so the two cannot drift apart. Add a test: add its ActivityDefinition file and its charge file together.
 
+**Medicines have prices the same way.** Each of the 87 coded medicines has exactly one `charge-med-<id>.json` whose `instance` is `Medication/<id>` (found with `GET /charge-item-definitions/?instance=Medication/<id>`). The amount is per ONE unit (tablet, capsule, vial, sachet, bag or bottle; the price line says which: "Price per tablet"). These files are made by `just kumaran-medications-build` from `medications/prices.csv` (draft prices, to be replaced by the clinic's rates), and the seed writes the medicines BEFORE the prices, so the links resolve. The check above covers medicines too: a Medication with no price, or a price with no medicine, stops the seed.
+
 ## Names and descriptions of each code (`designation`)
 
 Every concept in the three value sets also carries two `designation` entries (R4 `ValueSet.compose.include.concept.designation`, language `en`):

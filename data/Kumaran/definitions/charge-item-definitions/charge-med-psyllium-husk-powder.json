@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-med-psyllium-husk-powder",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-med-psyllium-husk-powder"
+    },
+    {
+      "system": "http://snomed.info/sct",
+      "value": "772540006"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargePsylliumHuskPowderMedicine",
+  "title": "Psyllium husk 3.5 g powder: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-25",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one sachet of Psyllium husk 3.5 g powder. DRAFT price in Indian rupees, typical of Indian pharmacies; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "772540006",
+        "display": "Product containing ispaghula husk in oral dose form"
+      }
+    ],
+    "text": "Psyllium husk 3.5 g powder"
+  },
+  "instance": [
+    {
+      "reference": "Medication/psyllium-husk-powder",
+      "display": "Psyllium husk 3.5 g powder"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-25"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per sachet"
+          },
+          "amount": {
+            "value": 15,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

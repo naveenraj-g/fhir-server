@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-med-atorvastatin-10-tablet",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-med-atorvastatin-10-tablet"
+    },
+    {
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+      "value": "617312"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeAtorvastatin10TabletMedicine",
+  "title": "Atorvastatin 10 mg tablet: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-25",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one tablet of Atorvastatin 10 mg tablet. DRAFT price in Indian rupees, typical of Indian pharmacies; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "617312",
+        "display": "atorvastatin 10 MG Oral Tablet"
+      }
+    ],
+    "text": "Atorvastatin 10 mg tablet"
+  },
+  "instance": [
+    {
+      "reference": "Medication/atorvastatin-10-tablet",
+      "display": "Atorvastatin 10 mg tablet"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-25"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per tablet"
+          },
+          "amount": {
+            "value": 5,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

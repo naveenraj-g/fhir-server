@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-med-dextrose-5-infusion",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-med-dextrose-5-infusion"
+    },
+    {
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+      "value": "309778"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeDextrose5InfusionMedicine",
+  "title": "Dextrose 5 g/100 mL infusion: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-25",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one bag of Dextrose 5 g/100 mL infusion. DRAFT price in Indian rupees, typical of Indian pharmacies; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "309778",
+        "display": "glucose 50 MG/ML Injectable Solution"
+      }
+    ],
+    "text": "Dextrose 5 g/100 mL infusion"
+  },
+  "instance": [
+    {
+      "reference": "Medication/dextrose-5-infusion",
+      "display": "Dextrose 5 g/100 mL infusion"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-25"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per bag"
+          },
+          "amount": {
+            "value": 50,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

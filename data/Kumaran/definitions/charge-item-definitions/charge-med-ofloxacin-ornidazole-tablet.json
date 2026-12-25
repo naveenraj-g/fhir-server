@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-med-ofloxacin-ornidazole-tablet",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-med-ofloxacin-ornidazole-tablet"
+    },
+    {
+      "system": "http://snomed.info/sct",
+      "value": "1172752000"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeOfloxacinOrnidazoleTabletMedicine",
+  "title": "Ofloxacin 200 mg + Ornidazole 500 mg tablet: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-25",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one tablet of Ofloxacin 200 mg + Ornidazole 500 mg tablet. DRAFT price in Indian rupees, typical of Indian pharmacies; the clinic replaces it with its own rate.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "1172752000",
+        "display": "Product containing precisely ofloxacin 200 milligram and ornidazole 500 milligram/1 each conventional release oral tablet"
+      }
+    ],
+    "text": "Ofloxacin 200 mg + Ornidazole 500 mg tablet"
+  },
+  "instance": [
+    {
+      "reference": "Medication/ofloxacin-ornidazole-tablet",
+      "display": "Ofloxacin 200 mg + Ornidazole 500 mg tablet"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-25"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per tablet"
+          },
+          "amount": {
+            "value": 10,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

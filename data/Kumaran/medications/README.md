@@ -10,6 +10,8 @@ the Indian brand names are from memory and must be checked against the clinic's 
 | `formulary.csv` | The sheet to edit: one row per medicine. Open it in Excel (UTF-8). |
 | `../ValueSet-kumaran-medications.json` | Made from the sheet. The doctor's medicine list: a FHIR ValueSet, with names, brands and a one-line description on each concept. |
 | `../definitions/medications/med-<id>.json` | Made from the sheet. One FHIR `Medication` per row (code, form, ingredient and strength). |
+| `prices.csv` | The sheet to edit for prices: `id` (same as the formulary) and `price_inr`, in Indian rupees for ONE unit (a tablet, capsule, vial, sachet, bag or bottle; the unit follows from the form). Every price here is a DRAFT guess of a typical Indian pharmacy price: the clinic must replace it with its own rate. |
+| `../definitions/charge-item-definitions/charge-med-<id>.json` | Made from `prices.csv` and the sheet. One FHIR `ChargeItemDefinition` per medicine (R5: its `instance` is the `Medication`, found at seed time by the identifier), like the tests' prices, so a pharmacy bill finds a price by `instance=Medication/<id>`. The tests' prices (`charge-<test>.json`) are not touched by the build. |
 | `picker.json` | Made from the sheet. What the doctor's picker in hms-console needs per code: the clinic's name, the brands and the group. Copy it to `hms-console/src/modules/shared/config/medications.json` (or build with `--console <that file>`). The names are NOT read from the synonyms: a SNOMED CT concept arrives with SNOMED's own synonyms, stored first, so the clinic's name cannot be told apart there. |
 
 Do not edit the two generated outputs by hand: change the sheet and run the build.
