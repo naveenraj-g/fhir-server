@@ -92,6 +92,8 @@ class TerminologyConcept(FHIRBase):
         back_populates="concept",
         cascade="all, delete-orphan",
         lazy="selectin",
+        # In the order they were stored: a value set lists the clinic's own name first and the brand names after it.
+        order_by="TerminologyConceptSynonym.id",
     )
     translations = relationship(
         "TerminologyConceptTranslation",

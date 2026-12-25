@@ -53,11 +53,12 @@ def _concept_response(
 
 
 def _synonyms(concept: TerminologyConcept) -> list[str]:
-    """The concept's synonyms, sorted. Empty when they were not loaded (a lazy load here would fail
-    outside the session's await), so a concept built by hand never breaks the response."""
+    """The concept's synonyms in the order they were stored (a value set lists the clinic's own name first, then the
+    brand names), without repeats. Empty when they were not loaded (a lazy load here would fail outside the session's
+    await), so a concept built by hand never breaks the response."""
     if "synonyms" not in concept.__dict__:
         return []
-    return sorted({row.synonym for row in concept.synonyms})
+    return list(dict.fromkeys(row.synonym for row in concept.synonyms))
 
 
 def _org_concept_response(

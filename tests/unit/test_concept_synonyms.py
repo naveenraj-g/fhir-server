@@ -12,10 +12,11 @@ def concept(**extra):
     return SimpleNamespace(**base, **extra)
 
 
-def test_synonyms_are_listed_sorted_and_without_duplicates():
-    c = concept(synonyms=[SimpleNamespace(synonym="LFT"), SimpleNamespace(synonym="Liver function test"), SimpleNamespace(synonym="LFT")])
+def test_synonyms_keep_their_stored_order_and_have_no_repeats():
+    # The first one is the clinic's own name, so the order must not be alphabetical.
+    c = concept(synonyms=[SimpleNamespace(synonym="Zeta name"), SimpleNamespace(synonym="Alpha"), SimpleNamespace(synonym="Zeta name")])
     response = _concept_response(c, CS)
-    assert response.synonyms == ["LFT", "Liver function test"]
+    assert response.synonyms == ["Zeta name", "Alpha"]
     assert response.definition == "Liver blood tests."
 
 

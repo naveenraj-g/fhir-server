@@ -24,7 +24,7 @@ Do not edit the two generated outputs by hand: change the sheet and run the buil
 | `atc` | WHO ATC class code, when there is one for the single medicine (left empty for most combinations). |
 | `group` | Where the picker will group it ("Acid and stomach", "Liver and bile" ...). Not stored in FHIR. |
 | `class`, `use` | What kind of medicine it is, and what it is for, in plain words. They become the concept's description. |
-| `brands` | Indian brand names, `;` between. They become synonyms, so a doctor who types a brand finds the medicine. |
+| `brands` | Indian brand names, `;` between. They become synonyms, so a doctor who types a brand finds the medicine. The concept's FIRST synonym is the clinic's own name (made from the ingredients, strength and form), the brands follow; the doctor's picker shows the first as the name and the rest as brands, so keep that order. |
 | `us_name` | The name RxNorm uses, if it differs (paracetamol is "acetaminophen", ursodeoxycholic acid is "ursodiol"). |
 | `code_system`, `code`, `code_display` | Filled in by the build. Change them to correct a wrong match. |
 
