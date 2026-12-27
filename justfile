@@ -183,6 +183,11 @@ vps-seed:
 vps-seed-kumaran *ARGS:
     docker compose -f docker-compose.prod.yml run --rm fhir-seeder-kumaran {{ARGS}}
 
+# Clear the clinical data, keep the master data and terminology. Dry run unless --yes. BACK UP FIRST.
+# just vps-clinical-reset | just vps-clinical-reset --yes [--reset-ids] [--keep <table>]
+vps-clinical-reset *ARGS:
+    docker compose -f docker-compose.prod.yml run --rm fhir-clinical-reset {{ARGS}}
+
 # ── Migrations ────────────────────────────────────────────────────────────────
 
 # Apply all pending migrations

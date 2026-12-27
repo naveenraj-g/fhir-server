@@ -232,6 +232,28 @@ services:
     networks:
       - fhir-net
 
+  # ── Clinical data reset (keeps master data) ──────────────────────────────────
+  # Clears patients, appointments, orders, results, prescriptions, bills ... and keeps the
+  # administration data (organizations, locations, services, practitioners, medications, care
+  # teams, definitions, prices) and the terminology. Dry run by default; BACK UP FIRST.
+  #   just vps-clinical-reset                   # dry run: row counts only
+  #   just vps-clinical-reset --yes             # clear
+  #   just vps-clinical-reset --yes --reset-ids # clear and restart the patient/appointment numbers
+  fhir-clinical-reset:
+    image: ghcr.io/naveenraj-g/hms-server:latest
+    pull_policy: always
+    container_name: fhir-clinical-reset
+    env_file: .env
+    entrypoint: ["python", "scripts/reset_clinical_data.py"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+    profiles:
+      - maintenance
+    networks:
+      - fhir-net
+
 volumes:
   postgres_data:
   redis_data:

@@ -50,6 +50,9 @@ RUN chmod +x ./entrypoint.sh ./seed-all.sh ./seed-kumaran.sh
 COPY --chown=appuser:appgroup data/Kumaran ./data/Kumaran
 COPY --chown=appuser:appgroup scripts/kumaran_definitions ./scripts/kumaran_definitions
 
+# Clears the clinical data and keeps the master data. Started by hand only (see fhir-clinical-reset in docker-compose.prod.yml).
+COPY --chown=appuser:appgroup scripts/reset_clinical_data.py ./scripts/reset_clinical_data.py
+
 # Folder the app writes country/organization StructureDefinitions to for the
 # FHIR validator container (a volume shared with it, see docker-compose.yml).
 # Created here, owned by appuser, so a fresh named volume mounted on it is
