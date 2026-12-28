@@ -3,8 +3,8 @@
 KEPT (never touched): the administration resources and everything below them:
   Organization, Location, HealthcareService, Practitioner, PractitionerRole, Medication, CareTeam,
   ActivityDefinition, SpecimenDefinition, ObservationDefinition, ChargeItemDefinition, PlanDefinition.
-Terminology (value sets, concepts, bindings), the FHIR profiles and the migration table are not FHIR
-resource tables at all, so they are not in this script's reach.
+Every `terminology_*` table (code systems, concepts, value sets, bindings) is kept too. The migration
+table is not a FHIR resource table, so it is out of reach.
 
 CLEARED: every other resource table: patients, appointments, encounters, orders, specimens, observations,
 reports, imaging, prescriptions, dispenses, charges, invoices, notes, conditions, questionnaire answers,
@@ -114,6 +114,9 @@ def plan(extra_keep: list[str]):
     keep: set[str] = set()
     for root in roots:
         keep |= descendants(tables, root)
+
+    # Terminology (code systems, concepts, value sets, bindings, closure) lives in these models too: always kept.
+    keep |= {name for name in tables if name.startswith("terminology_")}
 
     # The clinical data must never end up in the keep list.
     clash = sorted(set(MUST_CLEAR) & keep)
