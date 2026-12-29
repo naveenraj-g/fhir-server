@@ -326,6 +326,14 @@ OPENAPI_TAGS: list[dict] = [
         ),
     },
     {
+        "name": "DeviceDefinitions",
+        "description": (
+            "FHIR R4 DeviceDefinition resources — the catalogue entry for a kind of device: "
+            "UDI identifiers, manufacturer, names, model, type, capabilities and properties. "
+            "A Device is one physical instance of a definition."
+        ),
+    },
+    {
         "name": "DeviceMetrics",
         "description": (
             "FHIR R4 DeviceMetric resources — the measurement, setting and calculation "

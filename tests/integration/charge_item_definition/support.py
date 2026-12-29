@@ -28,12 +28,13 @@ DEFINITION_IDS = "https://fhir-server.dev/fhir/identifier-system/charge-item-def
 URL = "https://fhir-server.dev/fhir/ChargeItemDefinition"
 V2_0203 = "http://terminology.hl7.org/CodeSystem/v2-0203"
 
-# What `instance` can name that this server has a resource for -> (route, a minimal valid body).
-# (DeviceDefinition is the seventh R5 target; this server has no such resource.)
+# What `instance` can name -> (route, a minimal valid body): the seven R5 targets, all resources
+# of this server now.
 INSTANCE_ROUTES = {
     "Medication": ("medications", {}),
     "Substance": ("substances", {"code": {"text": "Saline"}}),
     "Device": ("devices", {}),
+    "DeviceDefinition": ("device-definitions", {}),
     "ActivityDefinition": ("activity-definitions", {"status": "active"}),
     "PlanDefinition": ("plan-definitions", {"status": "active"}),
     "HealthcareService": (

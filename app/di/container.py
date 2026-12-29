@@ -29,6 +29,7 @@ from app.di.modules import (
     CoverageEligibilityResponseContainer,
     DetectedIssueContainer,
     DeviceContainer,
+    DeviceDefinitionContainer,
     DeviceMetricContainer,
     DeviceRequestContainer,
     DeviceUseStatementContainer,
@@ -443,6 +444,11 @@ class Container(containers.DeclarativeContainer):
 
     device_metric = providers.Container(
         DeviceMetricContainer,
+        core=core,
+    )
+
+    device_definition = providers.Container(
+        DeviceDefinitionContainer,
         core=core,
     )
 

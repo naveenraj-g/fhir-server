@@ -2,7 +2,7 @@
 
 The single record of which FHIR resources (R4; **ChargeItemDefinition is R5**) are built on the current architecture, what each one serves, and what is still open. **Update it in the same commit as any change to a resource** (see [Keeping this file current](#keeping-this-file-current)).
 
-_Last updated: 2026-12-23, after serving ChargeItemDefinition in FHIR R5._
+_Last updated: 2026-12-29, after adding DeviceDefinition (a new resource)._
 
 ## Architecture in one line
 
@@ -10,12 +10,13 @@ Medplum-style: the whole FHIR R4 resource lives in one `content` JSONB column; o
 
 ---
 
-## 1. Rebuilt on the current architecture (94)
+## 1. Rebuilt on the current architecture (95)
 
 "Params" is the number of R4 search parameters served, excluding the common `_id` and `_lastUpdated` that every resource also has (read from each `SearchRegistry`).
 
 | # | Resource | Route | Params | Sequence | Migration | Commit | Notes |
 |---|---|---|---:|---|---|---|---|
+| 95 | DeviceDefinition | `/device-definitions` | 3 | 970000 | `b9d3f6a1c428` | _pending_ | **New resource** (not a rebuild). A `DeviceDefinition/<id>` is now existence-checked everywhere (`Device.definition`, a ChargeItemDefinition's `instance`, `parentDevice`); `parent` chains, is included and revincluded; no UDI lookup or stock |
 | 94 | Basic | `/basics` | 6 | 960000 | `f4e7b1d9c362` | `2764bec4` | **New resource** (not a rebuild). A `Basic/<id>` is now existence-checked everywhere; no behaviour is attached to any code |
 | 93 | Linkage | `/linkages` | 3 | 950000 | `e3d6a0c8b251` | `fea9811a` | **New resource** (not a rebuild). A `Linkage/<id>` is now existence-checked everywhere; nothing is merged or followed. The tests' "unbuilt type" is now `CatalogEntry` |
 | 92 | Contract | `/contracts` | 10 | 940000 | `d2c5f9b7a140` | 28e4d309 | **New resource** (not a rebuild). A `Contract/<id>` is now existence-checked everywhere (Coverage, Consent, insurance, ...); nothing is evaluated or enforced |
@@ -125,7 +126,7 @@ stored FHIR document and checks **every** relative `Type/<id>` reference, wherev
 | Reference | What happens |
 |---|---|
 | relative `Type/<id>` of a **rebuilt** resource (the `RESOURCE_REGISTRY` types with a content-based model) | must exist in the caller's org, otherwise **422** naming the element (`activity[1].detail.performer[0]: referenced CareTeam/999999 does not exist`) |
-| absolute URL, `#contained`, only `identifier` / `type` / `display`, or a type this server does not have (CatalogEntry, DeviceDefinition, ... — the registry also still lists old, not-yet-rebuilt resources whose routes are off) | stored as sent |
+| absolute URL, `#contained`, only `identifier` / `type` / `display`, or a type this server does not have (CatalogEntry, EventDefinition, ... — the registry also still lists old, not-yet-rebuilt resources whose routes are off) | stored as sent |
 | right type for the element? (`Observation/1` in `CarePlan.subject`) | **not checked here** — the `java_validator` backend rejects it; the native JSON-schema check (and so the Java fallback) does not |
 
 Registering a rebuilt resource in `RESOURCE_REGISTRY` is all it takes for every other resource to check references to it.
@@ -174,7 +175,8 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | InsurancePlan | `plan.identifier` / `plan.type`, coverage and costs are not searchable (R4 defines no parameter); fhir-gql does not serve it yet | InsurancePlan |
 | ExplanationOfBenefit | No adjudication, total checks or payment; no `use` / `insurer` / `outcome` search (R4 defines none); fhir-gql does not serve it yet | ExplanationOfBenefit |
 | Invoice | No total calculation and no posting to the Account; line items are not searchable (R4 defines none); fhir-gql does not serve it yet | Invoice |
-| ChargeItemDefinition | No applicability evaluation or pricing; canonical strings are not checked or followed; a `DeviceDefinition` instance is stored as sent (not built); R5 content only (a Medplum / R4-only consumer cannot hold it); fhir-gql does not serve it yet | ChargeItemDefinition |
+| DeviceDefinition | No search for the manufacturer, model, names or UDI (R4 defines none); no stock and no UDI registry lookup; fhir-gql does not serve it yet | DeviceDefinition |
+| ChargeItemDefinition | No applicability evaluation or pricing; canonical strings are not checked or followed; R5 content only (a Medplum / R4-only consumer cannot hold it); fhir-gql does not serve it yet | ChargeItemDefinition |
 | ChargeItem | No `status` search (R4 defines none); no pricing and no posting to the Account; SupplyDelivery services do not chain; fhir-gql does not serve it yet | ChargeItem |
 | Account | Rows below that say an Account is stored as sent are superseded. No balance or charge posting; fhir-gql does not serve it yet | Account |
 | Encounter references | Targets that are not rebuilt are stored as sent; a Group subject is existence-checked and chains (`subject:Group.`) but is not `_include`d | Encounter, Appointment |
@@ -192,7 +194,7 @@ Every resource that was on the old fully-normalized model has been rebuilt. Bran
 | Composition | No `:entry` revinclude; nested sections are not searched (R4's expressions); no `$document` operation; an unknown `confidentiality` code is stored (not indexed) under the native validator; fhir-gql does not serve it yet | Composition |
 | Provenance | Rows below that say a Provenance is stored as sent are superseded. No `:agent` / `:entity` / `:location` revinclude; the server records no Provenance automatically; fhir-gql does not serve it yet | Provenance |
 | Substance references | Rows below that say a Substance is stored as sent are superseded. The fhir-gql gateway does not serve Substance yet | Substance |
-| Device references | `Device.definition` may name a DeviceDefinition (not built): stored as sent. A DeviceMetric in `Observation.device` is checked, since DeviceMetric is built. Rows below that say a Device is stored as sent are superseded. The fhir-gql gateway does not serve Device yet | Device |
+| Device references | `Device.definition` names a DeviceDefinition, existence-checked now that it is built. A DeviceMetric in `Observation.device` is checked, since DeviceMetric is built. Rows below that say a Device is stored as sent are superseded. The fhir-gql gateway does not serve Device yet | Device |
 | ClinicalImpression references | No `:supporting-info` / `:finding-ref` revinclude | ClinicalImpression, Condition |
 | DetectedIssue references | No `:implicated` revinclude (a DetectedIssue cannot be found from the resources it implicates) | DetectedIssue |
 | Observation as a target | Done for every element that names an Observation as an R4 target (existence check, chaining, `_include`, and the `_revinclude` on Observation). `RiskAssessment.basis` (Reference(Any)) has no search parameter in R4, so it is existence-checked only; no `:supporting-info` / `:implicated` / `:information` revinclude | Condition, RiskAssessment |

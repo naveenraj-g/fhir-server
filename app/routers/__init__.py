@@ -42,6 +42,7 @@ from . import coverage_eligibility_request as coverage_eligibility_request
 from . import coverage_eligibility_response as coverage_eligibility_response
 from . import detected_issue as detected_issue
 from . import device as device
+from . import device_definition as device_definition
 from . import device_metric as device_metric
 from . import device_request as device_request
 from . import device_use_statement as device_use_statement
@@ -139,6 +140,7 @@ __all__ = [
     "coverage_eligibility_response",
     "detected_issue",
     "device",
+    "device_definition",
     "device_metric",
     "device_request",
     "device_use_statement",

@@ -18,6 +18,7 @@ from app.core.config import settings
 from app.main import app
 from tests.conftest import make_test_user
 from tests.helpers.assertions import assert_operation_outcome
+from tests.helpers.device_definitions import seed_device_definitions
 from tests.integration.device.conftest import DEVICE_PERMS
 from tests.integration.device.support import (
     BASE,
@@ -45,6 +46,9 @@ def _as_user(sub="u-test", org_id="org-test", permissions=DEVICE_PERMS):
 
 
 async def _full(client) -> tuple[int, dict]:
+    await seed_device_definitions(
+        client
+    )  # the body's `definition` is DeviceDefinition/1
     patient = await create_patient(client)
     organization = await create_organization(client)
     location = await create_location(client)
@@ -127,9 +131,23 @@ async def test_parent_device_that_exists_is_accepted(client):
     await create_device(client, device_body(parent={"reference": f"Device/{parent}"}))
 
 
-async def test_absolute_and_unbuilt_references_are_stored_as_sent(client):
+async def test_definition_is_a_checked_reference(client):
+    """DeviceDefinition is a resource of this server: a made-up one is a 422, a real one is not."""
+    resp = await client.post(
+        BASE + "/",
+        json=device_body(definition={"reference": "DeviceDefinition/999999"}),
+    )
+    assert resp.status_code == 422, resp.text
+    await seed_device_definitions(client)
+    ok = await client.post(
+        BASE + "/", json=device_body(definition={"reference": "DeviceDefinition/1"})
+    )
+    assert ok.status_code == 201, ok.text
+
+
+async def test_absolute_and_logical_references_are_stored_as_sent(client):
     body = device_body(
-        definition={"reference": "DeviceDefinition/1"},
+        definition={"reference": "https://other.example.org/fhir/DeviceDefinition/1"},
         patient={"reference": "https://other.example.org/fhir/Patient/1"},
         owner={"identifier": {"system": "urn:o", "value": "O-1"}},
     )

@@ -194,7 +194,8 @@ async def test_price_component_and_related_artifact_rules(
 
 @pytest.mark.parametrize("resource_type", sorted(INSTANCE_ROUTES))
 async def test_every_instance_type_is_accepted_and_checked(client, resource_type):
-    """The seven R5 targets: a real row is accepted, a missing one is a 422."""
+    """The seven R5 targets (all resources of this server): a real row is accepted, a missing
+    one is a 422."""
     row = await create_instance(client, resource_type)
     definition = await create_definition(
         client,
@@ -208,14 +209,6 @@ async def test_every_instance_type_is_accepted_and_checked(client, resource_type
     )
     assert missing.status_code == 422, missing.text
     assert "does not exist" in missing.text
-
-
-async def test_device_definition_is_a_valid_target_stored_as_sent(client):
-    """This server has no DeviceDefinition resource, so nothing can be checked."""
-    body = definition_body(instance=[{"reference": "DeviceDefinition/5"}])
-    definition = await create_definition(client, body)
-    data = (await client.get(f"{BASE}/{definition}")).json()
-    assert data["instance"] == [{"reference": "DeviceDefinition/5"}]
 
 
 @pytest.mark.parametrize(

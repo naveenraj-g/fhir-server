@@ -2,7 +2,7 @@
 
 Every resource of the HL7 FHIR R4 resource index (https://hl7.org/fhir/R4/resourcelist.html), in HL7's own grouping and categories. `[x]` = built and served by this server, `[ ]` = not built yet.
 
-**94 of 146 resources implemented (52 not yet).**
+**95 of 146 resources implemented (51 not yet).**
 
 | Group | Implemented | Total |
 |---|---|---|
@@ -10,7 +10,7 @@ Every resource of the HL7 FHIR R4 resource index (https://hl7.org/fhir/R4/resour
 | Base | 24 | 26 |
 | Clinical | 37 | 39 |
 | Financial | 14 | 16 |
-| Specialized | 9 | 35 |
+| Specialized | 10 | 35 |
 
 ## Foundation
 
@@ -198,7 +198,7 @@ Every resource of the HL7 FHIR R4 resource index (https://hl7.org/fhir/R4/resour
 ### Definitional Artifacts
 
 - [x] ActivityDefinition
-- [ ] DeviceDefinition
+- [x] DeviceDefinition
 - [ ] EventDefinition
 - [x] ObservationDefinition
 - [x] PlanDefinition
@@ -282,6 +282,6 @@ This is a proposal, made from how this server works; change it as you see fit. T
 
 ### Not decided
 
-These are ordinary resources that are simply not built yet; they are not part of the "skip" list: CatalogEntry, DeviceDefinition, EventDefinition, EnrollmentRequest, EnrollmentResponse, GuidanceResponse.
+These are ordinary resources that are simply not built yet; they are not part of the "skip" list: CatalogEntry, EventDefinition, EnrollmentRequest, EnrollmentResponse, GuidanceResponse.
 
 _Source of truth for what is built: `docs/resource-status.md`. Regenerate this list when a resource is added._

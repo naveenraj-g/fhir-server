@@ -276,6 +276,7 @@ async def test_instance_chains_through_the_instances(client, world):
     assert await _keys(
         client, world, **{"instance:PlanDefinition.status": "active"}
     ) == {"b"}
+    assert await _status(client, **{"instance:DeviceDefinition.type": "x"}) == 200
     # a type that is not a target of `instance` cannot be chained through
     assert await _status(client, **{"instance:Patient.name": "x"}) == 400
 

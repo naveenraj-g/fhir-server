@@ -13,6 +13,7 @@ DEFINITION_PERMS = [
         "medication",
         "substance",
         "device",
+        "device_definition",
         "activity_definition",
         "plan_definition",
         "healthcare_service",

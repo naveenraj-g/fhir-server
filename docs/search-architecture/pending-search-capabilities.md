@@ -17,7 +17,7 @@ None of it needs to be built now. The intended order:
 
 ## 1. Scope today
 
-The R4 search engine covers **Organization, Location, Practitioner, HealthcareService, Endpoint, PractitionerRole, Schedule, Slot, Patient, Appointment, AppointmentResponse, Encounter, RelatedPerson, AllergyIntolerance, Condition, Procedure, DiagnosticReport, Immunization, ImmunizationRecommendation, ImmunizationEvaluation, FamilyMemberHistory, RiskAssessment, ClinicalImpression, DetectedIssue, Observation, Specimen, ServiceRequest, Medication, MedicationRequest, Group, CareTeam, CarePlan, EpisodeOfCare, DocumentReference, QuestionnaireResponse, Questionnaire, MedicationStatement, MedicationAdministration, MedicationDispense, MedicationKnowledge, Goal, Task, Flag, Consent, Communication, CommunicationRequest, ActivityDefinition, PlanDefinition, ObservationDefinition, SpecimenDefinition, Measure, MeasureReport, Device, Substance, Provenance, Composition, List, AuditEvent, Coverage, CoverageEligibilityRequest, CoverageEligibilityResponse, Claim, ClaimResponse, Account, ChargeItem, ChargeItemDefinition, Invoice, ExplanationOfBenefit, InsurancePlan, PaymentNotice, PaymentReconciliation, ImagingStudy, Media, DeviceRequest, DeviceUseStatement, DeviceMetric, NutritionOrder, RequestGroup, SupplyRequest, SupplyDelivery, AdverseEvent, VisionPrescription, BodyStructure, Person, OrganizationAffiliation, Library, ResearchStudy, ResearchSubject, Subscription, MessageHeader, DocumentManifest, Contract, Linkage and Basic** (Practitioner added 2026-11-18, with `/me`; the end-user link is a separate `PUT /practitioners/{id}/user`, not a search/FHIR concern). Every other resource (Observation,
+The R4 search engine covers **Organization, Location, Practitioner, HealthcareService, Endpoint, PractitionerRole, Schedule, Slot, Patient, Appointment, AppointmentResponse, Encounter, RelatedPerson, AllergyIntolerance, Condition, Procedure, DiagnosticReport, Immunization, ImmunizationRecommendation, ImmunizationEvaluation, FamilyMemberHistory, RiskAssessment, ClinicalImpression, DetectedIssue, Observation, Specimen, ServiceRequest, Medication, MedicationRequest, Group, CareTeam, CarePlan, EpisodeOfCare, DocumentReference, QuestionnaireResponse, Questionnaire, MedicationStatement, MedicationAdministration, MedicationDispense, MedicationKnowledge, Goal, Task, Flag, Consent, Communication, CommunicationRequest, ActivityDefinition, PlanDefinition, ObservationDefinition, SpecimenDefinition, Measure, MeasureReport, Device, Substance, Provenance, Composition, List, AuditEvent, Coverage, CoverageEligibilityRequest, CoverageEligibilityResponse, Claim, ClaimResponse, Account, ChargeItem, ChargeItemDefinition, Invoice, ExplanationOfBenefit, InsurancePlan, PaymentNotice, PaymentReconciliation, ImagingStudy, Media, DeviceRequest, DeviceUseStatement, DeviceMetric, DeviceDefinition, NutritionOrder, RequestGroup, SupplyRequest, SupplyDelivery, AdverseEvent, VisionPrescription, BodyStructure, Person, OrganizationAffiliation, Library, ResearchStudy, ResearchSubject, Subscription, MessageHeader, DocumentManifest, Contract, Linkage and Basic** (Practitioner added 2026-11-18, with `/me`; the end-user link is a separate `PUT /practitioners/{id}/user`, not a search/FHIR concern). Every other resource (Observation,
 Condition, ...) still uses the old per-resource list filters: no modifiers, no chaining, no `_include`, no `_sort`
 beyond what each repository hand-rolled. Moving them onto the engine is the biggest pending item.
 
@@ -98,6 +98,7 @@ beyond what each repository hand-rolled. Moving them onto the engine is the bigg
 | DeviceRequest | 18 | 18 | none |
 | DeviceUseStatement | 4 | 4 | none |
 | DeviceMetric | 5 | 5 | none |
+| DeviceDefinition | 3 | 3 | none |
 | NutritionOrder | 12 | 12 | none |
 | RequestGroup | 14 | 14 | none |
 | SupplyRequest | 7 | 7 | none |
@@ -199,6 +200,7 @@ beyond what each repository hand-rolled. Moving them onto the engine is the bigg
 - DeviceRequest: `authored-on`, `based-on`, `code`, `device`, `encounter`, `event-date`, `group-identifier`, `identifier`, `instantiates-canonical`, `instantiates-uri`, `insurance`, `intent`, `patient`, `performer`, `prior-request`, `requester`, `status`, `subject`.
 - DeviceUseStatement: `device`, `identifier`, `patient`, `subject`.
 - DeviceMetric: `category`, `identifier`, `parent`, `source`, `type`.
+- DeviceDefinition: `identifier`, `parent`, `type`.
 - NutritionOrder: `additive`, `datetime`, `encounter`, `formula`, `identifier`, `instantiates-canonical`, `instantiates-uri`, `oraldiet`, `patient`, `provider`, `status`, `supplement`.
 - RequestGroup: `author`, `authored`, `code`, `encounter`, `group-identifier`, `identifier`, `instantiates-canonical`, `instantiates-uri`, `intent`, `participant`, `patient`, `priority`, `status`, `subject`.
 - SupplyRequest: `category`, `date`, `identifier`, `requester`, `status`, `subject`, `supplier`.

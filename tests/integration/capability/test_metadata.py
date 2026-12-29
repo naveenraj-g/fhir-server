@@ -37,6 +37,7 @@ from app.repository.coverage_eligibility_response.search import (
 )
 from app.repository.detected_issue.search import detected_issue_search
 from app.repository.device.search import device_search
+from app.repository.device_definition.search import device_definition_search
 from app.repository.device_metric.search import device_metric_search
 from app.repository.device_request.search import device_request_search
 from app.repository.device_use_statement.search import device_use_statement_search
@@ -187,6 +188,7 @@ async def test_search_params_match_registries(client):
         "request_group": ("RequestGroup", request_group_search()),
         "nutrition_order": ("NutritionOrder", nutrition_order_search()),
         "device_metric": ("DeviceMetric", device_metric_search()),
+        "device_definition": ("DeviceDefinition", device_definition_search()),
         "device_use_statement": ("DeviceUseStatement", device_use_statement_search()),
         "device_request": ("DeviceRequest", device_request_search()),
         "media": ("Media", media_search()),
@@ -327,11 +329,12 @@ async def test_resource_served_in_r5_says_so(client):
     assert "ChargeItemDefinition:instance" in entry["searchInclude"]
     assert "documentation" not in by_type["Organization"]
     assert by_type["Organization"]["profile"].endswith("/Organization")
-    # the six resources an instance can name declare the reverse include
+    # the seven resources an instance can name declare the reverse include
     for target in (
         "Medication",
         "Substance",
         "Device",
+        "DeviceDefinition",
         "ActivityDefinition",
         "PlanDefinition",
         "HealthcareService",

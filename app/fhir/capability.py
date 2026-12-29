@@ -52,6 +52,7 @@ from app.repository.coverage_eligibility_response.search import (
 )
 from app.repository.detected_issue.search import detected_issue_search
 from app.repository.device.search import device_search
+from app.repository.device_definition.search import device_definition_search
 from app.repository.device_metric.search import device_metric_search
 from app.repository.device_request.search import device_request_search
 from app.repository.device_use_statement.search import device_use_statement_search
@@ -174,6 +175,7 @@ SEARCH_REGISTRIES: dict[str, Callable[[], SearchRegistry]] = {
     "request_group": request_group_search,
     "nutrition_order": nutrition_order_search,
     "device_metric": device_metric_search,
+    "device_definition": device_definition_search,
     "device_use_statement": device_use_statement_search,
     "device_request": device_request_search,
     "media": media_search,

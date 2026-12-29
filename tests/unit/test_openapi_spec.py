@@ -118,7 +118,7 @@ def test_resources_served_in_another_version_have_their_definitions():
 
 
 def test_every_resource_is_published(spec):
-    assert len(_resources(spec["components"]["schemas"])) == 94
+    assert len(_resources(spec["components"]["schemas"])) == 95
 
 
 def test_schemas_match_hl7_element_for_element(spec):
