@@ -1,0 +1,35 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-lab-semen-analysis",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-lab-semen-analysis",
+  "version": "1.0.0",
+  "name": "KumaranLabSemenAnalysis",
+  "title": "Kumaran laboratory: Semen Analysis",
+  "status": "active",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "The clinic's Semen Analysis tests (LOINC codes).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "13361-1",
+            "display": "Semen analysis panel",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Semen Analysis"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-abo-grouping-with-saline-wash",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-abo-grouping-with-saline-wash"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "883-9"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ABOGroupingWithSalineWash",
+  "title": "ABO Grouping with Saline Wash",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "ABO Grouping with Saline Wash (Haematology), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Haematology"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "883-9",
+        "display": "ABO group [Type] in Blood"
+      }
+    ],
+    "text": "ABO Grouping with Saline Wash"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-edta-blood",
+      "display": "edta"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-abo-grouping-with-saline-wash",
+      "display": "ABO Grouping with Saline Wash"
+    }
+  ]
+}

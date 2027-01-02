@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0225"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0225",
+        "display": "Budez OD 9MG"
+      }
+    ],
+    "text": "Budez OD 9MG"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

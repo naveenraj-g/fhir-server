@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-hiv-elisa",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-hiv-elisa"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "7918-6"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "HIVELISACharge",
+  "title": "HIV ELISA: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for HIV ELISA, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "7918-6",
+        "display": "HIV 1+2 Ab [Presence] in Serum"
+      }
+    ],
+    "text": "HIV ELISA"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-hiv-elisa",
+      "display": "HIV ELISA"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 550,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

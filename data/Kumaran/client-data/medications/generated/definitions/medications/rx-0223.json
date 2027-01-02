@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0223"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0223",
+        "display": "Udiliv 300MG"
+      }
+    ],
+    "text": "Udiliv 300MG"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

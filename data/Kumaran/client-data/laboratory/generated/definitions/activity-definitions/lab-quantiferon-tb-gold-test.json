@@ -1,0 +1,72 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-quantiferon-tb-gold-test",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-quantiferon-tb-gold-test"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "71775-1"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "QuantiferonTBGoldTest",
+  "title": "Quantiferon TB Gold Test",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Quantiferon TB Gold Test (Biochemistry), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Biochemistry"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "71775-1",
+        "display": "Mycobacterium tuberculosis stimulated gamma interferon panel - Blood"
+      }
+    ],
+    "text": "Quantiferon TB Gold Test"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-serum",
+      "display": "serum"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-quantiferon-tb-gold-test",
+      "display": "Quantiferon TB Gold Test"
+    }
+  ]
+}

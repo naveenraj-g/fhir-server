@@ -1,0 +1,35 @@
+{
+  "resourceType": "ObservationDefinition",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lobs-direct-coombs"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "1007-4",
+        "display": "Direct antiglobulin test.polyspecific reagent [Presence] on Red Blood Cells"
+      }
+    ],
+    "text": "Direct Coombs"
+  },
+  "permittedDataType": [
+    "CodeableConcept"
+  ],
+  "multipleResultsAllowed": false,
+  "preferredReportName": "Direct Coombs"
+}

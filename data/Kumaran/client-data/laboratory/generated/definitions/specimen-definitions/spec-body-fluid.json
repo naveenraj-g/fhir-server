@@ -1,0 +1,51 @@
+{
+  "resourceType": "SpecimenDefinition",
+  "identifier": {
+    "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+    "value": "spec-body-fluid"
+  },
+  "typeCollected": {
+    "text": "Body fluid (ascitic, pleural, other)"
+  },
+  "collection": [
+    {
+      "text": "Fluid taken by the doctor by aspiration (tap) in a sterile way."
+    }
+  ],
+  "typeTested": [
+    {
+      "isDerived": false,
+      "type": {
+        "text": "Body fluid (ascitic, pleural, other)"
+      },
+      "preference": "preferred",
+      "container": {
+        "type": {
+          "text": "Sterile container; a plain tube and an EDTA tube for the count"
+        },
+        "minimumVolumeQuantity": {
+          "value": 2,
+          "unit": "mL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL"
+        }
+      },
+      "rejectionCriterion": [
+        {
+          "text": "Leaking container"
+        },
+        {
+          "text": "Not labelled with the kind of fluid"
+        }
+      ],
+      "handling": [
+        {
+          "temperatureQualifier": {
+            "text": "As written"
+          },
+          "instruction": "Send at once. Room temperature."
+        }
+      ]
+    }
+  ]
+}

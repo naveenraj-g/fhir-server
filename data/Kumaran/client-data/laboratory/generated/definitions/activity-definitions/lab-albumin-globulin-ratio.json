@@ -1,0 +1,72 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-albumin-globulin-ratio",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-albumin-globulin-ratio"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "1759-0"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "AlbuminGlobulinRatio",
+  "title": "Albumin/Globulin Ratio",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Albumin/Globulin Ratio (Biochemistry), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Biochemistry"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "1759-0",
+        "display": "Albumin/Globulin [Mass Ratio] in Serum or Plasma"
+      }
+    ],
+    "text": "Albumin/Globulin Ratio"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-serum",
+      "display": "serum"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-albumin-globulin-ratio",
+      "display": "Albumin/Globulin Ratio"
+    }
+  ]
+}

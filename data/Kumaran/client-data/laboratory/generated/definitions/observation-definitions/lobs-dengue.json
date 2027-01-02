@@ -1,0 +1,35 @@
+{
+  "resourceType": "ObservationDefinition",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lobs-dengue"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "100964-6",
+        "display": "Dengue virus IgG Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay"
+      }
+    ],
+    "text": "Dengue"
+  },
+  "permittedDataType": [
+    "CodeableConcept"
+  ],
+  "multipleResultsAllowed": false,
+  "preferredReportName": "Dengue"
+}

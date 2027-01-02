@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0153"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0153",
+        "display": "Lacum 200 ml"
+      }
+    ],
+    "text": "Lacum 200 ml"
+  },
+  "status": "active",
+  "form": {
+    "text": "syrup or suspension"
+  }
+}

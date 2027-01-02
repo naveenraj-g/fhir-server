@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-urine-albumin",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-urine-albumin"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "50949-7"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "UrineAlbuminCharge",
+  "title": "Urine Albumin: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Urine Albumin, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "50949-7",
+        "display": "Albumin [Presence] in Urine by Test strip"
+      }
+    ],
+    "text": "Urine Albumin"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-urine-albumin",
+      "display": "Urine Albumin"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 20,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

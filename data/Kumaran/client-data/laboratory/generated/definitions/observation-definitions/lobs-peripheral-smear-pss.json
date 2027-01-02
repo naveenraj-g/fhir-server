@@ -1,0 +1,35 @@
+{
+  "resourceType": "ObservationDefinition",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lobs-peripheral-smear-pss"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "5909-7",
+        "display": "Blood smear finding [Identifier] in Blood by Light microscopy"
+      }
+    ],
+    "text": "Peripheral Smear ( PSS )"
+  },
+  "permittedDataType": [
+    "string"
+  ],
+  "multipleResultsAllowed": false,
+  "preferredReportName": "Peripheral Smear ( PSS )"
+}

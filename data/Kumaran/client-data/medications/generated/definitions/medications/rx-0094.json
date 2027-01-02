@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0094"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0094",
+        "display": "Linvas 4 mg"
+      }
+    ],
+    "text": "Linvas 4 mg"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

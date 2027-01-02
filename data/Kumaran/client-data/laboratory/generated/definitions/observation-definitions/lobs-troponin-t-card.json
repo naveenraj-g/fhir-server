@@ -1,0 +1,35 @@
+{
+  "resourceType": "ObservationDefinition",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lobs-troponin-t-card"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "106734-7",
+        "display": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay"
+      }
+    ],
+    "text": "Troponin T (Card)"
+  },
+  "permittedDataType": [
+    "CodeableConcept"
+  ],
+  "multipleResultsAllowed": false,
+  "preferredReportName": "Troponin T (Card)"
+}

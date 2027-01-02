@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0236"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0236",
+        "display": "Solariz Nano 60K Solution"
+      }
+    ],
+    "text": "Solariz Nano 60K Solution"
+  },
+  "status": "active",
+  "form": {
+    "text": "syrup or suspension"
+  }
+}

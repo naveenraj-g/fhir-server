@@ -1,0 +1,35 @@
+{
+  "resourceType": "ObservationDefinition",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lobs-stool-color"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "9397-1",
+        "display": "Color of Stool"
+      }
+    ],
+    "text": "Stool Color"
+  },
+  "permittedDataType": [
+    "string"
+  ],
+  "multipleResultsAllowed": false,
+  "preferredReportName": "Stool Color"
+}

@@ -1,0 +1,72 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-urine-albumin",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-urine-albumin"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "50949-7"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "UrineAlbumin",
+  "title": "Urine Albumin",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Urine Albumin (Urine Examination), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Urine Examination"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "50949-7",
+        "display": "Albumin [Presence] in Urine by Test strip"
+      }
+    ],
+    "text": "Urine Albumin"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-urine",
+      "display": "urine"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-urine-albumin",
+      "display": "Urine Albumin"
+    }
+  ]
+}

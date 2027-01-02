@@ -1,0 +1,35 @@
+{
+  "resourceType": "ObservationDefinition",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lobs-quantiferon-tb-gold-test"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "71775-1",
+        "display": "Mycobacterium tuberculosis stimulated gamma interferon panel - Blood"
+      }
+    ],
+    "text": "Quantiferon TB Gold Test"
+  },
+  "permittedDataType": [
+    "CodeableConcept"
+  ],
+  "multipleResultsAllowed": false,
+  "preferredReportName": "Quantiferon TB Gold Test"
+}

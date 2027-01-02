@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0290"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0290",
+        "display": "Pilorute-nt Crem 30GM"
+      }
+    ],
+    "text": "Pilorute-nt Crem 30GM"
+  },
+  "status": "active",
+  "form": {
+    "text": "cream"
+  }
+}

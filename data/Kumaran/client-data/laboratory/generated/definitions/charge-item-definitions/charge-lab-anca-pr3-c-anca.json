@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-anca-pr3-c-anca",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-anca-pr3-c-anca"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "6968-2"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ANCAPR3CANCACharge",
+  "title": "ANCA-PR3 (C-ANCA): charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for ANCA-PR3 (C-ANCA), from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "6968-2",
+        "display": "Proteinase 3 Ab [Units/volume] in Serum"
+      }
+    ],
+    "text": "ANCA-PR3 (C-ANCA)"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-anca-pr3-c-anca",
+      "display": "ANCA-PR3 (C-ANCA)"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 1200,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

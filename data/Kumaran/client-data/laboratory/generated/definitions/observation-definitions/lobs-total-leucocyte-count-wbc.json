@@ -1,0 +1,86 @@
+{
+  "resourceType": "ObservationDefinition",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lobs-total-leucocyte-count-wbc"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "6690-2",
+        "display": "Leukocytes [#/volume] in Blood by Automated count"
+      }
+    ],
+    "text": "Total Leucocyte Count (WBC)"
+  },
+  "permittedDataType": [
+    "Quantity"
+  ],
+  "multipleResultsAllowed": false,
+  "preferredReportName": "Total Leucocyte Count (WBC)",
+  "quantitativeDetails": {
+    "customaryUnit": {
+      "coding": [
+        {
+          "system": "http://unitsofmeasure.org",
+          "code": "/uL",
+          "display": "/uL"
+        }
+      ]
+    },
+    "unit": {
+      "coding": [
+        {
+          "system": "http://unitsofmeasure.org",
+          "code": "/uL",
+          "display": "/uL"
+        }
+      ]
+    },
+    "decimalPrecision": 0
+  },
+  "qualifiedInterval": [
+    {
+      "category": "reference",
+      "range": {
+        "low": {
+          "value": 4000,
+          "unit": "/uL",
+          "system": "http://unitsofmeasure.org",
+          "code": "/uL"
+        },
+        "high": {
+          "value": 11000,
+          "unit": "/uL",
+          "system": "http://unitsofmeasure.org",
+          "code": "/uL"
+        }
+      },
+      "context": {
+        "text": "Adult"
+      },
+      "age": {
+        "low": {
+          "value": 18,
+          "unit": "a",
+          "system": "http://unitsofmeasure.org",
+          "code": "a"
+        }
+      }
+    }
+  ]
+}

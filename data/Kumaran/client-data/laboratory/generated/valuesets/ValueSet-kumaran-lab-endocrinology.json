@@ -1,0 +1,245 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-lab-endocrinology",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-lab-endocrinology",
+  "version": "1.0.0",
+  "name": "KumaranLabEndocrinology",
+  "title": "Kumaran laboratory: Endocrinology",
+  "status": "active",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "The clinic's Endocrinology tests (LOINC codes).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "2141-0",
+            "display": "Corticotropin [Mass/volume] in Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ACTH (Adreno Corticotropic Hormone)"
+              }
+            ]
+          },
+          {
+            "code": "21198-7",
+            "display": "Choriogonadotropin.beta subunit [Units/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Beta HCG"
+              }
+            ]
+          },
+          {
+            "code": "2243-4",
+            "display": "Estradiol (E2) [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Estradiol (E2)"
+              }
+            ]
+          },
+          {
+            "code": "10501-5",
+            "display": "Lutropin [Units/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "LH (Luteinizing Hormone)"
+              }
+            ]
+          },
+          {
+            "code": "33959-8",
+            "display": "Procalcitonin [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Serum Procalcitonin"
+              }
+            ]
+          },
+          {
+            "code": "3026-2",
+            "display": "Thyroxine (T4) [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "T4"
+              }
+            ]
+          },
+          {
+            "code": "3051-0",
+            "display": "Triiodothyronine (T3) Free [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Free T3"
+              }
+            ]
+          },
+          {
+            "code": "38476-8",
+            "display": "Mullerian inhibiting substance [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Anti Mullerian Hormon"
+              }
+            ]
+          },
+          {
+            "code": "15067-2",
+            "display": "Follitropin [Units/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "FSH (Follicular Stimulating Hormone)"
+              }
+            ]
+          },
+          {
+            "code": "2842-3",
+            "display": "Prolactin [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Prolactin"
+              }
+            ]
+          },
+          {
+            "code": "2986-8",
+            "display": "Testosterone [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Testosterone"
+              }
+            ]
+          },
+          {
+            "code": "1989-3",
+            "display": "25-hydroxyvitamin D3 [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Vitamin D3 (25-OH)"
+              }
+            ]
+          },
+          {
+            "code": "3053-6",
+            "display": "Triiodothyronine (T3) [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "T3"
+              }
+            ]
+          },
+          {
+            "code": "3016-3",
+            "display": "Thyrotropin [Units/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "TSH"
+              }
+            ]
+          },
+          {
+            "code": "3024-7",
+            "display": "Thyroxine (T4) free [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Free T4"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

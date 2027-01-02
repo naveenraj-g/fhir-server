@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0256"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0256",
+        "display": "Fevanex 1G100ML"
+      }
+    ],
+    "text": "Fevanex 1G100ML"
+  },
+  "status": "active",
+  "form": {
+    "text": "injection"
+  }
+}

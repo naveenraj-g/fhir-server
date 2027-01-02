@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0088"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0088",
+        "display": "Lintide 145 mcg"
+      }
+    ],
+    "text": "Lintide 145 mcg"
+  },
+  "status": "active",
+  "form": {
+    "text": "capsule"
+  }
+}

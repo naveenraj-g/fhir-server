@@ -1,0 +1,72 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-acth-adreno-corticotropic-hormone",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-acth-adreno-corticotropic-hormone"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "2141-0"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ACTHAdrenoCorticotropicHormone",
+  "title": "ACTH (Adreno Corticotropic Hormone)",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "ACTH (Adreno Corticotropic Hormone) (Endocrinology), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Endocrinology"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "2141-0",
+        "display": "Corticotropin [Mass/volume] in Plasma"
+      }
+    ],
+    "text": "ACTH (Adreno Corticotropic Hormone)"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-edta-blood",
+      "display": "edta"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-acth-adreno-corticotropic-hormone",
+      "display": "ACTH (Adreno Corticotropic Hormone)"
+    }
+  ]
+}

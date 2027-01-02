@@ -1,0 +1,35 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-lab-microscopy",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-lab-microscopy",
+  "version": "1.0.0",
+  "name": "KumaranLabMicroscopy",
+  "title": "Kumaran laboratory: Microscopy",
+  "status": "active",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "The clinic's Microscopy tests (LOINC codes).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "11545-1",
+            "display": "Microscopic observation [Identifier] in Specimen by Acid fast stain",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Sputum AFB (Spot)"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

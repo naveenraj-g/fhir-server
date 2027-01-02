@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-rx-0277",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-rx-0277"
+    },
+    {
+      "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+      "value": "0277"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeRx0277Medicine",
+  "title": "Emeset 2ML AMP: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-28",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one injection of Emeset 2ML AMP: the selling price (MRP) in its stock list, in Indian rupees.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0277",
+        "display": "Emeset 2ML AMP"
+      }
+    ],
+    "text": "Emeset 2ML AMP"
+  },
+  "instance": [
+    {
+      "reference": "Medication/rx-0277",
+      "display": "Emeset 2ML AMP"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-28"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per injection"
+          },
+          "amount": {
+            "value": 12.8,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

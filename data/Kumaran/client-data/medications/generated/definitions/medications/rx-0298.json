@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0298"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0298",
+        "display": "Grandem 1ML"
+      }
+    ],
+    "text": "Grandem 1ML"
+  },
+  "status": "active",
+  "form": {
+    "text": "injection"
+  }
+}

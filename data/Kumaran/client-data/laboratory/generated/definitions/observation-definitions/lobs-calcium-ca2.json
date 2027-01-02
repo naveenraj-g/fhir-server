@@ -1,0 +1,86 @@
+{
+  "resourceType": "ObservationDefinition",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lobs-calcium-ca2"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "17861-6",
+        "display": "Calcium [Mass/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "Calcium (Ca2+)"
+  },
+  "permittedDataType": [
+    "Quantity"
+  ],
+  "multipleResultsAllowed": false,
+  "preferredReportName": "Calcium (Ca2+)",
+  "quantitativeDetails": {
+    "customaryUnit": {
+      "coding": [
+        {
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/dL",
+          "display": "mg/dL"
+        }
+      ]
+    },
+    "unit": {
+      "coding": [
+        {
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/dL",
+          "display": "mg/dL"
+        }
+      ]
+    },
+    "decimalPrecision": 1
+  },
+  "qualifiedInterval": [
+    {
+      "category": "reference",
+      "range": {
+        "low": {
+          "value": 8.6,
+          "unit": "mg/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/dL"
+        },
+        "high": {
+          "value": 10.3,
+          "unit": "mg/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/dL"
+        }
+      },
+      "context": {
+        "text": "Adult"
+      },
+      "age": {
+        "low": {
+          "value": 18,
+          "unit": "a",
+          "system": "http://unitsofmeasure.org",
+          "code": "a"
+        }
+      }
+    }
+  ]
+}

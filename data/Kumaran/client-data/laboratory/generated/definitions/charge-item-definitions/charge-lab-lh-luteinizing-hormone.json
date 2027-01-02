@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-lh-luteinizing-hormone",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-lh-luteinizing-hormone"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "10501-5"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "LHLuteinizingHormoneCharge",
+  "title": "LH (Luteinizing Hormone): charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for LH (Luteinizing Hormone), from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "10501-5",
+        "display": "Lutropin [Units/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "LH (Luteinizing Hormone)"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-lh-luteinizing-hormone",
+      "display": "LH (Luteinizing Hormone)"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 500,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

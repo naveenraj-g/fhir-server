@@ -1,0 +1,305 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-lab-urine-examination",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-lab-urine-examination",
+  "version": "1.0.0",
+  "name": "KumaranLabUrineExamination",
+  "title": "Kumaran laboratory: Urine Examination",
+  "status": "active",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "The clinic's Urine Examination tests (LOINC codes).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "5811-5",
+            "display": "Specific gravity of Urine by Test strip",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Specific Gravity"
+              }
+            ]
+          },
+          {
+            "code": "5778-6",
+            "display": "Color of Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Colour"
+              }
+            ]
+          },
+          {
+            "code": "5804-0",
+            "display": "Protein [Mass/volume] in Urine by Test strip",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Protein"
+              }
+            ]
+          },
+          {
+            "code": "5797-6",
+            "display": "Ketones [Mass/volume] in Urine by Test strip",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Ketone"
+              }
+            ]
+          },
+          {
+            "code": "5818-0",
+            "display": "Urobilinogen [Presence] in Urine by Test strip",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urobilinogen"
+              }
+            ]
+          },
+          {
+            "code": "5821-4",
+            "display": "Leukocytes [#/area] in Urine sediment by Microscopy high power field",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Pus Cells"
+              }
+            ]
+          },
+          {
+            "code": "13945-1",
+            "display": "Erythrocytes [#/area] in Urine sediment by Microscopy high power field",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine RBC"
+              }
+            ]
+          },
+          {
+            "code": "87828-0",
+            "display": "Crystals [Presence] in Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Crystals"
+              }
+            ]
+          },
+          {
+            "code": "1754-1",
+            "display": "Albumin [Mass/volume] in Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Spot Albumin"
+              }
+            ]
+          },
+          {
+            "code": "16913-6",
+            "display": "Fasting glucose [Presence] in Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Fasting Urine Sugar"
+              }
+            ]
+          },
+          {
+            "code": "5803-2",
+            "display": "pH of Urine by Test strip",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine pH"
+              }
+            ]
+          },
+          {
+            "code": "5767-9",
+            "display": "Appearance of Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Appearance"
+              }
+            ]
+          },
+          {
+            "code": "5792-7",
+            "display": "Glucose [Mass/volume] in Urine by Test strip",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Sugar"
+              }
+            ]
+          },
+          {
+            "code": "50949-7",
+            "display": "Albumin [Presence] in Urine by Test strip",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Albumin"
+              }
+            ]
+          },
+          {
+            "code": "5770-3",
+            "display": "Bilirubin.total [Presence] in Urine by Test strip",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Bilirubin"
+              }
+            ]
+          },
+          {
+            "code": "11277-1",
+            "display": "Epithelial cells.squamous [#/area] in Urine sediment by Microscopy high power field",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Epithelial Cells"
+              }
+            ]
+          },
+          {
+            "code": "87827-2",
+            "display": "Casts [Presence] in Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Cast"
+              }
+            ]
+          },
+          {
+            "code": "5802-4",
+            "display": "Nitrite [Presence] in Urine by Test strip",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Nitrate"
+              }
+            ]
+          },
+          {
+            "code": "105052-5",
+            "display": "Bacteria [Presence] in Urine sediment by Microscopy",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Bacteria"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

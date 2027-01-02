@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-hcv-hepatitis-c-test",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-hcv-hepatitis-c-test"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "89359-4"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "HCVHepatitisCTestCharge",
+  "title": "HCV ( Hepatitis C ) Test: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for HCV ( Hepatitis C ) Test, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "89359-4",
+        "display": "Hepatitis C virus IgG Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay"
+      }
+    ],
+    "text": "HCV ( Hepatitis C ) Test"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-hcv-hepatitis-c-test",
+      "display": "HCV ( Hepatitis C ) Test"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 200,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

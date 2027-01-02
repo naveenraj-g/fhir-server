@@ -1,0 +1,35 @@
+{
+  "resourceType": "ObservationDefinition",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lobs-dengue-ns1"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "91064-6",
+        "display": "Dengue virus NS1 Ag [Presence] in Serum or Plasma by Immunoassay"
+      }
+    ],
+    "text": "Dengue NS1"
+  },
+  "permittedDataType": [
+    "CodeableConcept"
+  ],
+  "multipleResultsAllowed": false,
+  "preferredReportName": "Dengue NS1"
+}

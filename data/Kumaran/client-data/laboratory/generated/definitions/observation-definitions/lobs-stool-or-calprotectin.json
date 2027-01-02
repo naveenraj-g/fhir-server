@@ -1,0 +1,86 @@
+{
+  "resourceType": "ObservationDefinition",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lobs-stool-or-calprotectin"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "38445-3",
+        "display": "Calprotectin [Mass/mass] in Stool"
+      }
+    ],
+    "text": "Stool (OR) Calprotectin"
+  },
+  "permittedDataType": [
+    "Quantity"
+  ],
+  "multipleResultsAllowed": false,
+  "preferredReportName": "Stool (OR) Calprotectin",
+  "quantitativeDetails": {
+    "customaryUnit": {
+      "coding": [
+        {
+          "system": "http://unitsofmeasure.org",
+          "code": "ug/g",
+          "display": "ug/g"
+        }
+      ]
+    },
+    "unit": {
+      "coding": [
+        {
+          "system": "http://unitsofmeasure.org",
+          "code": "ug/g",
+          "display": "ug/g"
+        }
+      ]
+    },
+    "decimalPrecision": 1
+  },
+  "qualifiedInterval": [
+    {
+      "category": "reference",
+      "range": {
+        "low": {
+          "value": 0,
+          "unit": "ug/g",
+          "system": "http://unitsofmeasure.org",
+          "code": "ug/g"
+        },
+        "high": {
+          "value": 50,
+          "unit": "ug/g",
+          "system": "http://unitsofmeasure.org",
+          "code": "ug/g"
+        }
+      },
+      "context": {
+        "text": "Adult"
+      },
+      "age": {
+        "low": {
+          "value": 18,
+          "unit": "a",
+          "system": "http://unitsofmeasure.org",
+          "code": "a"
+        }
+      }
+    }
+  ]
+}

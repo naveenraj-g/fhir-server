@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0307"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0307",
+        "display": "Kabvie 10 mg"
+      }
+    ],
+    "text": "Kabvie 10 mg"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

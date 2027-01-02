@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0219"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0219",
+        "display": "Looz 150 ml"
+      }
+    ],
+    "text": "Looz 150 ml"
+  },
+  "status": "active",
+  "form": {
+    "text": "syrup or suspension"
+  }
+}

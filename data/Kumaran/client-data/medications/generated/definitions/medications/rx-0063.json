@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0063"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0063",
+        "display": "Sensiclav 625"
+      }
+    ],
+    "text": "Sensiclav 625"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

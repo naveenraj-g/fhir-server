@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-anti-mullerian-hormon",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-anti-mullerian-hormon"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "38476-8"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "AntiMullerianHormonCharge",
+  "title": "Anti Mullerian Hormon: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Anti Mullerian Hormon, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "38476-8",
+        "display": "Mullerian inhibiting substance [Mass/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "Anti Mullerian Hormon"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-anti-mullerian-hormon",
+      "display": "Anti Mullerian Hormon"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 1350,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-sputum-afb-spot",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-sputum-afb-spot"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "11545-1"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "SputumAFBSpotCharge",
+  "title": "Sputum AFB (Spot): charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Sputum AFB (Spot), from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "11545-1",
+        "display": "Microscopic observation [Identifier] in Specimen by Acid fast stain"
+      }
+    ],
+    "text": "Sputum AFB (Spot)"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-sputum-afb-spot",
+      "display": "Sputum AFB (Spot)"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 350,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-lab-others",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-lab-others",
+  "version": "1.0.0",
+  "name": "KumaranLabOthers",
+  "title": "Kumaran laboratory: Others",
+  "status": "active",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "The clinic's Others tests (LOINC codes).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "11524-6",
+            "display": "EKG study",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ECG"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-stool-antigen-test-h-pylori",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-stool-antigen-test-h-pylori"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "17780-8"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "StoolAntigenTestHPyloriCharge",
+  "title": "Stool Antigen Test - H Pylori: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Stool Antigen Test - H Pylori, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "17780-8",
+        "display": "Helicobacter pylori Ag [Presence] in Stool by Immunoassay"
+      }
+    ],
+    "text": "Stool Antigen Test - H Pylori"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-stool-antigen-test-h-pylori",
+      "display": "Stool Antigen Test - H Pylori"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 2000,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

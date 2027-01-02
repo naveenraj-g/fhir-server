@@ -1,0 +1,51 @@
+{
+  "resourceType": "SpecimenDefinition",
+  "identifier": {
+    "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+    "value": "spec-sputum"
+  },
+  "typeCollected": {
+    "text": "Sputum"
+  },
+  "collection": [
+    {
+      "text": "A deep cough sample, first morning if possible, after rinsing the mouth with water. Not saliva."
+    }
+  ],
+  "typeTested": [
+    {
+      "isDerived": false,
+      "type": {
+        "text": "Sputum"
+      },
+      "preference": "preferred",
+      "container": {
+        "type": {
+          "text": "Sterile wide-mouth sputum container"
+        },
+        "minimumVolumeQuantity": {
+          "value": 2,
+          "unit": "mL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL"
+        }
+      },
+      "rejectionCriterion": [
+        {
+          "text": "Saliva only"
+        },
+        {
+          "text": "Leaking container"
+        }
+      ],
+      "handling": [
+        {
+          "temperatureQualifier": {
+            "text": "As written"
+          },
+          "instruction": "Room temperature. Send within 2 hours."
+        }
+      ]
+    }
+  ]
+}

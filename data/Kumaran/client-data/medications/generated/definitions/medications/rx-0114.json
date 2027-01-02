@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0114"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0114",
+        "display": "Aroraft"
+      }
+    ],
+    "text": "Aroraft"
+  },
+  "status": "active",
+  "form": {
+    "text": "suppository"
+  }
+}

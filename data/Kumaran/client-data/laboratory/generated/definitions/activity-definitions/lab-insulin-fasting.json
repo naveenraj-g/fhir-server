@@ -1,0 +1,73 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-insulin-fasting",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-insulin-fasting"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "20448-7"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "InsulinFasting",
+  "title": "Insulin (Fasting)",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Insulin (Fasting) (Biochemistry), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Biochemistry"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "20448-7",
+        "display": "Insulin [Units/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "Insulin (Fasting)"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "usage": "Fasting for 8 hours. Water is allowed.",
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-serum",
+      "display": "serum"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-insulin-fasting",
+      "display": "Insulin (Fasting)"
+    }
+  ]
+}

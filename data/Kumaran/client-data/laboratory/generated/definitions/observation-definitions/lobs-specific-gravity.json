@@ -1,0 +1,86 @@
+{
+  "resourceType": "ObservationDefinition",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lobs-specific-gravity"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "5811-5",
+        "display": "Specific gravity of Urine by Test strip"
+      }
+    ],
+    "text": "Specific Gravity"
+  },
+  "permittedDataType": [
+    "Quantity"
+  ],
+  "multipleResultsAllowed": false,
+  "preferredReportName": "Specific Gravity",
+  "quantitativeDetails": {
+    "customaryUnit": {
+      "coding": [
+        {
+          "system": "http://unitsofmeasure.org",
+          "code": "1",
+          "display": "ratio"
+        }
+      ]
+    },
+    "unit": {
+      "coding": [
+        {
+          "system": "http://unitsofmeasure.org",
+          "code": "1",
+          "display": "ratio"
+        }
+      ]
+    },
+    "decimalPrecision": 1
+  },
+  "qualifiedInterval": [
+    {
+      "category": "reference",
+      "range": {
+        "low": {
+          "value": 1.005,
+          "unit": "ratio",
+          "system": "http://unitsofmeasure.org",
+          "code": "1"
+        },
+        "high": {
+          "value": 1.03,
+          "unit": "ratio",
+          "system": "http://unitsofmeasure.org",
+          "code": "1"
+        }
+      },
+      "context": {
+        "text": "Adult"
+      },
+      "age": {
+        "low": {
+          "value": 18,
+          "unit": "a",
+          "system": "http://unitsofmeasure.org",
+          "code": "a"
+        }
+      }
+    }
+  ]
+}

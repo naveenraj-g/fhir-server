@@ -1,0 +1,95 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-lab-microbiology",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-lab-microbiology",
+  "version": "1.0.0",
+  "name": "KumaranLabMicrobiology",
+  "title": "Kumaran laboratory: Microbiology",
+  "status": "active",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "The clinic's Microbiology tests (LOINC codes).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "600-7",
+            "display": "Bacteria identified in Blood by Culture",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Blood Culture"
+              }
+            ]
+          },
+          {
+            "code": "91064-6",
+            "display": "Dengue virus NS1 Ag [Presence] in Serum or Plasma by Immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Dengue NS1"
+              }
+            ]
+          },
+          {
+            "code": "625-4",
+            "display": "Bacteria identified in Stool by Culture",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool Culture and Sensitivity"
+              }
+            ]
+          },
+          {
+            "code": "51587-4",
+            "display": "Plasmodium sp [Presence] in Blood by Light microscopy",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "MP"
+              }
+            ]
+          },
+          {
+            "code": "8041-6",
+            "display": "Treponema pallidum Ab [Presence] in Serum by Hemagglutination",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "T.P.H.A (Treponema Pallidum)"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

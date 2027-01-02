@@ -1,0 +1,186 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-medicines-injections",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-medicines-injections",
+  "version": "1.0.0",
+  "name": "KumaranMedicinesInjections",
+  "title": "Kumaran medicines: Injections",
+  "status": "active",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "The clinic's injections (its product codes).",
+  "compose": {
+    "include": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "concept": [
+          {
+            "code": "0050",
+            "display": "Vomikind",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ondonsetron"
+              }
+            ]
+          },
+          {
+            "code": "0053",
+            "display": "Tazowin",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "pentazocine"
+              }
+            ]
+          },
+          {
+            "code": "0054",
+            "display": "Phenergan",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "promethozine hcl"
+              }
+            ]
+          },
+          {
+            "code": "0093",
+            "display": "Razo 20 mg"
+          },
+          {
+            "code": "0145",
+            "display": "Trazograf 76% 20ML"
+          },
+          {
+            "code": "0147",
+            "display": "Endocryl 0.5 ml"
+          },
+          {
+            "code": "0169",
+            "display": "Pyrolate(glygo)"
+          },
+          {
+            "code": "0193",
+            "display": "Dextomid 50MCG 0.5 ml"
+          },
+          {
+            "code": "0232",
+            "display": "Dexlog 100MCG/0.5ML"
+          },
+          {
+            "code": "0237",
+            "display": "Paintawin 1ML"
+          },
+          {
+            "code": "0238",
+            "display": "Ondilon 2ML"
+          },
+          {
+            "code": "0254",
+            "display": "Biscor 10 mg"
+          },
+          {
+            "code": "0255",
+            "display": "Metris 100ML"
+          },
+          {
+            "code": "0256",
+            "display": "Fevanex 1G100ML"
+          },
+          {
+            "code": "0257",
+            "display": "Livizones 1.5GM Vial"
+          },
+          {
+            "code": "0258",
+            "display": "Tazmond 4.5GM Vial"
+          },
+          {
+            "code": "0261",
+            "display": "Trazograf 76% 200 ml"
+          },
+          {
+            "code": "0277",
+            "display": "Emeset 2ML AMP",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ondansetron"
+              }
+            ]
+          },
+          {
+            "code": "0278",
+            "display": "Levazeo 2ML AMP"
+          },
+          {
+            "code": "0283",
+            "display": "Livicef 1 gm Vial"
+          },
+          {
+            "code": "0285",
+            "display": "Accusure Simple Strip 25,S"
+          },
+          {
+            "code": "0291",
+            "display": "Terlistat 1MG 10ML",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "terlipressin"
+              }
+            ]
+          },
+          {
+            "code": "0294",
+            "display": "Neurobion Fort 2ML AMP"
+          },
+          {
+            "code": "0298",
+            "display": "Grandem 1ML"
+          },
+          {
+            "code": "0310",
+            "display": "Alcomax I.V",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "vitamin b&c"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

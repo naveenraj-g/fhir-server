@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0162"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0162",
+        "display": "Ursocol 300 mg"
+      }
+    ],
+    "text": "Ursocol 300 mg"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

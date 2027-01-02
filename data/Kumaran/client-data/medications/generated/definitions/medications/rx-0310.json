@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0310"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0310",
+        "display": "Alcomax I.V"
+      }
+    ],
+    "text": "Alcomax I.V"
+  },
+  "status": "active",
+  "form": {
+    "text": "injection"
+  }
+}

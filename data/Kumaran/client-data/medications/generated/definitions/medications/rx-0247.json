@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0247"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0247",
+        "display": "Vocab 20MG"
+      }
+    ],
+    "text": "Vocab 20MG"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

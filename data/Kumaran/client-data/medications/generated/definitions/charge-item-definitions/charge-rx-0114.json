@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-rx-0114",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-rx-0114"
+    },
+    {
+      "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+      "value": "0114"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeRx0114Medicine",
+  "title": "Aroraft: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-28",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one suppository of Aroraft: the selling price (MRP) in its stock list, in Indian rupees.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0114",
+        "display": "Aroraft"
+      }
+    ],
+    "text": "Aroraft"
+  },
+  "instance": [
+    {
+      "reference": "Medication/rx-0114",
+      "display": "Aroraft"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-28"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per suppository"
+          },
+          "amount": {
+            "value": 247.5,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

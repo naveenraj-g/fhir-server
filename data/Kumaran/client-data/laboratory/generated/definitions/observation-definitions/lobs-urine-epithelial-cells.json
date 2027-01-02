@@ -1,0 +1,35 @@
+{
+  "resourceType": "ObservationDefinition",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lobs-urine-epithelial-cells"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "11277-1",
+        "display": "Epithelial cells.squamous [#/area] in Urine sediment by Microscopy high power field"
+      }
+    ],
+    "text": "Urine Epithelial Cells"
+  },
+  "permittedDataType": [
+    "string"
+  ],
+  "multipleResultsAllowed": false,
+  "preferredReportName": "Urine Epithelial Cells"
+}

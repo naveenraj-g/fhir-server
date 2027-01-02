@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-indirect-coombs-test",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-indirect-coombs-test"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "50959-6"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "IndirectCoombsTestCharge",
+  "title": "Indirect Coombs Test: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Indirect Coombs Test, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "50959-6",
+        "display": "Indirect antiglobulin test.unspecified reagent [Presence] in Serum or Plasma"
+      }
+    ],
+    "text": "Indirect Coombs Test"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-indirect-coombs-test",
+      "display": "Indirect Coombs Test"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 1000,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-ck-mp-creatine-kinase-myoglobin",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-ck-mp-creatine-kinase-myoglobin"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "32673-6"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "CKMPCreatineKinaseMyoglobin",
+  "title": "CK-MP (Creatine Kinase - Myoglobin)",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "CK-MP (Creatine Kinase - Myoglobin) (Biochemistry), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Biochemistry"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "32673-6",
+        "display": "Creatine kinase.MB [Enzymatic activity/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "CK-MP (Creatine Kinase - Myoglobin)"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-serum",
+      "display": "serum"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-ck-mp-creatine-kinase-myoglobin",
+      "display": "CK-MP (Creatine Kinase - Myoglobin)"
+    }
+  ]
+}

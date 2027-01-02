@@ -1,0 +1,45 @@
+{
+  "resourceType": "SpecimenDefinition",
+  "identifier": {
+    "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+    "value": "spec-urine-24h"
+  },
+  "typeCollected": {
+    "text": "Urine, 24 hours"
+  },
+  "collection": [
+    {
+      "text": "All urine for 24 hours: discard the first morning sample, then collect every passing for 24 hours, including the next morning's first."
+    }
+  ],
+  "typeTested": [
+    {
+      "isDerived": false,
+      "type": {
+        "text": "Urine, 24 hours"
+      },
+      "preference": "preferred",
+      "container": {
+        "type": {
+          "text": "24 hour urine container"
+        }
+      },
+      "rejectionCriterion": [
+        {
+          "text": "Incomplete collection"
+        },
+        {
+          "text": "Wrong start time written"
+        }
+      ],
+      "handling": [
+        {
+          "temperatureQualifier": {
+            "text": "As written"
+          },
+          "instruction": "Keep the container cool during the collection. Measure the total volume."
+        }
+      ]
+    }
+  ]
+}

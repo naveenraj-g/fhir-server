@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-bicarbonate-hco3",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-bicarbonate-hco3"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "1963-8"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "BicarbonateHCO3Charge",
+  "title": "Bicarbonate - HCO3: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Bicarbonate - HCO3, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "1963-8",
+        "display": "Bicarbonate [Moles/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "Bicarbonate - HCO3"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-bicarbonate-hco3",
+      "display": "Bicarbonate - HCO3"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 20,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

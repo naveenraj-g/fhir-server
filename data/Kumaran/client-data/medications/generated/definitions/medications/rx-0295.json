@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0295"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0295",
+        "display": "Augmentin DUO 625MG"
+      }
+    ],
+    "text": "Augmentin DUO 625MG"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

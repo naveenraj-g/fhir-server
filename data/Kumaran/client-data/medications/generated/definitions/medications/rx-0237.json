@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0237"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0237",
+        "display": "Paintawin 1ML"
+      }
+    ],
+    "text": "Paintawin 1ML"
+  },
+  "status": "active",
+  "form": {
+    "text": "injection"
+  }
+}

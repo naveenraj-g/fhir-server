@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-rx-0193",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-rx-0193"
+    },
+    {
+      "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+      "value": "0193"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeRx0193Medicine",
+  "title": "Dextomid 50MCG 0.5 ml: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-28",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one injection of Dextomid 50MCG 0.5 ml: the selling price (MRP) in its stock list, in Indian rupees.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0193",
+        "display": "Dextomid 50MCG 0.5 ml"
+      }
+    ],
+    "text": "Dextomid 50MCG 0.5 ml"
+  },
+  "instance": [
+    {
+      "reference": "Medication/rx-0193",
+      "display": "Dextomid 50MCG 0.5 ml"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-28"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per injection"
+          },
+          "amount": {
+            "value": 383.4,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

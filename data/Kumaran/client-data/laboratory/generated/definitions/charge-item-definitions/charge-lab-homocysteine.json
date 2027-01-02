@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-homocysteine",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-homocysteine"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "13965-9"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "HomocysteineCharge",
+  "title": "Homocysteine: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Homocysteine, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "13965-9",
+        "display": "Homocysteine [Moles/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "Homocysteine"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-homocysteine",
+      "display": "Homocysteine"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 1000,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

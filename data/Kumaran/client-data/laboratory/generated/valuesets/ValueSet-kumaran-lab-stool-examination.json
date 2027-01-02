@@ -1,0 +1,140 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-lab-stool-examination",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-lab-stool-examination",
+  "version": "1.0.0",
+  "name": "KumaranLabStoolExamination",
+  "title": "Kumaran laboratory: Stool Examination",
+  "status": "active",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "The clinic's Stool Examination tests (LOINC codes).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "2335-8",
+            "display": "Hemoglobin [Presence] in Stool from gastrointestinal",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool Occult Blood"
+              }
+            ]
+          },
+          {
+            "code": "17606-5",
+            "display": "Volume of Stool",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool Volume"
+              }
+            ]
+          },
+          {
+            "code": "11029-6",
+            "display": "Consistency of Stool",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool Consistency"
+              }
+            ]
+          },
+          {
+            "code": "33668-5",
+            "display": "Erythrocytes [Presence] in Stool",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool RBCs"
+              }
+            ]
+          },
+          {
+            "code": "42524-9",
+            "display": "Mucus [Presence] in Stool by Light microscopy",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool Mucus"
+              }
+            ]
+          },
+          {
+            "code": "10704-5",
+            "display": "Ova and parasites identified in Stool by Light microscopy",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool Ova"
+              }
+            ]
+          },
+          {
+            "code": "9397-1",
+            "display": "Color of Stool",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool Color"
+              }
+            ]
+          },
+          {
+            "code": "13655-6",
+            "display": "Leukocytes [Presence] in Stool by Light microscopy",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool Pus Cells"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

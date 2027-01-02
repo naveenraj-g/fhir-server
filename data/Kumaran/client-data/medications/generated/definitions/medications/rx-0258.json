@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0258"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0258",
+        "display": "Tazmond 4.5GM Vial"
+      }
+    ],
+    "text": "Tazmond 4.5GM Vial"
+  },
+  "status": "active",
+  "form": {
+    "text": "injection"
+  }
+}

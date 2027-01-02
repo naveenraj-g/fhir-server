@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-alkaline-phosphatase-alp",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-alkaline-phosphatase-alp"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "6768-6"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "AlkalinePhosphataseALPCharge",
+  "title": "Alkaline Phosphatase (ALP): charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Alkaline Phosphatase (ALP), from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "6768-6",
+        "display": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "Alkaline Phosphatase (ALP)"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-alkaline-phosphatase-alp",
+      "display": "Alkaline Phosphatase (ALP)"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 180,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

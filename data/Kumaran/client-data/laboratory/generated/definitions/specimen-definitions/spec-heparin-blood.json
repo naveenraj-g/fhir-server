@@ -1,0 +1,54 @@
+{
+  "resourceType": "SpecimenDefinition",
+  "identifier": {
+    "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+    "value": "spec-heparin-blood"
+  },
+  "typeCollected": {
+    "text": "Heparinised whole blood (blood gas, ionised calcium)"
+  },
+  "collection": [
+    {
+      "text": "Arterial or venous blood into a heparinised syringe or tube, no air bubbles."
+    }
+  ],
+  "typeTested": [
+    {
+      "isDerived": false,
+      "type": {
+        "text": "Heparinised whole blood (blood gas, ionised calcium)"
+      },
+      "preference": "preferred",
+      "container": {
+        "type": {
+          "text": "Heparin syringe or green cap tube"
+        },
+        "minimumVolumeQuantity": {
+          "value": 1,
+          "unit": "mL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL"
+        }
+      },
+      "rejectionCriterion": [
+        {
+          "text": "Air bubbles"
+        },
+        {
+          "text": "Clotted sample"
+        },
+        {
+          "text": "Sample older than 30 minutes"
+        }
+      ],
+      "handling": [
+        {
+          "temperatureQualifier": {
+            "text": "As written"
+          },
+          "instruction": "Keep sealed and on ice. Run within 30 minutes."
+        }
+      ]
+    }
+  ]
+}

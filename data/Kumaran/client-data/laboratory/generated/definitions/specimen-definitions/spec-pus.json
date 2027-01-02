@@ -1,0 +1,45 @@
+{
+  "resourceType": "SpecimenDefinition",
+  "identifier": {
+    "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+    "value": "spec-pus"
+  },
+  "typeCollected": {
+    "text": "Pus or wound discharge"
+  },
+  "collection": [
+    {
+      "text": "Pus or discharge taken from the site with a sterile swab or syringe before any antibiotic is applied."
+    }
+  ],
+  "typeTested": [
+    {
+      "isDerived": false,
+      "type": {
+        "text": "Pus or wound discharge"
+      },
+      "preference": "preferred",
+      "container": {
+        "type": {
+          "text": "Sterile swab in transport medium or sterile container"
+        }
+      },
+      "rejectionCriterion": [
+        {
+          "text": "Dry swab with no medium"
+        },
+        {
+          "text": "Not labelled with the site"
+        }
+      ],
+      "handling": [
+        {
+          "temperatureQualifier": {
+            "text": "As written"
+          },
+          "instruction": "Room temperature. Send within 2 hours."
+        }
+      ]
+    }
+  ]
+}

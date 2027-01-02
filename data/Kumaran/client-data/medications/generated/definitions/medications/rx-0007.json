@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0007"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0007",
+        "display": "Mebiz SR"
+      }
+    ],
+    "text": "Mebiz SR"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

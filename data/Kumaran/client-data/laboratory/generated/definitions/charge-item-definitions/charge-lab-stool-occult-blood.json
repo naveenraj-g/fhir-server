@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-stool-occult-blood",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-stool-occult-blood"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "2335-8"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "StoolOccultBloodCharge",
+  "title": "Stool Occult Blood: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Stool Occult Blood, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "2335-8",
+        "display": "Hemoglobin [Presence] in Stool from gastrointestinal"
+      }
+    ],
+    "text": "Stool Occult Blood"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-stool-occult-blood",
+      "display": "Stool Occult Blood"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 200,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

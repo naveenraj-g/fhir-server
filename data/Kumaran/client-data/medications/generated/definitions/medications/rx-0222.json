@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0222"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0222",
+        "display": "Rablet 20MG"
+      }
+    ],
+    "text": "Rablet 20MG"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

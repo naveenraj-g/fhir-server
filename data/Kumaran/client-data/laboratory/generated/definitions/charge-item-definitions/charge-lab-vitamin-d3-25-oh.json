@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-vitamin-d3-25-oh",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-vitamin-d3-25-oh"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "1989-3"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "VitaminD325OHCharge",
+  "title": "Vitamin D3 (25-OH): charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Vitamin D3 (25-OH), from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "1989-3",
+        "display": "25-hydroxyvitamin D3 [Mass/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "Vitamin D3 (25-OH)"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-vitamin-d3-25-oh",
+      "display": "Vitamin D3 (25-OH)"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 1200,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

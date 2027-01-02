@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-ck-mp-creatine-kinase-myoglobin",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-ck-mp-creatine-kinase-myoglobin"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "32673-6"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "CKMPCreatineKinaseMyoglobinCharge",
+  "title": "CK-MP (Creatine Kinase - Myoglobin): charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for CK-MP (Creatine Kinase - Myoglobin), from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "32673-6",
+        "display": "Creatine kinase.MB [Enzymatic activity/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "CK-MP (Creatine Kinase - Myoglobin)"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-ck-mp-creatine-kinase-myoglobin",
+      "display": "CK-MP (Creatine Kinase - Myoglobin)"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 800,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

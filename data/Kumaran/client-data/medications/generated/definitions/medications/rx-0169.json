@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0169"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0169",
+        "display": "Pyrolate(glygo)"
+      }
+    ],
+    "text": "Pyrolate(glygo)"
+  },
+  "status": "active",
+  "form": {
+    "text": "injection"
+  }
+}

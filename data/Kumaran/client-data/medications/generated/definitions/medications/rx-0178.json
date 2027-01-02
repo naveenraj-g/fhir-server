@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0178"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0178",
+        "display": "Mesacol CR 1 gm"
+      }
+    ],
+    "text": "Mesacol CR 1 gm"
+  },
+  "status": "active",
+  "form": {
+    "text": "sachet"
+  }
+}

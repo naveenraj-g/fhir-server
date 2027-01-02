@@ -232,6 +232,81 @@ services:
     networks:
       - fhir-net
 
+  # ── Kumaran client-given data seeder (laboratory value sets, definitions, prices) ──
+  # Separate from fhir-seeder-kumaran. Run after `fhir-seeder` (LOINC must be loaded first).
+  # Idempotent. Medications will be added to this seeder later. Arguments go to the definitions seed:
+  #   just vps-seed-kumaran-client --dry-run | --org <id> | --update
+  fhir-seeder-kumaran-client:
+    image: ghcr.io/naveenraj-g/hms-server:latest
+    pull_policy: always
+    container_name: fhir-seeder-kumaran-client
+    env_file: .env
+    environment:
+      FHIR_VALIDATION__JAVA_VALIDATOR__BASE_URL: http://fhir-validator:3500
+      ROUTES__ENABLED: '["all"]'
+      FHIR_VALIDATION__JAVA_VALIDATOR__PROFILES_DIR: /profiles
+    volumes:
+      - validator_profiles:/profiles
+    entrypoint: ["/app/seed-kumaran-client-data.sh"]
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: "no"
+    profiles:
+      - seed
+    networks:
+      - fhir-net
+
+  # ── Remove the OLD Kumaran lab definitions (after the new laboratory catalogue replaced them) ──
+  # Lists what it would delete unless --yes is given. Keeps the scans, the sample types, the medicines and everything
+  # the new catalogue made. Deleting is permanent: BACK UP THE DATABASE FIRST.
+  #   docker compose -f docker-compose.prod.yml run --rm fhir-remove-old-lab           # list only
+  #   docker compose -f docker-compose.prod.yml run --rm fhir-remove-old-lab --yes     # delete
+  fhir-remove-old-lab:
+    image: ghcr.io/naveenraj-g/hms-server:latest
+    pull_policy: always
+    container_name: fhir-remove-old-lab
+    env_file: .env
+    environment:
+      FHIR_VALIDATION__JAVA_VALIDATOR__BASE_URL: http://fhir-validator:3500
+      FHIR_VALIDATION__JAVA_VALIDATOR__PROFILES_DIR: /profiles
+    volumes:
+      - validator_profiles:/profiles
+    entrypoint: ["python", "scripts/kumaran_definitions/remove_old_lab.py"]
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: "no"
+    profiles:
+      - seed
+    networks:
+      - fhir-net
+
+  # ── Remove the OLD Kumaran medicines and their prices (after the clinic's stock list replaced them) ──
+  # Lists what it would delete unless --yes is given. Keeps the tests, the scans, every value set and the new stock list.
+  # Deleting is permanent: BACK UP THE DATABASE FIRST.
+  #   docker compose -f docker-compose.prod.yml run --rm fhir-remove-old-medications           # list only
+  #   docker compose -f docker-compose.prod.yml run --rm fhir-remove-old-medications --yes     # delete
+  fhir-remove-old-medications:
+    image: ghcr.io/naveenraj-g/hms-server:latest
+    pull_policy: always
+    container_name: fhir-remove-old-medications
+    env_file: .env
+    environment:
+      FHIR_VALIDATION__JAVA_VALIDATOR__BASE_URL: http://fhir-validator:3500
+      FHIR_VALIDATION__JAVA_VALIDATOR__PROFILES_DIR: /profiles
+    volumes:
+      - validator_profiles:/profiles
+    entrypoint: ["python", "scripts/kumaran_definitions/remove_old_medications.py"]
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: "no"
+    profiles:
+      - seed
+    networks:
+      - fhir-net
+
   # ── Clinical data reset (keeps master data) ──────────────────────────────────
   # Clears patients, appointments, orders, results, prescriptions, bills ... and keeps the
   # administration data (organizations, locations, services, practitioners, medications, care

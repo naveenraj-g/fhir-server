@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0277"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0277",
+        "display": "Emeset 2ML AMP"
+      }
+    ],
+    "text": "Emeset 2ML AMP"
+  },
+  "status": "active",
+  "form": {
+    "text": "injection"
+  }
+}

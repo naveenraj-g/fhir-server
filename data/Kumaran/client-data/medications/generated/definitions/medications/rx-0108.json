@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0108"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0108",
+        "display": "Neuroplus.lc"
+      }
+    ],
+    "text": "Neuroplus.lc"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0012"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0012",
+        "display": "Bixify 5MG"
+      }
+    ],
+    "text": "Bixify 5MG"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

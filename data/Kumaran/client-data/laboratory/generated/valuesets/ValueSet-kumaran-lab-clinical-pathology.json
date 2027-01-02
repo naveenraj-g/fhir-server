@@ -1,0 +1,95 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-lab-clinical-pathology",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-lab-clinical-pathology",
+  "version": "1.0.0",
+  "name": "KumaranLabClinicalPathology",
+  "title": "Kumaran laboratory: Clinical Pathology",
+  "status": "active",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "The clinic's Clinical Pathology tests (LOINC codes).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "2161-8",
+            "display": "Creatinine [Mass/volume] in Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Spot Creatinine"
+              }
+            ]
+          },
+          {
+            "code": "2890-2",
+            "display": "Protein/Creatinine [Mass Ratio] in Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Spot Protein Creatinine Ratio"
+              }
+            ]
+          },
+          {
+            "code": "630-4",
+            "display": "Bacteria identified in Urine by Culture",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Culture"
+              }
+            ]
+          },
+          {
+            "code": "2888-6",
+            "display": "Protein [Mass/volume] in Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Spot Protein"
+              }
+            ]
+          },
+          {
+            "code": "3092-4",
+            "display": "Urea [Mass/volume] in Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Spot Urea"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

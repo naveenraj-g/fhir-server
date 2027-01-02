@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-cb-naat",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-cb-naat"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "14556-5"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "CBNAATCharge",
+  "title": "CB NAAT: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for CB NAAT, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "14556-5",
+        "display": "Mycobacterium tuberculosis DNA [Presence] in Sputum by NAA with probe detection"
+      }
+    ],
+    "text": "CB NAAT"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-cb-naat",
+      "display": "CB NAAT"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 3000,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

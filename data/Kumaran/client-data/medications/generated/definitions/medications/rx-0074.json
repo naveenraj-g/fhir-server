@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0074"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0074",
+        "display": "Cefolac 200 mg"
+      }
+    ],
+    "text": "Cefolac 200 mg"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

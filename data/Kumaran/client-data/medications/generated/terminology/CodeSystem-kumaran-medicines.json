@@ -1,0 +1,749 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "kumaran-medicines",
+  "url": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+  "version": "1.0.0",
+  "name": "KumaranMedicines",
+  "title": "Kumaran medicines (the clinic's stock numbers)",
+  "status": "active",
+  "content": "complete",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "The medicines the clinic keeps in stock. The code is the clinic's own stock number.",
+  "concept": [
+    {
+      "code": "0001",
+      "display": "Pro- Hepatic",
+      "definition": "Pro- Hepatic (powder)"
+    },
+    {
+      "code": "0002",
+      "display": "Udigoat 300",
+      "definition": "Udigoat 300 (tablet)"
+    },
+    {
+      "code": "0003",
+      "display": "Scope-d",
+      "definition": "Scope-d (tablet)"
+    },
+    {
+      "code": "0004",
+      "display": "Rifasmart 550",
+      "definition": "Rifasmart 550 (tablet)"
+    },
+    {
+      "code": "0005",
+      "display": "Nexpro L",
+      "definition": "Nexpro L (tablet)"
+    },
+    {
+      "code": "0006",
+      "display": "Totalax-plus",
+      "definition": "Totalax-plus (syrup or suspension)"
+    },
+    {
+      "code": "0007",
+      "display": "Mebiz SR",
+      "definition": "Mebiz SR (tablet)"
+    },
+    {
+      "code": "0008",
+      "display": "Imbiota",
+      "definition": "Imbiota (capsule)"
+    },
+    {
+      "code": "0009",
+      "display": "Rabecim DSR",
+      "definition": "Rabecim DSR (capsule)"
+    },
+    {
+      "code": "0010",
+      "display": "Fexuclue",
+      "definition": "Fexuclue (tablet)"
+    },
+    {
+      "code": "0012",
+      "display": "Bixify 5MG",
+      "definition": "Bixify 5MG (tablet)"
+    },
+    {
+      "code": "0013",
+      "display": "Rebagen",
+      "definition": "Rebagen (tablet)"
+    },
+    {
+      "code": "0014",
+      "display": "Gastrazole",
+      "definition": "Gastrazole (tablet)"
+    },
+    {
+      "code": "0016",
+      "display": "Metaliv - Forte",
+      "definition": "Metaliv - Forte (capsule)"
+    },
+    {
+      "code": "0017",
+      "display": "Mesarem 1200",
+      "definition": "Mesarem 1200 (tablet)"
+    },
+    {
+      "code": "0018",
+      "display": "Ultracet Semi",
+      "definition": "Ultracet Semi (tablet)"
+    },
+    {
+      "code": "0019",
+      "display": "Emeset",
+      "definition": "Emeset (tablet)"
+    },
+    {
+      "code": "0020",
+      "display": "Ultracet",
+      "definition": "Ultracet (tablet)"
+    },
+    {
+      "code": "0021",
+      "display": "Esoblok -HP",
+      "definition": "Esoblok -HP (tablet)"
+    },
+    {
+      "code": "0022",
+      "display": "Esogoat 40",
+      "definition": "Esogoat 40 (tablet)"
+    },
+    {
+      "code": "0023",
+      "display": "Oflomac OZ",
+      "definition": "Oflomac OZ (tablet)"
+    },
+    {
+      "code": "0025",
+      "display": "Pruwel - 1MG",
+      "definition": "Pruwel - 1MG (tablet)"
+    },
+    {
+      "code": "0026",
+      "display": "Rifagut 400",
+      "definition": "Rifagut 400 (tablet)"
+    },
+    {
+      "code": "0027",
+      "display": "Udivol 300",
+      "definition": "Udivol 300 (tablet)"
+    },
+    {
+      "code": "0029",
+      "display": "Solpreg NT",
+      "definition": "Solpreg NT (tablet)"
+    },
+    {
+      "code": "0030",
+      "display": "Secrofate",
+      "definition": "Secrofate (syrup or suspension)"
+    },
+    {
+      "code": "0035",
+      "display": "IB SET",
+      "definition": "IB SET (tablet)"
+    },
+    {
+      "code": "0036",
+      "display": "Mebiz CX",
+      "definition": "Mebiz CX (tablet)"
+    },
+    {
+      "code": "0038",
+      "display": "Xidorin 2.5",
+      "definition": "Xidorin 2.5 (tablet)"
+    },
+    {
+      "code": "0039",
+      "display": "Xidorin 5 mg",
+      "definition": "Xidorin 5 mg (tablet)"
+    },
+    {
+      "code": "0040",
+      "display": "Dytor Plus 5 mg",
+      "definition": "Dytor Plus 5 mg (tablet)"
+    },
+    {
+      "code": "0042",
+      "display": "Aldactone 100",
+      "definition": "Aldactone 100 (tablet)"
+    },
+    {
+      "code": "0045",
+      "display": "Dytor Plus 10",
+      "definition": "Dytor Plus 10 (tablet)"
+    },
+    {
+      "code": "0046",
+      "display": "Dytor 5 mg",
+      "definition": "Dytor 5 mg (tablet)"
+    },
+    {
+      "code": "0047",
+      "display": "Dytor 10",
+      "definition": "Dytor 10 (tablet)"
+    },
+    {
+      "code": "0048",
+      "display": "Carvil 3.125 mg",
+      "definition": "Carvil 3.125 mg (tablet)"
+    },
+    {
+      "code": "0050",
+      "display": "Vomikind",
+      "definition": "Vomikind (injection)"
+    },
+    {
+      "code": "0053",
+      "display": "Tazowin",
+      "definition": "Tazowin (injection)"
+    },
+    {
+      "code": "0054",
+      "display": "Phenergan",
+      "definition": "Phenergan (injection)"
+    },
+    {
+      "code": "0055",
+      "display": "DOLO650",
+      "definition": "DOLO650 (tablet)"
+    },
+    {
+      "code": "0056",
+      "display": "Folvite",
+      "definition": "Folvite (tablet)"
+    },
+    {
+      "code": "0059",
+      "display": "Bacwell 10 mg",
+      "definition": "Bacwell 10 mg (tablet)"
+    },
+    {
+      "code": "0060",
+      "display": "Panwal 40 mg",
+      "definition": "Panwal 40 mg (tablet)"
+    },
+    {
+      "code": "0062",
+      "display": "Rabewide 20 mg",
+      "definition": "Rabewide 20 mg (tablet)"
+    },
+    {
+      "code": "0063",
+      "display": "Sensiclav 625",
+      "definition": "Sensiclav 625 (tablet)"
+    },
+    {
+      "code": "0064",
+      "display": "Forcan 150 mg",
+      "definition": "Forcan 150 mg (tablet)"
+    },
+    {
+      "code": "0065",
+      "display": "Entriase",
+      "definition": "Entriase (tablet)"
+    },
+    {
+      "code": "0074",
+      "display": "Cefolac 200 mg",
+      "definition": "Cefolac 200 mg (tablet)"
+    },
+    {
+      "code": "0082",
+      "display": "Livcramp",
+      "definition": "Livcramp (sachet)"
+    },
+    {
+      "code": "0085",
+      "display": "Paracitamol 100 ml",
+      "definition": "Paracitamol 100 ml (infusion)"
+    },
+    {
+      "code": "0086",
+      "display": "LINVAS.4 mg",
+      "definition": "LINVAS.4 mg (tablet)"
+    },
+    {
+      "code": "0088",
+      "display": "Lintide 145 mcg",
+      "definition": "Lintide 145 mcg (capsule)"
+    },
+    {
+      "code": "0089",
+      "display": "Immuace Forte",
+      "definition": "Immuace Forte (tablet)"
+    },
+    {
+      "code": "0093",
+      "display": "Razo 20 mg",
+      "definition": "Razo 20 mg (injection)"
+    },
+    {
+      "code": "0094",
+      "display": "Linvas 4 mg",
+      "definition": "Linvas 4 mg (tablet)"
+    },
+    {
+      "code": "0095",
+      "display": "Nexpro RD 40 mg",
+      "definition": "Nexpro RD 40 mg (tablet)"
+    },
+    {
+      "code": "0100",
+      "display": "Xylocaine Jelly",
+      "definition": "Xylocaine Jelly (ointment)"
+    },
+    {
+      "code": "0101",
+      "display": "Tafnat 25 mg",
+      "definition": "Tafnat 25 mg (tablet)"
+    },
+    {
+      "code": "0103",
+      "display": "NS.500 ml",
+      "definition": "NS.500 ml (infusion)"
+    },
+    {
+      "code": "0104",
+      "display": "NS.100 ml",
+      "definition": "NS.100 ml (infusion)"
+    },
+    {
+      "code": "0108",
+      "display": "Neuroplus.lc",
+      "definition": "Neuroplus.lc (tablet)"
+    },
+    {
+      "code": "0109",
+      "display": "Rabilife-l",
+      "definition": "Rabilife-l (capsule)"
+    },
+    {
+      "code": "0114",
+      "display": "Aroraft",
+      "definition": "Aroraft (suppository)"
+    },
+    {
+      "code": "0115",
+      "display": "Pilorute-ep Forte",
+      "definition": "Pilorute-ep Forte (tablet)"
+    },
+    {
+      "code": "0117",
+      "display": "TAPALER-50 mg",
+      "definition": "TAPALER-50 mg (tablet)"
+    },
+    {
+      "code": "0121",
+      "display": "Veloz 20MG",
+      "definition": "Veloz 20MG (tablet)"
+    },
+    {
+      "code": "0131",
+      "display": "Ivoral Forte",
+      "definition": "Ivoral Forte (tablet)"
+    },
+    {
+      "code": "0134",
+      "display": "Nexpro RD 20 mg",
+      "definition": "Nexpro RD 20 mg (tablet)"
+    },
+    {
+      "code": "0145",
+      "display": "Trazograf 76% 20ML",
+      "definition": "Trazograf 76% 20ML (injection)"
+    },
+    {
+      "code": "0147",
+      "display": "Endocryl 0.5 ml",
+      "definition": "Endocryl 0.5 ml (injection)"
+    },
+    {
+      "code": "0152",
+      "display": "Rifguard 550 mg",
+      "definition": "Rifguard 550 mg (tablet)"
+    },
+    {
+      "code": "0153",
+      "display": "Lacum 200 ml",
+      "definition": "Lacum 200 ml (syrup or suspension)"
+    },
+    {
+      "code": "0154",
+      "display": "Orcirab 20MG",
+      "definition": "Orcirab 20MG (tablet)"
+    },
+    {
+      "code": "0155",
+      "display": "Looz Enema 275 ml",
+      "definition": "Looz Enema 275 ml (liquid)"
+    },
+    {
+      "code": "0156",
+      "display": "Velpanat 100 mg",
+      "definition": "Velpanat 100 mg (tablet)"
+    },
+    {
+      "code": "0162",
+      "display": "Ursocol 300 mg",
+      "definition": "Ursocol 300 mg (tablet)"
+    },
+    {
+      "code": "0164",
+      "display": "Buscogast",
+      "definition": "Buscogast (tablet)"
+    },
+    {
+      "code": "0165",
+      "display": "Xylocaine 5 % gm",
+      "definition": "Xylocaine 5 % gm (ointment)"
+    },
+    {
+      "code": "0169",
+      "display": "Pyrolate(glygo)",
+      "definition": "Pyrolate(glygo) (injection)"
+    },
+    {
+      "code": "0173",
+      "display": "DDR 60",
+      "definition": "DDR 60 (tablet)"
+    },
+    {
+      "code": "0174",
+      "display": "Cintasol-r",
+      "definition": "Cintasol-r (tablet)"
+    },
+    {
+      "code": "0176",
+      "display": "Rabilife 20 mg",
+      "definition": "Rabilife 20 mg (tablet)"
+    },
+    {
+      "code": "0178",
+      "display": "Mesacol CR 1 gm",
+      "definition": "Mesacol CR 1 gm (sachet)"
+    },
+    {
+      "code": "0182",
+      "display": "Rixy 200",
+      "definition": "Rixy 200 (tablet)"
+    },
+    {
+      "code": "0190",
+      "display": "Gudlax Plus 200ML",
+      "definition": "Gudlax Plus 200ML (syrup or suspension)"
+    },
+    {
+      "code": "0191",
+      "display": "Topraft 200 ml",
+      "definition": "Topraft 200 ml (syrup or suspension)"
+    },
+    {
+      "code": "0193",
+      "display": "Dextomid 50MCG 0.5 ml",
+      "definition": "Dextomid 50MCG 0.5 ml (injection)"
+    },
+    {
+      "code": "0194",
+      "display": "Nexpro IT",
+      "definition": "Nexpro IT (tablet)"
+    },
+    {
+      "code": "0197",
+      "display": "Peglec-lx",
+      "definition": "Peglec-lx (syrup or suspension)"
+    },
+    {
+      "code": "0198",
+      "display": "Coloprep KIT",
+      "definition": "Coloprep KIT (liquid)"
+    },
+    {
+      "code": "0199",
+      "display": "Overzyme 10000 mg",
+      "definition": "Overzyme 10000 mg (capsule)"
+    },
+    {
+      "code": "0203",
+      "display": "Sarcoviva Plus",
+      "definition": "Sarcoviva Plus (sachet)"
+    },
+    {
+      "code": "0208",
+      "display": "DNS 500ML",
+      "definition": "DNS 500ML (infusion)"
+    },
+    {
+      "code": "0209",
+      "display": "RL 500ML",
+      "definition": "RL 500ML (infusion)"
+    },
+    {
+      "code": "0217",
+      "display": "Peglec -LX",
+      "definition": "Peglec -LX (liquid)"
+    },
+    {
+      "code": "0218",
+      "display": "NS 500 ml",
+      "definition": "NS 500 ml (infusion)"
+    },
+    {
+      "code": "0219",
+      "display": "Looz 150 ml",
+      "definition": "Looz 150 ml (syrup or suspension)"
+    },
+    {
+      "code": "0220",
+      "display": "Looz 150ML",
+      "definition": "Looz 150ML (syrup or suspension)"
+    },
+    {
+      "code": "0221",
+      "display": "Orcipan 40MG",
+      "definition": "Orcipan 40MG (tablet)"
+    },
+    {
+      "code": "0222",
+      "display": "Rablet 20MG",
+      "definition": "Rablet 20MG (tablet)"
+    },
+    {
+      "code": "0223",
+      "display": "Udiliv 300MG",
+      "definition": "Udiliv 300MG (tablet)"
+    },
+    {
+      "code": "0224",
+      "display": "Panlipase 10000",
+      "definition": "Panlipase 10000 (tablet)"
+    },
+    {
+      "code": "0225",
+      "display": "Budez OD 9MG",
+      "definition": "Budez OD 9MG (tablet)"
+    },
+    {
+      "code": "0228",
+      "display": "Aldactone 25 mg",
+      "definition": "Aldactone 25 mg (tablet)"
+    },
+    {
+      "code": "0230",
+      "display": "NS100ML",
+      "definition": "NS100ML (infusion)"
+    },
+    {
+      "code": "0231",
+      "display": "Gutwash 4000 200ML",
+      "definition": "Gutwash 4000 200ML (liquid)"
+    },
+    {
+      "code": "0232",
+      "display": "Dexlog 100MCG/0.5ML",
+      "definition": "Dexlog 100MCG/0.5ML (injection)"
+    },
+    {
+      "code": "0236",
+      "display": "Solariz Nano 60K Solution",
+      "definition": "Solariz Nano 60K Solution (syrup or suspension)"
+    },
+    {
+      "code": "0237",
+      "display": "Paintawin 1ML",
+      "definition": "Paintawin 1ML (injection)"
+    },
+    {
+      "code": "0238",
+      "display": "Ondilon 2ML",
+      "definition": "Ondilon 2ML (injection)"
+    },
+    {
+      "code": "0241",
+      "display": "Haemaccel 500ML",
+      "definition": "Haemaccel 500ML (infusion)"
+    },
+    {
+      "code": "0242",
+      "display": "Rexite",
+      "definition": "Rexite (tablet)"
+    },
+    {
+      "code": "0243",
+      "display": "Mesacol 1GM Supposi",
+      "definition": "Mesacol 1GM Supposi (suppository)"
+    },
+    {
+      "code": "0245",
+      "display": "Kabvie 20MG",
+      "definition": "Kabvie 20MG (tablet)"
+    },
+    {
+      "code": "0246",
+      "display": "Vonalong- Hpkit",
+      "definition": "Vonalong- Hpkit (tablet)"
+    },
+    {
+      "code": "0247",
+      "display": "Vocab 20MG",
+      "definition": "Vocab 20MG (tablet)"
+    },
+    {
+      "code": "0254",
+      "display": "Biscor 10 mg",
+      "definition": "Biscor 10 mg (injection)"
+    },
+    {
+      "code": "0255",
+      "display": "Metris 100ML",
+      "definition": "Metris 100ML (injection)"
+    },
+    {
+      "code": "0256",
+      "display": "Fevanex 1G100ML",
+      "definition": "Fevanex 1G100ML (injection)"
+    },
+    {
+      "code": "0257",
+      "display": "Livizones 1.5GM Vial",
+      "definition": "Livizones 1.5GM Vial (injection)"
+    },
+    {
+      "code": "0258",
+      "display": "Tazmond 4.5GM Vial",
+      "definition": "Tazmond 4.5GM Vial (injection)"
+    },
+    {
+      "code": "0261",
+      "display": "Trazograf 76% 200 ml",
+      "definition": "Trazograf 76% 200 ml (injection)"
+    },
+    {
+      "code": "0276",
+      "display": "Luxedra 100MG Tabs",
+      "definition": "Luxedra 100MG Tabs (tablet)"
+    },
+    {
+      "code": "0277",
+      "display": "Emeset 2ML AMP",
+      "definition": "Emeset 2ML AMP (injection)"
+    },
+    {
+      "code": "0278",
+      "display": "Levazeo 2ML AMP",
+      "definition": "Levazeo 2ML AMP (injection)"
+    },
+    {
+      "code": "0279",
+      "display": "Levazeo SR 75 mg",
+      "definition": "Levazeo SR 75 mg (tablet)"
+    },
+    {
+      "code": "0280",
+      "display": "Shelcal-hd TAB",
+      "definition": "Shelcal-hd TAB (tablet)"
+    },
+    {
+      "code": "0281",
+      "display": "D-rise 60 K",
+      "definition": "D-rise 60 K (capsule)"
+    },
+    {
+      "code": "0282",
+      "display": "Shelcal 500 TAB",
+      "definition": "Shelcal 500 TAB (tablet)"
+    },
+    {
+      "code": "0283",
+      "display": "Livicef 1 gm Vial",
+      "definition": "Livicef 1 gm Vial (injection)"
+    },
+    {
+      "code": "0285",
+      "display": "Accusure Simple Strip 25,S",
+      "definition": "Accusure Simple Strip 25,S (injection)"
+    },
+    {
+      "code": "0290",
+      "display": "Pilorute-nt Crem 30GM",
+      "definition": "Pilorute-nt Crem 30GM (cream)"
+    },
+    {
+      "code": "0291",
+      "display": "Terlistat 1MG 10ML",
+      "definition": "Terlistat 1MG 10ML (injection)"
+    },
+    {
+      "code": "0292",
+      "display": "Febustat 40 mg",
+      "definition": "Febustat 40 mg (tablet)"
+    },
+    {
+      "code": "0294",
+      "display": "Neurobion Fort 2ML AMP",
+      "definition": "Neurobion Fort 2ML AMP (injection)"
+    },
+    {
+      "code": "0295",
+      "display": "Augmentin DUO 625MG",
+      "definition": "Augmentin DUO 625MG (tablet)"
+    },
+    {
+      "code": "0297",
+      "display": "Grandem MD",
+      "definition": "Grandem MD (tablet)"
+    },
+    {
+      "code": "0298",
+      "display": "Grandem 1ML",
+      "definition": "Grandem 1ML (injection)"
+    },
+    {
+      "code": "0300",
+      "display": "Ciplar LA 20 mg",
+      "definition": "Ciplar LA 20 mg (tablet)"
+    },
+    {
+      "code": "0301",
+      "display": "Ciplar LA 40 mg",
+      "definition": "Ciplar LA 40 mg (tablet)"
+    },
+    {
+      "code": "0302",
+      "display": "Neurobion Forte",
+      "definition": "Neurobion Forte (tablet)"
+    },
+    {
+      "code": "0303",
+      "display": "Lactifiber 120 gm",
+      "definition": "Lactifiber 120 gm (granules)"
+    },
+    {
+      "code": "0307",
+      "display": "Kabvie 10 mg",
+      "definition": "Kabvie 10 mg (tablet)"
+    },
+    {
+      "code": "0309",
+      "display": "Alcomax",
+      "definition": "Alcomax (tablet)"
+    },
+    {
+      "code": "0310",
+      "display": "Alcomax I.V",
+      "definition": "Alcomax I.V (injection)"
+    },
+    {
+      "code": "0311",
+      "display": "Kreawin 1000 mg",
+      "definition": "Kreawin 1000 mg (tablet)"
+    },
+    {
+      "code": "0312",
+      "display": "Rifalooz 550",
+      "definition": "Rifalooz 550 (tablet)"
+    }
+  ]
+}

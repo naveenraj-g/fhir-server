@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0017"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0017",
+        "display": "Mesarem 1200"
+      }
+    ],
+    "text": "Mesarem 1200"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

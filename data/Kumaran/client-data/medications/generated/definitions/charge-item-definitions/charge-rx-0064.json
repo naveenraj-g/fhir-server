@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-rx-0064",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-rx-0064"
+    },
+    {
+      "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+      "value": "0064"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeRx0064Medicine",
+  "title": "Forcan 150 mg: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-28",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one tablet of Forcan 150 mg: the selling price (MRP) in its stock list, in Indian rupees.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0064",
+        "display": "Forcan 150 mg"
+      }
+    ],
+    "text": "Forcan 150 mg"
+  },
+  "instance": [
+    {
+      "reference": "Medication/rx-0064",
+      "display": "Forcan 150 mg"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-28"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per tablet"
+          },
+          "amount": {
+            "value": 12.88,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-liver-function-test-lft",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-liver-function-test-lft"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "24325-3"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "LiverFunctionTestLFT",
+  "title": "Liver Function Test (LFT)",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Liver Function Test (LFT) (Profiles), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Profiles"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "24325-3",
+        "display": "Hepatic function 2000 panel - Serum or Plasma"
+      }
+    ],
+    "text": "Liver Function Test (LFT)"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-serum",
+      "display": "serum"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-bilirubin-total",
+      "display": "Bilirubin - Total"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-bilirubin-direct",
+      "display": "Bilirubin - Direct"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-bilirubin-indirect",
+      "display": "Bilirubin - Indirect"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-sgot",
+      "display": "SGOT"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-sgpt",
+      "display": "SGPT"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-alkaline-phosphatase-alp",
+      "display": "Alkaline Phosphatase (ALP)"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-total-protein",
+      "display": "Total Protein"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-serum-albumin",
+      "display": "Serum Albumin"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-serum-globulin",
+      "display": "Serum Globulin"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-albumin-globulin-ratio",
+      "display": "Albumin/Globulin Ratio"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-gamma-glutamyl-tranferace-ggtp",
+      "display": "Gamma Glutamyl Tranferace (GGTP)"
+    }
+  ]
+}

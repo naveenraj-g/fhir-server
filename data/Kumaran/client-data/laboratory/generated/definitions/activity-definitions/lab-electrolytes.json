@@ -1,0 +1,84 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-electrolytes",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-electrolytes"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "24326-1"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "Electrolytes",
+  "title": "Electrolytes",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Electrolytes (Profiles), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Profiles"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "24326-1",
+        "display": "Electrolytes 1998 panel - Serum or Plasma"
+      }
+    ],
+    "text": "Electrolytes"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-serum",
+      "display": "serum"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-sodium-na",
+      "display": "Sodium (Na+)"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-potassium-k",
+      "display": "Potassium (K+)"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-chloride-cl",
+      "display": "Chloride (Cl-)"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-bicarbonate-hco3",
+      "display": "Bicarbonate - HCO3"
+    }
+  ]
+}

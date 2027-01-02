@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0145"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0145",
+        "display": "Trazograf 76% 20ML"
+      }
+    ],
+    "text": "Trazograf 76% 20ML"
+  },
+  "status": "active",
+  "form": {
+    "text": "injection"
+  }
+}

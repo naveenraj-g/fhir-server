@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0281"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0281",
+        "display": "D-rise 60 K"
+      }
+    ],
+    "text": "D-rise 60 K"
+  },
+  "status": "active",
+  "form": {
+    "text": "capsule"
+  }
+}

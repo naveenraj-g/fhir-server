@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-hcv-rna-viral-load-quantitative-rt-pcr",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-hcv-rna-viral-load-quantitative-rt-pcr"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "11011-4"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "HCVRNAViralLoadQuantitativeRTPCRCharge",
+  "title": "HCV RNA Viral Load - (Quantitative) RT-PCR: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for HCV RNA Viral Load - (Quantitative) RT-PCR, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "11011-4",
+        "display": "Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection"
+      }
+    ],
+    "text": "HCV RNA Viral Load - (Quantitative) RT-PCR"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-hcv-rna-viral-load-quantitative-rt-pcr",
+      "display": "HCV RNA Viral Load - (Quantitative) RT-PCR"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 2500,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

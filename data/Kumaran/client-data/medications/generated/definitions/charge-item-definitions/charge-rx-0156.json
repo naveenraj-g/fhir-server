@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-rx-0156",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-rx-0156"
+    },
+    {
+      "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+      "value": "0156"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeRx0156Medicine",
+  "title": "Velpanat 100 mg: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-28",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one tablet of Velpanat 100 mg: the selling price (MRP) in its stock list, in Indian rupees.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0156",
+        "display": "Velpanat 100 mg"
+      }
+    ],
+    "text": "Velpanat 100 mg"
+  },
+  "instance": [
+    {
+      "reference": "Medication/rx-0156",
+      "display": "Velpanat 100 mg"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-28"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per tablet"
+          },
+          "amount": {
+            "value": 16406.2,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

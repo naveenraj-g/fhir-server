@@ -1,0 +1,72 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-peripheral-smear-pss",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-peripheral-smear-pss"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "5909-7"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "PeripheralSmearPSS",
+  "title": "Peripheral Smear ( PSS )",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Peripheral Smear ( PSS ) (Haematology), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Haematology"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "5909-7",
+        "display": "Blood smear finding [Identifier] in Blood by Light microscopy"
+      }
+    ],
+    "text": "Peripheral Smear ( PSS )"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-edta-blood",
+      "display": "edta"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-peripheral-smear-pss",
+      "display": "Peripheral Smear ( PSS )"
+    }
+  ]
+}

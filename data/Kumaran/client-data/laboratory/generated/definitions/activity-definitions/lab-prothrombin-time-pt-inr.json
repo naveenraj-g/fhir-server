@@ -1,0 +1,76 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-prothrombin-time-pt-inr",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-prothrombin-time-pt-inr"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "34528-0"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ProthrombinTimePTINR",
+  "title": "Prothrombin Time (PT-INR)",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Prothrombin Time (PT-INR) (Biochemistry), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Biochemistry"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "34528-0",
+        "display": "PT panel - Platelet poor plasma by Coagulation assay"
+      }
+    ],
+    "text": "Prothrombin Time (PT-INR)"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-citrate-plasma",
+      "display": "citrate"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-prothrombin-time-pt",
+      "display": "Prothrombin Time (PT)"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-inr",
+      "display": "INR"
+    }
+  ]
+}

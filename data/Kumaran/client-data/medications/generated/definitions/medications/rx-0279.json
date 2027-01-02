@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0279"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0279",
+        "display": "Levazeo SR 75 mg"
+      }
+    ],
+    "text": "Levazeo SR 75 mg"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

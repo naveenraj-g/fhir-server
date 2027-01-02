@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-fasting-blood-sugar-fbs",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-fasting-blood-sugar-fbs"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "1558-6"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "FastingBloodSugarFBSCharge",
+  "title": "Fasting Blood Sugar (FBS): charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Fasting Blood Sugar (FBS), from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "1558-6",
+        "display": "Fasting glucose [Mass/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "Fasting Blood Sugar (FBS)"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-fasting-blood-sugar-fbs",
+      "display": "Fasting Blood Sugar (FBS)"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 70,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-rx-0285",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-rx-0285"
+    },
+    {
+      "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+      "value": "0285"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeRx0285Medicine",
+  "title": "Accusure Simple Strip 25,S: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-28",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one pen of Accusure Simple Strip 25,S: the selling price (MRP) in its stock list, in Indian rupees.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0285",
+        "display": "Accusure Simple Strip 25,S"
+      }
+    ],
+    "text": "Accusure Simple Strip 25,S"
+  },
+  "instance": [
+    {
+      "reference": "Medication/rx-0285",
+      "display": "Accusure Simple Strip 25,S"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-28"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per pen"
+          },
+          "amount": {
+            "value": 27.9,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

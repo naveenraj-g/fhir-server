@@ -1,0 +1,89 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-lipid-profile",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-lipid-profile"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "100898-6"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "LipidProfile",
+  "title": "Lipid Profile",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Lipid Profile (Profiles), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Profiles"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "100898-6",
+        "display": "Lipid panel - Serum or Plasma"
+      }
+    ],
+    "text": "Lipid Profile"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "usage": "Fasting for 9 to 12 hours. No alcohol for 24 hours.",
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-serum",
+      "display": "serum"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-serum-cholesterol",
+      "display": "Serum Cholesterol"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-triglycerides-tgl",
+      "display": "Triglycerides (TGL)"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-hdl",
+      "display": "HDL"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-ldl",
+      "display": "LDL"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-vldl",
+      "display": "VLDL"
+    }
+  ]
+}

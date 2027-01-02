@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0093"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0093",
+        "display": "Razo 20 mg"
+      }
+    ],
+    "text": "Razo 20 mg"
+  },
+  "status": "active",
+  "form": {
+    "text": "injection"
+  }
+}

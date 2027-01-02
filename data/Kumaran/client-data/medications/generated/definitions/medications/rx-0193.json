@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0193"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0193",
+        "display": "Dextomid 50MCG 0.5 ml"
+      }
+    ],
+    "text": "Dextomid 50MCG 0.5 ml"
+  },
+  "status": "active",
+  "form": {
+    "text": "injection"
+  }
+}

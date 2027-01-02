@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-stool-or-calprotectin",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-stool-or-calprotectin"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "38445-3"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "StoolORCalprotectinCharge",
+  "title": "Stool (OR) Calprotectin: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Stool (OR) Calprotectin, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "38445-3",
+        "display": "Calprotectin [Mass/mass] in Stool"
+      }
+    ],
+    "text": "Stool (OR) Calprotectin"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-stool-or-calprotectin",
+      "display": "Stool (OR) Calprotectin"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 2500,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

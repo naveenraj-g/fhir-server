@@ -1,0 +1,76 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-abg-arterial-blood-gas",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-abg-arterial-blood-gas"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "24336-0"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ABGArterialBloodGas",
+  "title": "ABG (Arterial Blood Gas)",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "ABG (Arterial Blood Gas) (Biochemistry), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Biochemistry"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "24336-0",
+        "display": "Gas panel - Arterial blood"
+      }
+    ],
+    "text": "ABG (Arterial Blood Gas)"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-heparin-blood",
+      "display": "Heparinised whole blood (blood gas, ionised calcium)"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-ph",
+      "display": "pH"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-pco2",
+      "display": "PCO2"
+    }
+  ]
+}

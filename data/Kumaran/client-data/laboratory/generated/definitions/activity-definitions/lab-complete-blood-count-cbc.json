@@ -1,0 +1,124 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-complete-blood-count-cbc",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-complete-blood-count-cbc"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "57021-8"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "CompleteBloodCountCBC",
+  "title": "Complete Blood Count (CBC)",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Complete Blood Count (CBC) (Profiles), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Profiles"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "57021-8",
+        "display": "CBC W Auto Differential panel - Blood"
+      }
+    ],
+    "text": "Complete Blood Count (CBC)"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-edta-blood",
+      "display": "edta"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-hemoglobin-hb",
+      "display": "Hemoglobin (Hb)"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-total-leucocyte-count-wbc",
+      "display": "Total Leucocyte Count (WBC)"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-red-blood-cell-count-rbc-count",
+      "display": "Red Blood Cell Count (RBC Count)"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-packed-cell-volume-hct",
+      "display": "Packed Cell Volume (HCT)"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-mcv",
+      "display": "MCV"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-mch",
+      "display": "MCH"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-mchc",
+      "display": "MCHC"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-rdw",
+      "display": "RDW"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-platelets",
+      "display": "Platelets"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-neutrophils",
+      "display": "Neutrophils"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-lymphocytes",
+      "display": "Lymphocytes"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-eosinophils",
+      "display": "Eosinophils"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-monocytes",
+      "display": "Monocytes"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-basophils",
+      "display": "Basophils"
+    }
+  ]
+}

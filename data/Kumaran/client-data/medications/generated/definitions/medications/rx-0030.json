@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0030"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0030",
+        "display": "Secrofate"
+      }
+    ],
+    "text": "Secrofate"
+  },
+  "status": "active",
+  "form": {
+    "text": "syrup or suspension"
+  }
+}

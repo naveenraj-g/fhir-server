@@ -1,0 +1,74 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-medicines-iv-fluids",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-medicines-iv-fluids",
+  "version": "1.0.0",
+  "name": "KumaranMedicinesIvFluids",
+  "title": "Kumaran medicines: IV fluids",
+  "status": "active",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "The clinic's iv fluids (its product codes).",
+  "compose": {
+    "include": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "concept": [
+          {
+            "code": "0085",
+            "display": "Paracitamol 100 ml"
+          },
+          {
+            "code": "0103",
+            "display": "NS.500 ml",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ns"
+              }
+            ]
+          },
+          {
+            "code": "0104",
+            "display": "NS.100 ml",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ns"
+              }
+            ]
+          },
+          {
+            "code": "0208",
+            "display": "DNS 500ML"
+          },
+          {
+            "code": "0209",
+            "display": "RL 500ML"
+          },
+          {
+            "code": "0218",
+            "display": "NS 500 ml"
+          },
+          {
+            "code": "0230",
+            "display": "NS100ML"
+          },
+          {
+            "code": "0241",
+            "display": "Haemaccel 500ML"
+          }
+        ]
+      }
+    ]
+  }
+}

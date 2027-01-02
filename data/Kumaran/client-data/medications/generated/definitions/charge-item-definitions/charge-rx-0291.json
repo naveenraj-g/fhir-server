@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-rx-0291",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-rx-0291"
+    },
+    {
+      "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+      "value": "0291"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeRx0291Medicine",
+  "title": "Terlistat 1MG 10ML: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-28",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one injection of Terlistat 1MG 10ML: the selling price (MRP) in its stock list, in Indian rupees.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0291",
+        "display": "Terlistat 1MG 10ML"
+      }
+    ],
+    "text": "Terlistat 1MG 10ML"
+  },
+  "instance": [
+    {
+      "reference": "Medication/rx-0291",
+      "display": "Terlistat 1MG 10ML"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-28"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per injection"
+          },
+          "amount": {
+            "value": 3016,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

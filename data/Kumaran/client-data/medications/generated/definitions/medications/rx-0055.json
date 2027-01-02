@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0055"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0055",
+        "display": "DOLO650"
+      }
+    ],
+    "text": "DOLO650"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

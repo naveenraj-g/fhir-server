@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0131"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0131",
+        "display": "Ivoral Forte"
+      }
+    ],
+    "text": "Ivoral Forte"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

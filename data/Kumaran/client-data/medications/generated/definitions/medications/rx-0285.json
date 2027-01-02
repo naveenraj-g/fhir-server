@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0285"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0285",
+        "display": "Accusure Simple Strip 25,S"
+      }
+    ],
+    "text": "Accusure Simple Strip 25,S"
+  },
+  "status": "active",
+  "form": {
+    "text": "injection"
+  }
+}

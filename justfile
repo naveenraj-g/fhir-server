@@ -94,6 +94,36 @@ terminology-kumaran-valuesets:
 kumaran-definitions-seed *ARGS:
     uv run python scripts/kumaran_definitions/seed.py {{ARGS}}
 
+# Builds the Kumaran laboratory catalogue files (definitions, value sets, code system) from data/Kumaran/client-data/laboratory/catalogue.psv.
+kumaran-lab-build *ARGS:
+    uv run python scripts/kumaran_lab_catalogue/build.py {{ARGS}}
+
+# Client-given data (data/Kumaran/client-data), kept apart from the older Kumaran seed above. Needs LOINC loaded first.
+# The laboratory's value sets: every test (kumaran-lab-tests) and one per section. Idempotent, only adds codes.
+terminology-kumaran-client-valuesets:
+    uv run python -m app.terminology.import_.cli --source fhir-r4 --file data/Kumaran/client-data/laboratory/generated/valuesets
+
+# The medicines' code system and value sets (from the clinic's stock list).
+terminology-kumaran-client-medicine-valuesets:
+    uv run python -m app.terminology.import_.cli --source fhir-r4 --file data/Kumaran/client-data/medications/generated/terminology
+
+# The laboratory's definitions and prices, through the definitions seeder. Same flags: --dry-run, --update, --org <id>.
+kumaran-client-definitions-seed *ARGS:
+    uv run python scripts/kumaran_definitions/seed.py --dir data/Kumaran/client-data/laboratory/generated/definitions {{ARGS}}
+
+# The medicines and their prices (from the clinic's stock list), through the same seeder.
+kumaran-client-medicines-seed *ARGS:
+    uv run python scripts/kumaran_definitions/seed.py --dir data/Kumaran/client-data/medications/generated/definitions {{ARGS}}
+
+# Builds the medicine files from data/Kumaran/client-data/medications/stock.csv.
+kumaran-medicine-stock-build:
+    uv run python scripts/kumaran_client_medications/build.py
+
+# Everything of the client-given data in one go (value sets, then definitions and prices, laboratory and medicines).
+kumaran-client-seed *ARGS: terminology-kumaran-client-valuesets terminology-kumaran-client-medicine-valuesets
+    just kumaran-client-definitions-seed {{ARGS}}
+    just kumaran-client-medicines-seed {{ARGS}}
+
 # Builds the Kumaran medicine files (a ValueSet and one Medication per row) from data/Kumaran/medications/formulary.csv.
 # Looks up RxNorm and SNOMED CT codes in the terminology database. Flags: --write-codes (keep the codes in the sheet), --offline.
 kumaran-medications-build *ARGS:
@@ -182,6 +212,19 @@ vps-seed:
 # Run after vps-seed. Arguments go to the definitions seed: just vps-seed-kumaran --dry-run | --org <id> | --update
 vps-seed-kumaran *ARGS:
     docker compose -f docker-compose.prod.yml run --rm fhir-seeder-kumaran {{ARGS}}
+
+# Seed the client-given data (laboratory value sets, definitions and prices), kept apart from vps-seed-kumaran. Idempotent.
+# Run after vps-seed. Arguments go to the definitions seed: just vps-seed-kumaran-client --dry-run | --org <id> | --update
+vps-seed-kumaran-client *ARGS:
+    docker compose -f docker-compose.prod.yml run --rm fhir-seeder-kumaran-client {{ARGS}}
+
+# Remove the OLD Kumaran lab definitions (scans, sample types and medicines stay). Lists only, unless --yes. BACK UP FIRST.
+vps-remove-old-lab *ARGS:
+    docker compose -f docker-compose.prod.yml run --rm fhir-remove-old-lab {{ARGS}}
+
+# Remove the OLD Kumaran medicines and their prices (the value set stays). Lists only, unless --yes. BACK UP FIRST.
+vps-remove-old-medications *ARGS:
+    docker compose -f docker-compose.prod.yml run --rm fhir-remove-old-medications {{ARGS}}
 
 # Clear the clinical data, keep the master data and terminology. Dry run unless --yes. BACK UP FIRST.
 # just vps-clinical-reset | just vps-clinical-reset --yes [--reset-ids] [--keep <table>]

@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0026"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0026",
+        "display": "Rifagut 400"
+      }
+    ],
+    "text": "Rifagut 400"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

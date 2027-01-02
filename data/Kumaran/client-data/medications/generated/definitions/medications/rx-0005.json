@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0005"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0005",
+        "display": "Nexpro L"
+      }
+    ],
+    "text": "Nexpro L"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

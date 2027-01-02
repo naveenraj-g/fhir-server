@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-urine-bilirubin",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-urine-bilirubin"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "5770-3"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "UrineBilirubinCharge",
+  "title": "Urine Bilirubin: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Urine Bilirubin, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "5770-3",
+        "display": "Bilirubin.total [Presence] in Urine by Test strip"
+      }
+    ],
+    "text": "Urine Bilirubin"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-urine-bilirubin",
+      "display": "Urine Bilirubin"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 20,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

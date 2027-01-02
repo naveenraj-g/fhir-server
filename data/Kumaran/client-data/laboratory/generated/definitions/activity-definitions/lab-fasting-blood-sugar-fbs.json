@@ -1,0 +1,73 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-fasting-blood-sugar-fbs",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-fasting-blood-sugar-fbs"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "1558-6"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "FastingBloodSugarFBS",
+  "title": "Fasting Blood Sugar (FBS)",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Fasting Blood Sugar (FBS) (Biochemistry), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Biochemistry"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "1558-6",
+        "display": "Fasting glucose [Mass/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "Fasting Blood Sugar (FBS)"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "usage": "Fasting for 8 hours. Water is allowed.",
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-fluoride-plasma",
+      "display": "fluoride"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-fasting-blood-sugar-fbs",
+      "display": "Fasting Blood Sugar (FBS)"
+    }
+  ]
+}

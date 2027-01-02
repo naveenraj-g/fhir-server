@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-abo-grouping-with-saline-wash",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-abo-grouping-with-saline-wash"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "883-9"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ABOGroupingWithSalineWashCharge",
+  "title": "ABO Grouping with Saline Wash: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for ABO Grouping with Saline Wash, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "883-9",
+        "display": "ABO group [Type] in Blood"
+      }
+    ],
+    "text": "ABO Grouping with Saline Wash"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-abo-grouping-with-saline-wash",
+      "display": "ABO Grouping with Saline Wash"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 150,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

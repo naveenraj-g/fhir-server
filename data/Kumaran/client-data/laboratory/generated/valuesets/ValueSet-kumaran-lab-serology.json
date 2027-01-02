@@ -1,0 +1,140 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-lab-serology",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-lab-serology",
+  "version": "1.0.0",
+  "name": "KumaranLabSerology",
+  "title": "Kumaran laboratory: Serology",
+  "status": "active",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "The clinic's Serology tests (LOINC codes).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "5195-3",
+            "display": "Hepatitis B virus surface Ag [Presence] in Serum",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "HBsAg ELISA (Confirmation)"
+              }
+            ]
+          },
+          {
+            "code": "89359-4",
+            "display": "Hepatitis C virus IgG Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "HCV ( Hepatitis C ) Test"
+              }
+            ]
+          },
+          {
+            "code": "1988-5",
+            "display": "C reactive protein [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "CRP"
+              }
+            ]
+          },
+          {
+            "code": "11572-5",
+            "display": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "RA Factor"
+              }
+            ]
+          },
+          {
+            "code": "73905-2",
+            "display": "HIV 1+2 IgG Ab [Presence] in Serum or Plasma by Rapid immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "HIV Card Test"
+              }
+            ]
+          },
+          {
+            "code": "5292-8",
+            "display": "Reagin Ab [Presence] in Serum by VDRL",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "VDRL"
+              }
+            ]
+          },
+          {
+            "code": "5196-1",
+            "display": "Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "HBsAg ( Hepatitis B )"
+              }
+            ]
+          },
+          {
+            "code": "5370-2",
+            "display": "Streptolysin O Ab [Units/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ASO Titre"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

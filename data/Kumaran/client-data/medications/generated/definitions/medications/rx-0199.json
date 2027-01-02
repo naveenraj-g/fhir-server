@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0199"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0199",
+        "display": "Overzyme 10000 mg"
+      }
+    ],
+    "text": "Overzyme 10000 mg"
+  },
+  "status": "active",
+  "form": {
+    "text": "capsule"
+  }
+}

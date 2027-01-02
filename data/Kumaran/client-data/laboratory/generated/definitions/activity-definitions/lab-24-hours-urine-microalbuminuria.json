@@ -1,0 +1,73 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-24-hours-urine-microalbuminuria",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-24-hours-urine-microalbuminuria"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "14956-7"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "24HoursUrineMicroalbuminuria",
+  "title": "24 Hours Urine Microalbuminuria",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "24 Hours Urine Microalbuminuria (Biochemistry), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Biochemistry"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "14956-7",
+        "display": "Microalbumin [Mass/time] in 24 hour Urine"
+      }
+    ],
+    "text": "24 Hours Urine Microalbuminuria"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "usage": "Collect all urine for 24 hours (see the sample instructions).",
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-urine-24h",
+      "display": "Urine, 24 hours"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-24-hours-urine-microalbuminuria",
+      "display": "24 Hours Urine Microalbuminuria"
+    }
+  ]
+}

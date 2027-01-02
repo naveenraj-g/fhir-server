@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0025"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0025",
+        "display": "Pruwel - 1MG"
+      }
+    ],
+    "text": "Pruwel - 1MG"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

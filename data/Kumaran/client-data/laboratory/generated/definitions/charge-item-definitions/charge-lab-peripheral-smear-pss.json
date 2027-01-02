@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-peripheral-smear-pss",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-peripheral-smear-pss"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "5909-7"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "PeripheralSmearPSSCharge",
+  "title": "Peripheral Smear ( PSS ): charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Peripheral Smear ( PSS ), from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "5909-7",
+        "display": "Blood smear finding [Identifier] in Blood by Light microscopy"
+      }
+    ],
+    "text": "Peripheral Smear ( PSS )"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-peripheral-smear-pss",
+      "display": "Peripheral Smear ( PSS )"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 600,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

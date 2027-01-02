@@ -1,0 +1,1027 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-medicines-tablets",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-medicines-tablets",
+  "version": "1.0.0",
+  "name": "KumaranMedicinesTablets",
+  "title": "Kumaran medicines: Tablets",
+  "status": "active",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "The clinic's tablets (its product codes).",
+  "compose": {
+    "include": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "concept": [
+          {
+            "code": "0002",
+            "display": "Udigoat 300",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ursodeoxychlic acid"
+              }
+            ]
+          },
+          {
+            "code": "0003",
+            "display": "Scope-d",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "pan dsr"
+              }
+            ]
+          },
+          {
+            "code": "0004",
+            "display": "Rifasmart 550",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "rifaximin 550"
+              }
+            ]
+          },
+          {
+            "code": "0005",
+            "display": "Nexpro L",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "esomeprazole & levosulpride"
+              }
+            ]
+          },
+          {
+            "code": "0007",
+            "display": "Mebiz SR",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "mebeverine hydrochloride"
+              }
+            ]
+          },
+          {
+            "code": "0010",
+            "display": "Fexuclue",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "fexuprazan hydrochloride"
+              }
+            ]
+          },
+          {
+            "code": "0012",
+            "display": "Bixify 5MG",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "elobixibat 5 mg"
+              }
+            ]
+          },
+          {
+            "code": "0013",
+            "display": "Rebagen",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "rebamipide"
+              }
+            ]
+          },
+          {
+            "code": "0014",
+            "display": "Gastrazole",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "rabeprazole |& levosulpiride"
+              }
+            ]
+          },
+          {
+            "code": "0017",
+            "display": "Mesarem 1200",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "mesalamine 1200 mg"
+              }
+            ]
+          },
+          {
+            "code": "0018",
+            "display": "Ultracet Semi",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "tramadol & acetaminophen"
+              }
+            ]
+          },
+          {
+            "code": "0019",
+            "display": "Emeset",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ondansetron 4 mg"
+              }
+            ]
+          },
+          {
+            "code": "0020",
+            "display": "Ultracet",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "tramadol & paracetamol"
+              }
+            ]
+          },
+          {
+            "code": "0021",
+            "display": "Esoblok -HP",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "clarithromycin, esomeprazole, amoxicillin"
+              }
+            ]
+          },
+          {
+            "code": "0022",
+            "display": "Esogoat 40",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "esomeprazole"
+              }
+            ]
+          },
+          {
+            "code": "0023",
+            "display": "Oflomac OZ",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ofloxacin &ornidazole"
+              }
+            ]
+          },
+          {
+            "code": "0025",
+            "display": "Pruwel - 1MG",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "prucalopride 1 mg"
+              }
+            ]
+          },
+          {
+            "code": "0026",
+            "display": "Rifagut 400",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "rifaximin 400"
+              }
+            ]
+          },
+          {
+            "code": "0027",
+            "display": "Udivol 300",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ursodeoxycholic acid"
+              }
+            ]
+          },
+          {
+            "code": "0029",
+            "display": "Solpreg NT",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "pregabalin, methylcobalamin, nortriptyline"
+              }
+            ]
+          },
+          {
+            "code": "0035",
+            "display": "IB SET",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ramosetron"
+              }
+            ]
+          },
+          {
+            "code": "0036",
+            "display": "Mebiz CX",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "mebeverine hcl & chlodiaepoxide"
+              }
+            ]
+          },
+          {
+            "code": "0038",
+            "display": "Xidorin 2.5",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "midodrine hcl"
+              }
+            ]
+          },
+          {
+            "code": "0039",
+            "display": "Xidorin 5 mg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "midodrine hcl"
+              }
+            ]
+          },
+          {
+            "code": "0040",
+            "display": "Dytor Plus 5 mg"
+          },
+          {
+            "code": "0042",
+            "display": "Aldactone 100",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "spironolactone 100 mg"
+              }
+            ]
+          },
+          {
+            "code": "0045",
+            "display": "Dytor Plus 10"
+          },
+          {
+            "code": "0046",
+            "display": "Dytor 5 mg"
+          },
+          {
+            "code": "0047",
+            "display": "Dytor 10"
+          },
+          {
+            "code": "0048",
+            "display": "Carvil 3.125 mg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "carvedolil 3.125"
+              }
+            ]
+          },
+          {
+            "code": "0055",
+            "display": "DOLO650",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "paracetamol 650"
+              }
+            ]
+          },
+          {
+            "code": "0056",
+            "display": "Folvite",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "folic acid 5 mg"
+              }
+            ]
+          },
+          {
+            "code": "0059",
+            "display": "Bacwell 10 mg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "baclofen"
+              }
+            ]
+          },
+          {
+            "code": "0060",
+            "display": "Panwal 40 mg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "pantoprazole 40"
+              }
+            ]
+          },
+          {
+            "code": "0062",
+            "display": "Rabewide 20 mg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "rabeprazole sodium 20"
+              }
+            ]
+          },
+          {
+            "code": "0063",
+            "display": "Sensiclav 625",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "amoxycillin and potassium"
+              }
+            ]
+          },
+          {
+            "code": "0064",
+            "display": "Forcan 150 mg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "amoxycillin and potassium"
+              }
+            ]
+          },
+          {
+            "code": "0065",
+            "display": "Entriase",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "pancreatin&oxbile"
+              }
+            ]
+          },
+          {
+            "code": "0074",
+            "display": "Cefolac 200 mg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "cefixime 200 mg"
+              }
+            ]
+          },
+          {
+            "code": "0086",
+            "display": "LINVAS.4 mg"
+          },
+          {
+            "code": "0089",
+            "display": "Immuace Forte",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "l-carnitime, selenium and micronutrients"
+              }
+            ]
+          },
+          {
+            "code": "0094",
+            "display": "Linvas 4 mg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "saroglitazar 4 mg"
+              }
+            ]
+          },
+          {
+            "code": "0095",
+            "display": "Nexpro RD 40 mg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "esomeprazole magnesium 40"
+              }
+            ]
+          },
+          {
+            "code": "0101",
+            "display": "Tafnat 25 mg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "tenofovir"
+              }
+            ]
+          },
+          {
+            "code": "0108",
+            "display": "Neuroplus.lc",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "l-carnitinel-tartrate, methycobalamin with folic acid"
+              }
+            ]
+          },
+          {
+            "code": "0115",
+            "display": "Pilorute-ep Forte",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "euphorbia prostrata&calcium"
+              }
+            ]
+          },
+          {
+            "code": "0117",
+            "display": "TAPALER-50 mg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "tapentadol extended 50 mg"
+              }
+            ]
+          },
+          {
+            "code": "0121",
+            "display": "Veloz 20MG",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "rabeprazole sodium 20"
+              }
+            ]
+          },
+          {
+            "code": "0131",
+            "display": "Ivoral Forte",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "albendazole&ivermectin"
+              }
+            ]
+          },
+          {
+            "code": "0134",
+            "display": "Nexpro RD 20 mg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "esomeprazole&domperridone"
+              }
+            ]
+          },
+          {
+            "code": "0152",
+            "display": "Rifguard 550 mg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "rifaxmine 550 mg"
+              }
+            ]
+          },
+          {
+            "code": "0154",
+            "display": "Orcirab 20MG",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "rabeprazole sodium 20 mg"
+              }
+            ]
+          },
+          {
+            "code": "0156",
+            "display": "Velpanat 100 mg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "sofosbuvir and velpatasvir"
+              }
+            ]
+          },
+          {
+            "code": "0162",
+            "display": "Ursocol 300 mg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ursodeoxycholic acid 300 mg"
+              }
+            ]
+          },
+          {
+            "code": "0164",
+            "display": "Buscogast"
+          },
+          {
+            "code": "0173",
+            "display": "DDR 60",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "dexlansopazole mr 60 mg"
+              }
+            ]
+          },
+          {
+            "code": "0174",
+            "display": "Cintasol-r",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "rabeprazole"
+              }
+            ]
+          },
+          {
+            "code": "0176",
+            "display": "Rabilife 20 mg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "rabeprazole gastro-resistant"
+              }
+            ]
+          },
+          {
+            "code": "0182",
+            "display": "Rixy 200"
+          },
+          {
+            "code": "0194",
+            "display": "Nexpro IT"
+          },
+          {
+            "code": "0221",
+            "display": "Orcipan 40MG"
+          },
+          {
+            "code": "0222",
+            "display": "Rablet 20MG"
+          },
+          {
+            "code": "0223",
+            "display": "Udiliv 300MG"
+          },
+          {
+            "code": "0224",
+            "display": "Panlipase 10000"
+          },
+          {
+            "code": "0225",
+            "display": "Budez OD 9MG"
+          },
+          {
+            "code": "0228",
+            "display": "Aldactone 25 mg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "spironolactone 25"
+              }
+            ]
+          },
+          {
+            "code": "0242",
+            "display": "Rexite"
+          },
+          {
+            "code": "0245",
+            "display": "Kabvie 20MG"
+          },
+          {
+            "code": "0246",
+            "display": "Vonalong- Hpkit"
+          },
+          {
+            "code": "0247",
+            "display": "Vocab 20MG"
+          },
+          {
+            "code": "0276",
+            "display": "Luxedra 100MG Tabs"
+          },
+          {
+            "code": "0279",
+            "display": "Levazeo SR 75 mg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "levosulpiride"
+              }
+            ]
+          },
+          {
+            "code": "0280",
+            "display": "Shelcal-hd TAB"
+          },
+          {
+            "code": "0282",
+            "display": "Shelcal 500 TAB",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "calcium d3"
+              }
+            ]
+          },
+          {
+            "code": "0292",
+            "display": "Febustat 40 mg"
+          },
+          {
+            "code": "0295",
+            "display": "Augmentin DUO 625MG",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "amoxclillin"
+              }
+            ]
+          },
+          {
+            "code": "0297",
+            "display": "Grandem MD"
+          },
+          {
+            "code": "0300",
+            "display": "Ciplar LA 20 mg"
+          },
+          {
+            "code": "0301",
+            "display": "Ciplar LA 40 mg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "propranol"
+              }
+            ]
+          },
+          {
+            "code": "0302",
+            "display": "Neurobion Forte",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "propranol"
+              }
+            ]
+          },
+          {
+            "code": "0307",
+            "display": "Kabvie 10 mg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "vonoprazan 10 mg"
+              }
+            ]
+          },
+          {
+            "code": "0309",
+            "display": "Alcomax",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "thiamine nitrate, pyridoxine, folic, minarals"
+              }
+            ]
+          },
+          {
+            "code": "0311",
+            "display": "Kreawin 1000 mg"
+          },
+          {
+            "code": "0312",
+            "display": "Rifalooz 550",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "rifaximin"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

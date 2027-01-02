@@ -1,0 +1,51 @@
+{
+  "resourceType": "SpecimenDefinition",
+  "identifier": {
+    "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+    "value": "spec-blood-culture"
+  },
+  "typeCollected": {
+    "text": "Blood for culture"
+  },
+  "collection": [
+    {
+      "text": "Venipuncture after cleaning the skin with an antiseptic, blood straight into the culture bottles (aerobic and anaerobic)."
+    }
+  ],
+  "typeTested": [
+    {
+      "isDerived": false,
+      "type": {
+        "text": "Blood for culture"
+      },
+      "preference": "preferred",
+      "container": {
+        "type": {
+          "text": "Blood culture bottles"
+        },
+        "minimumVolumeQuantity": {
+          "value": 8,
+          "unit": "mL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL"
+        }
+      },
+      "rejectionCriterion": [
+        {
+          "text": "Contaminated bottle"
+        },
+        {
+          "text": "Wrong bottle volume"
+        }
+      ],
+      "handling": [
+        {
+          "temperatureQualifier": {
+            "text": "As written"
+          },
+          "instruction": "Room temperature. Do not refrigerate. Send at once."
+        }
+      ]
+    }
+  ]
+}

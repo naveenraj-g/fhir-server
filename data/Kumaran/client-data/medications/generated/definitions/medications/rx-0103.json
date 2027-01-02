@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0103"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0103",
+        "display": "NS.500 ml"
+      }
+    ],
+    "text": "NS.500 ml"
+  },
+  "status": "active",
+  "form": {
+    "text": "infusion"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0311"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0311",
+        "display": "Kreawin 1000 mg"
+      }
+    ],
+    "text": "Kreawin 1000 mg"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

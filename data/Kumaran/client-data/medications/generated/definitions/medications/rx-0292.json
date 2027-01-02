@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0292"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0292",
+        "display": "Febustat 40 mg"
+      }
+    ],
+    "text": "Febustat 40 mg"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

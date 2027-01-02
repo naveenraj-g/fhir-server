@@ -1,0 +1,45 @@
+{
+  "resourceType": "SpecimenDefinition",
+  "identifier": {
+    "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+    "value": "spec-semen"
+  },
+  "typeCollected": {
+    "text": "Semen"
+  },
+  "collection": [
+    {
+      "text": "After 2 to 7 days without ejaculation, collected by masturbation into the container, the whole sample."
+    }
+  ],
+  "typeTested": [
+    {
+      "isDerived": false,
+      "type": {
+        "text": "Semen"
+      },
+      "preference": "preferred",
+      "container": {
+        "type": {
+          "text": "Sterile wide-mouth container"
+        }
+      },
+      "rejectionCriterion": [
+        {
+          "text": "Incomplete sample"
+        },
+        {
+          "text": "Sample older than 1 hour"
+        }
+      ],
+      "handling": [
+        {
+          "temperatureQualifier": {
+            "text": "As written"
+          },
+          "instruction": "Keep at body temperature. Bring to the lab within 1 hour."
+        }
+      ]
+    }
+  ]
+}

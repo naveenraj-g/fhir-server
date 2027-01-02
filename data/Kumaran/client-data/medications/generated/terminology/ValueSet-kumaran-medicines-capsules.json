@@ -1,0 +1,114 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-medicines-capsules",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-medicines-capsules",
+  "version": "1.0.0",
+  "name": "KumaranMedicinesCapsules",
+  "title": "Kumaran medicines: Capsules",
+  "status": "active",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "The clinic's capsules (its product codes).",
+  "compose": {
+    "include": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "concept": [
+          {
+            "code": "0008",
+            "display": "Imbiota",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "pre&pro-biotic"
+              }
+            ]
+          },
+          {
+            "code": "0009",
+            "display": "Rabecim DSR",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "enteric coated rabeprazole"
+              }
+            ]
+          },
+          {
+            "code": "0016",
+            "display": "Metaliv - Forte",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "metadoxine, l-ornithine, l- aspartate silymarin, vit b6"
+              }
+            ]
+          },
+          {
+            "code": "0088",
+            "display": "Lintide 145 mcg",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "linaclotite 145"
+              }
+            ]
+          },
+          {
+            "code": "0109",
+            "display": "Rabilife-l",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "rabeprazole sodium"
+              }
+            ]
+          },
+          {
+            "code": "0199",
+            "display": "Overzyme 10000 mg"
+          },
+          {
+            "code": "0281",
+            "display": "D-rise 60 K",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "calcium d3"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

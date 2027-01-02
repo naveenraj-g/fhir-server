@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-urine-pregnancy-test",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-urine-pregnancy-test"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "2106-3"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "UrinePregnancyTestCharge",
+  "title": "Urine Pregnancy Test: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Urine Pregnancy Test, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "2106-3",
+        "display": "Choriogonadotropin [Presence] in Urine"
+      }
+    ],
+    "text": "Urine Pregnancy Test"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-urine-pregnancy-test",
+      "display": "Urine Pregnancy Test"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 200,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

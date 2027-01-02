@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-fsh-follicular-stimulating-hormone",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-fsh-follicular-stimulating-hormone"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "15067-2"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "FSHFollicularStimulatingHormoneCharge",
+  "title": "FSH (Follicular Stimulating Hormone): charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for FSH (Follicular Stimulating Hormone), from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "15067-2",
+        "display": "Follitropin [Units/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "FSH (Follicular Stimulating Hormone)"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-fsh-follicular-stimulating-hormone",
+      "display": "FSH (Follicular Stimulating Hormone)"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 500,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

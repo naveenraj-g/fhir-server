@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0042"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0042",
+        "display": "Aldactone 100"
+      }
+    ],
+    "text": "Aldactone 100"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

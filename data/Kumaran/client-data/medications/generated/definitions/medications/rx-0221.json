@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0221"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0221",
+        "display": "Orcipan 40MG"
+      }
+    ],
+    "text": "Orcipan 40MG"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0006"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0006",
+        "display": "Totalax-plus"
+      }
+    ],
+    "text": "Totalax-plus"
+  },
+  "status": "active",
+  "form": {
+    "text": "syrup or suspension"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0060"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0060",
+        "display": "Panwal 40 mg"
+      }
+    ],
+    "text": "Panwal 40 mg"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

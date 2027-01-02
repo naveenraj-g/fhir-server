@@ -1,0 +1,72 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-urine-epithelial-cells",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-urine-epithelial-cells"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "11277-1"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "UrineEpithelialCells",
+  "title": "Urine Epithelial Cells",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Urine Epithelial Cells (Urine Examination), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Urine Examination"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "11277-1",
+        "display": "Epithelial cells.squamous [#/area] in Urine sediment by Microscopy high power field"
+      }
+    ],
+    "text": "Urine Epithelial Cells"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-urine",
+      "display": "urine"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-urine-epithelial-cells",
+      "display": "Urine Epithelial Cells"
+    }
+  ]
+}

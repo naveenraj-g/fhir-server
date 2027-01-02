@@ -1,0 +1,72 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-hcv-rna-viral-load-quantitative-rt-pcr",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-hcv-rna-viral-load-quantitative-rt-pcr"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "11011-4"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "HCVRNAViralLoadQuantitativeRTPCR",
+  "title": "HCV RNA Viral Load - (Quantitative) RT-PCR",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "HCV RNA Viral Load - (Quantitative) RT-PCR (Biochemistry), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Biochemistry"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "11011-4",
+        "display": "Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection"
+      }
+    ],
+    "text": "HCV RNA Viral Load - (Quantitative) RT-PCR"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-serum",
+      "display": "serum"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-hcv-rna-viral-load-quantitative-rt-pcr",
+      "display": "HCV RNA Viral Load - (Quantitative) RT-PCR"
+    }
+  ]
+}

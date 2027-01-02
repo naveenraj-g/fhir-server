@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0053"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0053",
+        "display": "Tazowin"
+      }
+    ],
+    "text": "Tazowin"
+  },
+  "status": "active",
+  "form": {
+    "text": "injection"
+  }
+}

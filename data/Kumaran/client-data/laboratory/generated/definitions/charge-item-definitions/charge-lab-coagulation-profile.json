@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-coagulation-profile",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-coagulation-profile"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "34529-8"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "CoagulationProfileCharge",
+  "title": "Coagulation Profile: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Coagulation Profile, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "34529-8",
+        "display": "PT and aPTT panel - Platelet poor plasma by Coagulation assay"
+      }
+    ],
+    "text": "Coagulation Profile"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-coagulation-profile",
+      "display": "Coagulation Profile"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 650,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

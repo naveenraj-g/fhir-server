@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-urine-spot-protein",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-urine-spot-protein"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "2888-6"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "UrineSpotProteinCharge",
+  "title": "Urine Spot Protein: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Urine Spot Protein, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "2888-6",
+        "display": "Protein [Mass/volume] in Urine"
+      }
+    ],
+    "text": "Urine Spot Protein"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-urine-spot-protein",
+      "display": "Urine Spot Protein"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 400,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

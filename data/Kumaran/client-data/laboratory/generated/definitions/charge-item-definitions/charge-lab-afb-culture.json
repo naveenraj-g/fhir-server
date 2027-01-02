@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-afb-culture",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-afb-culture"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "539-7"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "AFBCultureCharge",
+  "title": "AFB Culture: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for AFB Culture, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "539-7",
+        "display": "Mycobacterium sp identified in Sputum by Organism specific culture"
+      }
+    ],
+    "text": "AFB Culture"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-afb-culture",
+      "display": "AFB Culture"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 1500,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

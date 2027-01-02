@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-fasting-urine-sugar",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-fasting-urine-sugar"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "16913-6"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "FastingUrineSugarCharge",
+  "title": "Fasting Urine Sugar: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Fasting Urine Sugar, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "16913-6",
+        "display": "Fasting glucose [Presence] in Urine"
+      }
+    ],
+    "text": "Fasting Urine Sugar"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-fasting-urine-sugar",
+      "display": "Fasting Urine Sugar"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 20,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

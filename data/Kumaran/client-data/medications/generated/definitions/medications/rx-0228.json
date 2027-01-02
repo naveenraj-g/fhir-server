@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0228"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0228",
+        "display": "Aldactone 25 mg"
+      }
+    ],
+    "text": "Aldactone 25 mg"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

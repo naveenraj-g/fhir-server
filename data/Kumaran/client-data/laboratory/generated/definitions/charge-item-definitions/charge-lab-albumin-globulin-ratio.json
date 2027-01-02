@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-albumin-globulin-ratio",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-albumin-globulin-ratio"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "1759-0"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "AlbuminGlobulinRatioCharge",
+  "title": "Albumin/Globulin Ratio: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Albumin/Globulin Ratio, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "1759-0",
+        "display": "Albumin/Globulin [Mass Ratio] in Serum or Plasma"
+      }
+    ],
+    "text": "Albumin/Globulin Ratio"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-albumin-globulin-ratio",
+      "display": "Albumin/Globulin Ratio"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 200,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -42,7 +42,8 @@ COPY --chown=appuser:appgroup migrations ./migrations
 COPY --chown=appuser:appgroup entrypoint.sh ./
 COPY --chown=appuser:appgroup seed-all.sh ./
 COPY --chown=appuser:appgroup seed-kumaran.sh ./
-RUN chmod +x ./entrypoint.sh ./seed-all.sh ./seed-kumaran.sh
+COPY --chown=appuser:appgroup seed-kumaran-client-data.sh ./
+RUN chmod +x ./entrypoint.sh ./seed-all.sh ./seed-kumaran.sh ./seed-kumaran-client-data.sh
 
 # The Kumaran clinic's data and its seed (value sets, lab definitions, medicines, prices of tests and medicines). Small
 # (under 1 MB). Nothing here runs at start-up: `seed-kumaran.sh` is started by hand

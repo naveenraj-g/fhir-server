@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-rx-0290",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-rx-0290"
+    },
+    {
+      "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+      "value": "0290"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ChargeRx0290Medicine",
+  "title": "Pilorute-nt Crem 30GM: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-28",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for one tube of Pilorute-nt Crem 30GM: the selling price (MRP) in its stock list, in Indian rupees.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0290",
+        "display": "Pilorute-nt Crem 30GM"
+      }
+    ],
+    "text": "Pilorute-nt Crem 30GM"
+  },
+  "instance": [
+    {
+      "reference": "Medication/rx-0290",
+      "display": "Pilorute-nt Crem 30GM"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-28"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Price per tube"
+          },
+          "amount": {
+            "value": 199,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

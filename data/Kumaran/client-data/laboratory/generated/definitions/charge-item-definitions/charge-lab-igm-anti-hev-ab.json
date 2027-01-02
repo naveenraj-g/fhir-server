@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-igm-anti-hev-ab",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-igm-anti-hev-ab"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "14212-5"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "IgMAntiHEVAbCharge",
+  "title": "IgM Anti HEV Ab: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for IgM Anti HEV Ab, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "14212-5",
+        "display": "Hepatitis E virus IgM Ab [Presence] in Serum"
+      }
+    ],
+    "text": "IgM Anti HEV Ab"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-igm-anti-hev-ab",
+      "display": "IgM Anti HEV Ab"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 1000,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

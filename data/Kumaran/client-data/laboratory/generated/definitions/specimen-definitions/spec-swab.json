@@ -1,0 +1,45 @@
+{
+  "resourceType": "SpecimenDefinition",
+  "identifier": {
+    "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+    "value": "spec-swab"
+  },
+  "typeCollected": {
+    "text": "Swab (nose, throat or other)"
+  },
+  "collection": [
+    {
+      "text": "Swab taken by trained staff from the site named on the request."
+    }
+  ],
+  "typeTested": [
+    {
+      "isDerived": false,
+      "type": {
+        "text": "Swab (nose, throat or other)"
+      },
+      "preference": "preferred",
+      "container": {
+        "type": {
+          "text": "Sterile swab in transport medium"
+        }
+      },
+      "rejectionCriterion": [
+        {
+          "text": "Dry swab with no medium"
+        },
+        {
+          "text": "Not labelled with the site"
+        }
+      ],
+      "handling": [
+        {
+          "temperatureQualifier": {
+            "text": "As written"
+          },
+          "instruction": "Keep cool (2 to 8 degrees C). Send within 24 hours."
+        }
+      ]
+    }
+  ]
+}

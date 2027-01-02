@@ -1,0 +1,72 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-vitamin-d3-25-oh",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-vitamin-d3-25-oh"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "1989-3"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "VitaminD325OH",
+  "title": "Vitamin D3 (25-OH)",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Vitamin D3 (25-OH) (Endocrinology), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Endocrinology"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "1989-3",
+        "display": "25-hydroxyvitamin D3 [Mass/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "Vitamin D3 (25-OH)"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-serum",
+      "display": "serum"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-vitamin-d3-25-oh",
+      "display": "Vitamin D3 (25-OH)"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-esr-1-2hr-1-hr",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-esr-1-2hr-1-hr"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "4537-7"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ESR12hr1HrCharge",
+  "title": "ESR - 1/2hr , 1 hr: charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for ESR - 1/2hr , 1 hr, from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "4537-7",
+        "display": "Erythrocyte [Sedimentation Rate] in Blood by Westergren method"
+      }
+    ],
+    "text": "ESR - 1/2hr , 1 hr"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-esr-1-2hr-1-hr",
+      "display": "ESR - 1/2hr , 1 hr"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 100,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0018"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0018",
+        "display": "Ultracet Semi"
+      }
+    ],
+    "text": "Ultracet Semi"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

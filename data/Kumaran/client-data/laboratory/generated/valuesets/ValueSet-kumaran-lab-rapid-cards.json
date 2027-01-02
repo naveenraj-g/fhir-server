@@ -1,0 +1,80 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-lab-rapid-cards",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-lab-rapid-cards",
+  "version": "1.0.0",
+  "name": "KumaranLabRapidCards",
+  "title": "Kumaran laboratory: Rapid Cards",
+  "status": "active",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "The clinic's Rapid Cards tests (LOINC codes).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "2106-3",
+            "display": "Choriogonadotropin [Presence] in Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Pregnancy Test"
+              }
+            ]
+          },
+          {
+            "code": "100964-6",
+            "display": "Dengue virus IgG Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Dengue"
+              }
+            ]
+          },
+          {
+            "code": "46094-9",
+            "display": "Plasmodium sp Ag [Presence] in Blood by Immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Malaria"
+              }
+            ]
+          },
+          {
+            "code": "106734-7",
+            "display": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Troponin T (Card)"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

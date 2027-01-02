@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0194"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0194",
+        "display": "Nexpro IT"
+      }
+    ],
+    "text": "Nexpro IT"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

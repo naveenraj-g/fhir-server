@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0224"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0224",
+        "display": "Panlipase 10000"
+      }
+    ],
+    "text": "Panlipase 10000"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

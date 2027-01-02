@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-covid-19-antibody-igg-igm",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-covid-19-antibody-igg-igm"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "94547-7"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "COVID19AntibodyIgGIgMCharge",
+  "title": "COVID-19 Antibody (IgG IgM): charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for COVID-19 Antibody (IgG IgM), from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "94547-7",
+        "display": "SARS-CoV-2 (COVID-19) IgG+IgM Ab [Presence] in Serum or Plasma by Immunoassay"
+      }
+    ],
+    "text": "COVID-19 Antibody (IgG IgM)"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-covid-19-antibody-igg-igm",
+      "display": "COVID-19 Antibody (IgG IgM)"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 1200,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

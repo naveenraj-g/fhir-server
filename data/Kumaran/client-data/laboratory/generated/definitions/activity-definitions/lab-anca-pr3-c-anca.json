@@ -1,0 +1,72 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-anca-pr3-c-anca",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-anca-pr3-c-anca"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "6968-2"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ANCAPR3CANCA",
+  "title": "ANCA-PR3 (C-ANCA)",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "ANCA-PR3 (C-ANCA) (Biochemistry), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Biochemistry"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "6968-2",
+        "display": "Proteinase 3 Ab [Units/volume] in Serum"
+      }
+    ],
+    "text": "ANCA-PR3 (C-ANCA)"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-serum",
+      "display": "serum"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-anca-pr3-c-anca",
+      "display": "ANCA-PR3 (C-ANCA)"
+    }
+  ]
+}

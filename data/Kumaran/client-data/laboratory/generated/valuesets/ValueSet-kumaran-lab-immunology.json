@@ -1,0 +1,80 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-lab-immunology",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-lab-immunology",
+  "version": "1.0.0",
+  "name": "KumaranLabImmunology",
+  "title": "Kumaran laboratory: Immunology",
+  "status": "active",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "The clinic's Immunology tests (LOINC codes).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "8061-4",
+            "display": "Nuclear Ab [Presence] in Serum",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ANA (Anti Nuclear Antibody-IFA)"
+              }
+            ]
+          },
+          {
+            "code": "94558-4",
+            "display": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Rapid COVID-19 Antigen Test"
+              }
+            ]
+          },
+          {
+            "code": "10334-1",
+            "display": "Cancer Ag 125 [Units/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "CA-125"
+              }
+            ]
+          },
+          {
+            "code": "2462-0",
+            "display": "IgE [Mass/volume] in Serum",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Total IgE"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,316 @@
+﻿code,name,type,kind,form,unit,group,composition,price_inr
+0001,Pro- Hepatic,POWDER,medicine,powder,pack,others,multivitamins,590
+0002,Udigoat 300,TAB,medicine,tablet,tablet,tablets,ursodeoxychlic acid,33
+0003,Scope-d,TAB,medicine,tablet,tablet,tablets,pan dsr,12.5
+0004,Rifasmart 550,TAB,medicine,tablet,tablet,tablets,rifaximin 550,44.5
+0005,Nexpro L,TAB,medicine,tablet,tablet,tablets,esomeprazole & levosulpride,32.47
+0006,Totalax-plus,SYP,medicine,syrup or suspension,bottle,liquids,"liquid paraffin, milk of magnesia &sodium picosulfate suspension",175.3
+0007,Mebiz SR,TAB,medicine,tablet,tablet,tablets,mebeverine hydrochloride,26.6
+0008,Imbiota,CAP,medicine,capsule,capsule,capsules,pre&pro-biotic,13.5
+0009,Rabecim DSR,CAP,medicine,capsule,capsule,capsules,enteric coated rabeprazole,11.1
+0010,Fexuclue,TAB,medicine,tablet,tablet,tablets,fexuprazan hydrochloride,26.25
+0011,Veloz 20,TAB,medicine,tablet,tablet,tablets,,
+0012,Bixify 5MG,TAB,medicine,tablet,tablet,tablets,elobixibat 5 mg,22
+0013,Rebagen,TAB,medicine,tablet,tablet,tablets,rebamipide,13.75
+0014,Gastrazole,TAB,medicine,tablet,tablet,tablets,rabeprazole |& levosulpiride,24.5
+0015,Providac,CAP,medicine,capsule,capsule,capsules,,
+0016,Metaliv - Forte,CAP,medicine,capsule,capsule,capsules,"metadoxine, l-ornithine, l- aspartate silymarin, vit b6",49.5
+0017,Mesarem 1200,TAB,medicine,tablet,tablet,tablets,mesalamine 1200 mg,29.81
+0018,Ultracet Semi,TAB,medicine,tablet,tablet,tablets,tramadol & acetaminophen,13.29
+0019,Emeset,TAB,medicine,tablet,tablet,tablets,ondansetron 4 mg,5.52
+0020,Ultracet,TAB,medicine,tablet,tablet,tablets,tramadol & paracetamol,21.67
+0021,Esoblok -HP,TAB,medicine,tablet,tablet,tablets,"clarithromycin, esomeprazole, amoxicillin",35.78
+0022,Esogoat 40,TAB,medicine,tablet,tablet,tablets,esomeprazole,8.91
+0023,Oflomac OZ,TAB,medicine,tablet,tablet,tablets,ofloxacin &ornidazole,17.93
+0024,PRUWEL-2,TAB,medicine,tablet,tablet,tablets,,
+0025,Pruwel - 1MG,TAB,medicine,tablet,tablet,tablets,prucalopride 1 mg,25.5
+0026,Rifagut 400,TAB,medicine,tablet,tablet,tablets,rifaximin 400,45
+0027,Udivol 300,TAB,medicine,tablet,tablet,tablets,ursodeoxycholic acid,43
+0028,Trimeg,SACHET,medicine,sachet,sachet,others,,
+0029,Solpreg NT,TAB,medicine,tablet,tablet,tablets,"pregabalin, methylcobalamin, nortriptyline",24.5
+0030,Secrofate,SYP,medicine,syrup or suspension,bottle,liquids,sucralfate &oxetacaine,230
+0031,Lactic Fiber,GRANULES,medicine,granules,pack,others,,
+0032,Sucramor -O,SYP,medicine,syrup or suspension,bottle,liquids,,
+0033,Algiduo,SYP,medicine,syrup or suspension,bottle,liquids,,
+0034,Thianeu 300,TAB,medicine,tablet,tablet,tablets,,
+0035,IB SET,TAB,medicine,tablet,tablet,tablets,ramosetron,51.56
+0036,Mebiz CX,TAB,medicine,tablet,tablet,tablets,mebeverine hcl & chlodiaepoxide,20.5
+0037,Metrogyl 2%,GEL,supply,,,,,
+0038,Xidorin 2.5,TAB,medicine,tablet,tablet,tablets,midodrine hcl,56.2
+0039,Xidorin 5 mg,TAB,medicine,tablet,tablet,tablets,midodrine hcl,89.53
+0040,Dytor Plus 5 mg,TAB,medicine,tablet,tablet,tablets,,7.01
+0041,Livogen,TAB,medicine,tablet,tablet,tablets,,
+0042,Aldactone 100,TAB,medicine,tablet,tablet,tablets,spironolactone 100 mg,18.72
+0043,Aldactone 50,TAB,medicine,tablet,tablet,tablets,,
+0044,Montek LC,TAB,medicine,tablet,tablet,tablets,,
+0045,Dytor Plus 10,TAB,medicine,tablet,tablet,tablets,,7.2
+0046,Dytor 5 mg,TAB,medicine,tablet,tablet,tablets,,5.26
+0047,Dytor 10,TAB,medicine,tablet,tablet,tablets,,6.23
+0048,Carvil 3.125 mg,TAB,medicine,tablet,tablet,tablets,carvedolil 3.125,7.15
+0049,Buscogost,INJ,medicine,injection,injection,injections,,
+0050,Vomikind,INJ,medicine,injection,injection,injections,ondonsetron,13.35
+0051,Trimidol,INJ,medicine,injection,injection,injections,,
+0052,Perinorm,INJ,medicine,injection,injection,injections,,
+0053,Tazowin,INJ,medicine,injection,injection,injections,pentazocine,53.14
+0054,Phenergan,INJ,medicine,injection,injection,injections,promethozine hcl,16.72
+0055,DOLO650,TAB,medicine,tablet,tablet,tablets,paracetamol 650,2.28
+0056,Folvite,TAB,medicine,tablet,tablet,tablets,folic acid 5 mg,1.62
+0057,vorxar,TAB,medicine,tablet,tablet,tablets,,
+0058,Bilypsa,TAB,medicine,tablet,tablet,tablets,,
+0059,Bacwell 10 mg,TAB,medicine,tablet,tablet,tablets,baclofen,10.45
+0060,Panwal 40 mg,TAB,medicine,tablet,tablet,tablets,pantoprazole 40,7.35
+0061,Vocab 10 mg,TAB,medicine,tablet,tablet,tablets,,
+0062,Rabewide 20 mg,TAB,medicine,tablet,tablet,tablets,rabeprazole sodium 20,7.25
+0063,Sensiclav 625,TAB,medicine,tablet,tablet,tablets,amoxycillin and potassium,18.91
+0064,Forcan 150 mg,TAB,medicine,tablet,tablet,tablets,amoxycillin and potassium,12.88
+0065,Entriase,TAB,medicine,tablet,tablet,tablets,pancreatin&oxbile,39.8
+0066,Dis.apron,SUS,supply,,,,,
+0067,DIS Gloves,SUS,supply,,,,,15.5
+0068,Mouth Gurde,SUS,supply,,,,,30
+0069,DIS Apron,SUS,supply,,,,,105
+0070,Gauze Pack,SUS,supply,,,,,55
+0071,Rixy 200 mg,TAB,medicine,tablet,tablet,tablets,,
+0072,Entrise,TAB,medicine,tablet,tablet,tablets,,
+0073,Nacfil 600 mg,TAB,medicine,tablet,tablet,tablets,,
+0074,Cefolac 200 mg,TAB,medicine,tablet,tablet,tablets,cefixime 200 mg,10.51
+0075,Venflon 20,IVF,supply,,,,,353
+0076,Venflon 18 G,IVF,supply,,,,,321
+0077,IV SET,IVF,supply,,,,,265
+0078,Venflon 22G,IVF,supply,,,,,321.09
+0079,Glove 7.5,SUS,supply,,,,,100
+0080,Colokit,LIQUID,supply,,,,,
+0081,Easy Underped,SUS,supply,,,,bowel preparation,151.9
+0082,Livcramp,SACHET,medicine,sachet,sachet,others,taurine with l-carnitine,57
+0083,Easy FIX,IVF,supply,,,,,48
+0084,SV SET,IVF,supply,,,,,51
+0085,Paracitamol 100 ml,IVF,medicine,infusion,bottle,iv-fluids,,595.61
+0086,LINVAS.4 mg,TAB,medicine,tablet,tablet,tablets,,486
+0087,Taxim 1G,INJ,medicine,injection,injection,injections,,
+0088,Lintide 145 mcg,CAP,medicine,capsule,capsule,capsules,linaclotite 145,526.03
+0089,Immuace Forte,TAB,medicine,tablet,tablet,tablets,"l-carnitime, selenium and micronutrients",110
+0090,Syring 2.5,IVF,supply,,,,,9.45
+0091,Syring 5 ml,IVF,supply,,,,,11.25
+0092,Syring 10 ml,IVF,supply,,,,,14.63
+0093,Razo 20 mg,INJ,medicine,injection,injection,injections,,124.77
+0094,Linvas 4 mg,TAB,medicine,tablet,tablet,tablets,saroglitazar 4 mg,50.11
+0095,Nexpro RD 40 mg,TAB,medicine,tablet,tablet,tablets,esomeprazole magnesium 40,19.2
+0096,Urubag,SUS,supply,,,,,361
+0097,Dis.sheet,SUS,supply,,,,,
+0098,Panmate 10000 mg,CAP,medicine,capsule,capsule,capsules,,
+0099,Xylocaine,OINT,medicine,ointment,tube,others,,
+0100,Xylocaine Jelly,OINT,medicine,ointment,tube,others,lignocaine hydrochloride,34.58
+0101,Tafnat 25 mg,TAB,medicine,tablet,tablet,tablets,tenofovir,1371.56
+0102,Velpanat,TAB,medicine,tablet,tablet,tablets,,
+0103,NS.500 ml,IVF,medicine,infusion,bottle,iv-fluids,ns,40
+0104,NS.100 ml,IVF,medicine,infusion,bottle,iv-fluids,ns,30
+0105,RL,IVF,supply,,,,,
+0106,DNS,IVF,supply,,,,,
+0107,DNS 500 ml,IVF,medicine,infusion,bottle,iv-fluids,,
+0108,Neuroplus.lc,TAB,medicine,tablet,tablet,tablets,"l-carnitinel-tartrate, methycobalamin with folic acid",14.03
+0109,Rabilife-l,CAP,medicine,capsule,capsule,capsules,rabeprazole sodium,13.03
+0110,HIV KIT,KIT,supply,,,,,200
+0111,HCV KIT,KIT,supply,,,,,200
+0112,Hbsag KIT,KIT,supply,,,,,200
+0113,Electral,POWDER,medicine,powder,pack,others,,
+0114,Aroraft,SUP,medicine,suppository,suppository,others,,247.5
+0115,Pilorute-ep Forte,TAB,medicine,tablet,tablet,tablets,euphorbia prostrata&calcium,70.81
+0116,Albumin,INJ,medicine,injection,injection,injections,,
+0117,TAPALER-50 mg,TAB,medicine,tablet,tablet,tablets,tapentadol extended 50 mg,18.93
+0118,Entehep 0.5 mg,TAB,medicine,tablet,tablet,tablets,,
+0119,Speedband Superview Super 7,SUS,supply,,,,,7766
+0120,Colozo 720MG,CAP,medicine,capsule,capsule,capsules,,
+0121,Veloz 20MG,TAB,medicine,tablet,tablet,tablets,rabeprazole sodium 20,13.94
+0122,Elexi Stent 10F 5CM D/P,SUS,supply,,,,,1400
+0123,Elexi Stent 10 FR5CM,SUS,supply,,,,,
+0124,Elexi Stent -7FR-5CM Double Pigtai,SUS,supply,,,,,
+0125,Elexi Stent -7FR-7CM Double Pigtai,SUS,supply,,,,,2166
+0126,Elexi Stent 5FR7CM D/P,SUS,supply,,,,,1400
+0127,Elexi Stent 5FR-5CM-SP,SUS,supply,,,,,1400
+0128,Elexi Stent 5FR*15CM SP,SUS,supply,,,,,1400
+0129,LM2-NEODISHER,SUS,supply,,,,,3500
+0130,Disposable Biopsy Valve MB-358,SUS,supply,,,,,16500
+0131,Ivoral Forte,TAB,medicine,tablet,tablet,tablets,albendazole&ivermectin,9.51
+0132,Scope Mouth Gurd,SUS,supply,,,,,60
+0133,Nexpro 20 mg,TAB,medicine,tablet,tablet,tablets,,
+0134,Nexpro RD 20 mg,TAB,medicine,tablet,tablet,tablets,esomeprazole&domperridone,13.97
+0135,Omni View Ligator Band,SUS,supply,,,,,2250
+0136,Omni View Multyband Ligator SET,SUS,supply,,,,,
+0137,Terumo Hydro Guide Wire STO.035*260CM,SUS,supply,,,,,4555
+0138,Omniview Single Baerrel Cartridge,SUS,supply,,,,,2250
+0139,Aroraft 200 ml,SYP,medicine,syrup or suspension,bottle,liquids,,
+0140,Hemostasis Clip 16 MM 230 CM,SUS,supply,,,,,7500
+0141,Hemoclip 15MM Klosure Biorad 230C,SUS,supply,,,,,7200
+0142,Vedagang Biopsy Valve,SUS,supply,,,,,4200
+0143,V-gripp Paediatric Band Ligator,SUS,supply,,,,,2625
+0144,Biliary Stent DP 10FR*7CM,SUS,supply,,,,,
+0145,Trazograf 76% 20ML,INJ,medicine,injection,injection,injections,,321.06
+0146,Endocryl 1 ml,INJ,medicine,injection,injection,injections,,
+0147,Endocryl 0.5 ml,INJ,medicine,injection,injection,injections,,879.13
+0148,Steris Carr Locke Injection 25G,SUS,supply,,,,,8500
+0149,Scleero Therapy Needle 21 G,SUS,supply,,,,,
+0150,X-tract Stone Extraction Balloon,SUS,supply,,,,,
+0151,EEB-0123200 Stone Extraction Balloon Triple Lumen,SUS,supply,,,,,12031
+0152,Rifguard 550 mg,TAB,medicine,tablet,tablet,tablets,rifaxmine 550 mg,58.1
+0153,Lacum 200 ml,SYP,medicine,syrup or suspension,bottle,liquids,,253
+0154,Orcirab 20MG,TAB,medicine,tablet,tablet,tablets,rabeprazole sodium 20 mg,6.18
+0155,Looz Enema 275 ml,LIQUID,medicine,liquid,bottle,liquids,enema,572
+0156,Velpanat 100 mg,TAB,medicine,tablet,tablet,tablets,sofosbuvir and velpatasvir,16406.2
+0157,Themiseal,LIQUID,supply,,,,feracryium,541.47
+0158,Olympus Single USE EZ Clips,SUS,supply,,,,,1000
+0159,Albumin 20% 100 ml,INJ,medicine,injection,injection,injections,,
+0160,Urobag,SUS,supply,,,,,397
+0161,Semabrex 2 mg,INJ,medicine,injection,injection,injections,,
+0162,Ursocol 300 mg,TAB,medicine,tablet,tablet,tablets,ursodeoxycholic acid 300 mg,50.67
+0163,Anobliss 30,OINT,medicine,ointment,tube,others,,
+0164,Buscogast,TAB,medicine,tablet,tablet,tablets,,4.58
+0165,Xylocaine 5 % gm,OINT,medicine,ointment,tube,others,,57.68
+0166,NACFIL.600 mg,TAB,medicine,tablet,tablet,tablets,,
+0167,Ursocol NF 500 mg,TAB,medicine,tablet,tablet,tablets,,
+0168,Elexi Stent 10F 7CM D/P,SUP,medicine,suppository,suppository,others,,
+0169,Pyrolate(glygo),INJ,medicine,injection,injection,injections,,15.6
+0170,Contenur,SUS,supply,,,,,20
+0171,Dis.water,SUS,supply,,,,,5
+0172,Gene VAC -B,INJ,medicine,injection,injection,injections,,
+0173,DDR 60,TAB,medicine,tablet,tablet,tablets,dexlansopazole mr 60 mg,18.3
+0174,Cintasol-r,TAB,medicine,tablet,tablet,tablets,rabeprazole,26.16
+0175,Sclerotherapy Needle Injector 21 G,SUS,supply,,,,,1800
+0176,Rabilife 20 mg,TAB,medicine,tablet,tablet,tablets,rabeprazole gastro-resistant,8.3
+0177,Instaraft,SYP,medicine,syrup or suspension,bottle,liquids,,
+0178,Mesacol CR 1 gm,SACHET,medicine,sachet,sachet,others,,47
+0179,Mesacol CR 2 gm,SACHET,medicine,sachet,sachet,others,,
+0180,Bi-folate,INJ,medicine,injection,injection,injections,,
+0181,Semabrex 4 M,INJ,medicine,injection,injection,injections,,
+0182,Rixy 200,TAB,medicine,tablet,tablet,tablets,,22
+0183,Tafnat,TAB,medicine,tablet,tablet,tablets,,
+0184,Biliary Stent 7FR-7CM D/P Biorad,SUS,supply,,,,,2310
+0185,Biliary Stent 7FR-5CM D/P Biorad,SUS,supply,,,,,2310
+0186,Kloser Hemoclip System 11 MM,SUS,supply,,,,,6094
+0187,Redodil,CAP,medicine,capsule,capsule,capsules,,
+0188,Raciraft 200 ml,SYP,medicine,syrup or suspension,bottle,liquids,,
+0189,VSL 3,TAB,medicine,tablet,tablet,tablets,,
+0190,Gudlax Plus 200ML,SYP,medicine,syrup or suspension,bottle,liquids,,192.83
+0191,Topraft 200 ml,SYP,medicine,syrup or suspension,bottle,liquids,,210
+0192,Feritero FCM 500 mg,INJ,medicine,injection,injection,injections,,
+0193,Dextomid 50MCG 0.5 ml,INJ,medicine,injection,injection,injections,,383.4
+0194,Nexpro IT,TAB,medicine,tablet,tablet,tablets,,20.36
+0195,Single USE Visiglide Guidewre 35 CM,SUS,supply,,,,,17000
+0196,Single USE 3- Lumen Sphincerotome V,SUS,supply,,,,,33000
+0197,Peglec-lx,SYP,medicine,syrup or suspension,bottle,liquids,,350
+0198,Coloprep KIT,LIQUID,medicine,liquid,bottle,liquids,solu,514
+0199,Overzyme 10000 mg,CAP,medicine,capsule,capsule,capsules,,25.26
+0200,Shingrix 0.5 ml,INJ,medicine,injection,injection,injections,,
+0201,Chase Hydrophilic Guidewire -0.032,SUS,supply,,,,,
+0202,TRI-20,SUS,supply,,,,,10028
+0203,Sarcoviva Plus,SACHET,medicine,sachet,sachet,others,,66
+0204,Terumo Hdrophyllic Guide Wire,SUS,supply,,,,,
+0205,Terumo Hdrophyllic Guide Wire 0.032*260,SUS,supply,,,,,4256
+0206,Terumo Hydro Guide Wire Angle 0.035*260,SUS,supply,,,,,4256
+0207,Fusion Titan Dilation Balloon,SUS,supply,,,,,
+0208,DNS 500ML,IVF,medicine,infusion,bottle,iv-fluids,,41.08
+0209,RL 500ML,IVF,medicine,infusion,bottle,iv-fluids,,60.73
+0210,Biliary Stent DP 7FR*5 CM,SUS,supply,,,,,2166
+0211,Biliary Stent Pusher 7FR 200 CM BI,SUS,supply,,,,,1250
+0212,Elexi Stent 5FR 7CM S/P,SUS,supply,,,,,
+0213,Elexi Stent 5FR 7CM S/P,SUS,supply,,,,,1400
+0214,Disposable Colonoscopic Pant,SUS,supply,,,,,150
+0215,Drianage Catheter 5FR X 7CM,SUS,supply,,,,,
+0216,DLB-35-1.5-S,SUS,supply,,,,,8930
+0217,Peglec -LX,LIQUID,medicine,liquid,bottle,liquids,,350
+0218,NS 500 ml,IVF,medicine,infusion,bottle,iv-fluids,,93.94
+0219,Looz 150 ml,SYP,medicine,syrup or suspension,bottle,liquids,,198.45
+0220,Looz 150ML,SYP,medicine,syrup or suspension,bottle,liquids,,198.45
+0221,Orcipan 40MG,TAB,medicine,tablet,tablet,tablets,,6.38
+0222,Rablet 20MG,TAB,medicine,tablet,tablet,tablets,,14.35
+0223,Udiliv 300MG,TAB,medicine,tablet,tablet,tablets,,67.76
+0224,Panlipase 10000,TAB,medicine,tablet,tablet,tablets,,29.67
+0225,Budez OD 9MG,TAB,medicine,tablet,tablet,tablets,,876
+0226,Ddraft 200ML,SYP,medicine,syrup or suspension,bottle,liquids,,
+0227,Imbiota 20,TAB,medicine,tablet,tablet,tablets,,
+0228,Aldactone 25 mg,TAB,medicine,tablet,tablet,tablets,spironolactone 25,2.34
+0229,Lornit 3.25GM.SACHET,SUS,supply,,,,,
+0230,NS100ML,IVF,medicine,infusion,bottle,iv-fluids,,21.16
+0231,Gutwash 4000 200ML,LIQUID,medicine,liquid,bottle,liquids,,360.66
+0232,Dexlog 100MCG/0.5ML,INJ,medicine,injection,injection,injections,,290.6
+0233,Sucramor 200ML,SYP,medicine,syrup or suspension,bottle,liquids,,
+0234,Evolvia Biliary Metal Stent UC 80,SUS,supply,,,,,
+0235,Evolvia Biliary Metal Stent UC 80.,SURGICAL,supply,,,,,
+0236,Solariz Nano 60K Solution,SYP,medicine,syrup or suspension,bottle,liquids,solu,115
+0237,Paintawin 1ML,INJ,medicine,injection,injection,injections,,79
+0238,Ondilon 2ML,INJ,medicine,injection,injection,injections,,12.81
+0239,Ondilon 2 ml,INJ,medicine,injection,injection,injections,,
+0240,Voracef -1.5,INJ,medicine,injection,injection,injections,,
+0241,Haemaccel 500ML,IVF,medicine,infusion,bottle,iv-fluids,,579.58
+0242,Rexite,TAB,medicine,tablet,tablet,tablets,,7.76
+0243,Mesacol 1GM Supposi,SUP,medicine,suppository,suppository,others,,66.86
+0244,Tab.cefolac 200 mg,TAB,medicine,tablet,tablet,tablets,,
+0245,Kabvie 20MG,TAB,medicine,tablet,tablet,tablets,,18.59
+0246,Vonalong- Hpkit,TAB,medicine,tablet,tablet,tablets,,124
+0247,Vocab 20MG,TAB,medicine,tablet,tablet,tablets,,15
+0248,Formaldehyde 450,SUS,supply,,,,solution,110
+0249,Surgical Spirit 400ML,SUS,supply,,,,,243
+0250,Cotton 400,SUS,supply,,,,,325.31
+0251,Cort-s,TAB,medicine,tablet,tablet,tablets,,
+0252,Tazora,INJ,medicine,injection,injection,injections,,
+0253,CORT-S100 mg INJ,INJ,medicine,injection,injection,injections,,
+0254,Biscor 10 mg,INJ,medicine,injection,injection,injections,,188.9
+0255,Metris 100ML,INJ,medicine,injection,injection,injections,,22.05
+0256,Fevanex 1G100ML,INJ,medicine,injection,injection,injections,,374
+0257,Livizones 1.5GM Vial,INJ,medicine,injection,injection,injections,,267
+0258,Tazmond 4.5GM Vial,INJ,medicine,injection,injection,injections,,429
+0259,VORACEF-1.5,INJ,medicine,injection,injection,injections,,
+0260,Orcinam 1G,INJ,medicine,injection,injection,injections,,
+0261,Trazograf 76% 200 ml,INJ,medicine,injection,injection,injections,,321.06
+0262,Sterilliun 500,LIQUID,supply,,,,,1053
+0263,GLOW6.5,SURGICAL,supply,,,,,91
+0264,Face Mask,SURGICAL,supply,,,,,5
+0265,Electrosurgical Knife- Itknife Nano,SURGICAL,supply,,,,,35000
+0266,Duelknife J,SURGICAL,supply,,,,,35000
+0267,Hemostatic Forceps- Coagrasper,SURGICAL,supply,,,,,15000
+0268,Fine Needile Biopsy,SURGICAL,supply,,,,,24000
+0269,Water Resistant CAP,SURGICAL,supply,,,,endo scopy instrument,15000
+0270,Visigide Guidewaire 25CM,SURGICAL,supply,,,,,17000
+0271,Barrel Cartidge,SURGICAL,supply,,,,endo scopy instrument,
+0272,Truetome 39 20MM,SURGICAL,supply,,,,,24281
+0273,Trapezoid RX Lithotripter Basket 3CM,SURGICAL,supply,,,,,41344
+0274,Tandem XL 3 Luman Ercp,SURGICAL,supply,,,,,11203
+0275,Hand Plast,SURGICAL,supply,,,,ss,467.5
+0276,Luxedra 100MG Tabs,TAB,medicine,tablet,tablet,tablets,,75
+0277,Emeset 2ML AMP,INJ,medicine,injection,injection,injections,ondansetron,12.8
+0278,Levazeo 2ML AMP,INJ,medicine,injection,injection,injections,,92.5
+0279,Levazeo SR 75 mg,TAB,medicine,tablet,tablet,tablets,levosulpiride,28.48
+0280,Shelcal-hd TAB,TAB,medicine,tablet,tablet,tablets,,11.39
+0281,D-rise 60 K,CAP,medicine,capsule,capsule,capsules,calcium d3,33.1
+0282,Shelcal 500 TAB,TAB,medicine,tablet,tablet,tablets,calcium d3,10.9
+0283,Livicef 1 gm Vial,INJ,medicine,injection,injection,injections,,66.56
+0284,Gigasept,LIQUID,supply,,,,,1322
+0285,"Accusure Simple Strip 25,S",INSULIN,medicine,injection,pen,injections,,27.9
+0286,Vitrinal 3% NS 100 ml,IVF,supply,,,,,
+0287,Vitrinal 3% NS 100ML,IVF,supply,,,,,
+0288,Trevup,INJ,medicine,injection,injection,injections,,
+0289,Trevup 100MG,INJ,medicine,injection,injection,injections,,
+0290,Pilorute-nt Crem 30GM,CREAM,medicine,cream,tube,others,nifedipine&lidocaine,199
+0291,Terlistat 1MG 10ML,INJ,medicine,injection,injection,injections,terlipressin,3016
+0292,Febustat 40 mg,TAB,medicine,tablet,tablet,tablets,,24.76
+0293,Micropore,OTHERS,supply,,,,,139
+0294,Neurobion Fort 2ML AMP,INJ,medicine,injection,injection,injections,,22.45
+0295,Augmentin DUO 625MG,TAB,medicine,tablet,tablet,tablets,amoxclillin,19.67
+0296,Scan GEL 5LIT,GEL,supply,,,,,800
+0297,Grandem MD,TAB,medicine,tablet,tablet,tablets,,12.8
+0298,Grandem 1ML,INJ,medicine,injection,injection,injections,,47
+0299,Jejunal Feeding Tube,OTHERS,supply,,,,,1242
+0300,Ciplar LA 20 mg,TAB,medicine,tablet,tablet,tablets,,4.29
+0301,Ciplar LA 40 mg,TAB,medicine,tablet,tablet,tablets,propranol,8.22
+0302,Neurobion Forte,TAB,medicine,tablet,tablet,tablets,propranol,1.58
+0303,Lactifiber 120 gm,GRANULES,medicine,granules,pack,others,lactitol,389
+0304,Pocket Otsc System 11/6T 100.10P,SUS,supply,,,,,32199
+0305,Pocket Otsc System,SUS,supply,,,,,
+0306,Driangae Catheter 5F 7 CM,OTHERS,supply,,,,,
+0307,Kabvie 10 mg,TAB,medicine,tablet,tablet,tablets,vonoprazan 10 mg,10.84
+0308,TRUETOME44 20MM,SUS,supply,,,,,25495
+0309,Alcomax,TAB,medicine,tablet,tablet,tablets,"thiamine nitrate, pyridoxine, folic, minarals",30.1
+0310,Alcomax I.V,INJ,medicine,injection,injection,injections,vitamin b&c,189.5
+0311,Kreawin 1000 mg,TAB,medicine,tablet,tablet,tablets,,25
+0312,Rifalooz 550,TAB,medicine,tablet,tablet,tablets,rifaximin,596
+0313,Abdomen PAD,OTHERS,supply,,,,,575
+0314,FS-BDB-10*4,OTHERS,supply,,,,,23835
+0315,Polypectomy Snare 230CM,SURGICAL,supply,,,,,3510

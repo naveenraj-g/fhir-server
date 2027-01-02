@@ -1,0 +1,3110 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-lab-tests",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-lab-tests",
+  "version": "1.0.0",
+  "name": "KumaranLabTests",
+  "title": "Kumaran laboratory: all tests",
+  "status": "active",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Every test of the clinic's laboratory price list (LOINC codes, the clinic's wording as a synonym). Bind ServiceRequest.code to this one.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "57021-8",
+            "display": "CBC W Auto Differential panel - Blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Complete Blood Count (CBC)"
+              }
+            ]
+          },
+          {
+            "code": "34529-8",
+            "display": "PT and aPTT panel - Platelet poor plasma by Coagulation assay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Coagulation Profile"
+              }
+            ]
+          },
+          {
+            "code": "24356-8",
+            "display": "Urinalysis complete panel - Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Complete"
+              }
+            ]
+          },
+          {
+            "code": "24326-1",
+            "display": "Electrolytes 1998 panel - Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Electrolytes"
+              }
+            ]
+          },
+          {
+            "code": "31204-1",
+            "display": "Hepatitis B virus core IgM Ab [Presence] in Serum",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "IgM HBcAb"
+              }
+            ]
+          },
+          {
+            "code": "24325-3",
+            "display": "Hepatic function 2000 panel - Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Liver Function Test (LFT)"
+              }
+            ]
+          },
+          {
+            "code": "24362-6",
+            "display": "Renal function 2000 panel - Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Renal Profile"
+              }
+            ]
+          },
+          {
+            "code": "100898-6",
+            "display": "Lipid panel - Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Lipid Profile"
+              }
+            ]
+          },
+          {
+            "code": "14956-7",
+            "display": "Microalbumin [Mass/time] in 24 hour Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "24 Hours Urine Microalbuminuria"
+              }
+            ]
+          },
+          {
+            "code": "539-7",
+            "display": "Mycobacterium sp identified in Sputum by Organism specific culture",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "AFB Culture"
+              }
+            ]
+          },
+          {
+            "code": "1839-0",
+            "display": "Ammonia [Moles/volume] in Blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ammonia"
+              }
+            ]
+          },
+          {
+            "code": "6968-2",
+            "display": "Proteinase 3 Ab [Units/volume] in Serum",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ANCA-PR3 (C-ANCA)"
+              }
+            ]
+          },
+          {
+            "code": "53027-9",
+            "display": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Anti CCP"
+              }
+            ]
+          },
+          {
+            "code": "32722-1",
+            "display": "Lipase [Enzymatic activity/volume] in Peritoneal fluid",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ascitic Fluid : Lipase"
+              }
+            ]
+          },
+          {
+            "code": "34567-8",
+            "display": "Cell count and Differential panel - Peritoneal fluid",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ascitic Fluid : TC/DC"
+              }
+            ]
+          },
+          {
+            "code": "1797-0",
+            "display": "Amylase [Enzymatic activity/volume] in Peritoneal fluid",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ascitic Fluid : Amylase"
+              }
+            ]
+          },
+          {
+            "code": "1963-8",
+            "display": "Bicarbonate [Moles/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Bicarbonate - HCO3"
+              }
+            ]
+          },
+          {
+            "code": "1986-9",
+            "display": "C peptide [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "C-Peptide"
+              }
+            ]
+          },
+          {
+            "code": "4485-9",
+            "display": "Complement C3 [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "C3 (Complement 3)"
+              }
+            ]
+          },
+          {
+            "code": "4498-2",
+            "display": "Complement C4 [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "C4 (Complement 4)"
+              }
+            ]
+          },
+          {
+            "code": "34544-7",
+            "display": "Complement C3 and C4 panel [Mass/volume] - Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "C3 , C4"
+              }
+            ]
+          },
+          {
+            "code": "14556-5",
+            "display": "Mycobacterium tuberculosis DNA [Presence] in Sputum by NAA with probe detection",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "CB NAAT"
+              }
+            ]
+          },
+          {
+            "code": "32673-6",
+            "display": "Creatine kinase.MB [Enzymatic activity/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "CK-MP (Creatine Kinase - Myoglobin)"
+              }
+            ]
+          },
+          {
+            "code": "94547-7",
+            "display": "SARS-CoV-2 (COVID-19) IgG+IgM Ab [Presence] in Serum or Plasma by Immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "COVID-19 Antibody (IgG IgM)"
+              }
+            ]
+          },
+          {
+            "code": "48065-7",
+            "display": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "D-Dimer"
+              }
+            ]
+          },
+          {
+            "code": "41878-0",
+            "display": "Dengue virus IgG and IgM panel - Serum by Immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Dengue Abs"
+              }
+            ]
+          },
+          {
+            "code": "25338-5",
+            "display": "Dengue virus IgM Ab [Presence] in Serum",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Dengue IgM"
+              }
+            ]
+          },
+          {
+            "code": "24336-0",
+            "display": "Gas panel - Arterial blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ABG (Arterial Blood Gas)"
+              }
+            ]
+          },
+          {
+            "code": "14979-9",
+            "display": "aPTT in Platelet poor plasma by Coagulation assay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Activated Partial Thromboplastin Time (APTT)"
+              }
+            ]
+          },
+          {
+            "code": "1834-1",
+            "display": "Alpha-1-Fetoprotein [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "AFP (Alpha Feto Protein)"
+              }
+            ]
+          },
+          {
+            "code": "1798-8",
+            "display": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Amylase"
+              }
+            ]
+          },
+          {
+            "code": "6969-0",
+            "display": "Myeloperoxidase Ab [Units/volume] in Serum",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ANCA-MPO (P-ANCA)"
+              }
+            ]
+          },
+          {
+            "code": "16128-1",
+            "display": "Hepatitis C virus Ab [Presence] in Serum",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Anti HCV"
+              }
+            ]
+          },
+          {
+            "code": "11067-6",
+            "display": "Bleeding time",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Bleeding Time (BT)"
+              }
+            ]
+          },
+          {
+            "code": "24108-3",
+            "display": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "CA 19.9"
+              }
+            ]
+          },
+          {
+            "code": "2039-6",
+            "display": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "CEA"
+              }
+            ]
+          },
+          {
+            "code": "2098-2",
+            "display": "Cholinesterase [Enzymatic activity/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Cholinesterase"
+              }
+            ]
+          },
+          {
+            "code": "3183-1",
+            "display": "Clotting time of Blood by Lee White method",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Clotting Time (CT)"
+              }
+            ]
+          },
+          {
+            "code": "2157-6",
+            "display": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "CPK"
+              }
+            ]
+          },
+          {
+            "code": "1007-4",
+            "display": "Direct antiglobulin test.polyspecific reagent [Presence] on Red Blood Cells",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Direct Coombs"
+              }
+            ]
+          },
+          {
+            "code": "2276-4",
+            "display": "Ferritin [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ferritin"
+              }
+            ]
+          },
+          {
+            "code": "2284-8",
+            "display": "Folate [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Folic Acid"
+              }
+            ]
+          },
+          {
+            "code": "69405-9",
+            "display": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Glomerular Filtration Rate (GFR)"
+              }
+            ]
+          },
+          {
+            "code": "31844-4",
+            "display": "Hepatitis B virus e Ag [Presence] in Serum",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "HBeAg"
+              }
+            ]
+          },
+          {
+            "code": "11011-4",
+            "display": "Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "HCV RNA Viral Load - (Quantitative) RT-PCR"
+              }
+            ]
+          },
+          {
+            "code": "72376-7",
+            "display": "Hepatitis C virus Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Hepatitis C (Card)"
+              }
+            ]
+          },
+          {
+            "code": "4821-5",
+            "display": "HLA-B27 [Presence]",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "HLA B27"
+              }
+            ]
+          },
+          {
+            "code": "30522-7",
+            "display": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "HS-CRP"
+              }
+            ]
+          },
+          {
+            "code": "50959-6",
+            "display": "Indirect antiglobulin test.unspecified reagent [Presence] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Indirect Coombs Test"
+              }
+            ]
+          },
+          {
+            "code": "1994-3",
+            "display": "Calcium.ionized [Moles/volume] in Blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Ionized Calcium"
+              }
+            ]
+          },
+          {
+            "code": "14804-9",
+            "display": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma by Lactate to pyruvate reaction",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "LDH"
+              }
+            ]
+          },
+          {
+            "code": "23202-5",
+            "display": "Leptospira sp IgM Ab [Presence] in Serum",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Leptospiral IgM"
+              }
+            ]
+          },
+          {
+            "code": "19123-9",
+            "display": "Magnesium [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Magnesium"
+              }
+            ]
+          },
+          {
+            "code": "2744-1",
+            "display": "pH of Arterial blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "pH"
+              }
+            ]
+          },
+          {
+            "code": "34528-0",
+            "display": "PT panel - Platelet poor plasma by Coagulation assay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Prothrombin Time (PT-INR)"
+              }
+            ]
+          },
+          {
+            "code": "71775-1",
+            "display": "Mycobacterium tuberculosis stimulated gamma interferon panel - Blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Quantiferon TB Gold Test"
+              }
+            ]
+          },
+          {
+            "code": "2143-6",
+            "display": "Cortisol [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Serum Cortisol"
+              }
+            ]
+          },
+          {
+            "code": "2064-4",
+            "display": "Ceruloplasmin [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Serum Ceruloplasmin"
+              }
+            ]
+          },
+          {
+            "code": "6460-0",
+            "display": "Bacteria identified in Sputum by Culture",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Sputum Culture & Sensitivity"
+              }
+            ]
+          },
+          {
+            "code": "38445-3",
+            "display": "Calprotectin [Mass/mass] in Stool",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool (OR) Calprotectin"
+              }
+            ]
+          },
+          {
+            "code": "2270-7",
+            "display": "Fat [Presence] in Stool",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool Fat Globules"
+              }
+            ]
+          },
+          {
+            "code": "11253-2",
+            "display": "Tacrolimus [Mass/volume] in Blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "TAC Tacrolimus Blood"
+              }
+            ]
+          },
+          {
+            "code": "10839-9",
+            "display": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Troponin - I"
+              }
+            ]
+          },
+          {
+            "code": "2324-2",
+            "display": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Gamma Glutamyl Tranferace (GGTP)"
+              }
+            ]
+          },
+          {
+            "code": "22314-9",
+            "display": "Hepatitis A virus IgM Ab [Presence] in Serum",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "HAV - IgM"
+              }
+            ]
+          },
+          {
+            "code": "11258-1",
+            "display": "Hepatitis B virus DNA [Units/volume] in Serum",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "HBV DNA Viral Quantity"
+              }
+            ]
+          },
+          {
+            "code": "13955-0",
+            "display": "Hepatitis C virus Ab [Presence] in Serum or Plasma by Immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "HCV ELISA"
+              }
+            ]
+          },
+          {
+            "code": "7918-6",
+            "display": "HIV 1+2 Ab [Presence] in Serum",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "HIV ELISA"
+              }
+            ]
+          },
+          {
+            "code": "13965-9",
+            "display": "Homocysteine [Moles/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Homocysteine"
+              }
+            ]
+          },
+          {
+            "code": "14212-5",
+            "display": "Hepatitis E virus IgM Ab [Presence] in Serum",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "IgM Anti HEV Ab"
+              }
+            ]
+          },
+          {
+            "code": "20448-7",
+            "display": "Insulin [Units/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Insulin (Fasting)"
+              }
+            ]
+          },
+          {
+            "code": "50190-8",
+            "display": "Iron and Iron binding capacity panel - Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Iron Profile"
+              }
+            ]
+          },
+          {
+            "code": "23200-9",
+            "display": "Leptospira sp IgG Ab [Presence] in Serum",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Leptospiral IgG"
+              }
+            ]
+          },
+          {
+            "code": "3040-3",
+            "display": "Lipase [Enzymatic activity/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Lipase"
+              }
+            ]
+          },
+          {
+            "code": "2019-8",
+            "display": "Carbon dioxide [Partial pressure] in Arterial blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "PCO2"
+              }
+            ]
+          },
+          {
+            "code": "2839-9",
+            "display": "Progesterone [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Progesterone (P2)"
+              }
+            ]
+          },
+          {
+            "code": "6462-6",
+            "display": "Bacteria identified in Wound by Culture",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Pus Culture"
+              }
+            ]
+          },
+          {
+            "code": "2524-7",
+            "display": "Lactate [Moles/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Serum Lactate"
+              }
+            ]
+          },
+          {
+            "code": "17780-8",
+            "display": "Helicobacter pylori Ag [Presence] in Stool by Immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool Antigen Test - H Pylori"
+              }
+            ]
+          },
+          {
+            "code": "2500-7",
+            "display": "Iron binding capacity [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "TIBC Test"
+              }
+            ]
+          },
+          {
+            "code": "14957-5",
+            "display": "Microalbumin [Mass/volume] in Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Microalbumin"
+              }
+            ]
+          },
+          {
+            "code": "2132-9",
+            "display": "Cobalamin (Vitamin B12) [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Vitamin B12"
+              }
+            ]
+          },
+          {
+            "code": "5763-8",
+            "display": "Zinc [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Zinc"
+              }
+            ]
+          },
+          {
+            "code": "1558-6",
+            "display": "Fasting glucose [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Fasting Blood Sugar (FBS)"
+              }
+            ]
+          },
+          {
+            "code": "2345-7",
+            "display": "Glucose [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Random Blood Sugar (RBS)"
+              }
+            ]
+          },
+          {
+            "code": "16915-1",
+            "display": "Glucose [Mass/volume] in Serum or Plasma --post meal",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Post Lunch Blood Sugar"
+              }
+            ]
+          },
+          {
+            "code": "32016-8",
+            "display": "Glucose [Mass/volume] in Capillary blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "GRBS"
+              }
+            ]
+          },
+          {
+            "code": "3094-0",
+            "display": "Urea nitrogen [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "BUN"
+              }
+            ]
+          },
+          {
+            "code": "1975-2",
+            "display": "Bilirubin.total [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Bilirubin - Total"
+              }
+            ]
+          },
+          {
+            "code": "1971-1",
+            "display": "Bilirubin.indirect [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Bilirubin - Indirect"
+              }
+            ]
+          },
+          {
+            "code": "1751-7",
+            "display": "Albumin [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Serum Albumin"
+              }
+            ]
+          },
+          {
+            "code": "1759-0",
+            "display": "Albumin/Globulin [Mass Ratio] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Albumin/Globulin Ratio"
+              }
+            ]
+          },
+          {
+            "code": "1920-8",
+            "display": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "SGOT"
+              }
+            ]
+          },
+          {
+            "code": "2093-3",
+            "display": "Cholesterol [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Serum Cholesterol"
+              }
+            ]
+          },
+          {
+            "code": "2085-9",
+            "display": "Cholesterol in HDL [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "HDL"
+              }
+            ]
+          },
+          {
+            "code": "13458-5",
+            "display": "Cholesterol in VLDL [Mass/volume] in Serum or Plasma by calculation",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "VLDL"
+              }
+            ]
+          },
+          {
+            "code": "3084-1",
+            "display": "Urate [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Uric Acid"
+              }
+            ]
+          },
+          {
+            "code": "2951-2",
+            "display": "Sodium [Moles/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Sodium (Na+)"
+              }
+            ]
+          },
+          {
+            "code": "2075-0",
+            "display": "Chloride [Moles/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Chloride (Cl-)"
+              }
+            ]
+          },
+          {
+            "code": "17861-6",
+            "display": "Calcium [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Calcium (Ca2+)"
+              }
+            ]
+          },
+          {
+            "code": "1521-4",
+            "display": "Glucose [Mass/volume] in Serum or Plasma --2 hours post meal",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "PP Blood Sugar (PPBS)"
+              }
+            ]
+          },
+          {
+            "code": "53049-3",
+            "display": "Glucose [Mass/volume] in Serum or Plasma --pre-meal",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Pre Lunch Blood Sugar"
+              }
+            ]
+          },
+          {
+            "code": "72171-2",
+            "display": "Glucose tolerance 2 hours panel - Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Glucose Tolerance Test (GTT)"
+              }
+            ]
+          },
+          {
+            "code": "4548-4",
+            "display": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Glycosylated Hb (HbA1c)"
+              }
+            ]
+          },
+          {
+            "code": "3091-6",
+            "display": "Urea [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urea"
+              }
+            ]
+          },
+          {
+            "code": "2160-0",
+            "display": "Creatinine [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Creatinine"
+              }
+            ]
+          },
+          {
+            "code": "1968-7",
+            "display": "Bilirubin.direct [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Bilirubin - Direct"
+              }
+            ]
+          },
+          {
+            "code": "2885-2",
+            "display": "Protein [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Total Protein"
+              }
+            ]
+          },
+          {
+            "code": "10834-0",
+            "display": "Globulin [Mass/volume] in Serum by calculation",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Serum Globulin"
+              }
+            ]
+          },
+          {
+            "code": "6768-6",
+            "display": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Alkaline Phosphatase (ALP)"
+              }
+            ]
+          },
+          {
+            "code": "1742-6",
+            "display": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "SGPT"
+              }
+            ]
+          },
+          {
+            "code": "2571-8",
+            "display": "Triglyceride [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Triglycerides (TGL)"
+              }
+            ]
+          },
+          {
+            "code": "13457-7",
+            "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by calculation",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "LDL"
+              }
+            ]
+          },
+          {
+            "code": "11039-5",
+            "display": "C reactive protein [Presence] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "CRP (Slide)"
+              }
+            ]
+          },
+          {
+            "code": "2823-3",
+            "display": "Potassium [Moles/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Potassium (K+)"
+              }
+            ]
+          },
+          {
+            "code": "2498-4",
+            "display": "Iron [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Iron"
+              }
+            ]
+          },
+          {
+            "code": "2161-8",
+            "display": "Creatinine [Mass/volume] in Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Spot Creatinine"
+              }
+            ]
+          },
+          {
+            "code": "2890-2",
+            "display": "Protein/Creatinine [Mass Ratio] in Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Spot Protein Creatinine Ratio"
+              }
+            ]
+          },
+          {
+            "code": "630-4",
+            "display": "Bacteria identified in Urine by Culture",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Culture"
+              }
+            ]
+          },
+          {
+            "code": "2888-6",
+            "display": "Protein [Mass/volume] in Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Spot Protein"
+              }
+            ]
+          },
+          {
+            "code": "3092-4",
+            "display": "Urea [Mass/volume] in Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Spot Urea"
+              }
+            ]
+          },
+          {
+            "code": "2141-0",
+            "display": "Corticotropin [Mass/volume] in Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ACTH (Adreno Corticotropic Hormone)"
+              }
+            ]
+          },
+          {
+            "code": "21198-7",
+            "display": "Choriogonadotropin.beta subunit [Units/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Beta HCG"
+              }
+            ]
+          },
+          {
+            "code": "2243-4",
+            "display": "Estradiol (E2) [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Estradiol (E2)"
+              }
+            ]
+          },
+          {
+            "code": "10501-5",
+            "display": "Lutropin [Units/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "LH (Luteinizing Hormone)"
+              }
+            ]
+          },
+          {
+            "code": "33959-8",
+            "display": "Procalcitonin [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Serum Procalcitonin"
+              }
+            ]
+          },
+          {
+            "code": "3026-2",
+            "display": "Thyroxine (T4) [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "T4"
+              }
+            ]
+          },
+          {
+            "code": "3051-0",
+            "display": "Triiodothyronine (T3) Free [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Free T3"
+              }
+            ]
+          },
+          {
+            "code": "38476-8",
+            "display": "Mullerian inhibiting substance [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Anti Mullerian Hormon"
+              }
+            ]
+          },
+          {
+            "code": "15067-2",
+            "display": "Follitropin [Units/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "FSH (Follicular Stimulating Hormone)"
+              }
+            ]
+          },
+          {
+            "code": "2842-3",
+            "display": "Prolactin [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Prolactin"
+              }
+            ]
+          },
+          {
+            "code": "2986-8",
+            "display": "Testosterone [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Testosterone"
+              }
+            ]
+          },
+          {
+            "code": "1989-3",
+            "display": "25-hydroxyvitamin D3 [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Vitamin D3 (25-OH)"
+              }
+            ]
+          },
+          {
+            "code": "3053-6",
+            "display": "Triiodothyronine (T3) [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "T3"
+              }
+            ]
+          },
+          {
+            "code": "3016-3",
+            "display": "Thyrotropin [Units/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "TSH"
+              }
+            ]
+          },
+          {
+            "code": "3024-7",
+            "display": "Thyroxine (T4) free [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Free T4"
+              }
+            ]
+          },
+          {
+            "code": "26449-9",
+            "display": "Eosinophils [#/volume] in Blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Absolute Eosinophil Count"
+              }
+            ]
+          },
+          {
+            "code": "718-7",
+            "display": "Hemoglobin [Mass/volume] in Blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Hemoglobin (Hb)"
+              }
+            ]
+          },
+          {
+            "code": "6690-2",
+            "display": "Leukocytes [#/volume] in Blood by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Total Leucocyte Count (WBC)"
+              }
+            ]
+          },
+          {
+            "code": "787-2",
+            "display": "MCV [Entitic mean volume] in Red Blood Cells by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "MCV"
+              }
+            ]
+          },
+          {
+            "code": "786-4",
+            "display": "MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "MCHC"
+              }
+            ]
+          },
+          {
+            "code": "21000-5",
+            "display": "Erythrocyte distribution width [Entitic volume] by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "RDW_SD"
+              }
+            ]
+          },
+          {
+            "code": "51637-7",
+            "display": "Plateletcrit [Volume Fraction] in Blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "PCT"
+              }
+            ]
+          },
+          {
+            "code": "17849-1",
+            "display": "Reticulocytes/Erythrocytes in Blood by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Reticulocytes"
+              }
+            ]
+          },
+          {
+            "code": "5909-7",
+            "display": "Blood smear finding [Identifier] in Blood by Light microscopy",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Peripheral Smear ( PSS )"
+              }
+            ]
+          },
+          {
+            "code": "883-9",
+            "display": "ABO group [Type] in Blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ABO Grouping with Saline Wash"
+              }
+            ]
+          },
+          {
+            "code": "34530-6",
+            "display": "ABO and Rh group panel - Blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ABO Blood Grouping & Rh Typing"
+              }
+            ]
+          },
+          {
+            "code": "4544-3",
+            "display": "Hematocrit [Volume Fraction] of Blood by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Packed Cell Volume (HCT)"
+              }
+            ]
+          },
+          {
+            "code": "789-8",
+            "display": "Erythrocytes [#/volume] in Blood by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Red Blood Cell Count (RBC Count)"
+              }
+            ]
+          },
+          {
+            "code": "785-6",
+            "display": "MCH [Entitic mass] by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "MCH"
+              }
+            ]
+          },
+          {
+            "code": "788-0",
+            "display": "Erythrocyte [DistWidth] in Blood by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "RDW"
+              }
+            ]
+          },
+          {
+            "code": "777-3",
+            "display": "Platelets [#/volume] in Blood by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Platelets"
+              }
+            ]
+          },
+          {
+            "code": "32207-3",
+            "display": "Platelet distribution width [Entitic volume] in Blood by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "PDW"
+              }
+            ]
+          },
+          {
+            "code": "4537-7",
+            "display": "Erythrocyte [Sedimentation Rate] in Blood by Westergren method",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ESR - 1/2hr , 1 hr"
+              }
+            ]
+          },
+          {
+            "code": "8061-4",
+            "display": "Nuclear Ab [Presence] in Serum",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ANA (Anti Nuclear Antibody-IFA)"
+              }
+            ]
+          },
+          {
+            "code": "94558-4",
+            "display": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Rapid COVID-19 Antigen Test"
+              }
+            ]
+          },
+          {
+            "code": "10334-1",
+            "display": "Cancer Ag 125 [Units/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "CA-125"
+              }
+            ]
+          },
+          {
+            "code": "2462-0",
+            "display": "IgE [Mass/volume] in Serum",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Total IgE"
+              }
+            ]
+          },
+          {
+            "code": "600-7",
+            "display": "Bacteria identified in Blood by Culture",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Blood Culture"
+              }
+            ]
+          },
+          {
+            "code": "91064-6",
+            "display": "Dengue virus NS1 Ag [Presence] in Serum or Plasma by Immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Dengue NS1"
+              }
+            ]
+          },
+          {
+            "code": "625-4",
+            "display": "Bacteria identified in Stool by Culture",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool Culture and Sensitivity"
+              }
+            ]
+          },
+          {
+            "code": "51587-4",
+            "display": "Plasmodium sp [Presence] in Blood by Light microscopy",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "MP"
+              }
+            ]
+          },
+          {
+            "code": "8041-6",
+            "display": "Treponema pallidum Ab [Presence] in Serum by Hemagglutination",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "T.P.H.A (Treponema Pallidum)"
+              }
+            ]
+          },
+          {
+            "code": "94500-6",
+            "display": "SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with probe detection",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "COVID19 (Swab Test)"
+              }
+            ]
+          },
+          {
+            "code": "11524-6",
+            "display": "EKG study",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ECG"
+              }
+            ]
+          },
+          {
+            "code": "5195-3",
+            "display": "Hepatitis B virus surface Ag [Presence] in Serum",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "HBsAg ELISA (Confirmation)"
+              }
+            ]
+          },
+          {
+            "code": "89359-4",
+            "display": "Hepatitis C virus IgG Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "HCV ( Hepatitis C ) Test"
+              }
+            ]
+          },
+          {
+            "code": "1988-5",
+            "display": "C reactive protein [Mass/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "CRP"
+              }
+            ]
+          },
+          {
+            "code": "11572-5",
+            "display": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "RA Factor"
+              }
+            ]
+          },
+          {
+            "code": "73905-2",
+            "display": "HIV 1+2 IgG Ab [Presence] in Serum or Plasma by Rapid immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "HIV Card Test"
+              }
+            ]
+          },
+          {
+            "code": "5292-8",
+            "display": "Reagin Ab [Presence] in Serum by VDRL",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "VDRL"
+              }
+            ]
+          },
+          {
+            "code": "5196-1",
+            "display": "Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "HBsAg ( Hepatitis B )"
+              }
+            ]
+          },
+          {
+            "code": "5370-2",
+            "display": "Streptolysin O Ab [Units/volume] in Serum or Plasma",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ASO Titre"
+              }
+            ]
+          },
+          {
+            "code": "2335-8",
+            "display": "Hemoglobin [Presence] in Stool from gastrointestinal",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool Occult Blood"
+              }
+            ]
+          },
+          {
+            "code": "17606-5",
+            "display": "Volume of Stool",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool Volume"
+              }
+            ]
+          },
+          {
+            "code": "11029-6",
+            "display": "Consistency of Stool",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool Consistency"
+              }
+            ]
+          },
+          {
+            "code": "33668-5",
+            "display": "Erythrocytes [Presence] in Stool",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool RBCs"
+              }
+            ]
+          },
+          {
+            "code": "42524-9",
+            "display": "Mucus [Presence] in Stool by Light microscopy",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool Mucus"
+              }
+            ]
+          },
+          {
+            "code": "10704-5",
+            "display": "Ova and parasites identified in Stool by Light microscopy",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool Ova"
+              }
+            ]
+          },
+          {
+            "code": "9397-1",
+            "display": "Color of Stool",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool Color"
+              }
+            ]
+          },
+          {
+            "code": "13655-6",
+            "display": "Leukocytes [Presence] in Stool by Light microscopy",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Stool Pus Cells"
+              }
+            ]
+          },
+          {
+            "code": "5811-5",
+            "display": "Specific gravity of Urine by Test strip",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Specific Gravity"
+              }
+            ]
+          },
+          {
+            "code": "5778-6",
+            "display": "Color of Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Colour"
+              }
+            ]
+          },
+          {
+            "code": "5804-0",
+            "display": "Protein [Mass/volume] in Urine by Test strip",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Protein"
+              }
+            ]
+          },
+          {
+            "code": "5797-6",
+            "display": "Ketones [Mass/volume] in Urine by Test strip",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Ketone"
+              }
+            ]
+          },
+          {
+            "code": "5818-0",
+            "display": "Urobilinogen [Presence] in Urine by Test strip",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urobilinogen"
+              }
+            ]
+          },
+          {
+            "code": "5821-4",
+            "display": "Leukocytes [#/area] in Urine sediment by Microscopy high power field",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Pus Cells"
+              }
+            ]
+          },
+          {
+            "code": "13945-1",
+            "display": "Erythrocytes [#/area] in Urine sediment by Microscopy high power field",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine RBC"
+              }
+            ]
+          },
+          {
+            "code": "87828-0",
+            "display": "Crystals [Presence] in Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Crystals"
+              }
+            ]
+          },
+          {
+            "code": "1754-1",
+            "display": "Albumin [Mass/volume] in Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Spot Albumin"
+              }
+            ]
+          },
+          {
+            "code": "16913-6",
+            "display": "Fasting glucose [Presence] in Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Fasting Urine Sugar"
+              }
+            ]
+          },
+          {
+            "code": "5803-2",
+            "display": "pH of Urine by Test strip",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine pH"
+              }
+            ]
+          },
+          {
+            "code": "5767-9",
+            "display": "Appearance of Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Appearance"
+              }
+            ]
+          },
+          {
+            "code": "5792-7",
+            "display": "Glucose [Mass/volume] in Urine by Test strip",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Sugar"
+              }
+            ]
+          },
+          {
+            "code": "50949-7",
+            "display": "Albumin [Presence] in Urine by Test strip",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Albumin"
+              }
+            ]
+          },
+          {
+            "code": "5770-3",
+            "display": "Bilirubin.total [Presence] in Urine by Test strip",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Bilirubin"
+              }
+            ]
+          },
+          {
+            "code": "11277-1",
+            "display": "Epithelial cells.squamous [#/area] in Urine sediment by Microscopy high power field",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Epithelial Cells"
+              }
+            ]
+          },
+          {
+            "code": "87827-2",
+            "display": "Casts [Presence] in Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Cast"
+              }
+            ]
+          },
+          {
+            "code": "5802-4",
+            "display": "Nitrite [Presence] in Urine by Test strip",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Nitrate"
+              }
+            ]
+          },
+          {
+            "code": "105052-5",
+            "display": "Bacteria [Presence] in Urine sediment by Microscopy",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Bacteria"
+              }
+            ]
+          },
+          {
+            "code": "2106-3",
+            "display": "Choriogonadotropin [Presence] in Urine",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Urine Pregnancy Test"
+              }
+            ]
+          },
+          {
+            "code": "100964-6",
+            "display": "Dengue virus IgG Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Dengue"
+              }
+            ]
+          },
+          {
+            "code": "46094-9",
+            "display": "Plasmodium sp Ag [Presence] in Blood by Immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Malaria"
+              }
+            ]
+          },
+          {
+            "code": "106734-7",
+            "display": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Troponin T (Card)"
+              }
+            ]
+          },
+          {
+            "code": "11545-1",
+            "display": "Microscopic observation [Identifier] in Specimen by Acid fast stain",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Sputum AFB (Spot)"
+              }
+            ]
+          },
+          {
+            "code": "13361-1",
+            "display": "Semen analysis panel",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Semen Analysis"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

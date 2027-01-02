@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0190"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0190",
+        "display": "Gudlax Plus 200ML"
+      }
+    ],
+    "text": "Gudlax Plus 200ML"
+  },
+  "status": "active",
+  "form": {
+    "text": "syrup or suspension"
+  }
+}

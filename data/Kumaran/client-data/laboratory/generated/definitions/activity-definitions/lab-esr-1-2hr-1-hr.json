@@ -1,0 +1,72 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-esr-1-2hr-1-hr",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-esr-1-2hr-1-hr"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "4537-7"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ESR12hr1Hr",
+  "title": "ESR - 1/2hr , 1 hr",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "ESR - 1/2hr , 1 hr (Haematology), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Haematology"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "4537-7",
+        "display": "Erythrocyte [Sedimentation Rate] in Blood by Westergren method"
+      }
+    ],
+    "text": "ESR - 1/2hr , 1 hr"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-edta-blood",
+      "display": "edta"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-esr-1-2hr-1-hr",
+      "display": "ESR - 1/2hr , 1 hr"
+    }
+  ]
+}

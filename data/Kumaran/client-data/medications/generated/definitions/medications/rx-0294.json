@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0294"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0294",
+        "display": "Neurobion Fort 2ML AMP"
+      }
+    ],
+    "text": "Neurobion Fort 2ML AMP"
+  },
+  "status": "active",
+  "form": {
+    "text": "injection"
+  }
+}

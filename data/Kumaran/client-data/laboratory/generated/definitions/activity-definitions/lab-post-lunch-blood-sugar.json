@@ -1,0 +1,72 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-post-lunch-blood-sugar",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-post-lunch-blood-sugar"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "16915-1"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "PostLunchBloodSugar",
+  "title": "Post Lunch Blood Sugar",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Post Lunch Blood Sugar (Biochemistry), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Biochemistry"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "16915-1",
+        "display": "Glucose [Mass/volume] in Serum or Plasma --post meal"
+      }
+    ],
+    "text": "Post Lunch Blood Sugar"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-fluoride-plasma",
+      "display": "fluoride"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-post-lunch-blood-sugar",
+      "display": "Post Lunch Blood Sugar"
+    }
+  ]
+}

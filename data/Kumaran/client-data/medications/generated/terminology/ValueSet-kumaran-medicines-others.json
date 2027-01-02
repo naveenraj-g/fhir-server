@@ -1,0 +1,115 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-medicines-others",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-medicines-others",
+  "version": "1.0.0",
+  "name": "KumaranMedicinesOthers",
+  "title": "Kumaran medicines: Other forms (sachets, ointments, suppositories ...)",
+  "status": "active",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "The clinic's other forms (sachets, ointments, suppositories ...) (its product codes).",
+  "compose": {
+    "include": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "concept": [
+          {
+            "code": "0001",
+            "display": "Pro- Hepatic",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "multivitamins"
+              }
+            ]
+          },
+          {
+            "code": "0082",
+            "display": "Livcramp",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "taurine with l-carnitine"
+              }
+            ]
+          },
+          {
+            "code": "0100",
+            "display": "Xylocaine Jelly",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "lignocaine hydrochloride"
+              }
+            ]
+          },
+          {
+            "code": "0114",
+            "display": "Aroraft"
+          },
+          {
+            "code": "0165",
+            "display": "Xylocaine 5 % gm"
+          },
+          {
+            "code": "0178",
+            "display": "Mesacol CR 1 gm"
+          },
+          {
+            "code": "0203",
+            "display": "Sarcoviva Plus"
+          },
+          {
+            "code": "0243",
+            "display": "Mesacol 1GM Supposi"
+          },
+          {
+            "code": "0290",
+            "display": "Pilorute-nt Crem 30GM",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "nifedipine&lidocaine"
+              }
+            ]
+          },
+          {
+            "code": "0303",
+            "display": "Lactifiber 120 gm",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "lactitol"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

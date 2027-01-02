@@ -1,0 +1,72 @@
+{
+  "resourceType": "ChargeItemDefinition",
+  "url": "https://hms.drgodly.com/fhir/ChargeItemDefinition/charge-lab-troponin-t-card",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/charge-definition",
+      "value": "charge-lab-troponin-t-card"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "106734-7"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "TroponinTCardCharge",
+  "title": "Troponin T (Card): charge",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "What the clinic charges for Troponin T (Card), from the clinic's own price list. A price of 0 means the screen shows no charge.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "106734-7",
+        "display": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay"
+      }
+    ],
+    "text": "Troponin T (Card)"
+  },
+  "instance": [
+    {
+      "reference": "ActivityDefinition/lab-troponin-t-card",
+      "display": "Troponin T (Card)"
+    }
+  ],
+  "applicability": [
+    {
+      "effectivePeriod": {
+        "start": "2026-12-29"
+      }
+    }
+  ],
+  "propertyGroup": [
+    {
+      "priceComponent": [
+        {
+          "type": "base",
+          "code": {
+            "text": "Test charge"
+          },
+          "amount": {
+            "value": 1000,
+            "currency": "INR"
+          }
+        }
+      ]
+    }
+  ]
+}

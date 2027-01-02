@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0039"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0039",
+        "display": "Xidorin 5 mg"
+      }
+    ],
+    "text": "Xidorin 5 mg"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

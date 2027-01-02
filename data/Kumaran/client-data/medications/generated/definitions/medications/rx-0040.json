@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0040"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0040",
+        "display": "Dytor Plus 5 mg"
+      }
+    ],
+    "text": "Dytor Plus 5 mg"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

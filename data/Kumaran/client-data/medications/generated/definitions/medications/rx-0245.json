@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0245"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0245",
+        "display": "Kabvie 20MG"
+      }
+    ],
+    "text": "Kabvie 20MG"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

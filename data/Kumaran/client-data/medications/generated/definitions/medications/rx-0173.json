@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0173"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0173",
+        "display": "DDR 60"
+      }
+    ],
+    "text": "DDR 60"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

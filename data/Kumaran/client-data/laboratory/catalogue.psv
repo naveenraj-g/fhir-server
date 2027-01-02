@@ -1,0 +1,291 @@
+section|name|price|sample|type|loinc|unit|low|high|members|note
+Profiles|Complete Blood Count (CBC)|300|edta|P|57021-8||||Hemoglobin (Hb);Total Leucocyte Count (WBC);Red Blood Cell Count (RBC Count);Packed Cell Volume (HCT);MCV;MCH;MCHC;RDW;Platelets;Differential Leucocyte Count|members are a first guess
+Profiles|Coagulation Profile|650|citrate|P|34529-8||||Prothrombin Time (PT-INR);Activated Partial Thromboplastin Time (APTT);Bleeding Time (BT);Clotting Time (CT)|members are a first guess
+Profiles|Diabetic Profile|60|fluoride|P|||||Fasting Blood Sugar (FBS);PP Blood Sugar (PPBS)|price as shown on screen; members are a first guess
+Profiles|Fever Evaluation|350|edta|P|||||Total Leucocyte Count (WBC);Differential Leucocyte Count;Platelets;MP|members are a first guess
+Profiles|Master Health Checkup|1450|serum|P|||||Hemoglobin (Hb);Total Leucocyte Count (WBC);Platelets;Fasting Blood Sugar (FBS);Urea;Creatinine;Serum Cholesterol;Triglycerides (TGL);SGOT;SGPT;Urine Sugar;Urine Albumin|members are a first guess
+Profiles|Stool Examination|500|stool|P|||||Stool Color;Stool Consistency;Stool Volume;Stool Odour;Stool Mucus;Stool Ova;Stool Cyst;Stool RBCs;Stool Pus Cells;Stool Bacteria / Parasites;Stool Occult Blood|members are a first guess
+Profiles|Urine Complete|150|urine|P|24356-8||||Urine Colour;Urine Appearance;Urine Reaction;Specific Gravity;Urine Protein;Urine Sugar;Urine Ketone;Urobilinogen;Urine Bile Salt;Urine Bile Pigment;Urine Pus Cells;Urine RBC;Urine Epithelial Cells;Urine Cast;Urine Crystals|members are a first guess
+Profiles|Basic Fever Profile|350|edta|P|||||Total Leucocyte Count (WBC);Differential Leucocyte Count;Platelets;MP|members are a first guess
+Profiles|COVID-19 Package|4400|serum|P|||||D-Dimer;Ferritin;HS-CRP;LDH;Total Leucocyte Count (WBC)|members are a first guess
+Profiles|Electrolytes|500|serum|P|24326-1||||Sodium (Na+);Potassium (K+);Chloride (Cl-);Bicarbonate - HCO3|members are a first guess
+Profiles|Full Body Profile|1420|serum|P|||||Hemoglobin (Hb);Total Leucocyte Count (WBC);Platelets;Fasting Blood Sugar (FBS);Urea;Creatinine;Uric Acid;Total Protein;Serum Albumin;SGOT;SGPT;Alkaline Phosphatase (ALP);Bilirubin - Total;Serum Cholesterol;Triglycerides (TGL);HDL;LDL;TSH|members are a first guess
+Profiles|IgM HBcAb|800|serum|Q|31204-1|||||
+Profiles|Liver Function Test (LFT)|650|serum|P|24325-3||||Bilirubin - Total;Bilirubin - Direct;Bilirubin - Indirect;SGOT;SGPT;Alkaline Phosphatase (ALP);Total Protein;Serum Albumin;Serum Globulin;Albumin/Globulin Ratio;Gamma Glutamyl Tranferace (GGTP)|members are a first guess
+Profiles|Renal Profile|200|serum|P|24362-6||||Urea;Creatinine;Uric Acid;BUN|members are a first guess
+Profiles|Thyroid Function Test|470|serum|P|||||T3;T4;TSH|
+Profiles|Lipid Profile|550|serum|P|100898-6||||Serum Cholesterol;Triglycerides (TGL);HDL;LDL;VLDL|
+Profiles|Differential Leucocyte Count|100|edta|P|||||Neutrophils;Lymphocytes;Eosinophils;Monocytes;Basophils|
+Biochemistry|24 Hours Urine Microalbuminuria|600|urine24|N|14956-7|mg/24h|0|30||also listed at 60 in Clinical Pathology
+Biochemistry|Acidic Fluid|1700|fluid|T||||||
+Biochemistry|AFB Culture|1500|sputum|T|539-7|||||
+Biochemistry|Ammonia|1200|edta|N|1839-0|umol/L|11|35||
+Biochemistry|ANCA-PR3 (C-ANCA)|1200|serum|Q|6968-2|||||
+Biochemistry|Anti CCP|1200|serum|N|53027-9|U/mL|0|20||
+Biochemistry|Ascitic Fluid|2100|fluid|T||||||
+Biochemistry|Ascitic Fluid : Lipase|600|fluid|N|32722-1|U/L||||
+Biochemistry|Ascitic Fluid : TC/DC , Cytology|750|fluid|T||||||
+Biochemistry|Ascitic Fluid : TC/DC|300|fluid|T|34567-8|||||
+Biochemistry|Ascitic Fluid : Amylase|400|fluid|N|1797-0|U/L||||
+Biochemistry|Ascitic Fluid : TC/DC , Protein/Albumin , Cytology , ADA|2100|fluid|T||||||
+Biochemistry|Bicarbonate - HCO3|20|serum|N|1963-8|mmol/L|22|29||also listed at 250 as "Bicarbonate (HCO3-)"
+Biochemistry|Biopsy - RT PCR|2800|tissue|T||||||
+Biochemistry|Biopsy COVAI 1 , 2|1800|tissue|T||||||
+Biochemistry|Biopsy COVAI 2|4000|tissue|T||||||
+Biochemistry|Biopsy - 3|3000|tissue|T||||||
+Biochemistry|Biopsy COVAI 1 , 2 , 3|3600|tissue|T||||||
+Biochemistry|Biopsy SS Path Labs 1 , 2 , 3|2250|tissue|T||||||
+Biochemistry|Biopsy - SS Lab 1|750|tissue|T||||||
+Biochemistry|Biopsy SS Path Lab 1 , 2|1500|tissue|T||||||
+Biochemistry|Blood C/S|1000|culture|T||||||
+Biochemistry|C-Peptide|800|serum|N|1986-9|ng/mL|0.8|3.1||
+Biochemistry|C-Peptide (Fasting)|700|serum|N||ng/mL|0.8|3.1||
+Biochemistry|C3 (Complement 3)|500|serum|N|4485-9|mg/dL|90|180||
+Biochemistry|C4 (Complement 4)|500|serum|N|4498-2|mg/dL|10|40||
+Biochemistry|C3 , C4|1500|serum|P|34544-7||||C3 (Complement 3);C4 (Complement 4)|
+Biochemistry|CB NAAT|3000|sputum|Q|14556-5|||||
+Biochemistry|CGM (Libre Freestyle)|3000|none|T||||||
+Biochemistry|CK-MP (Creatine Kinase - Myoglobin)|800|serum|N|32673-6|U/L|0|25||
+Biochemistry|CPK MB|800|serum|N||U/L|0|25||
+Biochemistry|Cortisol (AM)|900|serum|N||ug/dL|6|23||
+Biochemistry|Cortisol (PM)|900|serum|N||ug/dL|3|16||
+Biochemistry|COVID-19 Antibody (IgG IgM)|1200|serum|Q|94547-7|||||
+Biochemistry|D-Dimer|900|citrate|N|48065-7|ng/mL|0|500||
+Biochemistry|Dengue Abs|1200|serum|Q|41878-0|||||
+Biochemistry|Dengue IgM|800|serum|Q|25338-5|||||
+Biochemistry|Endoscopy Viral Markers Profile (HIV/HBsAg/Anti HCV-Card Test)|700|serum|P|||||HIV Card Test;HBsAg ( Hepatitis B );Hepatitis C (Card)|
+Biochemistry|ABG (Arterial Blood Gas)|1000|heparin|P|24336-0||||pH;PCO2|
+Biochemistry|Activated Partial Thromboplastin Time (APTT)|450|citrate|N|14979-9|s|25|35||
+Biochemistry|AFP (Alpha Feto Protein)|600|serum|N|1834-1|ng/mL|0|10||
+Biochemistry|Amylase|570|serum|N|1798-8|U/L|28|100||
+Biochemistry|ANCA-MPO (P-ANCA)|1200|serum|Q|6969-0|||||
+Biochemistry|Anti HCV|300|serum|Q|16128-1|||||
+Biochemistry|Auto Immune Markers Hepatitis|3500|serum|T||||||
+Biochemistry|Bleeding Time (BT)|100|none|N|11067-6|min|2|7||also listed as Bleeding Time at 40 in Haematology
+Biochemistry|BT Screening and Cross-Matching|1500|edta|T||||||
+Biochemistry|CA 19.9|800|serum|N|24108-3|U/mL|0|37||
+Biochemistry|CEA|670|serum|N|2039-6|ng/mL|0|5||
+Biochemistry|Cholinesterase|800|serum|N|2098-2|U/L|5300|12900||
+Biochemistry|Clotting Time (CT)|100|none|N|3183-1|min|4|9||also listed as Clotting Time at 40 in Haematology
+Biochemistry|CPK|400|serum|N|2157-6|U/L|30|200||
+Biochemistry|CPK Total|600|serum|N||U/L|30|200||
+Biochemistry|Direct Coombs|1000|edta|Q|1007-4|||||
+Biochemistry|Ferritin|900|serum|N|2276-4|ng/mL|20|250||
+Biochemistry|Folic Acid|1000|serum|N|2284-8|ng/mL|3|17||
+Biochemistry|Glomerular Filtration Rate (GFR)|350|serum|N|69405-9|mL/min|90|120||
+Biochemistry|HBeAg|670|serum|Q|31844-4|||||
+Biochemistry|HCV (ELFA)|500|serum|Q||||||
+Biochemistry|HCV RNA Viral Load - (Quantitative) RT-PCR|2500|serum|N|11011-4|[IU]/mL||||
+Biochemistry|Hepatitis C (Card)|500|serum|Q|72376-7|||||
+Biochemistry|HLA B27|1600|edta|Q|4821-5|||||
+Biochemistry|HS-CRP|500|serum|N|30522-7|mg/L|0|3||
+Biochemistry|IGM Anti HBC|1000|serum|Q||||||
+Biochemistry|Indirect Coombs Test|1000|serum|Q|50959-6|||||
+Biochemistry|Ionized Calcium|200|heparin|N|1994-3|mmol/L|1.12|1.32||
+Biochemistry|LDH|800|serum|N|14804-9|U/L|140|280||
+Biochemistry|Leptospiral IgM|700|serum|Q|23202-5|||||
+Biochemistry|Magnesium|400|serum|N|19123-9|mg/dL|1.7|2.2||
+Biochemistry|pH|500|heparin|N|2744-1|[pH]|7.35|7.45||
+Biochemistry|Prothrombin Time (PT-INR)|300|citrate|P|34528-0||||Prothrombin Time (PT);INR|
+Biochemistry|Quantiferon TB Gold Test|4200|serum|Q|71775-1|||||
+Biochemistry|RT - PCR|2800|swab|Q||||||
+Biochemistry|Serum Cortisol|900|serum|N|2143-6|ug/dL|6|23||
+Biochemistry|Serum Ceruloplasmin|1200|serum|N|2064-4|mg/dL|20|60||
+Biochemistry|Sputum Culture & Sensitivity|700|sputum|T|6460-0||||typed as "Sputum Culture $ Sentivity" on screen|
+Biochemistry|Stool (OR) Calprotectin|2500|stool|N|38445-3|ug/g|0|50||also listed as "Stool or Calprotectin"
+Biochemistry|Stool Fat Globules|150|stool|Q|2270-7|||||
+Biochemistry|TAC Tacrolimus Blood|2000|edta|N|11253-2|ng/mL|5|15||
+Biochemistry|Troponin - I|1500|serum|N|10839-9|ng/mL|0|0.04||
+Biochemistry|Urine PCR|600|urine|N||mg/g|0|150||
+Biochemistry|Vit D3|800|serum|N||ng/mL|30|100||
+Biochemistry|Gamma Glutamyl Tranferace (GGTP)|450|serum|N|2324-2|U/L|9|48||
+Biochemistry|HAV - IgM|1000|serum|Q|22314-9|||||
+Biochemistry|HBV DNA Viral Quantity|2500|serum|N|11258-1|[IU]/mL||||
+Biochemistry|HCV ELISA|500|serum|Q|13955-0|||||
+Biochemistry|Hepatitis C & D|2500|serum|Q||||||
+Biochemistry|HIV ELISA|550|serum|Q|7918-6|||||
+Biochemistry|Homocysteine|1000|serum|N|13965-9|umol/L|5|15||
+Biochemistry|IgG4 Level|3800|serum|N||mg/dL|4|86||
+Biochemistry|IgM Anti HEV Ab|1000|serum|Q|14212-5|||||
+Biochemistry|Insulin (Fasting)|600|serum|N|20448-7|u[IU]/mL|2.6|24.9||
+Biochemistry|Iron Profile|600|serum|P|50190-8||||Iron;TIBC Test;Transferrin Saturation|
+Biochemistry|Leptospiral IgG|700|serum|Q|23200-9|||||
+Biochemistry|Lipase|800|serum|N|3040-3|U/L|13|60||
+Biochemistry|PCO2|500|heparin|N|2019-8|mm[Hg]|35|45||
+Biochemistry|Progesterone (P2)|600|serum|N|2839-9|ng/mL|0.2|1.4||
+Biochemistry|Pus Culture|1000|pus|T|6462-6|||||listed three times on screen, at 500 (Biochemistry) and 1000 (Microbiology, NULL)
+Biochemistry|RFT : Blood Sugar ( R )|0|serum|N||mg/dL|70|140||
+Biochemistry|Serum Bile Acid|1400|serum|N||umol/L|0|10||
+Biochemistry|Serum Magnesium|350|serum|N||mg/dL|1.7|2.2||
+Biochemistry|Serum Lactate|600|fluoride|N|2524-7|mmol/L|0.5|2.2||
+Biochemistry|Sputum Culture and Sensitivity|1000|sputum|T||||||
+Biochemistry|Stool Antigen Test - H Pylori|2000|stool|Q|17780-8|||||
+Biochemistry|Stool Routine|320|stool|P|||||Stool Color;Stool Consistency;Stool Volume;Stool Odour;Stool Mucus;Stool Ova;Stool Cyst;Stool RBCs;Stool Pus Cells;Stool Bacteria / Parasites;Stool Occult Blood|members are a first guess
+Biochemistry|TIBC Test|600|serum|N|2500-7|ug/dL|250|450||
+Biochemistry|Urine Microalbumin|500|urine|N|14957-5|mg/L|0|30||
+Biochemistry|Vitamin B12|900|serum|N|2132-9|pg/mL|200|900||listed as Vitamin B12, Vitamine B12 and Vit B12
+Biochemistry|Zinc|600|serum|N|5763-8|ug/dL|60|120||
+Biochemistry|Fasting Blood Sugar (FBS)|70|fluoride|N|1558-6|mg/dL|70|100||
+Biochemistry|Random Blood Sugar (RBS)|70|fluoride|N|2345-7|mg/dL|70|140||
+Biochemistry|Post Lunch Blood Sugar|30|fluoride|N|16915-1|mg/dL|70|140||
+Biochemistry|Post Dinner Blood Sugar|30|fluoride|N||mg/dL|70|140||
+Biochemistry|Glucose Challenge Test|150|fluoride|N||mg/dL|0|140||
+Biochemistry|GRBS|50|none|N|32016-8|mg/dL|70|140||
+Biochemistry|BUN|100|serum|N|3094-0|mg/dL|7|20||
+Biochemistry|Bilirubin - Total|260|serum|N|1975-2|mg/dL|0.2|1.2||
+Biochemistry|Bilirubin - Indirect|80|serum|N|1971-1|mg/dL|0.2|0.8||
+Biochemistry|Serum Albumin|150|serum|N|1751-7|g/dL|3.5|5||
+Biochemistry|Albumin/Globulin Ratio|200|serum|N|1759-0|1|1|2.2||
+Biochemistry|SGOT|200|serum|N|1920-8|U/L|5|40||
+Biochemistry|Serum Cholesterol|200|serum|N|2093-3|mg/dL|0|200||
+Biochemistry|HDL|100|serum|N|2085-9|mg/dL|40|100||
+Biochemistry|VLDL|100|serum|N|13458-5|mg/dL|2|30||
+Biochemistry|Uric Acid|170|serum|N|3084-1|mg/dL|3.5|7.2||
+Biochemistry|Sodium (Na+)|240|serum|N|2951-2|mmol/L|135|145||
+Biochemistry|Chloride (Cl-)|100|serum|N|2075-0|mmol/L|98|107||
+Biochemistry|Calcium (Ca2+)|220|serum|N|17861-6|mg/dL|8.6|10.3||
+Biochemistry|PP Blood Sugar (PPBS)|70|fluoride|N|1521-4|mg/dL|70|140||
+Biochemistry|Pre Lunch Blood Sugar|70|fluoride|N|53049-3|mg/dL|70|100||
+Biochemistry|Pre Dinner Blood Sugar|30|fluoride|N||mg/dL|70|100||
+Biochemistry|Glucose Tolerance Test (GTT)|200|fluoride|N|72171-2|mg/dL|70|140||
+Biochemistry|Glycosylated Hb (HbA1c)|600|edta|N|4548-4|%|4|5.6||
+Biochemistry|Urea|100|serum|N|3091-6|mg/dL|15|40||
+Biochemistry|Creatinine|100|serum|N|2160-0|mg/dL|0.6|1.3||
+Biochemistry|Bilirubin - Direct|80|serum|N|1968-7|mg/dL|0|0.3||
+Biochemistry|Total Protein|200|serum|N|2885-2|g/dL|6|8.3||
+Biochemistry|Serum Globulin|200|serum|N|10834-0|g/dL|2|3.5||
+Biochemistry|Alkaline Phosphatase (ALP)|180|serum|N|6768-6|U/L|44|147||
+Biochemistry|SGPT|200|serum|N|1742-6|U/L|7|56||
+Biochemistry|Triglycerides (TGL)|250|serum|N|2571-8|mg/dL|0|150||
+Biochemistry|LDL|100|serum|N|13457-7|mg/dL|0|100||
+Biochemistry|Risk Factor (RF)|250|serum|N||1|0|5||
+Biochemistry|CRP (Slide)|100|serum|Q|11039-5|||||
+Biochemistry|Potassium (K+)|240|serum|N|2823-3|mmol/L|3.5|5.1||
+Biochemistry|Iron|400|serum|N|2498-4|ug/dL|60|170||
+Clinical Pathology|Urine Spot Creatinine|400|urine|N|2161-8|mg/dL|20|320||
+Clinical Pathology|Urine Spot Protein Creatinine Ratio|600|urine|N|2890-2|mg/g|0|150||
+Clinical Pathology|Urine Culture|450|urine|T|630-4|||||
+Clinical Pathology|Urine Spot Protein|400|urine|N|2888-6|mg/dL|0|14||
+Clinical Pathology|Urine Spot Urea|400|urine|N|3092-4|mg/dL||||
+Endocrinology|ACTH (Adreno Corticotropic Hormone)|1500|edta|N|2141-0|pg/mL|7|63||
+Endocrinology|Beta HCG|700|serum|N|21198-7|m[IU]/mL|0|5||
+Endocrinology|Estradiol (E2)|500|serum|N|2243-4|pg/mL||||
+Endocrinology|LH (Luteinizing Hormone)|500|serum|N|10501-5|m[IU]/mL|1.7|8.6||
+Endocrinology|Serum Procalcitonin|2200|serum|N|33959-8|ng/mL|0|0.5||
+Endocrinology|T4|0|serum|N|3026-2|ug/dL|5.1|14.1||
+Endocrinology|Free T3|200|serum|N|3051-0|pg/mL|2|4.4||
+Endocrinology|Anti Mullerian Hormon|1350|serum|N|38476-8|ng/mL|1|4||
+Endocrinology|Dengue ELISA|2100|serum|Q||||||
+Endocrinology|FSH (Follicular Stimulating Hormone)|500|serum|N|15067-2|m[IU]/mL|1.5|12.4||
+Endocrinology|Prolactin|600|serum|N|2842-3|ng/mL|4|15||
+Endocrinology|Testosterone|600|serum|N|2986-8|ng/dL|270|1070||
+Endocrinology|Vitamin D3 (25-OH)|1200|serum|N|1989-3|ng/mL|30|100||
+Endocrinology|T3|0|serum|N|3053-6|ng/dL|80|200||
+Endocrinology|TSH|250|serum|N|3016-3|u[IU]/mL|0.4|4||
+Endocrinology|Free T4|200|serum|N|3024-7|ng/dL|0.8|1.8||
+Haematology|Absolute Eosinophil Count|150|edta|N|26449-9|/uL|40|440||listed twice
+Haematology|Peripheral Smear for MP/MF|600|edta|T||||||
+Haematology|Hemoglobin (Hb)|60|edta|N|718-7|g/dL|12|17||
+Haematology|Total Leucocyte Count (WBC)|50|edta|N|6690-2|/uL|4000|11000||
+Haematology|MCV|100|edta|N|787-2|fL|80|100||
+Haematology|MCHC|100|edta|N|786-4|g/dL|32|36||
+Haematology|RDW_SD|150|edta|N|21000-5|fL|39|46||
+Haematology|PCT|0|edta|N|51637-7|%|0.15|0.4||
+Haematology|Reticulocytes|0|edta|N|17849-1|%|0.5|2.5||
+Haematology|Clotting Time|40|none|N||min|4|9||also listed as Clotting Time (CT) at 100 in Biochemistry
+Haematology|Peripheral Smear ( PSS )|600|edta|T|5909-7|||||
+Haematology|Mantoux (P.P.D)|100|none|N||mm|0|10||
+Haematology|Reticulocyte Count|550|edta|N||%|0.5|2.5||
+Haematology|ABO Grouping with Saline Wash|150|edta|T|883-9|||||
+Haematology|ABO Blood Grouping & Rh Typing|100|edta|T|34530-6|||||
+Haematology|Packed Cell Volume (HCT)|50|edta|N|4544-3|%|36|50||
+Haematology|Red Blood Cell Count (RBC Count)|50|edta|N|789-8|10*6/uL|4.2|5.9||
+Haematology|MCH|100|edta|N|785-6|pg|27|33||
+Haematology|RDW|150|edta|N|788-0|%|11.5|14.5||
+Haematology|Platelets|220|edta|N|777-3|10*3/uL|150|410||
+Haematology|PDW|150|edta|N|32207-3|fL|9|17||
+Haematology|Bleeding Time|40|none|N||min|2|7||also listed as Bleeding Time (BT) at 100 in Biochemistry
+Haematology|ESR - 1/2hr , 1 hr|100|edta|N|4537-7|mm/h|0|20||
+Haematology|Whole Blood Clotting Time|50|none|N||min|4|9||
+Immunology|ANA (Anti Nuclear Antibody-IFA)|1000|serum|Q|8061-4|||||
+Immunology|Rapid COVID-19 Antigen Test|500|swab|Q|94558-4|||||
+Immunology|CA-125|800|serum|N|10334-1|U/mL|0|35||
+Immunology|Total IgE|600|serum|N|2462-0|[IU]/mL|0|100||
+Microbiology|Blood Culture|1000|culture|T|600-7|||||
+Microbiology|Dengue NS1|700|serum|Q|91064-6|||||
+Microbiology|Stool Culture and Sensitivity|700|stool|T|625-4|||||
+Microbiology|Urine Spot Microalbumin|500|urine|N||mg/L|0|30||
+Microbiology|Blood Culture and Sensitivity|1000|culture|T||||||
+Microbiology|MP|400|edta|Q|51587-4|||||
+Microbiology|Sputum AFB with Gram Stain|700|sputum|T||||||
+Microbiology|T.P.H.A (Treponema Pallidum)|700|serum|Q|8041-6|||||
+Molecular Biology|COVID19 (Swab Test)|900|swab|Q|94500-6|||||
+Others|COVID-19|2000|swab|Q||||||
+Others|ECG (REF)|100|none|T||||||
+Others|ECG|150|none|T|11524-6||||name unclear on screen (read as ECG, ₹150)|
+Serology|HBsAg ELISA (Confirmation)|600|serum|Q|5195-3|||||
+Serology|TRIDOT|400|serum|Q||||||
+Serology|HCV ( Hepatitis C ) Test|200|serum|Q|89359-4|||||
+Serology|CRP|650|serum|N|1988-5|mg/L|0|5||
+Serology|RA Factor|550|serum|N|11572-5|[IU]/mL|0|14||
+Serology|HIV Card Test|300|serum|Q|73905-2|||||
+Serology|VDRL|260|serum|Q|5292-8|||||
+Serology|HBsAg ( Hepatitis B )|200|serum|Q|5196-1||||also listed as HBSAG under Profiles|
+Serology|ASO Titre|800|serum|N|5370-2|[IU]/mL|0|200||
+Stool Examination|Stool Cyst|0|stool|Q||||||
+Stool Examination|Stool Occult Blood|200|stool|Q|2335-8|||||
+Stool Examination|Stool Volume|0|stool|T|17606-5|||||
+Stool Examination|Stool Consistency|0|stool|T|11029-6|||||
+Stool Examination|Stool RBCs|0|stool|T|33668-5|||||
+Stool Examination|Stool Bacteria / Parasites|0|stool|T||||||
+Stool Examination|Stool Mucus|0|stool|Q|42524-9|||||
+Stool Examination|Stool Ova|0|stool|Q|10704-5|||||
+Stool Examination|Stool Color|0|stool|T|9397-1|||||
+Stool Examination|Stool Odour|0|stool|T||||||
+Stool Examination|Stool Pus Cells|0|stool|T|13655-6|||||
+Urine Examination|Urine Parameters (10)|0|urine|T||||||
+Urine Examination|PP Urine Sugar|20|urine|Q||||||
+Urine Examination|Specific Gravity|0|urine|N|5811-5|1|1.005|1.03||
+Urine Examination|Urine Colour|20|urine|T|5778-6|||||
+Urine Examination|Urine Reaction|20|urine|T||||||
+Urine Examination|Urine Protein|20|urine|Q|5804-0|||||
+Urine Examination|Urine Ketone|20|urine|Q|5797-6|||||
+Urine Examination|Urobilinogen|20|urine|Q|5818-0|||||
+Urine Examination|Urine Bile Salt|25|urine|Q||||||
+Urine Examination|Urine Pus Cells|20|urine|T|5821-4|||||
+Urine Examination|Urine RBC|0|urine|T|13945-1|||||
+Urine Examination|Urine Crystals|10|urine|T|87828-0|||||
+Urine Examination|Leukocytosis|0|urine|T||||||
+Urine Examination|Urine Spot Albumin|100|urine|N|1754-1|mg/L|0|30||
+Urine Examination|Others|0|urine|T||||||
+Urine Examination|Fasting Urine Sugar|20|urine|Q|16913-6|||||
+Urine Examination|Urine pH|20|urine|N|5803-2|[pH]|4.6|8||
+Urine Examination|Urine Odour|20|urine|T||||||
+Urine Examination|Urine Appearance|20|urine|T|5767-9|||||
+Urine Examination|Urine Sugar|20|urine|Q|5792-7|||||
+Urine Examination|Urine Albumin|20|urine|Q|50949-7|||||
+Urine Examination|Urine Acetone|20|urine|Q||||||
+Urine Examination|Urine Bilirubin|20|urine|Q|5770-3|||||
+Urine Examination|Urine Bile Pigment|25|urine|Q||||||
+Urine Examination|Urine Epithelial Cells|0|urine|T|11277-1|||||
+Urine Examination|Urine Cast|10|urine|T|87827-2|||||
+Urine Examination|Urine Nitrate|20|urine|Q|5802-4|||||
+Urine Examination|Bacteria|0|urine|T|105052-5|||||
+Urine Examination|Urine Culture & Sensitivity|450|urine|T||||||
+Rapid Cards|Urine Pregnancy Test|200|urine|Q|2106-3|||||
+Rapid Cards|Widal - Typhoid|200|serum|T||||||
+Rapid Cards|Dengue|800|serum|Q|100964-6|||||
+Rapid Cards|Malaria|300|edta|Q|46094-9|||||
+Rapid Cards|Troponin T (Card)|1000|serum|Q|106734-7|||||
+Microscopy|Sputum AFB (Spot)|350|sputum|T|11545-1|||||
+Microscopy|MP (Microscopy)|160|edta|Q|||||listed as MP on screen|
+Microscopy|Sputum AFB (3 Days)|900|sputum|T||||||
+Semen Analysis|Semen Analysis|500|semen|T|13361-1|||||
+Result fields|Prothrombin Time (PT)||citrate|F|5902-2|s|11|13.5||no price: a result field of Prothrombin Time (PT-INR)
+Result fields|INR||citrate|F|6301-6|1|0.8|1.2||no price: a result field of Prothrombin Time (PT-INR)
+Result fields|Transferrin Saturation||serum|F|2502-3|%|20|50||no price: a result field of Iron Profile
+Result fields|Neutrophils||edta|F|770-8|%|40|75||no price: a result field of Differential Leucocyte Count
+Result fields|Lymphocytes||edta|F|736-9|%|20|45||no price: a result field of Differential Leucocyte Count
+Result fields|Eosinophils||edta|F|713-8|%|1|6||no price: a result field of Differential Leucocyte Count
+Result fields|Monocytes||edta|F|5905-5|%|2|10||no price: a result field of Differential Leucocyte Count
+Result fields|Basophils||edta|F|706-2|%|0|2||no price: a result field of Differential Leucocyte Count

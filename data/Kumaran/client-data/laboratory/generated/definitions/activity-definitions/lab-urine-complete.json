@@ -1,0 +1,116 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-urine-complete",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-urine-complete"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "24356-8"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "UrineComplete",
+  "title": "Urine Complete",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Urine Complete (Profiles), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Profiles"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "24356-8",
+        "display": "Urinalysis complete panel - Urine"
+      }
+    ],
+    "text": "Urine Complete"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-urine",
+      "display": "urine"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-urine-colour",
+      "display": "Urine Colour"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-urine-appearance",
+      "display": "Urine Appearance"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-specific-gravity",
+      "display": "Specific Gravity"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-urine-protein",
+      "display": "Urine Protein"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-urine-sugar",
+      "display": "Urine Sugar"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-urine-ketone",
+      "display": "Urine Ketone"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-urobilinogen",
+      "display": "Urobilinogen"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-urine-pus-cells",
+      "display": "Urine Pus Cells"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-urine-rbc",
+      "display": "Urine RBC"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-urine-epithelial-cells",
+      "display": "Urine Epithelial Cells"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-urine-cast",
+      "display": "Urine Cast"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-urine-crystals",
+      "display": "Urine Crystals"
+    }
+  ]
+}

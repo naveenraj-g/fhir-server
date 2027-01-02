@@ -1,0 +1,290 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-lab-haematology",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-lab-haematology",
+  "version": "1.0.0",
+  "name": "KumaranLabHaematology",
+  "title": "Kumaran laboratory: Haematology",
+  "status": "active",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "The clinic's Haematology tests (LOINC codes).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "26449-9",
+            "display": "Eosinophils [#/volume] in Blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Absolute Eosinophil Count"
+              }
+            ]
+          },
+          {
+            "code": "718-7",
+            "display": "Hemoglobin [Mass/volume] in Blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Hemoglobin (Hb)"
+              }
+            ]
+          },
+          {
+            "code": "6690-2",
+            "display": "Leukocytes [#/volume] in Blood by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Total Leucocyte Count (WBC)"
+              }
+            ]
+          },
+          {
+            "code": "787-2",
+            "display": "MCV [Entitic mean volume] in Red Blood Cells by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "MCV"
+              }
+            ]
+          },
+          {
+            "code": "786-4",
+            "display": "MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "MCHC"
+              }
+            ]
+          },
+          {
+            "code": "21000-5",
+            "display": "Erythrocyte distribution width [Entitic volume] by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "RDW_SD"
+              }
+            ]
+          },
+          {
+            "code": "51637-7",
+            "display": "Plateletcrit [Volume Fraction] in Blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "PCT"
+              }
+            ]
+          },
+          {
+            "code": "17849-1",
+            "display": "Reticulocytes/Erythrocytes in Blood by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Reticulocytes"
+              }
+            ]
+          },
+          {
+            "code": "5909-7",
+            "display": "Blood smear finding [Identifier] in Blood by Light microscopy",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Peripheral Smear ( PSS )"
+              }
+            ]
+          },
+          {
+            "code": "883-9",
+            "display": "ABO group [Type] in Blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ABO Grouping with Saline Wash"
+              }
+            ]
+          },
+          {
+            "code": "34530-6",
+            "display": "ABO and Rh group panel - Blood",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ABO Blood Grouping & Rh Typing"
+              }
+            ]
+          },
+          {
+            "code": "4544-3",
+            "display": "Hematocrit [Volume Fraction] of Blood by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Packed Cell Volume (HCT)"
+              }
+            ]
+          },
+          {
+            "code": "789-8",
+            "display": "Erythrocytes [#/volume] in Blood by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Red Blood Cell Count (RBC Count)"
+              }
+            ]
+          },
+          {
+            "code": "785-6",
+            "display": "MCH [Entitic mass] by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "MCH"
+              }
+            ]
+          },
+          {
+            "code": "788-0",
+            "display": "Erythrocyte [DistWidth] in Blood by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "RDW"
+              }
+            ]
+          },
+          {
+            "code": "777-3",
+            "display": "Platelets [#/volume] in Blood by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "Platelets"
+              }
+            ]
+          },
+          {
+            "code": "32207-3",
+            "display": "Platelet distribution width [Entitic volume] in Blood by Automated count",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "PDW"
+              }
+            ]
+          },
+          {
+            "code": "4537-7",
+            "display": "Erythrocyte [Sedimentation Rate] in Blood by Westergren method",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "ESR - 1/2hr , 1 hr"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

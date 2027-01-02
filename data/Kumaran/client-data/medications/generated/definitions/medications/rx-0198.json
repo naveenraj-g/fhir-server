@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0198"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0198",
+        "display": "Coloprep KIT"
+      }
+    ],
+    "text": "Coloprep KIT"
+  },
+  "status": "active",
+  "form": {
+    "text": "liquid"
+  }
+}

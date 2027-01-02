@@ -1,0 +1,127 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-medicines-liquids",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-medicines-liquids",
+  "version": "1.0.0",
+  "name": "KumaranMedicinesLiquids",
+  "title": "Kumaran medicines: Syrups and liquids",
+  "status": "active",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "The clinic's syrups and liquids (its product codes).",
+  "compose": {
+    "include": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "concept": [
+          {
+            "code": "0006",
+            "display": "Totalax-plus",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "liquid paraffin, milk of magnesia &sodium picosulfate suspension"
+              }
+            ]
+          },
+          {
+            "code": "0030",
+            "display": "Secrofate",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "sucralfate &oxetacaine"
+              }
+            ]
+          },
+          {
+            "code": "0153",
+            "display": "Lacum 200 ml"
+          },
+          {
+            "code": "0155",
+            "display": "Looz Enema 275 ml",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "enema"
+              }
+            ]
+          },
+          {
+            "code": "0190",
+            "display": "Gudlax Plus 200ML"
+          },
+          {
+            "code": "0191",
+            "display": "Topraft 200 ml"
+          },
+          {
+            "code": "0197",
+            "display": "Peglec-lx"
+          },
+          {
+            "code": "0198",
+            "display": "Coloprep KIT",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "solu"
+              }
+            ]
+          },
+          {
+            "code": "0217",
+            "display": "Peglec -LX"
+          },
+          {
+            "code": "0219",
+            "display": "Looz 150 ml"
+          },
+          {
+            "code": "0220",
+            "display": "Looz 150ML"
+          },
+          {
+            "code": "0231",
+            "display": "Gutwash 4000 200ML"
+          },
+          {
+            "code": "0236",
+            "display": "Solariz Nano 60K Solution",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "solu"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

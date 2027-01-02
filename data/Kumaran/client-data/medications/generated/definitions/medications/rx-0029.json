@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0029"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0029",
+        "display": "Solpreg NT"
+      }
+    ],
+    "text": "Solpreg NT"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-ana-anti-nuclear-antibody-ifa",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-ana-anti-nuclear-antibody-ifa"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "8061-4"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ANAAntiNuclearAntibodyIFA",
+  "title": "ANA (Anti Nuclear Antibody-IFA)",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "ANA (Anti Nuclear Antibody-IFA) (Immunology), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Immunology"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "8061-4",
+        "display": "Nuclear Ab [Presence] in Serum"
+      }
+    ],
+    "text": "ANA (Anti Nuclear Antibody-IFA)"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-serum",
+      "display": "serum"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-ana-anti-nuclear-antibody-ifa",
+      "display": "ANA (Anti Nuclear Antibody-IFA)"
+    }
+  ]
+}

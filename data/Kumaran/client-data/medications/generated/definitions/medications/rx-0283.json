@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0283"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0283",
+        "display": "Livicef 1 gm Vial"
+      }
+    ],
+    "text": "Livicef 1 gm Vial"
+  },
+  "status": "active",
+  "form": {
+    "text": "injection"
+  }
+}

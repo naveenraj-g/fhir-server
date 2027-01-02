@@ -1,0 +1,35 @@
+{
+  "resourceType": "ValueSet",
+  "id": "kumaran-lab-molecular-biology",
+  "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-lab-molecular-biology",
+  "version": "1.0.0",
+  "name": "KumaranLabMolecularBiology",
+  "title": "Kumaran laboratory: Molecular Biology",
+  "status": "active",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "The clinic's Molecular Biology tests (LOINC codes).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "94500-6",
+            "display": "SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with probe detection",
+            "designation": [
+              {
+                "language": "en",
+                "use": {
+                  "system": "http://snomed.info/sct",
+                  "code": "900000000000013009",
+                  "display": "Synonym"
+                },
+                "value": "COVID19 (Swab Test)"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

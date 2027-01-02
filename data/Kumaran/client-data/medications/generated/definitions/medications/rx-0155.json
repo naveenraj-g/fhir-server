@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0155"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0155",
+        "display": "Looz Enema 275 ml"
+      }
+    ],
+    "text": "Looz Enema 275 ml"
+  },
+  "status": "active",
+  "form": {
+    "text": "liquid"
+  }
+}

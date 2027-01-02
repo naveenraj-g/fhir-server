@@ -1,0 +1,88 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-coagulation-profile",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-coagulation-profile"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "34529-8"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "CoagulationProfile",
+  "title": "Coagulation Profile",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Coagulation Profile (Profiles), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Profiles"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "34529-8",
+        "display": "PT and aPTT panel - Platelet poor plasma by Coagulation assay"
+      }
+    ],
+    "text": "Coagulation Profile"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-citrate-plasma",
+      "display": "citrate"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-prothrombin-time-pt",
+      "display": "Prothrombin Time (PT)"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-inr",
+      "display": "INR"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-activated-partial-thromboplastin-time-aptt",
+      "display": "Activated Partial Thromboplastin Time (APTT)"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-bleeding-time-bt",
+      "display": "Bleeding Time (BT)"
+    },
+    {
+      "reference": "ObservationDefinition/lobs-clotting-time-ct",
+      "display": "Clotting Time (CT)"
+    }
+  ]
+}

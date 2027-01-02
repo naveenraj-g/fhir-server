@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0009"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0009",
+        "display": "Rabecim DSR"
+      }
+    ],
+    "text": "Rabecim DSR"
+  },
+  "status": "active",
+  "form": {
+    "text": "capsule"
+  }
+}

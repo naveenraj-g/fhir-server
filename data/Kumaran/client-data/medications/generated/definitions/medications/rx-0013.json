@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/medication-catalogue",
+      "value": "rx-0013"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+        "code": "0013",
+        "display": "Rebagen"
+      }
+    ],
+    "text": "Rebagen"
+  },
+  "status": "active",
+  "form": {
+    "text": "tablet"
+  }
+}

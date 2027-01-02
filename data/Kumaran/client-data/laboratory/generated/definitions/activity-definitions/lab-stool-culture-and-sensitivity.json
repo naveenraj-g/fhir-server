@@ -1,0 +1,72 @@
+{
+  "resourceType": "ActivityDefinition",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/lab-stool-culture-and-sensitivity",
+  "identifier": [
+    {
+      "system": "https://hms.drgodly.com/fhir/identifier/lab-definition",
+      "value": "lab-stool-culture-and-sensitivity"
+    },
+    {
+      "system": "http://loinc.org",
+      "value": "625-4"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "StoolCultureAndSensitivity",
+  "title": "Stool Culture and Sensitivity",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Stool Culture and Sensitivity (Microbiology), as the clinic lists it.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Microbiology"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "625-4",
+        "display": "Bacteria identified in Stool by Culture"
+      }
+    ],
+    "text": "Stool Culture and Sensitivity"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/spec-stool",
+      "display": "stool"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/lobs-stool-culture-and-sensitivity",
+      "display": "Stool Culture and Sensitivity"
+    }
+  ]
+}
